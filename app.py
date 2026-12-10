@@ -181,14 +181,16 @@ components.html(
       .bubble {
         --tx: 0px;
         --ty: 0px;
-        --br: 999px;
+        --br: 28px;
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: min(78vw, 760px);
-        min-height: clamp(8rem, 24vh, 13.5rem);
-        padding: clamp(1.4rem, 3.5vw, 2.6rem) clamp(1.8rem, 5vw, 4rem);
+        aspect-ratio: 1 / 1;
+        max-width: min(78vw, 520px);
+        min-height: 0;
+        padding: clamp(1.4rem, 3.5vw, 2.6rem);
         border-radius: var(--br);
         border: 4px solid #a855f7;
         background:
@@ -243,13 +245,15 @@ components.html(
       const setLiquid = (x, y) => {
         const nx = x / MAX;
         const ny = y / MAX;
-        const tl = Math.round(50 - nx * 6 - ny * 6);
-        const tr = Math.round(50 + nx * 6 - ny * 6);
-        const br = Math.round(50 + nx * 6 + ny * 6);
-        const bl = Math.round(50 - nx * 6 + ny * 6);
+        // Stay square-ish, just soften corners a bit when shoved
+        const base = 28;
+        const tl = Math.round(base - nx * 8 - ny * 8);
+        const tr = Math.round(base + nx * 8 - ny * 8);
+        const br = Math.round(base + nx * 8 + ny * 8);
+        const bl = Math.round(base - nx * 8 + ny * 8);
         bubble.style.setProperty(
           "--br",
-          `${tl}% ${tr}% ${br}% ${bl}% / ${50 + ny * 5}% ${50 - nx * 5}% ${50 + nx * 5}% ${50 - ny * 5}%`
+          `${Math.max(16, tl)}px ${Math.max(16, tr)}px ${Math.max(16, br)}px ${Math.max(16, bl)}px`
         );
       };
 
