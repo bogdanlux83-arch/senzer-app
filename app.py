@@ -59,47 +59,54 @@ show_html(
         position: fixed;
         top: 0;
         bottom: 0;
-        width: min(180px, 22vw);
+        width: min(280px, 34vw);
         z-index: 0;
         pointer-events: none;
+        filter: blur(28px);
       }
       .sz-party.left {
-        left: 0;
+        left: -40px;
         background:
-          radial-gradient(ellipse 90% 28% at 0% 18%, rgba(168, 85, 247, 0.22), transparent 70%),
-          radial-gradient(ellipse 80% 24% at 8% 48%, rgba(192, 132, 252, 0.14), transparent 72%),
-          radial-gradient(ellipse 85% 26% at 0% 78%, rgba(126, 34, 206, 0.16), transparent 70%);
-        animation: szPartySoft 7s ease-in-out infinite;
+          linear-gradient(90deg, rgba(168, 85, 247, 0.42), rgba(168, 85, 247, 0.18) 35%, transparent 85%),
+          radial-gradient(ellipse 120% 36% at 10% 20%, rgba(192, 132, 252, 0.55), transparent 72%),
+          radial-gradient(ellipse 110% 32% at 0% 50%, rgba(168, 85, 247, 0.48), transparent 74%),
+          radial-gradient(ellipse 120% 36% at 12% 82%, rgba(126, 34, 206, 0.45), transparent 72%);
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 100%);
+        animation: szPartyFade 6.5s ease-in-out infinite;
       }
       .sz-party.right {
-        right: 0;
+        right: -40px;
         background:
-          radial-gradient(ellipse 90% 28% at 100% 22%, rgba(168, 85, 247, 0.2), transparent 70%),
-          radial-gradient(ellipse 80% 24% at 92% 52%, rgba(192, 132, 252, 0.13), transparent 72%),
-          radial-gradient(ellipse 85% 26% at 100% 82%, rgba(126, 34, 206, 0.15), transparent 70%);
-        animation: szPartySoft 8.2s ease-in-out infinite reverse;
+          linear-gradient(270deg, rgba(168, 85, 247, 0.4), rgba(168, 85, 247, 0.16) 35%, transparent 85%),
+          radial-gradient(ellipse 120% 36% at 90% 24%, rgba(192, 132, 252, 0.52), transparent 72%),
+          radial-gradient(ellipse 110% 32% at 100% 52%, rgba(168, 85, 247, 0.46), transparent 74%),
+          radial-gradient(ellipse 120% 36% at 88% 80%, rgba(126, 34, 206, 0.42), transparent 72%);
+        -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 100%);
+        mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 100%);
+        animation: szPartyFade 7.8s ease-in-out infinite reverse;
       }
       .sz-party::after {
         content: "";
         position: absolute;
-        inset: 8% 18%;
-        border-radius: 999px;
+        inset: 0;
         background: linear-gradient(
           180deg,
-          transparent,
-          rgba(168, 85, 247, 0.08) 20%,
-          rgba(192, 132, 252, 0.1) 50%,
-          rgba(168, 85, 247, 0.08) 80%,
-          transparent
+          transparent 0%,
+          rgba(192, 132, 252, 0.35) 25%,
+          rgba(168, 85, 247, 0.4) 50%,
+          rgba(126, 34, 206, 0.32) 75%,
+          transparent 100%
         );
-        filter: blur(18px);
+        filter: blur(40px);
+        opacity: 0.7;
       }
-      @keyframes szPartySoft {
-        0%, 100% { opacity: 0.55; filter: brightness(0.95); }
-        50% { opacity: 0.85; filter: brightness(1.08); }
+      @keyframes szPartyFade {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.95; }
       }
       @media (max-width: 700px) {
-        .sz-party { width: min(88px, 18vw); }
+        .sz-party { width: min(140px, 30vw); filter: blur(20px); }
       }
     </style>
     <div class="sz-party left" aria-hidden="true"></div>
