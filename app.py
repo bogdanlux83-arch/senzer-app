@@ -138,53 +138,9 @@ show_html(
 show_html(
     """
     <div class="sz-hero">
-      <div class="sz-tag">Coming soon</div>
+      <div class="sz-tag">Senzer</div>
       <p class="sz-brand">Senzer</p>
-      <p class="sz-sub">
-        A new Streamlit app shell — ready for features, pages, and content as you add them.
-      </p>
-    </div>
-    """
-)
-
-show_html('<p class="sz-section">Overview</p>')
-show_html(
-    """
-    <div class="sz-card">
-      <h3>Starter build</h3>
-      <p>
-        This is the base Senzer app. Drop in pages, auth, data, and design next —
-        the project is set up like your other Streamlit apps.
-      </p>
-    </div>
-    """
-)
-
-show_html('<p class="sz-section">Next</p>')
-col1, col2 = st.columns(2, gap="large")
-with col1:
-    show_html(
-        """
-        <div class="sz-card">
-          <h3>Add features</h3>
-          <p>Login, tools, dashboards, or whatever Senzer becomes.</p>
-        </div>
-        """
-    )
-with col2:
-    show_html(
-        """
-        <div class="sz-card">
-          <h3>Ship it</h3>
-          <p>Push this folder to GitHub, then deploy on Streamlit Cloud.</p>
-        </div>
-        """
-    )
-
-show_html(
-    """
-    <div class="sz-footer">
-      Senzer · starter app
+      <p class="sz-sub"></p>
     </div>
     """
 )
