@@ -45,15 +45,105 @@ show_html(
       [data-testid="stAppViewContainer"],
       [data-testid="stHeader"],
       section.main {
-        background: #000000 !important;
+        background:
+          radial-gradient(ellipse 42% 70% at 0% 40%, rgba(255, 80, 80, 0.12), transparent 60%),
+          radial-gradient(ellipse 42% 70% at 100% 55%, rgba(80, 180, 255, 0.12), transparent 60%),
+          radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255, 220, 100, 0.08), transparent 55%),
+          #050508 !important;
       }
       #MainMenu, footer, header { visibility: hidden; }
       .block-container {
+        position: relative;
+        z-index: 1;
         padding-top: 1.2rem;
         padding-bottom: 2.5rem;
         max-width: 1100px;
       }
+      .sz-lights {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: 54px;
+        z-index: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        padding: 1.2rem 0;
+      }
+      .sz-lights.left { left: 8px; }
+      .sz-lights.right { right: 8px; }
+      .sz-lights::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(255,255,255,0.18) 8%,
+          rgba(255,255,255,0.18) 92%,
+          transparent
+        );
+        opacity: 0.55;
+      }
+      .sz-bulb {
+        position: relative;
+        width: 14px;
+        height: 20px;
+        border-radius: 45% 45% 55% 55%;
+        flex-shrink: 0;
+        box-shadow:
+          0 0 10px currentColor,
+          0 0 22px currentColor,
+          0 0 36px color-mix(in srgb, currentColor 55%, transparent);
+        animation: szTwinkle 1.8s ease-in-out infinite;
+      }
+      .sz-bulb::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        width: 8px;
+        height: 6px;
+        transform: translateX(-50%);
+        border-radius: 2px;
+        background: #9ca3af;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.35);
+      }
+      .sz-bulb.c1 { color: #ff4d4d; background: radial-gradient(circle at 35% 30%, #ffb3b3, #ff4d4d 55%, #b91c1c); animation-delay: 0s; }
+      .sz-bulb.c2 { color: #4ade80; background: radial-gradient(circle at 35% 30%, #bbf7d0, #4ade80 55%, #15803d); animation-delay: 0.25s; }
+      .sz-bulb.c3 { color: #60a5fa; background: radial-gradient(circle at 35% 30%, #bfdbfe, #60a5fa 55%, #1d4ed8); animation-delay: 0.5s; }
+      .sz-bulb.c4 { color: #fbbf24; background: radial-gradient(circle at 35% 30%, #fde68a, #fbbf24 55%, #b45309); animation-delay: 0.75s; }
+      .sz-bulb.c5 { color: #c084fc; background: radial-gradient(circle at 35% 30%, #e9d5ff, #c084fc 55%, #7e22ce); animation-delay: 1s; }
+      .sz-bulb.c6 { color: #fb7185; background: radial-gradient(circle at 35% 30%, #fecdd3, #fb7185 55%, #be123c); animation-delay: 1.25s; }
+      @keyframes szTwinkle {
+        0%, 100% { opacity: 0.55; filter: brightness(0.85); transform: scale(0.96); }
+        50% { opacity: 1; filter: brightness(1.25); transform: scale(1.05); }
+      }
+      @media (max-width: 700px) {
+        .sz-lights { width: 34px; }
+        .sz-lights.left { left: 2px; }
+        .sz-lights.right { right: 2px; }
+        .sz-bulb { width: 10px; height: 15px; }
+      }
     </style>
+    <div class="sz-lights left" aria-hidden="true">
+      <span class="sz-bulb c1"></span><span class="sz-bulb c2"></span><span class="sz-bulb c3"></span>
+      <span class="sz-bulb c4"></span><span class="sz-bulb c5"></span><span class="sz-bulb c6"></span>
+      <span class="sz-bulb c1"></span><span class="sz-bulb c3"></span><span class="sz-bulb c2"></span>
+      <span class="sz-bulb c5"></span><span class="sz-bulb c4"></span><span class="sz-bulb c6"></span>
+    </div>
+    <div class="sz-lights right" aria-hidden="true">
+      <span class="sz-bulb c3"></span><span class="sz-bulb c5"></span><span class="sz-bulb c1"></span>
+      <span class="sz-bulb c6"></span><span class="sz-bulb c2"></span><span class="sz-bulb c4"></span>
+      <span class="sz-bulb c5"></span><span class="sz-bulb c1"></span><span class="sz-bulb c3"></span>
+      <span class="sz-bulb c4"></span><span class="sz-bulb c6"></span><span class="sz-bulb c2"></span>
+    </div>
     """
 )
 
