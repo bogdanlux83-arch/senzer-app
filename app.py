@@ -55,62 +55,108 @@ show_html(
         padding-bottom: 2.5rem;
         max-width: 1100px;
       }
-      .sz-party {
+      .sz-strip {
         position: fixed;
-        top: 0;
-        bottom: 0;
-        width: min(280px, 34vw);
         z-index: 0;
         pointer-events: none;
-        filter: blur(28px);
       }
-      .sz-party.left {
-        left: -40px;
+      .sz-strip.top {
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 10px;
         background:
-          linear-gradient(90deg, rgba(168, 85, 247, 0.42), rgba(168, 85, 247, 0.18) 35%, transparent 85%),
-          radial-gradient(ellipse 120% 36% at 10% 20%, rgba(192, 132, 252, 0.55), transparent 72%),
-          radial-gradient(ellipse 110% 32% at 0% 50%, rgba(168, 85, 247, 0.48), transparent 74%),
-          radial-gradient(ellipse 120% 36% at 12% 82%, rgba(126, 34, 206, 0.45), transparent 72%);
-        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 100%);
-        mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 100%);
-        animation: szPartyFade 6.5s ease-in-out infinite;
+          linear-gradient(
+            90deg,
+            rgba(168, 85, 247, 0.15),
+            rgba(192, 132, 252, 0.85) 12%,
+            rgba(168, 85, 247, 0.55) 28%,
+            rgba(216, 180, 254, 0.9) 45%,
+            rgba(168, 85, 247, 0.5) 62%,
+            rgba(192, 132, 252, 0.85) 78%,
+            rgba(168, 85, 247, 0.15)
+          );
+        box-shadow:
+          0 0 14px rgba(168, 85, 247, 0.55),
+          0 0 34px rgba(168, 85, 247, 0.35),
+          0 18px 50px rgba(126, 34, 206, 0.22);
+        animation: szStripPulse 5.5s ease-in-out infinite;
       }
-      .sz-party.right {
-        right: -40px;
-        background:
-          linear-gradient(270deg, rgba(168, 85, 247, 0.4), rgba(168, 85, 247, 0.16) 35%, transparent 85%),
-          radial-gradient(ellipse 120% 36% at 90% 24%, rgba(192, 132, 252, 0.52), transparent 72%),
-          radial-gradient(ellipse 110% 32% at 100% 52%, rgba(168, 85, 247, 0.46), transparent 74%),
-          radial-gradient(ellipse 120% 36% at 88% 80%, rgba(126, 34, 206, 0.42), transparent 72%);
-        -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 100%);
-        mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 100%);
-        animation: szPartyFade 7.8s ease-in-out infinite reverse;
-      }
-      .sz-party::after {
+      .sz-strip.top::after {
         content: "";
         position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          transparent 0%,
-          rgba(192, 132, 252, 0.35) 25%,
-          rgba(168, 85, 247, 0.4) 50%,
-          rgba(126, 34, 206, 0.32) 75%,
-          transparent 100%
-        );
-        filter: blur(40px);
-        opacity: 0.7;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 70px;
+        background: linear-gradient(180deg, rgba(168, 85, 247, 0.28), transparent 85%);
+        filter: blur(16px);
+        opacity: 0.85;
       }
-      @keyframes szPartyFade {
-        0%, 100% { opacity: 0.45; }
-        50% { opacity: 0.95; }
+      .sz-strip.side {
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(168, 85, 247, 0.2),
+            rgba(192, 132, 252, 0.8) 14%,
+            rgba(168, 85, 247, 0.45) 32%,
+            rgba(216, 180, 254, 0.85) 50%,
+            rgba(168, 85, 247, 0.45) 68%,
+            rgba(192, 132, 252, 0.8) 86%,
+            rgba(168, 85, 247, 0.2)
+          );
+        animation: szStripPulse 6.8s ease-in-out infinite;
+      }
+      .sz-strip.left {
+        left: 0;
+        box-shadow:
+          0 0 14px rgba(168, 85, 247, 0.5),
+          0 0 30px rgba(168, 85, 247, 0.3),
+          18px 0 48px rgba(126, 34, 206, 0.2);
+      }
+      .sz-strip.right {
+        right: 0;
+        box-shadow:
+          0 0 14px rgba(168, 85, 247, 0.5),
+          0 0 30px rgba(168, 85, 247, 0.3),
+          -18px 0 48px rgba(126, 34, 206, 0.2);
+        animation-delay: -2.2s;
+      }
+      .sz-strip.left::after,
+      .sz-strip.right::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 64px;
+        filter: blur(18px);
+        opacity: 0.8;
+      }
+      .sz-strip.left::after {
+        left: 0;
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.32), transparent 90%);
+      }
+      .sz-strip.right::after {
+        right: 0;
+        background: linear-gradient(270deg, rgba(168, 85, 247, 0.32), transparent 90%);
+      }
+      @keyframes szStripPulse {
+        0%, 100% { opacity: 0.55; filter: brightness(0.92); }
+        50% { opacity: 1; filter: brightness(1.12); }
       }
       @media (max-width: 700px) {
-        .sz-party { width: min(140px, 30vw); filter: blur(20px); }
+        .sz-strip.top { height: 7px; }
+        .sz-strip.side { width: 5px; }
+        .sz-strip.left::after,
+        .sz-strip.right::after { width: 40px; }
       }
     </style>
-    <div class="sz-party left" aria-hidden="true"></div>
-    <div class="sz-party right" aria-hidden="true"></div>
+    <div class="sz-strip top" aria-hidden="true"></div>
+    <div class="sz-strip side left" aria-hidden="true"></div>
+    <div class="sz-strip side right" aria-hidden="true"></div>
     """
 )
 
