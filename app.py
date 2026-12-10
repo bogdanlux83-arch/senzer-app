@@ -50,7 +50,21 @@ show_html(
       section.main {
         background: #050508 !important;
       }
-      #MainMenu, footer, header { visibility: hidden; }
+      /* Hide Streamlit chrome so home-screen feels like Senzer */
+      #MainMenu, footer, header,
+      [data-testid="stToolbar"],
+      [data-testid="stDecoration"],
+      [data-testid="stStatusWidget"],
+      [data-testid="stHeader"],
+      [data-testid="stSidebarCollapsedControl"],
+      .stDeployButton,
+      div[data-testid="stToolbarActions"] {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      [data-testid="stAppViewContainer"] > .main {
+        padding-top: 0 !important;
+      }
       .block-container {
         position: relative;
         z-index: 1;
