@@ -23,11 +23,11 @@ show_html(
       :root {
         --sz-display: "Syne", sans-serif;
         --sz-sans: "Manrope", system-ui, sans-serif;
-        --sz-ink: #0f172a;
-        --sz-muted: #475569;
-        --sz-line: #cbd5e1;
-        --sz-accent: #2563eb;
-        --sz-paper: #f8fafc;
+        --sz-ink: #e2e8f0;
+        --sz-muted: #94a3b8;
+        --sz-line: #1e293b;
+        --sz-accent: #1e3a8a;
+        --sz-paper: #000000;
       }
       html, body, .stApp, [data-testid="stAppViewContainer"],
       [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"],
@@ -41,11 +41,11 @@ show_html(
         color: var(--sz-ink);
         -webkit-font-smoothing: antialiased;
       }
-      .stApp {
-        background:
-          radial-gradient(900px 480px at 10% -10%, rgba(37, 99, 235, 0.16), transparent 55%),
-          radial-gradient(700px 420px at 95% 0%, rgba(14, 165, 233, 0.14), transparent 50%),
-          var(--sz-paper);
+      .stApp,
+      [data-testid="stAppViewContainer"],
+      [data-testid="stHeader"],
+      section.main {
+        background: #000000 !important;
       }
       #MainMenu, footer, header { visibility: hidden; }
       .block-container {
@@ -54,31 +54,22 @@ show_html(
         max-width: 1100px;
       }
       .sz-hero {
-        background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
-        border-radius: 22px;
-        padding: 2.4rem 2rem 2.1rem;
-        margin-bottom: 1.4rem;
-        box-shadow: 0 18px 40px rgba(37, 99, 235, 0.22);
+        background: transparent;
+        border-radius: 0;
+        padding: 1.2rem 0 0.8rem;
+        margin-bottom: 1rem;
+        box-shadow: none;
       }
       .sz-tag {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        background: rgba(15, 23, 42, 0.55);
-        color: #bfdbfe;
-        padding: 0.45rem 0.85rem;
-        border-radius: 999px;
-        margin-bottom: 0.9rem;
+        display: none;
       }
       .sz-brand {
         font-family: var(--sz-display) !important;
-        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        font-size: clamp(2.8rem, 6vw, 4.2rem);
         font-weight: 800;
         margin: 0 0 0.5rem 0;
         line-height: 0.95;
-        color: #f8fafc;
+        color: #1e3a8a;
         letter-spacing: -0.04em;
       }
       .sz-sub {
