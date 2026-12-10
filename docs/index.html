@@ -23,6 +23,76 @@
       font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(126,34,206,.28), transparent 55%),
+        #050508;
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-inner {
+      text-align: center;
+    }
+    .loader-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 1rem;
+      border-radius: 22px;
+      background: #7e22ce;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 40px rgba(168,85,247,.5);
+      animation: loaderPulse 1.4s ease-in-out infinite;
+    }
+    .loader-logo span {
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: 2.6rem;
+      color: #fff;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .loader-name {
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      color: #f8fafc;
+      margin: 0 0 0.85rem;
+    }
+    .loader-bar {
+      width: 120px;
+      height: 3px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: rgba(168,85,247,.2);
+      overflow: hidden;
+    }
+    .loader-bar i {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 999px;
+      background: #a855f7;
+      animation: loaderSlide 1s ease-in-out infinite;
+    }
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(168,85,247,.4); }
+      50% { transform: scale(1.04); box-shadow: 0 0 48px rgba(168,85,247,.65); }
+    }
+    @keyframes loaderSlide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
+    }
     .sz-strip { position: fixed; z-index: 0; pointer-events: none; }
     .sz-strip.top {
       top: 0; left: 0; right: 0; height: 8px;
@@ -258,6 +328,14 @@
   </style>
 </head>
 <body>
+  <div class="loader" id="loader" aria-live="polite" aria-label="Loading Senzer">
+    <div class="loader-inner">
+      <div class="loader-logo"><span>S</span></div>
+      <p class="loader-name">Senzer</p>
+      <div class="loader-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
   <div class="sz-strip top" aria-hidden="true"></div>
   <div class="sz-strip side left" aria-hidden="true"></div>
   <div class="sz-strip side right" aria-hidden="true"></div>
@@ -458,6 +536,19 @@
     setInterval(checkForUpdate, 60 * 1000);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") checkForUpdate();
+    });
+
+    // Loading screen
+    const loader = document.getElementById("loader");
+    const hideLoader = () => {
+      loader.classList.add("hide");
+      setTimeout(() => loader.remove(), 500);
+    };
+    const minLoad = new Promise((resolve) => setTimeout(resolve, 900));
+    const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    Promise.all([minLoad, fontsReady]).then(hideLoader);
+    window.addEventListener("load", () => {
+      setTimeout(hideLoader, 1200);
     });
   </script>
 </body>
