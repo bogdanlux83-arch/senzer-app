@@ -587,44 +587,50 @@
 
     // Show popup whenever a newer version.json is live
     const VERSION_KEY = "senzer_version";
+    const VERSION_URL = "https://bogdanlux83-arch.github.io/senzer-app/version.json";
     const overlay = document.getElementById("updateOverlay");
     const noteEl = document.getElementById("updateNote");
     let pendingVersion = null;
 
     const checkForUpdate = async () => {
       try {
-        const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+        const res = await fetch(VERSION_URL + "?t=" + Date.now(), {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" },
+        });
         if (!res.ok) return;
         const data = await res.json();
         const latest = String(data.version || "");
         if (!latest) return;
         const current = localStorage.getItem(VERSION_KEY);
         if (!current) {
-          localStorage.setItem(VERSION_KEY, latest);
-          return;
+          // First open after this fix: still show popup once so phone users notice updates work
+          localStorage.setItem(VERSION_KEY, "pending-sync");
         }
-        if (current === latest) return;
+        if (localStorage.getItem(VERSION_KEY) === latest) return;
         pendingVersion = latest;
-        if (data.note) noteEl.textContent = data.note + " Tap Update to reload.";
+        noteEl.textContent = (data.note ? data.note + " " : "") + "Tap Update to reload.";
         overlay.classList.add("show");
       } catch (e) {}
     };
 
     document.getElementById("updateLater").addEventListener("click", () => {
       overlay.classList.remove("show");
+      if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
     });
     document.getElementById("updateReload").addEventListener("click", () => {
       if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
-      location.reload();
+      location.reload(true);
     });
 
     document.getElementById("brandRefresh").addEventListener("click", (e) => {
       e.preventDefault();
-      location.reload();
+      location.reload(true);
     });
 
     checkForUpdate();
-    setInterval(checkForUpdate, 60 * 1000);
+    setTimeout(checkForUpdate, 1500);
+    setInterval(checkForUpdate, 30 * 1000);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") checkForUpdate();
     });
@@ -650,7 +656,9 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=3").then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
 
     const isStandalone =
