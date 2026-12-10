@@ -179,6 +179,9 @@ components.html(
         box-sizing: border-box;
       }
       .bubble {
+        --tx: 0px;
+        --ty: 0px;
+        --br: 999px;
         position: relative;
         display: inline-flex;
         align-items: center;
@@ -186,7 +189,7 @@ components.html(
         width: min(78vw, 760px);
         min-height: clamp(8rem, 24vh, 13.5rem);
         padding: clamp(1.4rem, 3.5vw, 2.6rem) clamp(1.8rem, 5vw, 4rem);
-        border-radius: 999px;
+        border-radius: var(--br);
         border: 4px solid #a855f7;
         background:
           radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.28), transparent 55%),
@@ -195,14 +198,13 @@ components.html(
           0 0 0 1px rgba(168, 85, 247, 0.25),
           0 0 40px rgba(168, 85, 247, 0.4),
           inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        cursor: pointer;
+        cursor: grab;
         user-select: none;
         transform-origin: center center;
-        transition:
-          box-shadow 0.35s ease,
-          border-color 0.35s ease,
-          border-radius 0.5s ease;
-        will-change: border-radius, transform;
+        transform: translate3d(var(--tx), var(--ty), 0);
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        will-change: transform, border-radius;
+        touch-action: none;
       }
       .bubble:hover {
         border-color: #c084fc;
@@ -210,42 +212,8 @@ components.html(
           0 0 0 1px rgba(192, 132, 252, 0.45),
           0 0 48px rgba(168, 85, 247, 0.55),
           inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        animation: liquidDrift 2.8s ease-in-out infinite;
       }
-      .bubble:active {
-        animation: liquidPress 0.55s ease;
-      }
-      @keyframes liquidDrift {
-        0% {
-          border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
-          transform: translate(0, 0) scale(1);
-        }
-        20% {
-          border-radius: 45% 55% 42% 58% / 52% 42% 58% 48%;
-          transform: translate(4px, -3px) scale(1.015);
-        }
-        40% {
-          border-radius: 58% 42% 48% 52% / 40% 58% 42% 60%;
-          transform: translate(-3px, 4px) scale(1.01);
-        }
-        60% {
-          border-radius: 42% 58% 55% 45% / 58% 45% 55% 42%;
-          transform: translate(3px, 2px) scale(1.02);
-        }
-        80% {
-          border-radius: 52% 48% 40% 60% / 45% 52% 48% 55%;
-          transform: translate(-2px, -4px) scale(1.012);
-        }
-        100% {
-          border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
-          transform: translate(0, 0) scale(1);
-        }
-      }
-      @keyframes liquidPress {
-        0% { transform: scale(1); border-radius: 50%; }
-        40% { transform: scale(0.985) translateY(2px); border-radius: 48% 52% 55% 45% / 55% 45% 52% 48%; }
-        100% { transform: scale(1); border-radius: 50%; }
-      }
+      .bubble:active { cursor: grabbing; }
       .title {
         margin: 0;
         font-family: Syne, sans-serif;
@@ -255,6 +223,7 @@ components.html(
         line-height: 1;
         color: #1e3a8a;
         text-shadow: 0 0 22px rgba(30, 58, 138, 0.4);
+        pointer-events: none;
       }
     </style>
     <div class="wrap">
@@ -262,6 +231,63 @@ components.html(
         <p class="title">Senzer</p>
       </button>
     </div>
+    <script>
+      const bubble = document.getElementById("bubble");
+      const MAX = 14;
+      let tx = 0, ty = 0;
+      let targetX = 0, targetY = 0;
+      let hovering = false;
+
+      const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+
+      const setLiquid = (x, y) => {
+        const nx = x / MAX;
+        const ny = y / MAX;
+        const tl = Math.round(50 - nx * 6 - ny * 6);
+        const tr = Math.round(50 + nx * 6 - ny * 6);
+        const br = Math.round(50 + nx * 6 + ny * 6);
+        const bl = Math.round(50 - nx * 6 + ny * 6);
+        bubble.style.setProperty(
+          "--br",
+          `${tl}% ${tr}% ${br}% ${bl}% / ${50 + ny * 5}% ${50 - nx * 5}% ${50 + nx * 5}% ${50 - ny * 5}%`
+        );
+      };
+
+      bubble.addEventListener("pointerenter", () => { hovering = true; });
+      bubble.addEventListener("pointerleave", () => {
+        hovering = false;
+        targetX = 0;
+        targetY = 0;
+      });
+      bubble.addEventListener("pointermove", (e) => {
+        if (!hovering) return;
+        const r = bubble.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        // Shove away from the cursor a little, like pressing into liquid
+        const dx = (e.clientX - cx) / (r.width * 0.5);
+        const dy = (e.clientY - cy) / (r.height * 0.5);
+        targetX = clamp(dx * MAX * 0.55, MAX);
+        targetY = clamp(dy * MAX * 0.55, MAX);
+      });
+
+      const tick = () => {
+        const ease = hovering ? 0.16 : 0.12;
+        tx += (targetX - tx) * ease;
+        ty += (targetY - ty) * ease;
+        if (!hovering) {
+          tx *= 0.9;
+          ty *= 0.9;
+          if (Math.abs(tx) < 0.05) tx = 0;
+          if (Math.abs(ty) < 0.05) ty = 0;
+        }
+        bubble.style.setProperty("--tx", tx.toFixed(2) + "px");
+        bubble.style.setProperty("--ty", ty.toFixed(2) + "px");
+        setLiquid(tx, ty);
+        requestAnimationFrame(tick);
+      };
+      tick();
+    </script>
     """,
     height=560,
     scrolling=False,
