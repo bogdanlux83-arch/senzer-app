@@ -156,7 +156,7 @@ show_html(
       .sz-info {
         position: relative;
         z-index: 1;
-        margin: 0.4rem auto 2rem;
+        margin: 0 auto 2rem;
         max-width: 52rem;
         padding: 0 0.4rem;
       }
@@ -235,8 +235,8 @@ components.html(
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 70vh;
-        padding: clamp(2.5rem, 6vh, 4rem) clamp(1.5rem, 4vw, 3rem);
+        min-height: 100%;
+        padding: 1rem clamp(1.5rem, 4vw, 3rem) 0.4rem;
         box-sizing: border-box;
       }
       .bubble {
@@ -387,7 +387,7 @@ components.html(
       tick();
     </script>
     """,
-    height=560,
+    height=340,
     scrolling=False,
 )
 
