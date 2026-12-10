@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Senzer</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Senzer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
@@ -109,14 +109,14 @@
       .sz-strip.side { width: 3px; opacity: .4; }
     }
     .topbar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 5;
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      padding: calc(1.35rem + env(safe-area-inset-top, 0px)) 1rem 0.85rem;
-      background: linear-gradient(180deg, rgba(5,5,8,.96), rgba(5,5,8,.82) 70%, transparent);
+      /* Clear iPhone status bar clock / Dynamic Island */
+      padding: calc(3.25rem + env(safe-area-inset-top, 0px)) 1rem 0.85rem;
+      background: transparent;
     }
     .brand {
       display: inline-flex;
@@ -324,7 +324,7 @@
       .heading { font-size: 1.35rem; }
       .copy { font-size: .95rem; }
       .kicker { letter-spacing: .1em; font-size: .72rem; }
-      .topbar { padding-top: calc(1.55rem + env(safe-area-inset-top, 0px)); }
+      .topbar { padding-top: calc(3.6rem + env(safe-area-inset-top, 0px)); }
       .title { font-size: clamp(2.1rem, 9vw, 3.2rem); }
       .bubble { min-height: 6.2rem; }
     }
