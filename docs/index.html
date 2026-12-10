@@ -271,22 +271,31 @@
     .update-overlay {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 80;
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 1rem;
-      background: rgba(0,0,0,.55);
+      padding: 1.25rem;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: auto;
+      touch-action: none;
     }
     .update-overlay.show { display: flex; }
+    body.update-locked {
+      overflow: hidden !important;
+      touch-action: none;
+    }
     .update-sheet {
       width: min(100%, 26rem);
       background: #12081c;
       border: 1px solid rgba(168,85,247,.4);
       border-radius: 18px;
-      padding: 1.2rem 1.15rem 1.15rem;
+      padding: 1.35rem 1.2rem 1.25rem;
       box-shadow: 0 16px 50px rgba(0,0,0,.45);
-      margin-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      margin: 0;
+      text-align: center;
     }
     .update-sheet h3 {
       margin: 0 0 0.4rem;
@@ -401,8 +410,7 @@
       <h3 id="updateTitle">Update available</h3>
       <p id="updateNote">A newer version of Senzer is ready. Reload to get the latest.</p>
       <div class="update-actions">
-        <button type="button" class="later" id="updateLater">Later</button>
-        <button type="button" class="reload" id="updateReload">Update</button>
+        <button type="button" class="reload" id="updateReload" style="flex:1">Update</button>
       </div>
     </div>
   </div>
@@ -609,18 +617,20 @@
         }
         if (localStorage.getItem(VERSION_KEY) === latest) return;
         pendingVersion = latest;
-        noteEl.textContent = (data.note ? data.note + " " : "") + "Tap Update to reload.";
+        noteEl.textContent = (data.note ? data.note + " " : "") + "Tap Update to continue.";
         overlay.classList.add("show");
+        document.body.classList.add("update-locked");
       } catch (e) {}
     };
 
-    document.getElementById("updateLater").addEventListener("click", () => {
-      overlay.classList.remove("show");
-      if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
-    });
     document.getElementById("updateReload").addEventListener("click", () => {
       if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
+      document.body.classList.remove("update-locked");
       location.reload(true);
+    });
+    // Block taps behind the frozen update popup
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) e.stopPropagation();
     });
 
     document.getElementById("brandRefresh").addEventListener("click", (e) => {
