@@ -543,18 +543,24 @@
       if (document.visibilityState === "visible") checkForUpdate();
     });
 
-    // Loading screen
+    // Loading screen — always clear, even after cached reloads
     const loader = document.getElementById("loader");
+    let loaderGone = false;
     const hideLoader = () => {
+      if (loaderGone || !loader) return;
+      loaderGone = true;
       loader.classList.add("hide");
-      setTimeout(() => loader.remove(), 500);
+      setTimeout(() => {
+        if (loader && loader.parentNode) loader.remove();
+      }, 450);
     };
-    const minLoad = new Promise((resolve) => setTimeout(resolve, 900));
-    const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    Promise.all([minLoad, fontsReady]).then(hideLoader);
-    window.addEventListener("load", () => {
-      setTimeout(hideLoader, 1200);
-    });
+    setTimeout(hideLoader, 850);
+    setTimeout(hideLoader, 2500); // hard fallback so it never sticks black
+    if (document.readyState === "complete") {
+      setTimeout(hideLoader, 850);
+    } else {
+      window.addEventListener("load", () => setTimeout(hideLoader, 850), { once: true });
+    }
   </script>
 </body>
 </html>
