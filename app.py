@@ -223,20 +223,39 @@ components.html(
         line-height: 1;
         color: #1e3a8a;
         text-shadow: 0 0 22px rgba(30, 58, 138, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.02em;
         pointer-events: none;
+      }
+      .title span {
+        display: inline-block;
+        transform: scale(var(--mag, 1));
+        transform-origin: center bottom;
+        transition: transform 0.12s ease-out;
+        will-change: transform;
       }
     </style>
     <div class="wrap">
       <button class="bubble" id="bubble" type="button" aria-label="Senzer">
-        <p class="title">Senzer</p>
+        <p class="title" id="title"></p>
       </button>
     </div>
     <script>
       const bubble = document.getElementById("bubble");
+      const title = document.getElementById("title");
       const MAX = 14;
       let tx = 0, ty = 0;
       let targetX = 0, targetY = 0;
       let hovering = false;
+
+      const letters = "Senzer".split("").map((ch) => {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        title.appendChild(span);
+        return span;
+      });
 
       const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
@@ -255,11 +274,26 @@ components.html(
         );
       };
 
+      const magnifyAt = (clientX) => {
+        letters.forEach((span) => {
+          const r = span.getBoundingClientRect();
+          const mid = r.left + r.width / 2;
+          const dist = Math.abs(clientX - mid);
+          const mag = 1 + Math.max(0, 1 - dist / 70) * 0.38;
+          span.style.setProperty("--mag", mag.toFixed(3));
+        });
+      };
+
+      const resetMagnify = () => {
+        letters.forEach((span) => span.style.setProperty("--mag", "1"));
+      };
+
       bubble.addEventListener("pointerenter", () => { hovering = true; });
       bubble.addEventListener("pointerleave", () => {
         hovering = false;
         targetX = 0;
         targetY = 0;
+        resetMagnify();
       });
       bubble.addEventListener("pointermove", (e) => {
         if (!hovering) return;
@@ -271,6 +305,7 @@ components.html(
         const dy = (e.clientY - cy) / (r.height * 0.5);
         targetX = clamp(dx * MAX * 0.55, MAX);
         targetY = clamp(dy * MAX * 0.55, MAX);
+        magnifyAt(e.clientX);
       });
 
       const tick = () => {
