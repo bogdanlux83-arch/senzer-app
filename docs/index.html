@@ -9,8 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="Senzer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.jsdelivr.net/gh/bogdanlux83-arch/senzer-app@main/docs/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bogdanlux83-arch/senzer-app@main/docs/favicon.png">
+  <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { color-scheme: dark; }
@@ -320,6 +322,56 @@
       background: #a855f7;
       color: #fff;
     }
+    .install-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0,0,0,.6);
+    }
+    .install-overlay.show { display: flex; }
+    .install-sheet {
+      width: min(100%, 26rem);
+      background: #12081c;
+      border: 1px solid rgba(168,85,247,.4);
+      border-radius: 18px;
+      padding: 1.25rem 1.15rem 1.15rem;
+      box-shadow: 0 16px 50px rgba(0,0,0,.45);
+      margin-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      text-align: left;
+    }
+    .install-sheet .install-logo {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: #7e22ce; display: grid; place-items: center;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 0 24px rgba(168,85,247,.45);
+    }
+    .install-sheet .install-logo span {
+      font-family: Syne, sans-serif; font-weight: 800; font-size: 1.7rem; color: #fff; line-height: 1;
+    }
+    .install-sheet h3 {
+      margin: 0 0 0.4rem;
+      font-family: Syne, sans-serif;
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+    .install-sheet p {
+      margin: 0 0 0.85rem;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .install-sheet ol {
+      margin: 0 0 1rem;
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .install-sheet li { margin: 0 0 0.35rem; }
     @media (max-width: 800px) {
       .grid { grid-template-columns: 1fr; }
       .heading { font-size: 1.35rem; }
@@ -351,6 +403,19 @@
       <div class="update-actions">
         <button type="button" class="later" id="updateLater">Later</button>
         <button type="button" class="reload" id="updateReload">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="install-overlay" id="installOverlay" role="dialog" aria-labelledby="installTitle" aria-modal="true">
+    <div class="install-sheet">
+      <div class="install-logo" aria-hidden="true"><span>S</span></div>
+      <h3 id="installTitle">Install Senzer</h3>
+      <p id="installCopy">Add Senzer to your home screen so it opens like a normal app.</p>
+      <ol id="installSteps"></ol>
+      <div class="update-actions">
+        <button type="button" class="later" id="installLater">Not now</button>
+        <button type="button" class="reload" id="installAction">Install</button>
       </div>
     </div>
   </div>
@@ -565,6 +630,80 @@
     } else {
       window.addEventListener("load", () => setTimeout(hideLoader, 850), { once: true });
     }
+
+    // Install / “download” to home screen when people open the shared link
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const installOverlay = document.getElementById("installOverlay");
+    const installSteps = document.getElementById("installSteps");
+    const installCopy = document.getElementById("installCopy");
+    const installAction = document.getElementById("installAction");
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    let deferredPrompt = null;
+
+    const showInstall = () => {
+      if (isStandalone) return;
+      if (localStorage.getItem("senzer_install_dismissed") === "1") return;
+      installOverlay.classList.add("show");
+    };
+
+    if (isIOS) {
+      installCopy.textContent = "On iPhone, add Senzer to your Home Screen:";
+      installSteps.innerHTML =
+        "<li>Tap the <strong>Share</strong> button</li>" +
+        "<li>Tap <strong>Add to Home Screen</strong></li>" +
+        "<li>Tap <strong>Add</strong></li>";
+      installAction.textContent = "Got it";
+      installAction.addEventListener("click", () => {
+        installOverlay.classList.remove("show");
+        localStorage.setItem("senzer_install_dismissed", "1");
+      });
+    } else if (isAndroid) {
+      installCopy.textContent = "Install Senzer on your phone so it opens like an app.";
+      installSteps.innerHTML =
+        "<li>Tap <strong>Install</strong> below</li>" +
+        "<li>Or use the browser menu → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>";
+      installAction.textContent = "Install";
+      installAction.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        }
+        installOverlay.classList.remove("show");
+        localStorage.setItem("senzer_install_dismissed", "1");
+      });
+    } else {
+      installCopy.textContent = "Open this link on your phone, then add Senzer to your Home Screen.";
+      installSteps.innerHTML =
+        "<li>Open the link in Safari (iPhone) or Chrome (Android)</li>" +
+        "<li>Use Share / menu → <strong>Add to Home Screen</strong> or <strong>Install app</strong></li>";
+      installAction.textContent = "Got it";
+      installAction.addEventListener("click", () => {
+        installOverlay.classList.remove("show");
+        localStorage.setItem("senzer_install_dismissed", "1");
+      });
+    }
+
+    document.getElementById("installLater").addEventListener("click", () => {
+      installOverlay.classList.remove("show");
+      localStorage.setItem("senzer_install_dismissed", "1");
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstall();
+    });
+
+    setTimeout(showInstall, 1100);
   </script>
 </body>
 </html>
