@@ -61,88 +61,100 @@ show_html(
       }
       .sz-lights {
         position: fixed;
-        top: 0;
-        bottom: 0;
-        width: 54px;
+        top: -12px;
+        width: min(170px, 28vw);
+        height: min(92vh, 920px);
         z-index: 0;
         pointer-events: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        padding: 1.2rem 0;
+        overflow: visible;
       }
-      .sz-lights.left { left: 8px; }
-      .sz-lights.right { right: 8px; }
-      .sz-lights::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 2px;
-        transform: translateX(-50%);
-        background: linear-gradient(
-          180deg,
-          transparent,
-          rgba(255,255,255,0.18) 8%,
-          rgba(255,255,255,0.18) 92%,
-          transparent
-        );
-        opacity: 0.55;
+      .sz-lights.left {
+        left: 0;
+        animation: szSwayL 5.5s ease-in-out infinite;
+        transform-origin: 40% 0%;
+      }
+      .sz-lights.right {
+        right: 0;
+        animation: szSwayR 6.2s ease-in-out infinite;
+        transform-origin: 60% 0%;
+      }
+      .sz-lights svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      .sz-wire {
+        fill: none;
+        stroke: rgba(210, 210, 220, 0.55);
+        stroke-width: 2.2;
+        stroke-linecap: round;
       }
       .sz-bulb {
-        position: relative;
-        width: 14px;
-        height: 20px;
-        border-radius: 45% 45% 55% 55%;
-        flex-shrink: 0;
-        box-shadow:
-          0 0 10px currentColor,
-          0 0 22px currentColor,
-          0 0 36px color-mix(in srgb, currentColor 55%, transparent);
-        animation: szTwinkle 1.8s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center top;
+        animation: szTwinkle 1.9s ease-in-out infinite;
       }
-      .sz-bulb::before {
-        content: "";
-        position: absolute;
-        top: -5px;
-        left: 50%;
-        width: 8px;
-        height: 6px;
-        transform: translateX(-50%);
-        border-radius: 2px;
-        background: #9ca3af;
-        box-shadow: 0 0 0 1px rgba(0,0,0,0.35);
-      }
-      .sz-bulb.c1 { color: #ff4d4d; background: radial-gradient(circle at 35% 30%, #ffb3b3, #ff4d4d 55%, #b91c1c); animation-delay: 0s; }
-      .sz-bulb.c2 { color: #4ade80; background: radial-gradient(circle at 35% 30%, #bbf7d0, #4ade80 55%, #15803d); animation-delay: 0.25s; }
-      .sz-bulb.c3 { color: #60a5fa; background: radial-gradient(circle at 35% 30%, #bfdbfe, #60a5fa 55%, #1d4ed8); animation-delay: 0.5s; }
-      .sz-bulb.c4 { color: #fbbf24; background: radial-gradient(circle at 35% 30%, #fde68a, #fbbf24 55%, #b45309); animation-delay: 0.75s; }
-      .sz-bulb.c5 { color: #c084fc; background: radial-gradient(circle at 35% 30%, #e9d5ff, #c084fc 55%, #7e22ce); animation-delay: 1s; }
-      .sz-bulb.c6 { color: #fb7185; background: radial-gradient(circle at 35% 30%, #fecdd3, #fb7185 55%, #be123c); animation-delay: 1.25s; }
+      .sz-bulb:nth-child(3n) { animation-delay: 0.35s; }
+      .sz-bulb:nth-child(3n+1) { animation-delay: 0.7s; }
+      .sz-bulb:nth-child(3n+2) { animation-delay: 1.1s; }
       @keyframes szTwinkle {
-        0%, 100% { opacity: 0.55; filter: brightness(0.85); transform: scale(0.96); }
-        50% { opacity: 1; filter: brightness(1.25); transform: scale(1.05); }
+        0%, 100% { opacity: 0.55; filter: brightness(0.8); }
+        50% { opacity: 1; filter: brightness(1.35); }
+      }
+      @keyframes szSwayL {
+        0%, 100% { transform: rotate(-2.2deg) translateX(0); }
+        50% { transform: rotate(2.8deg) translateX(6px); }
+      }
+      @keyframes szSwayR {
+        0%, 100% { transform: rotate(2.2deg) translateX(0); }
+        50% { transform: rotate(-2.8deg) translateX(-6px); }
       }
       @media (max-width: 700px) {
-        .sz-lights { width: 34px; }
-        .sz-lights.left { left: 2px; }
-        .sz-lights.right { right: 2px; }
-        .sz-bulb { width: 10px; height: 15px; }
+        .sz-lights { width: min(92px, 22vw); height: 78vh; }
       }
     </style>
     <div class="sz-lights left" aria-hidden="true">
-      <span class="sz-bulb c1"></span><span class="sz-bulb c2"></span><span class="sz-bulb c3"></span>
-      <span class="sz-bulb c4"></span><span class="sz-bulb c5"></span><span class="sz-bulb c6"></span>
-      <span class="sz-bulb c1"></span><span class="sz-bulb c3"></span><span class="sz-bulb c2"></span>
-      <span class="sz-bulb c5"></span><span class="sz-bulb c4"></span><span class="sz-bulb c6"></span>
+      <svg viewBox="0 0 160 900" preserveAspectRatio="xMidYMin meet">
+        <path class="sz-wire" d="M78 0
+          C 118 70, 28 120, 72 180
+          C 120 245, 22 300, 80 360
+          C 135 420, 30 475, 76 540
+          C 125 605, 35 660, 82 725
+          C 128 780, 48 830, 74 890" />
+        <g class="sz-bulb" transform="translate(92 78)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(48 150)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(95 230)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(42 310)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(98 390)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(46 470)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fb7185" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fb7185" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(100 550)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(50 630)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(96 710)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(58 790)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(84 860)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
+      </svg>
     </div>
     <div class="sz-lights right" aria-hidden="true">
-      <span class="sz-bulb c3"></span><span class="sz-bulb c5"></span><span class="sz-bulb c1"></span>
-      <span class="sz-bulb c6"></span><span class="sz-bulb c2"></span><span class="sz-bulb c4"></span>
-      <span class="sz-bulb c5"></span><span class="sz-bulb c1"></span><span class="sz-bulb c3"></span>
-      <span class="sz-bulb c4"></span><span class="sz-bulb c6"></span><span class="sz-bulb c2"></span>
+      <svg viewBox="0 0 160 900" preserveAspectRatio="xMidYMin meet">
+        <path class="sz-wire" d="M82 0
+          C 42 70, 132 120, 88 180
+          C 40 245, 138 300, 80 360
+          C 25 420, 130 475, 84 540
+          C 35 605, 125 660, 78 725
+          C 32 780, 112 830, 86 890" />
+        <g class="sz-bulb" transform="translate(68 78)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(112 150)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(65 230)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(118 310)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fb7185" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fb7185" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(62 390)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(114 470)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(60 550)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(110 630)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(64 710)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(102 790)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
+        <g class="sz-bulb" transform="translate(76 860)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
+      </svg>
     </div>
     """
 )
