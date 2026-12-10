@@ -153,6 +153,67 @@ show_html(
         .sz-strip.left::after,
         .sz-strip.right::after { width: 40px; }
       }
+      .sz-info {
+        position: relative;
+        z-index: 1;
+        margin: 0.4rem auto 2rem;
+        max-width: 52rem;
+        padding: 0 0.4rem;
+      }
+      .sz-kicker {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #c084fc;
+        margin: 0 0 0.7rem;
+      }
+      .sz-heading {
+        font-family: var(--sz-display) !important;
+        font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #f8fafc;
+        margin: 0 0 0.75rem;
+        line-height: 1.15;
+      }
+      .sz-copy {
+        margin: 0 0 1.1rem;
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        max-width: 44rem;
+      }
+      .sz-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 1.2rem;
+      }
+      .sz-card {
+        background: rgba(168, 85, 247, 0.08);
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 16px;
+        padding: 1.05rem 1.1rem;
+      }
+      .sz-card h3 {
+        font-family: var(--sz-display) !important;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #e9d5ff;
+        margin: 0 0 0.4rem;
+        letter-spacing: -0.02em;
+      }
+      .sz-card p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      @media (max-width: 800px) {
+        .sz-grid { grid-template-columns: 1fr; }
+      }
     </style>
     <div class="sz-strip top" aria-hidden="true"></div>
     <div class="sz-strip side left" aria-hidden="true"></div>
@@ -328,4 +389,33 @@ components.html(
     """,
     height=560,
     scrolling=False,
+)
+
+show_html(
+    """
+    <div class="sz-info">
+      <div class="sz-kicker">Coming as a mobile app</div>
+      <h2 class="sz-heading">Cure boredom with what’s around you</h2>
+      <p class="sz-copy">
+        Senzer helps you figure out where to go and what to do based on where you are right now.
+        Stuck with nothing planned? It points you to nearby places to visit and things to do —
+        alone or with friends. Travel further if you want, to another town, city, country, or
+        continent, but the main focus is your current location and the options around you.
+      </p>
+      <div class="sz-grid">
+        <div class="sz-card">
+          <h3>Where you are</h3>
+          <p>Suggestions built around your spot — what’s close, open, and worth doing nearby.</p>
+        </div>
+        <div class="sz-card">
+          <h3>What to do</h3>
+          <p>Ideas for hangouts, visits, and plans with friends when boredom hits.</p>
+        </div>
+        <div class="sz-card">
+          <h3>Go further</h3>
+          <p>Explore another town, city, country, or continent when you want a bigger change of scene.</p>
+        </div>
+      </div>
+    </div>
+    """
 )
