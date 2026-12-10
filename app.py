@@ -153,78 +153,6 @@ show_html(
         .sz-strip.left::after,
         .sz-strip.right::after { width: 40px; }
       }
-      .sz-info {
-        position: relative;
-        z-index: 1;
-        margin: 0 auto 2rem;
-        max-width: 52rem;
-        padding: 0 0.4rem;
-      }
-      .sz-kicker {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #c084fc;
-        margin: 0 0 0.7rem;
-      }
-      .sz-heading {
-        font-family: var(--sz-display) !important;
-        font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        color: #f8fafc;
-        margin: 0 0 0.75rem;
-        line-height: 1.15;
-      }
-      .sz-copy {
-        margin: 0 0 1.1rem;
-        color: #cbd5e1;
-        font-size: 1.05rem;
-        line-height: 1.7;
-        max-width: 44rem;
-      }
-      .sz-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.85rem;
-        margin-top: 1.2rem;
-      }
-      .sz-card {
-        background: rgba(168, 85, 247, 0.08);
-        border: 1px solid rgba(168, 85, 247, 0.35);
-        border-radius: 16px;
-        padding: 1.05rem 1.1rem;
-      }
-      .sz-card h3 {
-        font-family: var(--sz-display) !important;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #e9d5ff;
-        margin: 0 0 0.4rem;
-        letter-spacing: -0.02em;
-      }
-      .sz-card p {
-        margin: 0;
-        color: #94a3b8;
-        font-size: 0.95rem;
-        line-height: 1.55;
-      }
-      .sz-mag .sz-word {
-        display: inline-block;
-        white-space: nowrap;
-      }
-      .sz-mag .sz-letter {
-        display: inline-block;
-        transform: scale(var(--mag, 1));
-        transform-origin: center bottom;
-        transition: transform 0.12s ease-out;
-        will-change: transform;
-      }
-      @media (max-width: 800px) {
-        .sz-grid { grid-template-columns: 1fr; }
-      }
     </style>
     <div class="sz-strip top" aria-hidden="true"></div>
     <div class="sz-strip side left" aria-hidden="true"></div>
@@ -402,86 +330,154 @@ components.html(
     scrolling=False,
 )
 
-show_html(
+components.html(
     """
-    <div class="sz-info">
-      <div class="sz-kicker sz-mag">Coming as a mobile app</div>
-      <h2 class="sz-heading sz-mag">Cure boredom with what’s around you</h2>
-      <p class="sz-copy sz-mag">Senzer helps you figure out where to go and what to do based on where you are right now. Stuck with nothing planned? It points you to nearby places to visit and things to do — alone or with friends. Travel further if you want, to another town, city, country, or continent, but the main focus is your current location and the options around you.</p>
-      <div class="sz-grid">
-        <div class="sz-card">
-          <h3 class="sz-mag">Where you are</h3>
-          <p class="sz-mag">Suggestions built around your spot — what’s close, open, and worth doing nearby.</p>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        margin: 0;
+        background: transparent;
+        overflow: hidden;
+        font-family: Manrope, system-ui, sans-serif;
+        color: #e2e8f0;
+      }
+      .info {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 0.15rem 0.5rem 0.5rem;
+        box-sizing: border-box;
+        width: 100%;
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #c084fc;
+        margin: 0 0 0.7rem;
+      }
+      .heading {
+        font-family: Syne, sans-serif;
+        font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #f8fafc;
+        margin: 0 0 0.75rem;
+        line-height: 1.2;
+      }
+      .copy {
+        margin: 0 0 1.1rem;
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        max-width: 44rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+      .card {
+        background: rgba(168, 85, 247, 0.08);
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 16px;
+        padding: 1.05rem 1.1rem;
+        min-width: 0;
+      }
+      .card h3 {
+        font-family: Syne, sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #e9d5ff;
+        margin: 0 0 0.4rem;
+        letter-spacing: -0.02em;
+      }
+      .card p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      .mag .word {
+        display: inline;
+        white-space: nowrap;
+      }
+      .mag .letter {
+        display: inline-block;
+        transform: scale(var(--mag, 1));
+        transform-origin: center bottom;
+        transition: transform 0.12s ease-out;
+      }
+      @media (max-width: 800px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+    <div class="info" id="info">
+      <div class="kicker mag" data-text="Coming as a mobile app"></div>
+      <h2 class="heading mag" data-text="Cure boredom with what’s around you"></h2>
+      <p class="copy mag" data-text="Senzer helps you figure out where to go and what to do based on where you are right now. Stuck with nothing planned? It points you to nearby places to visit and things to do — alone or with friends. Travel further if you want, to another town, city, country, or continent, but the main focus is your current location and the options around you."></p>
+      <div class="grid">
+        <div class="card">
+          <h3 class="mag" data-text="Where you are"></h3>
+          <p class="mag" data-text="Suggestions built around your spot — what’s close, open, and worth doing nearby."></p>
         </div>
-        <div class="sz-card">
-          <h3 class="sz-mag">What to do</h3>
-          <p class="sz-mag">Ideas for hangouts, visits, and plans with friends when boredom hits.</p>
+        <div class="card">
+          <h3 class="mag" data-text="What to do"></h3>
+          <p class="mag" data-text="Ideas for hangouts, visits, and plans with friends when boredom hits."></p>
         </div>
-        <div class="sz-card">
-          <h3 class="sz-mag">Go further</h3>
-          <p class="sz-mag">Explore another town, city, country, or continent when you want a bigger change of scene.</p>
+        <div class="card">
+          <h3 class="mag" data-text="Go further"></h3>
+          <p class="mag" data-text="Explore another town, city, country, or continent when you want a bigger change of scene."></p>
         </div>
       </div>
     </div>
-    """
-)
-
-components.html(
-    """
     <script>
-      (() => {
-        const page = window.parent;
-        const doc = page.document;
-        if (page.__szMagBound) return;
-        page.__szMagBound = true;
-
-        const wrapLetters = (el) => {
-          if (el.dataset.magReady) return;
-          const text = (el.textContent || "").replace(/\\s+/g, " ").trim();
-          el.textContent = "";
-          text.split(" ").forEach((word, i) => {
-            if (i > 0) el.appendChild(doc.createTextNode(" "));
-            const wordEl = doc.createElement("span");
-            wordEl.className = "sz-word";
-            [...word].forEach((ch) => {
-              const span = doc.createElement("span");
-              span.className = "sz-letter";
-              span.textContent = ch;
-              wordEl.appendChild(span);
-            });
-            el.appendChild(wordEl);
+      const wrap = (el) => {
+        const text = (el.dataset.text || "").trim();
+        el.textContent = "";
+        text.split(" ").forEach((word, i) => {
+          if (i > 0) el.appendChild(document.createTextNode(" "));
+          const wordEl = document.createElement("span");
+          wordEl.className = "word";
+          [...word].forEach((ch) => {
+            const span = document.createElement("span");
+            span.className = "letter";
+            span.textContent = ch;
+            wordEl.appendChild(span);
           });
-          el.dataset.magReady = "1";
-        };
+          el.appendChild(wordEl);
+        });
+      };
 
-        const bind = () => {
-          doc.querySelectorAll(".sz-mag").forEach((el) => {
-            wrapLetters(el);
-            if (el.dataset.magListen) return;
-            el.dataset.magListen = "1";
-            el.addEventListener("pointermove", (e) => {
-              el.querySelectorAll(".sz-letter").forEach((span) => {
-                const r = span.getBoundingClientRect();
-                const mid = r.left + r.width / 2;
-                const dist = Math.abs(e.clientX - mid);
-                const mag = 1 + Math.max(0, 1 - dist / 56) * 0.32;
-                span.style.setProperty("--mag", mag.toFixed(3));
-              });
-            });
-            el.addEventListener("pointerleave", () => {
-              el.querySelectorAll(".sz-letter").forEach((span) => {
-                span.style.setProperty("--mag", "1");
-              });
-            });
+      document.querySelectorAll(".mag").forEach((el) => {
+        wrap(el);
+        el.addEventListener("pointermove", (e) => {
+          el.querySelectorAll(".letter").forEach((span) => {
+            const r = span.getBoundingClientRect();
+            const mid = r.left + r.width / 2;
+            const dist = Math.abs(e.clientX - mid);
+            const mag = 1 + Math.max(0, 1 - dist / 56) * 0.28;
+            span.style.setProperty("--mag", mag.toFixed(3));
           });
-        };
+        });
+        el.addEventListener("pointerleave", () => {
+          el.querySelectorAll(".letter").forEach((span) => {
+            span.style.setProperty("--mag", "1");
+          });
+        });
+      });
 
-        bind();
-        const mo = new page.MutationObserver(bind);
-        mo.observe(doc.body, { childList: true, subtree: true });
-      })();
+      const fit = () => {
+        try {
+          const h = Math.ceil(document.getElementById("info").getBoundingClientRect().height) + 16;
+          if (window.frameElement) window.frameElement.style.height = h + "px";
+        } catch (err) {}
+      };
+      fit();
+      new ResizeObserver(fit).observe(document.getElementById("info"));
     </script>
     """,
-    height=0,
+    height=420,
     scrolling=False,
 )
