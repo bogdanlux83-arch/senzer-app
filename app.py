@@ -64,22 +64,21 @@ show_html(
         top: 0;
         left: 0;
         right: 0;
-        height: 10px;
+        height: 8px;
         background:
           linear-gradient(
             90deg,
-            rgba(168, 85, 247, 0.15),
-            rgba(192, 132, 252, 0.85) 12%,
-            rgba(168, 85, 247, 0.55) 28%,
-            rgba(216, 180, 254, 0.9) 45%,
-            rgba(168, 85, 247, 0.5) 62%,
-            rgba(192, 132, 252, 0.85) 78%,
-            rgba(168, 85, 247, 0.15)
+            rgba(168, 85, 247, 0.08),
+            rgba(192, 132, 252, 0.45) 12%,
+            rgba(168, 85, 247, 0.28) 28%,
+            rgba(216, 180, 254, 0.5) 45%,
+            rgba(168, 85, 247, 0.28) 62%,
+            rgba(192, 132, 252, 0.45) 78%,
+            rgba(168, 85, 247, 0.08)
           );
         box-shadow:
-          0 0 14px rgba(168, 85, 247, 0.55),
-          0 0 34px rgba(168, 85, 247, 0.35),
-          0 18px 50px rgba(126, 34, 206, 0.22);
+          0 0 10px rgba(168, 85, 247, 0.28),
+          0 10px 28px rgba(126, 34, 206, 0.12);
         animation: szStripPulse 5.5s ease-in-out infinite;
       }
       .sz-strip.top::after {
@@ -88,41 +87,39 @@ show_html(
         left: 0;
         right: 0;
         top: 0;
-        height: 70px;
-        background: linear-gradient(180deg, rgba(168, 85, 247, 0.28), transparent 85%);
-        filter: blur(16px);
-        opacity: 0.85;
+        height: 48px;
+        background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), transparent 85%);
+        filter: blur(14px);
+        opacity: 0.55;
       }
       .sz-strip.side {
         top: 0;
         bottom: 0;
-        width: 8px;
+        width: 6px;
         background:
           linear-gradient(
             180deg,
-            rgba(168, 85, 247, 0.2),
-            rgba(192, 132, 252, 0.8) 14%,
-            rgba(168, 85, 247, 0.45) 32%,
-            rgba(216, 180, 254, 0.85) 50%,
-            rgba(168, 85, 247, 0.45) 68%,
-            rgba(192, 132, 252, 0.8) 86%,
-            rgba(168, 85, 247, 0.2)
+            rgba(168, 85, 247, 0.1),
+            rgba(192, 132, 252, 0.4) 14%,
+            rgba(168, 85, 247, 0.22) 32%,
+            rgba(216, 180, 254, 0.42) 50%,
+            rgba(168, 85, 247, 0.22) 68%,
+            rgba(192, 132, 252, 0.4) 86%,
+            rgba(168, 85, 247, 0.1)
           );
         animation: szStripPulse 6.8s ease-in-out infinite;
       }
       .sz-strip.left {
         left: 0;
         box-shadow:
-          0 0 14px rgba(168, 85, 247, 0.5),
-          0 0 30px rgba(168, 85, 247, 0.3),
-          18px 0 48px rgba(126, 34, 206, 0.2);
+          0 0 10px rgba(168, 85, 247, 0.25),
+          12px 0 28px rgba(126, 34, 206, 0.1);
       }
       .sz-strip.right {
         right: 0;
         box-shadow:
-          0 0 14px rgba(168, 85, 247, 0.5),
-          0 0 30px rgba(168, 85, 247, 0.3),
-          -18px 0 48px rgba(126, 34, 206, 0.2);
+          0 0 10px rgba(168, 85, 247, 0.25),
+          -12px 0 28px rgba(126, 34, 206, 0.1);
         animation-delay: -2.2s;
       }
       .sz-strip.left::after,
@@ -131,27 +128,29 @@ show_html(
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 64px;
-        filter: blur(18px);
-        opacity: 0.8;
+        width: 40px;
+        filter: blur(16px);
+        opacity: 0.45;
       }
       .sz-strip.left::after {
         left: 0;
-        background: linear-gradient(90deg, rgba(168, 85, 247, 0.32), transparent 90%);
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.18), transparent 90%);
       }
       .sz-strip.right::after {
         right: 0;
-        background: linear-gradient(270deg, rgba(168, 85, 247, 0.32), transparent 90%);
+        background: linear-gradient(270deg, rgba(168, 85, 247, 0.18), transparent 90%);
       }
       @keyframes szStripPulse {
-        0%, 100% { opacity: 0.55; filter: brightness(0.92); }
-        50% { opacity: 1; filter: brightness(1.12); }
+        0%, 100% { opacity: 0.35; filter: brightness(0.85); }
+        50% { opacity: 0.65; filter: brightness(1.02); }
       }
       @media (max-width: 700px) {
-        .sz-strip.top { height: 7px; }
-        .sz-strip.side { width: 5px; }
+        .sz-strip.top { height: 4px; opacity: 0.45; }
+        .sz-strip.side { width: 3px; opacity: 0.4; }
+        .sz-strip.top::after { height: 28px; opacity: 0.35; }
         .sz-strip.left::after,
-        .sz-strip.right::after { width: 40px; }
+        .sz-strip.right::after { width: 22px; opacity: 0.3; }
+        .sz-strip.top, .sz-strip.side { animation: none; }
       }
     </style>
     <div class="sz-strip top" aria-hidden="true"></div>
@@ -368,19 +367,39 @@ components.html(
       }
       .copy {
         margin: 0 0 1.1rem;
-        color: #cbd5e1;
-        font-size: 1.05rem;
+        color: #a8b0bf;
+        font-size: 1.02rem;
         line-height: 1.7;
         max-width: 44rem;
       }
+      .live {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin: 0 0 1.15rem;
+      }
+      .pill {
+        border: 1px solid rgba(168, 85, 247, 0.28);
+        background: rgba(168, 85, 247, 0.06);
+        color: #c4b5d9;
+        border-radius: 999px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .pill em {
+        font-style: normal;
+        color: #e9d5ff;
+      }
       .grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.85rem;
       }
       .card {
-        background: rgba(168, 85, 247, 0.08);
-        border: 1px solid rgba(168, 85, 247, 0.35);
+        background: rgba(168, 85, 247, 0.05);
+        border: 1px solid rgba(168, 85, 247, 0.24);
         border-radius: 16px;
         padding: 1.05rem 1.1rem;
         min-width: 0;
@@ -389,13 +408,13 @@ components.html(
         font-family: Syne, sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
-        color: #e9d5ff;
+        color: #d8b4fe;
         margin: 0 0 0.4rem;
         letter-spacing: -0.02em;
       }
       .card p {
         margin: 0;
-        color: #94a3b8;
+        color: #8b93a3;
         font-size: 0.95rem;
         line-height: 1.55;
       }
@@ -411,24 +430,28 @@ components.html(
       }
       @media (max-width: 800px) {
         .grid { grid-template-columns: 1fr; }
+        .heading { color: #e2e8f0; }
+        .kicker { color: #a78bfa; }
+        .copy { color: #94a3b8; }
       }
     </style>
     <div class="info" id="info">
-      <div class="kicker mag" data-text="Coming as a mobile app"></div>
-      <h2 class="heading mag" data-text="Cure boredom with what’s around you"></h2>
-      <p class="copy mag" data-text="Senzer helps you figure out where to go and what to do based on where you are right now. Stuck with nothing planned? It points you to nearby places to visit and things to do — alone or with friends. Travel further if you want, to another town, city, country, or continent, but the main focus is your current location and the options around you."></p>
+      <div class="kicker mag" data-text="Bath & Bristol · mobile app coming"></div>
+      <h2 class="heading mag" data-text="Cure boredom around Bath and Bristol"></h2>
+      <p class="copy mag" data-text="Senzer helps you figure out where to go and what to do based on where you are. Right now it’s focused on Bath and Bristol — nearby places to visit and things to do alone or with friends when you’re bored."></p>
+      <div class="live">
+        <div class="pill">TIME <em id="sz-time">--:--</em></div>
+        <div class="pill">BATH <em id="sz-bath">--°C</em></div>
+        <div class="pill">BRISTOL <em id="sz-bristol">--°C</em></div>
+      </div>
       <div class="grid">
         <div class="card">
-          <h3 class="mag" data-text="Where you are"></h3>
-          <p class="mag" data-text="Suggestions built around your spot — what’s close, open, and worth doing nearby."></p>
+          <h3 class="mag" data-text="Bath"></h3>
+          <p class="mag" data-text="Ideas for where to go and what to do around Bath when you’ve got nothing planned."></p>
         </div>
         <div class="card">
-          <h3 class="mag" data-text="What to do"></h3>
-          <p class="mag" data-text="Ideas for hangouts, visits, and plans with friends when boredom hits."></p>
-        </div>
-        <div class="card">
-          <h3 class="mag" data-text="Go further"></h3>
-          <p class="mag" data-text="Explore another town, city, country, or continent when you want a bigger change of scene."></p>
+          <h3 class="mag" data-text="Bristol"></h3>
+          <p class="mag" data-text="Nearby hangouts, visits, and plans with friends across Bristol."></p>
         </div>
       </div>
     </div>
@@ -467,6 +490,39 @@ components.html(
           });
         });
       });
+
+      const tickClock = () => {
+        const el = document.getElementById("sz-time");
+        if (!el) return;
+        el.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/London",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date());
+      };
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      const loadTemp = async (id, lat, lon) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        try {
+          const res = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Europe%2FLondon`
+          );
+          const data = await res.json();
+          const t = data.current && data.current.temperature_2m;
+          if (typeof t === "number") el.textContent = t.toFixed(1) + "°C";
+        } catch (err) {}
+      };
+      const refreshTemps = () => {
+        loadTemp("sz-bath", 51.3811, -2.3590);
+        loadTemp("sz-bristol", 51.4545, -2.5879);
+      };
+      refreshTemps();
+      setInterval(refreshTemps, 10 * 60 * 1000);
 
       const fit = () => {
         try {
