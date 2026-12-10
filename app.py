@@ -1,7 +1,10 @@
+from pathlib import Path
 from textwrap import dedent
 
 import streamlit as st
 import streamlit.components.v1 as components
+
+LOGO_PATH = Path(__file__).resolve().parent / "assets" / "senzer_logo.jpg"
 
 
 def show_html(content: str) -> None:
@@ -10,7 +13,7 @@ def show_html(content: str) -> None:
 
 st.set_page_config(
     page_title="Senzer",
-    page_icon="⚡",
+    page_icon=str(LOGO_PATH) if LOGO_PATH.is_file() else "⚡",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -170,13 +173,38 @@ components.html(
       }
       .wrap {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 0.85rem;
         width: 100%;
         min-height: 100%;
         padding: 1rem clamp(1.5rem, 4vw, 3rem) 0.4rem;
         box-sizing: border-box;
       }
+      .logo {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: #000;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        box-shadow: 0 0 24px rgba(168, 85, 247, 0.2);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .logo .s {
+        position: absolute;
+        font-family: Syne, sans-serif;
+        font-weight: 800;
+        font-size: 2.55rem;
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+      .logo .s.cyan { color: #25f4ee; transform: translate(-2px, 1px); opacity: 0.9; }
+      .logo .s.pink { color: #fe2c55; transform: translate(2px, -1px); opacity: 0.9; }
+      .logo .s.main { color: #ffffff; position: relative; z-index: 1; }
       .bubble {
         --tx: 0px;
         --ty: 0px;
@@ -237,6 +265,11 @@ components.html(
       }
     </style>
     <div class="wrap">
+      <div class="logo" aria-hidden="true">
+        <span class="s cyan">S</span>
+        <span class="s pink">S</span>
+        <span class="s main">S</span>
+      </div>
       <button class="bubble" id="bubble" type="button" aria-label="Senzer">
         <p class="title" id="title"></p>
       </button>
@@ -325,7 +358,7 @@ components.html(
       tick();
     </script>
     """,
-    height=340,
+    height=400,
     scrolling=False,
 )
 
