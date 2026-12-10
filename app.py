@@ -1,10 +1,20 @@
+import base64
 from pathlib import Path
 from textwrap import dedent
 
 import streamlit as st
 import streamlit.components.v1 as components
 
-LOGO_PATH = Path(__file__).resolve().parent / "assets" / "senzer_logo.jpg"
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOGO_PATH = ASSETS / "senzer_logo.png"
+if not LOGO_PATH.is_file():
+    LOGO_PATH = ASSETS / "senzer_logo.jpg"
+FAVICON_PATH = ASSETS / "favicon.png"
+APPLE_ICON_PATH = ASSETS / "apple-touch-icon.png"
+
+
+def _b64(path: Path) -> str:
+    return base64.b64encode(path.read_bytes()).decode("ascii") if path.is_file() else ""
 
 
 def show_html(content: str) -> None:
@@ -16,6 +26,53 @@ st.set_page_config(
     page_icon=str(LOGO_PATH) if LOGO_PATH.is_file() else "⚡",
     layout="wide",
     initial_sidebar_state="collapsed",
+)
+
+_favicon_b64 = _b64(FAVICON_PATH) or _b64(LOGO_PATH)
+_apple_b64 = _b64(APPLE_ICON_PATH) or _b64(LOGO_PATH)
+
+if _apple_b64 or _favicon_b64:
+    st.markdown(
+        dedent(
+            f"""
+            <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,{_apple_b64}">
+            <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,{_favicon_b64}">
+            <link rel="shortcut icon" href="data:image/png;base64,{_favicon_b64}">
+            """
+        ).strip(),
+        unsafe_allow_html=True,
+    )
+
+components.html(
+    f"""
+    <script>
+      (function () {{
+        try {{
+          const doc = window.parent.document;
+          const head = doc.head;
+          const setLink = (rel, href, sizes) => {{
+            head.querySelectorAll('link[rel="' + rel + '"]').forEach((n) => n.remove());
+            const link = doc.createElement("link");
+            link.rel = rel;
+            link.href = href;
+            if (sizes) link.setAttribute("sizes", sizes);
+            head.appendChild(link);
+          }};
+          const fav = "data:image/png;base64,{_favicon_b64}";
+          const apple = "data:image/png;base64,{_apple_b64}";
+          if (fav.length > 32) {{
+            setLink("icon", fav, "32x32");
+            setLink("shortcut icon", fav);
+          }}
+          if (apple.length > 32) {{
+            setLink("apple-touch-icon", apple, "180x180");
+          }}
+          doc.title = "Senzer";
+        }} catch (e) {{}}
+      }})();
+    </script>
+    """,
+    height=0,
 )
 
 show_html(
