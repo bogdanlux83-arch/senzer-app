@@ -403,12 +403,7 @@ show_html(
     <div class="sz-info">
       <div class="sz-kicker sz-mag">Coming as a mobile app</div>
       <h2 class="sz-heading sz-mag">Cure boredom with what’s around you</h2>
-      <p class="sz-copy sz-mag">
-        Senzer helps you figure out where to go and what to do based on where you are right now.
-        Stuck with nothing planned? It points you to nearby places to visit and things to do —
-        alone or with friends. Travel further if you want, to another town, city, country, or
-        continent, but the main focus is your current location and the options around you.
-      </p>
+      <p class="sz-copy sz-mag">Senzer helps you figure out where to go and what to do based on where you are right now. Stuck with nothing planned? It points you to nearby places to visit and things to do — alone or with friends. Travel further if you want, to another town, city, country, or continent, but the main focus is your current location and the options around you.</p>
       <div class="sz-grid">
         <div class="sz-card">
           <h3 class="sz-mag">Where you are</h3>
@@ -438,12 +433,15 @@ components.html(
 
         const wrapLetters = (el) => {
           if (el.dataset.magReady) return;
-          const text = el.textContent;
+          const text = (el.textContent || "").replace(/\\s+/g, " ").trim();
           el.textContent = "";
           [...text].forEach((ch) => {
+            if (ch === " ") {
+              el.appendChild(doc.createTextNode(" "));
+              return;
+            }
             const span = doc.createElement("span");
-            span.textContent = ch === " " ? "\\u00a0" : ch;
-            if (ch === " " || ch === "\\n") span.style.width = "0.28em";
+            span.textContent = ch;
             el.appendChild(span);
           });
           el.dataset.magReady = "1";
