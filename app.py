@@ -211,6 +211,13 @@ show_html(
         font-size: 0.95rem;
         line-height: 1.55;
       }
+      .sz-mag span {
+        display: inline-block;
+        transform: scale(var(--mag, 1));
+        transform-origin: center bottom;
+        transition: transform 0.12s ease-out;
+        will-change: transform;
+      }
       @media (max-width: 800px) {
         .sz-grid { grid-template-columns: 1fr; }
       }
@@ -394,9 +401,9 @@ components.html(
 show_html(
     """
     <div class="sz-info">
-      <div class="sz-kicker">Coming as a mobile app</div>
-      <h2 class="sz-heading">Cure boredom with what’s around you</h2>
-      <p class="sz-copy">
+      <div class="sz-kicker sz-mag">Coming as a mobile app</div>
+      <h2 class="sz-heading sz-mag">Cure boredom with what’s around you</h2>
+      <p class="sz-copy sz-mag">
         Senzer helps you figure out where to go and what to do based on where you are right now.
         Stuck with nothing planned? It points you to nearby places to visit and things to do —
         alone or with friends. Travel further if you want, to another town, city, country, or
@@ -404,18 +411,72 @@ show_html(
       </p>
       <div class="sz-grid">
         <div class="sz-card">
-          <h3>Where you are</h3>
-          <p>Suggestions built around your spot — what’s close, open, and worth doing nearby.</p>
+          <h3 class="sz-mag">Where you are</h3>
+          <p class="sz-mag">Suggestions built around your spot — what’s close, open, and worth doing nearby.</p>
         </div>
         <div class="sz-card">
-          <h3>What to do</h3>
-          <p>Ideas for hangouts, visits, and plans with friends when boredom hits.</p>
+          <h3 class="sz-mag">What to do</h3>
+          <p class="sz-mag">Ideas for hangouts, visits, and plans with friends when boredom hits.</p>
         </div>
         <div class="sz-card">
-          <h3>Go further</h3>
-          <p>Explore another town, city, country, or continent when you want a bigger change of scene.</p>
+          <h3 class="sz-mag">Go further</h3>
+          <p class="sz-mag">Explore another town, city, country, or continent when you want a bigger change of scene.</p>
         </div>
       </div>
     </div>
     """
+)
+
+components.html(
+    """
+    <script>
+      (() => {
+        const page = window.parent;
+        const doc = page.document;
+        if (page.__szMagBound) return;
+        page.__szMagBound = true;
+
+        const wrapLetters = (el) => {
+          if (el.dataset.magReady) return;
+          const text = el.textContent;
+          el.textContent = "";
+          [...text].forEach((ch) => {
+            const span = doc.createElement("span");
+            span.textContent = ch === " " ? "\\u00a0" : ch;
+            if (ch === " " || ch === "\\n") span.style.width = "0.28em";
+            el.appendChild(span);
+          });
+          el.dataset.magReady = "1";
+        };
+
+        const bind = () => {
+          doc.querySelectorAll(".sz-mag").forEach((el) => {
+            wrapLetters(el);
+            if (el.dataset.magListen) return;
+            el.dataset.magListen = "1";
+            el.addEventListener("pointermove", (e) => {
+              el.querySelectorAll("span").forEach((span) => {
+                const r = span.getBoundingClientRect();
+                const mid = r.left + r.width / 2;
+                const dist = Math.abs(e.clientX - mid);
+                const mag = 1 + Math.max(0, 1 - dist / 56) * 0.32;
+                span.style.setProperty("--mag", mag.toFixed(3));
+              });
+            });
+            el.addEventListener("pointerleave", () => {
+              el.querySelectorAll("span").forEach((span) => {
+                span.style.setProperty("--mag", "1");
+              });
+            });
+          });
+        };
+
+        bind();
+        const mo = new page.MutationObserver(bind);
+        mo.observe(doc.body, { childList: true, subtree: true });
+      })();
+    </script>
+    """,
+    height=0,
+    scrolling=False,
 )
