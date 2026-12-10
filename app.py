@@ -183,28 +183,21 @@ components.html(
         box-sizing: border-box;
       }
       .logo {
-        position: relative;
-        width: 72px;
-        height: 72px;
-        border-radius: 18px;
-        background: #000;
-        border: 1px solid rgba(168, 85, 247, 0.35);
-        box-shadow: 0 0 24px rgba(168, 85, 247, 0.2);
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #7e22ce;
         display: grid;
         place-items: center;
-        overflow: hidden;
       }
-      .logo .s {
-        position: absolute;
+      .logo span {
         font-family: Syne, sans-serif;
         font-weight: 800;
-        font-size: 2.55rem;
+        font-size: 2rem;
         line-height: 1;
-        letter-spacing: -0.06em;
+        color: #fff;
+        letter-spacing: -0.04em;
       }
-      .logo .s.cyan { color: #25f4ee; transform: translate(-2px, 1px); opacity: 0.9; }
-      .logo .s.pink { color: #fe2c55; transform: translate(2px, -1px); opacity: 0.9; }
-      .logo .s.main { color: #ffffff; position: relative; z-index: 1; }
       .bubble {
         --tx: 0px;
         --ty: 0px;
@@ -265,10 +258,8 @@ components.html(
       }
     </style>
     <div class="wrap">
-      <div class="logo" aria-hidden="true">
-        <span class="s cyan">S</span>
-        <span class="s pink">S</span>
-        <span class="s main">S</span>
+      <div class="logo" aria-label="Senzer logo">
+        <span>S</span>
       </div>
       <button class="bubble" id="bubble" type="button" aria-label="Senzer">
         <p class="title" id="title"></p>
