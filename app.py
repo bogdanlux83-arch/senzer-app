@@ -45,11 +45,7 @@ show_html(
       [data-testid="stAppViewContainer"],
       [data-testid="stHeader"],
       section.main {
-        background:
-          radial-gradient(ellipse 42% 70% at 0% 40%, rgba(255, 80, 80, 0.12), transparent 60%),
-          radial-gradient(ellipse 42% 70% at 100% 55%, rgba(80, 180, 255, 0.12), transparent 60%),
-          radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255, 220, 100, 0.08), transparent 55%),
-          #050508 !important;
+        background: #050508 !important;
       }
       #MainMenu, footer, header { visibility: hidden; }
       .block-container {
@@ -59,103 +55,55 @@ show_html(
         padding-bottom: 2.5rem;
         max-width: 1100px;
       }
-      .sz-lights {
+      .sz-party {
         position: fixed;
-        top: -12px;
-        width: min(170px, 28vw);
-        height: min(92vh, 920px);
+        top: 0;
+        bottom: 0;
+        width: min(180px, 22vw);
         z-index: 0;
         pointer-events: none;
-        overflow: visible;
       }
-      .sz-lights.left {
+      .sz-party.left {
         left: 0;
-        animation: szSwayL 5.5s ease-in-out infinite;
-        transform-origin: 40% 0%;
+        background:
+          radial-gradient(ellipse 90% 28% at 0% 18%, rgba(168, 85, 247, 0.22), transparent 70%),
+          radial-gradient(ellipse 80% 24% at 8% 48%, rgba(192, 132, 252, 0.14), transparent 72%),
+          radial-gradient(ellipse 85% 26% at 0% 78%, rgba(126, 34, 206, 0.16), transparent 70%);
+        animation: szPartySoft 7s ease-in-out infinite;
       }
-      .sz-lights.right {
+      .sz-party.right {
         right: 0;
-        animation: szSwayR 6.2s ease-in-out infinite;
-        transform-origin: 60% 0%;
+        background:
+          radial-gradient(ellipse 90% 28% at 100% 22%, rgba(168, 85, 247, 0.2), transparent 70%),
+          radial-gradient(ellipse 80% 24% at 92% 52%, rgba(192, 132, 252, 0.13), transparent 72%),
+          radial-gradient(ellipse 85% 26% at 100% 82%, rgba(126, 34, 206, 0.15), transparent 70%);
+        animation: szPartySoft 8.2s ease-in-out infinite reverse;
       }
-      .sz-lights svg {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        display: block;
+      .sz-party::after {
+        content: "";
+        position: absolute;
+        inset: 8% 18%;
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(168, 85, 247, 0.08) 20%,
+          rgba(192, 132, 252, 0.1) 50%,
+          rgba(168, 85, 247, 0.08) 80%,
+          transparent
+        );
+        filter: blur(18px);
       }
-      .sz-wire {
-        fill: none;
-        stroke: rgba(210, 210, 220, 0.55);
-        stroke-width: 2.2;
-        stroke-linecap: round;
-      }
-      .sz-bulb {
-        transform-box: fill-box;
-        transform-origin: center top;
-        animation: szTwinkle 1.9s ease-in-out infinite;
-      }
-      .sz-bulb:nth-child(3n) { animation-delay: 0.35s; }
-      .sz-bulb:nth-child(3n+1) { animation-delay: 0.7s; }
-      .sz-bulb:nth-child(3n+2) { animation-delay: 1.1s; }
-      @keyframes szTwinkle {
-        0%, 100% { opacity: 0.55; filter: brightness(0.8); }
-        50% { opacity: 1; filter: brightness(1.35); }
-      }
-      @keyframes szSwayL {
-        0%, 100% { transform: rotate(-2.2deg) translateX(0); }
-        50% { transform: rotate(2.8deg) translateX(6px); }
-      }
-      @keyframes szSwayR {
-        0%, 100% { transform: rotate(2.2deg) translateX(0); }
-        50% { transform: rotate(-2.8deg) translateX(-6px); }
+      @keyframes szPartySoft {
+        0%, 100% { opacity: 0.55; filter: brightness(0.95); }
+        50% { opacity: 0.85; filter: brightness(1.08); }
       }
       @media (max-width: 700px) {
-        .sz-lights { width: min(92px, 22vw); height: 78vh; }
+        .sz-party { width: min(88px, 18vw); }
       }
     </style>
-    <div class="sz-lights left" aria-hidden="true">
-      <svg viewBox="0 0 160 900" preserveAspectRatio="xMidYMin meet">
-        <path class="sz-wire" d="M78 0
-          C 118 70, 28 120, 72 180
-          C 120 245, 22 300, 80 360
-          C 135 420, 30 475, 76 540
-          C 125 605, 35 660, 82 725
-          C 128 780, 48 830, 74 890" />
-        <g class="sz-bulb" transform="translate(92 78)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(48 150)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(95 230)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(42 310)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(98 390)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(46 470)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fb7185" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fb7185" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(100 550)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(50 630)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(96 710)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(58 790)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(84 860)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
-      </svg>
-    </div>
-    <div class="sz-lights right" aria-hidden="true">
-      <svg viewBox="0 0 160 900" preserveAspectRatio="xMidYMin meet">
-        <path class="sz-wire" d="M82 0
-          C 42 70, 132 120, 88 180
-          C 40 245, 138 300, 80 360
-          C 25 420, 130 475, 84 540
-          C 35 605, 125 660, 78 725
-          C 32 780, 112 830, 86 890" />
-        <g class="sz-bulb" transform="translate(68 78)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(112 150)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(65 230)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(118 310)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fb7185" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fb7185" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(62 390)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(114 470)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(60 550)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#c084fc" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#c084fc" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(110 630)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#ff4d4d" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#ff4d4d" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(64 710)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#60a5fa" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#60a5fa" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(102 790)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#fbbf24" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#fbbf24" opacity="0.22" /></g>
-        <g class="sz-bulb" transform="translate(76 860)"><ellipse cx="0" cy="12" rx="8" ry="11" fill="#4ade80" /><rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9ca3af" /><circle cx="0" cy="10" r="14" fill="#4ade80" opacity="0.22" /></g>
-      </svg>
-    </div>
+    <div class="sz-party left" aria-hidden="true"></div>
+    <div class="sz-party right" aria-hidden="true"></div>
     """
 )
 
