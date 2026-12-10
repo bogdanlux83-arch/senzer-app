@@ -460,6 +460,46 @@ components.html(
         line-height: 1.55;
         overflow-wrap: break-word;
       }
+      .sz-footer {
+        margin: 1.75rem 0 0.4rem;
+        padding: 1.25rem 0.35rem 1.4rem;
+        border-top: 1px solid rgba(168, 85, 247, 0.22);
+        text-align: center;
+        color: #7b8494;
+        font-size: 0.86rem;
+        line-height: 1.65;
+        clear: both;
+      }
+      .sz-footer strong {
+        color: #c4b5d9;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .sz-footer a {
+        color: #a78bfa;
+        text-decoration: none;
+        margin: 0 0.45rem;
+      }
+      .sz-footer .sz-foot-links { margin: 0.55rem 0 0.35rem; }
+      .sz-footer .sz-foot-note {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+      .sz-legal {
+        margin-top: 1rem;
+        text-align: left;
+        max-width: 40rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .sz-legal + .sz-legal { margin-top: 0.85rem; }
+      .sz-legal p.title {
+        margin: 0 0 0.35rem;
+        color: #c4b5d9;
+        font-weight: 700;
+        font-size: 0.86rem;
+      }
       .mag .word {
         display: inline;
         white-space: nowrap;
@@ -475,7 +515,7 @@ components.html(
           grid-template-columns: 1fr;
           gap: 0.7rem;
         }
-        .info { padding: 0.1rem 0.35rem 0.6rem; }
+        .info { padding: 0.1rem 0.35rem 0.8rem; }
         .heading {
           font-size: 1.35rem;
           color: #e2e8f0;
@@ -497,6 +537,10 @@ components.html(
         }
         .card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
         .card p { font-size: 0.9rem; line-height: 1.5; }
+        .sz-footer {
+          margin-top: 1.5rem;
+          padding-top: 1.1rem;
+        }
         /* Keep text steady on phone — no letter jump */
         .mag .word { white-space: normal; }
         .mag .letter {
@@ -523,6 +567,33 @@ components.html(
         <div class="card">
           <h3 class="mag" data-text="Bristol"></h3>
           <p class="mag" data-text="Nearby hangouts, visits, and plans with friends across Bristol."></p>
+        </div>
+      </div>
+      <div class="sz-footer">
+        <div><strong>Bath &amp; Bristol for now</strong></div>
+        <div class="sz-foot-links">
+          <a href="#terms">Terms &amp; Conditions</a>
+          ·
+          <a href="#privacy">Privacy</a>
+        </div>
+        <p class="sz-foot-note">
+          Copyright © 2026 Senzer. All rights reserved.<br>
+          Senzer is a demo product. Features, availability, and coverage may change.
+        </p>
+        <div class="sz-legal" id="terms">
+          <p class="title">Terms &amp; Conditions</p>
+          <p class="sz-foot-note">
+            By using Senzer you agree that suggestions are for general inspiration only.
+            Always check opening times, travel, and safety yourself. Senzer is currently limited to
+            Bath and Bristol. We are not responsible for third-party venues, events, or services.
+          </p>
+        </div>
+        <div class="sz-legal" id="privacy">
+          <p class="title">Privacy</p>
+          <p class="sz-foot-note">
+            This demo may show local time and weather for Bath and Bristol.
+            Do not enter personal data you would not want stored. A fuller privacy policy will ship with the mobile app.
+          </p>
         </div>
       </div>
     </div>
@@ -599,80 +670,28 @@ components.html(
 
       const fit = () => {
         try {
-          const h = Math.ceil(document.getElementById("info").getBoundingClientRect().height) + 16;
-          if (window.frameElement) window.frameElement.style.height = h + "px";
+          const info = document.getElementById("info");
+          const h = Math.ceil(Math.max(
+            info.getBoundingClientRect().height,
+            info.scrollHeight,
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          )) + 28;
+          if (window.frameElement) {
+            window.frameElement.style.height = h + "px";
+            window.frameElement.style.minHeight = h + "px";
+          }
         } catch (err) {}
       };
       fit();
+      requestAnimationFrame(fit);
+      setTimeout(fit, 50);
+      setTimeout(fit, 250);
+      setTimeout(fit, 800);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       new ResizeObserver(fit).observe(document.getElementById("info"));
     </script>
     """,
-    height=420,
+    height=900,
     scrolling=False,
-)
-
-show_html(
-    """
-    <style>
-      .sz-footer {
-        position: relative;
-        z-index: 1;
-        margin: 1.6rem auto 0.6rem;
-        max-width: 52rem;
-        padding: 1.2rem 0.6rem 1.6rem;
-        border-top: 1px solid rgba(168, 85, 247, 0.22);
-        text-align: center;
-        color: #7b8494;
-        font-family: Manrope, system-ui, sans-serif;
-        font-size: 0.86rem;
-        line-height: 1.65;
-      }
-      .sz-footer strong {
-        color: #c4b5d9;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-      }
-      .sz-footer a {
-        color: #a78bfa;
-        text-decoration: none;
-        margin: 0 0.45rem;
-      }
-      .sz-footer a:hover { color: #ddd6fe; text-decoration: underline; }
-      .sz-footer .sz-foot-links {
-        margin: 0.55rem 0 0.35rem;
-      }
-      .sz-footer .sz-foot-note {
-        margin: 0;
-        font-size: 0.78rem;
-        color: #64748b;
-      }
-    </style>
-    <div class="sz-footer">
-      <div><strong>Bath &amp; Bristol for now</strong></div>
-      <div class="sz-foot-links">
-        <a href="#terms">Terms &amp; Conditions</a>
-        ·
-        <a href="#privacy">Privacy</a>
-      </div>
-      <p class="sz-foot-note">
-        Copyright © 2026 Senzer. All rights reserved.<br>
-        Senzer is a demo product. Features, availability, and coverage may change.
-      </p>
-      <div id="terms" style="margin-top:1rem;text-align:left;max-width:40rem;margin-left:auto;margin-right:auto;">
-        <p style="margin:0 0 0.35rem;color:#c4b5d9;font-weight:700;">Terms &amp; Conditions</p>
-        <p class="sz-foot-note">
-          By using Senzer you agree that suggestions are for general inspiration only.
-          Always check opening times, travel, and safety yourself. Senzer is currently limited to
-          Bath and Bristol. We are not responsible for third-party venues, events, or services.
-        </p>
-      </div>
-      <div id="privacy" style="margin-top:0.85rem;text-align:left;max-width:40rem;margin-left:auto;margin-right:auto;">
-        <p style="margin:0 0 0.35rem;color:#c4b5d9;font-weight:700;">Privacy</p>
-        <p class="sz-foot-note">
-          This demo may show local time and weather for Bath and Bristol.
-          Do not enter personal data you would not want stored. A fuller privacy policy will ship with the mobile app.
-        </p>
-      </div>
-    </div>
-    """
 )
