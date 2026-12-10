@@ -352,7 +352,7 @@
   </div>
 
   <div class="topbar">
-    <a class="brand" href="#" aria-label="Senzer home">
+    <a class="brand" href="#" id="brandRefresh" aria-label="Refresh Senzer">
       <div class="logo"><span>S</span></div>
       <span class="brand-name">Senzer</span>
     </a>
@@ -529,6 +529,11 @@
     });
     document.getElementById("updateReload").addEventListener("click", () => {
       if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
+      location.reload();
+    });
+
+    document.getElementById("brandRefresh").addEventListener("click", (e) => {
+      e.preventDefault();
       location.reload();
     });
 
