@@ -181,16 +181,14 @@ components.html(
       .bubble {
         --tx: 0px;
         --ty: 0px;
-        --br: 28px;
+        --br: 36px;
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: min(78vw, 760px);
-        aspect-ratio: 1 / 1;
-        max-width: min(78vw, 520px);
-        min-height: 0;
-        padding: clamp(1.4rem, 3.5vw, 2.6rem);
+        min-height: clamp(8rem, 24vh, 13.5rem);
+        padding: clamp(1.4rem, 3.5vw, 2.6rem) clamp(1.8rem, 5vw, 4rem);
         border-radius: var(--br);
         border: 4px solid #a855f7;
         background:
@@ -245,15 +243,15 @@ components.html(
       const setLiquid = (x, y) => {
         const nx = x / MAX;
         const ny = y / MAX;
-        // Stay square-ish, just soften corners a bit when shoved
-        const base = 28;
-        const tl = Math.round(base - nx * 8 - ny * 8);
-        const tr = Math.round(base + nx * 8 - ny * 8);
-        const br = Math.round(base + nx * 8 + ny * 8);
-        const bl = Math.round(base - nx * 8 + ny * 8);
+        // Soft square that flexes a little when shoved
+        const base = 36;
+        const tl = Math.round(base - nx * 10 - ny * 10);
+        const tr = Math.round(base + nx * 10 - ny * 10);
+        const br = Math.round(base + nx * 10 + ny * 10);
+        const bl = Math.round(base - nx * 10 + ny * 10);
         bubble.style.setProperty(
           "--br",
-          `${Math.max(16, tl)}px ${Math.max(16, tr)}px ${Math.max(16, br)}px ${Math.max(16, bl)}px`
+          `${Math.max(22, tl)}px ${Math.max(22, tr)}px ${Math.max(22, br)}px ${Math.max(22, bl)}px`
         );
       };
 
