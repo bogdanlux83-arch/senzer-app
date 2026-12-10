@@ -69,9 +69,11 @@ components.html(
       .wrap {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
-        min-height: 180px;
-        padding: 0.4rem 0.2rem 0.8rem;
+        justify-content: center;
+        width: 100%;
+        min-height: 70vh;
+        padding: 1rem;
+        box-sizing: border-box;
       }
       .bubble {
         --rx: 0deg;
@@ -80,19 +82,21 @@ components.html(
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 1.15rem 2.4rem;
+        width: min(92vw, 920px);
+        min-height: clamp(9rem, 28vh, 16rem);
+        padding: clamp(1.6rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem);
         border-radius: 999px;
-        border: 3px solid #a855f7;
+        border: 4px solid #a855f7;
         background:
           radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.28), transparent 55%),
           rgba(10, 6, 18, 0.92);
         box-shadow:
           0 0 0 1px rgba(168, 85, 247, 0.25),
-          0 0 28px rgba(168, 85, 247, 0.35),
+          0 0 40px rgba(168, 85, 247, 0.4),
           inset 0 1px 0 rgba(255, 255, 255, 0.08);
         cursor: pointer;
         user-select: none;
-        transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
         transition:
           transform 0.18s ease,
           box-shadow 0.25s ease,
@@ -104,50 +108,35 @@ components.html(
         border-color: #c084fc;
         box-shadow:
           0 0 0 1px rgba(192, 132, 252, 0.45),
-          0 0 42px rgba(168, 85, 247, 0.55),
+          0 0 58px rgba(168, 85, 247, 0.6),
           inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
       }
       .bubble:active {
-        transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(0.97);
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(0.97);
       }
       .bubble.pop {
         animation: pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       }
       @keyframes pop {
-        0% { transform: perspective(700px) scale(1); }
-        35% { transform: perspective(700px) scale(1.12); }
-        100% { transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05); }
+        0% { transform: perspective(900px) scale(1); }
+        35% { transform: perspective(900px) scale(1.1); }
+        100% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04); }
       }
       .title {
         margin: 0;
         font-family: Syne, sans-serif;
-        font-size: clamp(2.6rem, 6vw, 4rem);
+        font-size: clamp(3.4rem, 11vw, 7.2rem);
         font-weight: 800;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.045em;
         line-height: 1;
         color: #1e3a8a;
-        text-shadow: 0 0 18px rgba(30, 58, 138, 0.35);
-      }
-      .hint {
-        position: absolute;
-        left: 50%;
-        bottom: -1.6rem;
-        transform: translateX(-50%);
-        font-family: system-ui, sans-serif;
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: rgba(168, 85, 247, 0.7);
-        white-space: nowrap;
-        pointer-events: none;
-        opacity: 0.85;
+        text-shadow: 0 0 22px rgba(30, 58, 138, 0.4);
       }
     </style>
     <div class="wrap">
       <button class="bubble" id="bubble" type="button" aria-label="Senzer">
         <p class="title">Senzer</p>
-        <span class="hint">Hover · click</span>
       </button>
     </div>
     <script>
@@ -172,6 +161,6 @@ components.html(
       });
     </script>
     """,
-    height=220,
+    height=560,
     scrolling=False,
 )
