@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Senzer</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Senzer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7e22ce">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #050508;
+      color: #e2e8f0;
+    }
+    main {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+    .logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      background: #7e22ce;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1.25rem;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.45);
+    }
+    .logo span {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      max-width: 20rem;
+    }
+    a.btn {
+      display: inline-block;
+      background: #a855f7;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+    }
+    .hint {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: #64748b;
+      max-width: 18rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="logo" aria-hidden="true"><span>S</span></div>
+      <h1>Senzer</h1>
+      <p>Bath &amp; Bristol for now. Open the app, or add this page to your Home Screen for the purple S icon.</p>
+      <a class="btn" href="https://senzer-app.streamlit.app">Open Senzer</a>
+      <p class="hint">iPhone: Share → Add to Home Screen (do it on this page, not after Open).</p>
+    </div>
+  </main>
+</body>
+</html>
