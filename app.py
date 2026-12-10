@@ -437,7 +437,7 @@ components.html(
     </style>
     <div class="info" id="info">
       <div class="kicker mag" data-text="Bath & Bristol · mobile app coming"></div>
-      <h2 class="heading mag" data-text="Cure boredom around Bath and Bristol"></h2>
+      <h2 class="heading mag" data-text="Cure boredom around Bath and Bristol(for now)"></h2>
       <p class="copy mag" data-text="Senzer helps you figure out where to go and what to do based on where you are. Right now it’s focused on Bath and Bristol — nearby places to visit and things to do alone or with friends when you’re bored."></p>
       <div class="live">
         <div class="pill">TIME <em id="sz-time">--:--</em></div>
@@ -447,7 +447,7 @@ components.html(
       <div class="grid">
         <div class="card">
           <h3 class="mag" data-text="Bath"></h3>
-          <p class="mag" data-text="Ideas for where to go and what to do around Bath when you’ve got nothing planned."></p>
+          <p class="mag" data-text="Ideas for where to go and what to do around Bath and bristol(for now) when you’ve got nothing planned."></p>
         </div>
         <div class="card">
           <h3 class="mag" data-text="Bristol"></h3>
