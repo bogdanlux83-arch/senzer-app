@@ -179,9 +179,6 @@ components.html(
         box-sizing: border-box;
       }
       .bubble {
-        --rx: 0deg;
-        --ry: 0deg;
-        --s: 1;
         position: relative;
         display: inline-flex;
         align-items: center;
@@ -201,32 +198,53 @@ components.html(
         cursor: pointer;
         user-select: none;
         transform-origin: center center;
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));
         transition:
-          transform 0.18s ease,
-          box-shadow 0.25s ease,
-          border-color 0.25s ease,
-          background 0.25s ease;
-        will-change: transform;
+          box-shadow 0.35s ease,
+          border-color 0.35s ease,
+          border-radius 0.5s ease;
+        will-change: border-radius, transform;
       }
       .bubble:hover {
-        --s: 1.03;
         border-color: #c084fc;
         box-shadow:
           0 0 0 1px rgba(192, 132, 252, 0.45),
           0 0 48px rgba(168, 85, 247, 0.55),
           inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        animation: liquidDrift 2.8s ease-in-out infinite;
       }
       .bubble:active {
-        --s: 0.98;
+        animation: liquidPress 0.55s ease;
       }
-      .bubble.pop {
-        animation: pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      @keyframes liquidDrift {
+        0% {
+          border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+          transform: translate(0, 0) scale(1);
+        }
+        20% {
+          border-radius: 45% 55% 42% 58% / 52% 42% 58% 48%;
+          transform: translate(4px, -3px) scale(1.015);
+        }
+        40% {
+          border-radius: 58% 42% 48% 52% / 40% 58% 42% 60%;
+          transform: translate(-3px, 4px) scale(1.01);
+        }
+        60% {
+          border-radius: 42% 58% 55% 45% / 58% 45% 55% 42%;
+          transform: translate(3px, 2px) scale(1.02);
+        }
+        80% {
+          border-radius: 52% 48% 40% 60% / 45% 52% 48% 55%;
+          transform: translate(-2px, -4px) scale(1.012);
+        }
+        100% {
+          border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+          transform: translate(0, 0) scale(1);
+        }
       }
-      @keyframes pop {
-        0% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1); }
-        35% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05); }
-        100% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.03); }
+      @keyframes liquidPress {
+        0% { transform: scale(1); border-radius: 50%; }
+        40% { transform: scale(0.985) translateY(2px); border-radius: 48% 52% 55% 45% / 55% 45% 52% 48%; }
+        100% { transform: scale(1); border-radius: 50%; }
       }
       .title {
         margin: 0;
@@ -244,27 +262,6 @@ components.html(
         <p class="title">Senzer</p>
       </button>
     </div>
-    <script>
-      const bubble = document.getElementById("bubble");
-      bubble.addEventListener("pointermove", (e) => {
-        const r = bubble.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        const ry = (x - 0.5) * 10;
-        const rx = (0.5 - y) * 8;
-        bubble.style.setProperty("--rx", rx.toFixed(2) + "deg");
-        bubble.style.setProperty("--ry", ry.toFixed(2) + "deg");
-      });
-      bubble.addEventListener("pointerleave", () => {
-        bubble.style.setProperty("--rx", "0deg");
-        bubble.style.setProperty("--ry", "0deg");
-      });
-      bubble.addEventListener("click", () => {
-        bubble.classList.remove("pop");
-        void bubble.offsetWidth;
-        bubble.classList.add("pop");
-      });
-    </script>
     """,
     height=560,
     scrolling=False,
