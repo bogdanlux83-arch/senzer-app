@@ -374,19 +374,19 @@ components.html(
       html, body {
         margin: 0;
         background: transparent;
-        overflow: hidden;
+        overflow: visible;
         font-family: Manrope, system-ui, sans-serif;
         color: #e2e8f0;
       }
       .info {
         max-width: 52rem;
         margin: 0 auto;
-        padding: 0.15rem 0.5rem 0.5rem;
+        padding: 0.15rem 0.75rem 0.75rem;
         box-sizing: border-box;
         width: 100%;
       }
       .kicker {
-        display: inline-block;
+        display: block;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -396,12 +396,13 @@ components.html(
       }
       .heading {
         font-family: Syne, sans-serif;
-        font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+        font-size: clamp(1.45rem, 3.2vw, 2.1rem);
         font-weight: 800;
         letter-spacing: -0.03em;
         color: #f8fafc;
         margin: 0 0 0.75rem;
-        line-height: 1.2;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
       }
       .copy {
         margin: 0 0 1.1rem;
@@ -413,7 +414,7 @@ components.html(
       .live {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
+        gap: 0.5rem;
         margin: 0 0 1.15rem;
       }
       .pill {
@@ -425,6 +426,7 @@ components.html(
         font-size: 0.78rem;
         font-weight: 600;
         letter-spacing: 0.04em;
+        white-space: nowrap;
       }
       .pill em {
         font-style: normal;
@@ -441,13 +443,14 @@ components.html(
         border-radius: 16px;
         padding: 1.05rem 1.1rem;
         min-width: 0;
+        overflow: hidden;
       }
       .card h3 {
         font-family: Syne, sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
         color: #d8b4fe;
-        margin: 0 0 0.4rem;
+        margin: 0 0 0.45rem;
         letter-spacing: -0.02em;
       }
       .card p {
@@ -455,6 +458,7 @@ components.html(
         color: #8b93a3;
         font-size: 0.95rem;
         line-height: 1.55;
+        overflow-wrap: break-word;
       }
       .mag .word {
         display: inline;
@@ -466,16 +470,45 @@ components.html(
         transform-origin: center bottom;
         transition: transform 0.12s ease-out;
       }
-      @media (max-width: 800px) {
-        .grid { grid-template-columns: 1fr; }
-        .heading { color: #e2e8f0; }
-        .kicker { color: #a78bfa; }
-        .copy { color: #94a3b8; }
+      @media (max-width: 800px), (hover: none) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 0.7rem;
+        }
+        .info { padding: 0.1rem 0.35rem 0.6rem; }
+        .heading {
+          font-size: 1.35rem;
+          color: #e2e8f0;
+        }
+        .kicker {
+          color: #a78bfa;
+          letter-spacing: 0.1em;
+          font-size: 0.72rem;
+        }
+        .copy {
+          color: #94a3b8;
+          font-size: 0.95rem;
+          line-height: 1.6;
+          margin-bottom: 0.9rem;
+        }
+        .card {
+          padding: 0.95rem 1rem;
+          border-radius: 14px;
+        }
+        .card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+        .card p { font-size: 0.9rem; line-height: 1.5; }
+        /* Keep text steady on phone — no letter jump */
+        .mag .word { white-space: normal; }
+        .mag .letter {
+          display: inline;
+          transform: none !important;
+          transition: none !important;
+        }
       }
     </style>
     <div class="info" id="info">
       <div class="kicker mag" data-text="Bath & Bristol · mobile app coming"></div>
-      <h2 class="heading mag" data-text="Cure boredom around Bath and Bristol(for now)"></h2>
+      <h2 class="heading mag" data-text="Cure boredom around Bath and Bristol (for now)"></h2>
       <p class="copy mag" data-text="Senzer helps you figure out where to go and what to do based on where you are. Right now it’s focused on Bath and Bristol — nearby places to visit and things to do alone or with friends when you’re bored."></p>
       <div class="live">
         <div class="pill">TIME <em id="sz-time">--:--</em></div>
@@ -485,7 +518,7 @@ components.html(
       <div class="grid">
         <div class="card">
           <h3 class="mag" data-text="Bath"></h3>
-          <p class="mag" data-text="Ideas for where to go and what to do around Bath and bristol(for now) when you’ve got nothing planned."></p>
+          <p class="mag" data-text="Ideas for where to go and what to do around Bath when you’ve got nothing planned."></p>
         </div>
         <div class="card">
           <h3 class="mag" data-text="Bristol"></h3>
@@ -511,8 +544,10 @@ components.html(
         });
       };
 
+      const canMagnify = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       document.querySelectorAll(".mag").forEach((el) => {
         wrap(el);
+        if (!canMagnify) return;
         el.addEventListener("pointermove", (e) => {
           el.querySelectorAll(".letter").forEach((span) => {
             const r = span.getBoundingClientRect();
