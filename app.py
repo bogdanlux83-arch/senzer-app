@@ -211,7 +211,11 @@ show_html(
         font-size: 0.95rem;
         line-height: 1.55;
       }
-      .sz-mag span {
+      .sz-mag .sz-word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .sz-mag .sz-letter {
         display: inline-block;
         transform: scale(var(--mag, 1));
         transform-origin: center bottom;
@@ -435,14 +439,17 @@ components.html(
           if (el.dataset.magReady) return;
           const text = (el.textContent || "").replace(/\\s+/g, " ").trim();
           el.textContent = "";
-          [...text].forEach((ch) => {
-            if (ch === " ") {
-              el.appendChild(doc.createTextNode(" "));
-              return;
-            }
-            const span = doc.createElement("span");
-            span.textContent = ch;
-            el.appendChild(span);
+          text.split(" ").forEach((word, i) => {
+            if (i > 0) el.appendChild(doc.createTextNode(" "));
+            const wordEl = doc.createElement("span");
+            wordEl.className = "sz-word";
+            [...word].forEach((ch) => {
+              const span = doc.createElement("span");
+              span.className = "sz-letter";
+              span.textContent = ch;
+              wordEl.appendChild(span);
+            });
+            el.appendChild(wordEl);
           });
           el.dataset.magReady = "1";
         };
@@ -453,7 +460,7 @@ components.html(
             if (el.dataset.magListen) return;
             el.dataset.magListen = "1";
             el.addEventListener("pointermove", (e) => {
-              el.querySelectorAll("span").forEach((span) => {
+              el.querySelectorAll(".sz-letter").forEach((span) => {
                 const r = span.getBoundingClientRect();
                 const mid = r.left + r.width / 2;
                 const dist = Math.abs(e.clientX - mid);
@@ -462,7 +469,7 @@ components.html(
               });
             });
             el.addEventListener("pointerleave", () => {
-              el.querySelectorAll("span").forEach((span) => {
+              el.querySelectorAll(".sz-letter").forEach((span) => {
                 span.style.setProperty("--mag", "1");
               });
             });
