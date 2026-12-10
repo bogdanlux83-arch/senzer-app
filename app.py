@@ -537,3 +537,69 @@ components.html(
     height=420,
     scrolling=False,
 )
+
+show_html(
+    """
+    <style>
+      .sz-footer {
+        position: relative;
+        z-index: 1;
+        margin: 1.6rem auto 0.6rem;
+        max-width: 52rem;
+        padding: 1.2rem 0.6rem 1.6rem;
+        border-top: 1px solid rgba(168, 85, 247, 0.22);
+        text-align: center;
+        color: #7b8494;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 0.86rem;
+        line-height: 1.65;
+      }
+      .sz-footer strong {
+        color: #c4b5d9;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .sz-footer a {
+        color: #a78bfa;
+        text-decoration: none;
+        margin: 0 0.45rem;
+      }
+      .sz-footer a:hover { color: #ddd6fe; text-decoration: underline; }
+      .sz-footer .sz-foot-links {
+        margin: 0.55rem 0 0.35rem;
+      }
+      .sz-footer .sz-foot-note {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+    </style>
+    <div class="sz-footer">
+      <div><strong>Bath &amp; Bristol for now</strong></div>
+      <div class="sz-foot-links">
+        <a href="#terms">Terms &amp; Conditions</a>
+        ·
+        <a href="#privacy">Privacy</a>
+      </div>
+      <p class="sz-foot-note">
+        Copyright © 2026 Senzer. All rights reserved.<br>
+        Senzer is a demo product. Features, availability, and coverage may change.
+      </p>
+      <div id="terms" style="margin-top:1rem;text-align:left;max-width:40rem;margin-left:auto;margin-right:auto;">
+        <p style="margin:0 0 0.35rem;color:#c4b5d9;font-weight:700;">Terms &amp; Conditions</p>
+        <p class="sz-foot-note">
+          By using Senzer you agree that suggestions are for general inspiration only.
+          Always check opening times, travel, and safety yourself. Senzer is currently limited to
+          Bath and Bristol. We are not responsible for third-party venues, events, or services.
+        </p>
+      </div>
+      <div id="privacy" style="margin-top:0.85rem;text-align:left;max-width:40rem;margin-left:auto;margin-right:auto;">
+        <p style="margin:0 0 0.35rem;color:#c4b5d9;font-weight:700;">Privacy</p>
+        <p class="sz-foot-note">
+          This demo may show local time and weather for Bath and Bristol.
+          Do not enter personal data you would not want stored. A fuller privacy policy will ship with the mobile app.
+        </p>
+      </div>
+    </div>
+    """
+)
