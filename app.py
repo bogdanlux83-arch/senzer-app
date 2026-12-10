@@ -72,19 +72,20 @@ components.html(
         justify-content: center;
         width: 100%;
         min-height: 70vh;
-        padding: 1rem;
+        padding: clamp(2.5rem, 6vh, 4rem) clamp(1.5rem, 4vw, 3rem);
         box-sizing: border-box;
       }
       .bubble {
         --rx: 0deg;
         --ry: 0deg;
+        --s: 1;
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: min(92vw, 920px);
-        min-height: clamp(9rem, 28vh, 16rem);
-        padding: clamp(1.6rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem);
+        width: min(78vw, 760px);
+        min-height: clamp(8rem, 24vh, 13.5rem);
+        padding: clamp(1.4rem, 3.5vw, 2.6rem) clamp(1.8rem, 5vw, 4rem);
         border-radius: 999px;
         border: 4px solid #a855f7;
         background:
@@ -96,7 +97,8 @@ components.html(
           inset 0 1px 0 rgba(255, 255, 255, 0.08);
         cursor: pointer;
         user-select: none;
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+        transform-origin: center center;
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));
         transition:
           transform 0.18s ease,
           box-shadow 0.25s ease,
@@ -105,23 +107,23 @@ components.html(
         will-change: transform;
       }
       .bubble:hover {
+        --s: 1.03;
         border-color: #c084fc;
         box-shadow:
           0 0 0 1px rgba(192, 132, 252, 0.45),
-          0 0 58px rgba(168, 85, 247, 0.6),
+          0 0 48px rgba(168, 85, 247, 0.55),
           inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
       }
       .bubble:active {
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(0.97);
+        --s: 0.98;
       }
       .bubble.pop {
         animation: pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       }
       @keyframes pop {
-        0% { transform: perspective(900px) scale(1); }
-        35% { transform: perspective(900px) scale(1.1); }
-        100% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04); }
+        0% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1); }
+        35% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05); }
+        100% { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.03); }
       }
       .title {
         margin: 0;
@@ -145,8 +147,8 @@ components.html(
         const r = bubble.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
-        const ry = (x - 0.5) * 18;
-        const rx = (0.5 - y) * 14;
+        const ry = (x - 0.5) * 10;
+        const rx = (0.5 - y) * 8;
         bubble.style.setProperty("--rx", rx.toFixed(2) + "deg");
         bubble.style.setProperty("--ry", ry.toFixed(2) + "deg");
       });
