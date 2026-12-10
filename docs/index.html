@@ -195,6 +195,60 @@
     .sz-footer .sz-foot-note { margin: 0; font-size: .78rem; color: #64748b; }
     .sz-legal { margin-top: 1rem; text-align: left; max-width: 40rem; margin-left: auto; margin-right: auto; }
     .sz-legal p.title { margin: 0 0 .35rem; color: #c4b5d9; font-weight: 700; font-size: .86rem; }
+    .update-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0,0,0,.55);
+    }
+    .update-overlay.show { display: flex; }
+    .update-sheet {
+      width: min(100%, 26rem);
+      background: #12081c;
+      border: 1px solid rgba(168,85,247,.4);
+      border-radius: 18px;
+      padding: 1.2rem 1.15rem 1.15rem;
+      box-shadow: 0 16px 50px rgba(0,0,0,.45);
+      margin-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .update-sheet h3 {
+      margin: 0 0 0.4rem;
+      font-family: Syne, sans-serif;
+      font-size: 1.15rem;
+      color: #f8fafc;
+    }
+    .update-sheet p {
+      margin: 0 0 1rem;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .update-actions {
+      display: flex;
+      gap: 0.55rem;
+    }
+    .update-actions button {
+      flex: 1;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1rem;
+      font-family: Manrope, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .update-actions .later {
+      background: rgba(148,163,184,.12);
+      color: #cbd5e1;
+    }
+    .update-actions .reload {
+      background: #a855f7;
+      color: #fff;
+    }
     @media (max-width: 800px) {
       .grid { grid-template-columns: 1fr; }
       .heading { font-size: 1.35rem; }
@@ -207,6 +261,17 @@
   <div class="sz-strip top" aria-hidden="true"></div>
   <div class="sz-strip side left" aria-hidden="true"></div>
   <div class="sz-strip side right" aria-hidden="true"></div>
+
+  <div class="update-overlay" id="updateOverlay" role="dialog" aria-labelledby="updateTitle" aria-modal="true">
+    <div class="update-sheet">
+      <h3 id="updateTitle">Update available</h3>
+      <p id="updateNote">A newer version of Senzer is ready. Reload to get the latest.</p>
+      <div class="update-actions">
+        <button type="button" class="later" id="updateLater">Later</button>
+        <button type="button" class="reload" id="updateReload">Update</button>
+      </div>
+    </div>
+  </div>
 
   <div class="topbar">
     <a class="brand" href="#" aria-label="Senzer home">
@@ -355,6 +420,45 @@
       loadTemp("sz-bath", 51.3811, -2.3590);
       loadTemp("sz-bristol", 51.4545, -2.5879);
     }, 600000);
+
+    // Show popup whenever a newer version.json is live
+    const VERSION_KEY = "senzer_version";
+    const overlay = document.getElementById("updateOverlay");
+    const noteEl = document.getElementById("updateNote");
+    let pendingVersion = null;
+
+    const checkForUpdate = async () => {
+      try {
+        const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const latest = String(data.version || "");
+        if (!latest) return;
+        const current = localStorage.getItem(VERSION_KEY);
+        if (!current) {
+          localStorage.setItem(VERSION_KEY, latest);
+          return;
+        }
+        if (current === latest) return;
+        pendingVersion = latest;
+        if (data.note) noteEl.textContent = data.note + " Tap Update to reload.";
+        overlay.classList.add("show");
+      } catch (e) {}
+    };
+
+    document.getElementById("updateLater").addEventListener("click", () => {
+      overlay.classList.remove("show");
+    });
+    document.getElementById("updateReload").addEventListener("click", () => {
+      if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
+      location.reload();
+    });
+
+    checkForUpdate();
+    setInterval(checkForUpdate, 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkForUpdate();
+    });
   </script>
 </body>
 </html>
