@@ -30,18 +30,24 @@ st.set_page_config(
 
 _favicon_b64 = _b64(FAVICON_PATH) or _b64(LOGO_PATH)
 _apple_b64 = _b64(APPLE_ICON_PATH) or _b64(LOGO_PATH)
+# Public URL Safari can fetch when adding to Home Screen (data: URIs often fail on iOS)
+_APPLE_ICON_URL = (
+    "https://raw.githubusercontent.com/bogdanlux83-arch/senzer-app/main/assets/apple-touch-icon.png"
+)
+_FAVICON_URL = (
+    "https://raw.githubusercontent.com/bogdanlux83-arch/senzer-app/main/assets/favicon.png"
+)
 
-if _apple_b64 or _favicon_b64:
-    st.markdown(
-        dedent(
-            f"""
-            <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,{_apple_b64}">
-            <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,{_favicon_b64}">
-            <link rel="shortcut icon" href="data:image/png;base64,{_favicon_b64}">
-            """
-        ).strip(),
-        unsafe_allow_html=True,
-    )
+st.markdown(
+    dedent(
+        f"""
+        <link rel="apple-touch-icon" sizes="180x180" href="{_APPLE_ICON_URL}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{_FAVICON_URL}">
+        <link rel="shortcut icon" href="{_FAVICON_URL}">
+        """
+    ).strip(),
+    unsafe_allow_html=True,
+)
 
 components.html(
     f"""
@@ -58,14 +64,11 @@ components.html(
             if (sizes) link.setAttribute("sizes", sizes);
             head.appendChild(link);
           }};
-          const fav = "data:image/png;base64,{_favicon_b64}";
-          const apple = "data:image/png;base64,{_apple_b64}";
-          if (fav.length > 32) {{
-            setLink("icon", fav, "32x32");
-            setLink("shortcut icon", fav);
-          }}
-          if (apple.length > 32) {{
-            setLink("apple-touch-icon", apple, "180x180");
+          setLink("icon", "{_FAVICON_URL}", "32x32");
+          setLink("shortcut icon", "{_FAVICON_URL}");
+          setLink("apple-touch-icon", "{_APPLE_ICON_URL}", "180x180");
+          if ("{_favicon_b64}".length > 32) {{
+            setLink("icon", "data:image/png;base64,{_favicon_b64}", "32x32");
           }}
           doc.title = "Senzer";
         }} catch (e) {{}}
