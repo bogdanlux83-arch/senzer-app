@@ -1494,6 +1494,68 @@
       padding: 0;
     }
     .post-delete:hover { color: #f87171; }
+    .post-social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+    }
+    .post-social button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      background: var(--pill);
+      color: var(--accent-text);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .post-social button.on {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+    }
+    body.light .post-social button.on {
+      color: #6b21a8;
+      background: rgba(168, 85, 247, 0.12);
+    }
+    .post-social .post-stat {
+      border: 0;
+      background: transparent;
+      color: var(--soft);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.15rem;
+      cursor: default;
+    }
+    .post-local-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+    .board-sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.85rem;
+    }
+    .board-sync-row button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      background: var(--pill);
+      color: var(--accent-text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .post-empty {
       margin: 0.5rem 0 0;
       color: var(--soft);
@@ -1871,6 +1933,19 @@
           <p class="post-hint">Swipe up/down like Shorts. The starter tip shows once, then it’s gone.</p>
         </div>
 
+        <div class="board-sync-row">
+          <button type="button" id="btnSyncBoard">Sync shared Board</button>
+          <p class="post-hint" id="boardSyncHint">Pulls posts others shared. Needs the GitHub token below to publish yours.</p>
+        </div>
+        <details class="pay-setup" id="boardTokenBox" style="margin:0 0 0.85rem">
+          <summary>Board share token (so others see your posts)</summary>
+          <p class="note-warn">Same GitHub token the owner uses for invites (Contents write on senzer-app). Saved only on this phone.</p>
+          <input class="pay-input" id="boardTokenInput" type="password" placeholder="ghp_… or github_pat_…">
+          <div class="cta-row" style="margin-top:0.55rem">
+            <button type="button" class="cta-start" id="btnSaveBoardToken" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save &amp; sync</button>
+          </div>
+        </details>
+
         <div class="post-composer">
           <textarea id="postInput" maxlength="280" placeholder="e.g. Anyone free for a Harbourside walk this evening?"></textarea>
           <div class="post-media-row">
@@ -1896,13 +1971,14 @@
             <button type="button" class="btn-post" id="btnPost">Post</button>
             <p class="post-hint" id="postCharHint">0 / 280</p>
           </div>
-          <p class="note-warn" style="margin:0.75rem 0 0" id="postMediaNote">Posts stay on this device for now. Photos are compressed on your phone. Videos aren’t supported yet.</p>
+          <p class="note-warn" style="margin:0.75rem 0 0" id="postMediaNote">Shared Board: others can see posts after Sync. Likes, views, and follows sync too. Photos are compressed.</p>
         </div>
 
         <div class="home-block">
           <span class="label">Feed</span>
           <div class="post-filters" id="postFilters" role="tablist" aria-label="Filter posts">
             <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="following">Following</button>
             <button type="button" data-filter="Bath">Bath</button>
             <button type="button" data-filter="Bristol">Bristol</button>
             <button type="button" data-filter="Either">Either</button>
@@ -1923,6 +1999,7 @@
             <li>Ideas for short trips and “nothing planned” days</li>
             <li>Suggestions that work alone or with friends</li>
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
+            <li>Shared Board with likes, views, and followers (Sync shared Board)</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
             <li>Premium tab — weekly / monthly / yearly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
@@ -2085,7 +2162,7 @@
             </div>
             <details class="pay-setup" style="margin-top:0.85rem">
               <summary>Publish invites (GitHub token)</summary>
-              <p class="note-warn">So new codes work on every phone, paste a GitHub fine-grained token with Contents access to <code>senzer-app</code>. Stored only on this device.</p>
+              <p class="note-warn">So new codes work on every phone — and so the Board can sync posts/likes/follows — paste a GitHub fine-grained token with Contents access to <code>senzer-app</code>. Stored only on this device.</p>
               <input class="pay-input" id="githubTokenInput" type="password" placeholder="ghp_… or github_pat_…">
               <div class="cta-row" style="margin-top:0.55rem">
                 <button type="button" id="btnSaveGithubToken" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Save token</button>
@@ -2131,8 +2208,10 @@
     const ALLOWLIST_DRAFT_KEY = "senzer_allowlist_draft";
     const GITHUB_TOKEN_KEY = "senzer_github_token";
     const ALLOWLIST_URL = "./allowlist.json";
+    const BOARD_URL = "./board.json";
     const GH_REPO = "bogdanlux83-arch/senzer-app";
     const GH_ALLOWLIST_PATH = "docs/allowlist.json";
+    const GH_BOARD_PATH = "docs/board.json";
     const authOverlay = document.getElementById("authOverlay");
     const appMain = document.getElementById("appMain");
     const topUser = document.getElementById("topUser");
@@ -2423,12 +2502,18 @@
     });
 
     const POSTS_KEY = "senzer_posts";
+    const BOARD_KEY = "senzer_board_v1";
     const GUEST_ID_KEY = "senzer_guest_id";
     const VIEWED_ONCE_KEY = "senzer_viewed_once_posts";
+    const VIEWED_COUNTS_KEY = "senzer_viewed_post_ids";
     const FIRST_SEED_ID = "seed_1";
+    const BOARD_MAX_POSTS = 60;
+    const BOARD_MAX_IMAGE_CHARS = 160000;
     let postFilter = "all";
     let pendingPhotoData = "";
     let shortsViewObserver = null;
+    let boardSyncTimer = null;
+    let boardBusy = false;
 
     const getGuestId = () => {
       let id = localStorage.getItem(GUEST_ID_KEY);
@@ -2458,6 +2543,32 @@
 
     const hasViewedOnce = (id) => getViewedOnce().includes(id);
 
+    const getLocalViewedIds = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(VIEWED_COUNTS_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    };
+
+    const markLocalViewed = (id) => {
+      if (!id) return false;
+      const seen = getLocalViewedIds();
+      if (seen.includes(id)) return false;
+      seen.push(id);
+      localStorage.setItem(VIEWED_COUNTS_KEY, JSON.stringify(seen.slice(-400)));
+      return true;
+    };
+
+    const emptyBoard = () => ({
+      version: 1,
+      updatedAt: 0,
+      posts: [],
+      follows: {},
+      profiles: {},
+    });
+
     const seedPosts = () => {
       if (hasViewedOnce(FIRST_SEED_ID)) return [];
       return [
@@ -2470,52 +2581,273 @@
           createdAt: Date.now() - 1000 * 60 * 60 * 6,
           seeded: true,
           once: true,
+          likes: [],
+          views: 0,
+          shared: false,
         },
       ];
     };
 
-    const normalizePosts = (posts) => {
+    const normalizePost = (p) => {
+      if (!p || !p.id) return null;
+      const likes = Array.isArray(p.likes) ? p.likes.filter(Boolean).slice(0, 500) : [];
+      return {
+        id: String(p.id),
+        author: String(p.author || "Guest").slice(0, 40),
+        authorKey: String(p.authorKey || "g:unknown").slice(0, 80),
+        city: ["Bath", "Bristol", "Either"].includes(p.city) ? p.city : "Either",
+        text: String(p.text || "").slice(0, 280),
+        image: typeof p.image === "string" && p.image.startsWith("data:image/") ? p.image : "",
+        createdAt: Number(p.createdAt) || Date.now(),
+        seeded: !!p.seeded,
+        once: !!p.once,
+        likes,
+        views: Math.max(0, Number(p.views) || 0),
+        shared: p.shared !== false,
+        localOnly: !!p.localOnly,
+      };
+    };
+
+    const normalizeBoard = (raw) => {
+      const base = emptyBoard();
+      const board = raw && typeof raw === "object" ? raw : {};
       const seen = getViewedOnce();
-      let next = (Array.isArray(posts) ? posts : [])
-        .filter((p) => p && p.id)
+      let posts = (Array.isArray(board.posts) ? board.posts : [])
+        .map(normalizePost)
+        .filter(Boolean)
         .filter((p) => !(p.seeded && p.id !== FIRST_SEED_ID))
         .filter((p) => !(p.once || p.seeded) || !seen.includes(p.id));
-      const hasFirstSeed = next.some((p) => p.id === FIRST_SEED_ID);
+      const hasFirstSeed = posts.some((p) => p.id === FIRST_SEED_ID);
       if (!hasFirstSeed && !seen.includes(FIRST_SEED_ID)) {
-        next = seedPosts().concat(next.filter((p) => !p.seeded));
+        posts = seedPosts().concat(posts.filter((p) => !p.seeded));
       }
+      posts.sort((a, b) => b.createdAt - a.createdAt);
+      posts = posts.slice(0, BOARD_MAX_POSTS);
+      const follows = {};
+      Object.keys(board.follows || {}).forEach((key) => {
+        const list = board.follows[key];
+        if (!Array.isArray(list)) return;
+        follows[key] = Array.from(new Set(list.filter(Boolean))).slice(0, 200);
+      });
+      const profiles = {};
+      Object.keys(board.profiles || {}).forEach((key) => {
+        const row = board.profiles[key];
+        if (!row) return;
+        profiles[key] = {
+          name: String(row.name || key).slice(0, 40),
+          key,
+        };
+      });
+      return {
+        version: 1,
+        updatedAt: Number(board.updatedAt) || 0,
+        posts,
+        follows,
+        profiles,
+      };
+    };
+
+    const migrateLegacyPosts = () => {
+      try {
+        const raw = localStorage.getItem(POSTS_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return (Array.isArray(parsed) ? parsed : []).map(normalizePost).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    };
+
+    const getBoard = () => {
+      try {
+        const raw = localStorage.getItem(BOARD_KEY);
+        if (!raw) {
+          const legacy = migrateLegacyPosts();
+          const board = normalizeBoard({
+            posts: legacy.length ? legacy : seedPosts(),
+            follows: {},
+            profiles: {},
+            updatedAt: Date.now(),
+          });
+          localStorage.setItem(BOARD_KEY, JSON.stringify(board));
+          return board;
+        }
+        return normalizeBoard(JSON.parse(raw));
+      } catch (e) {
+        return normalizeBoard({ posts: seedPosts() });
+      }
+    };
+
+    const saveBoard = (board) => {
+      const next = normalizeBoard(board);
+      next.updatedAt = Date.now();
+      localStorage.setItem(BOARD_KEY, JSON.stringify(next));
       return next;
     };
 
-    const getPosts = () => {
-      try {
-        const raw = localStorage.getItem(POSTS_KEY);
-        if (!raw) {
-          const starter = seedPosts();
-          localStorage.setItem(POSTS_KEY, JSON.stringify(starter));
-          return starter;
-        }
-        const parsed = JSON.parse(raw);
-        const normalized = normalizePosts(parsed);
-        if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
-          localStorage.setItem(POSTS_KEY, JSON.stringify(normalized));
-        }
-        return normalized;
-      } catch (e) {
-        return seedPosts();
-      }
+    const getPosts = () => getBoard().posts;
+
+    const savePosts = (posts) => {
+      const board = getBoard();
+      board.posts = posts;
+      saveBoard(board);
     };
 
-    const savePosts = (posts) => localStorage.setItem(POSTS_KEY, JSON.stringify(normalizePosts(posts)));
+    const followerCount = (authorKey, board = getBoard()) =>
+      Object.keys(board.follows || {}).filter((k) => (board.follows[k] || []).includes(authorKey)).length;
+
+    const followingCount = (authorKey, board = getBoard()) =>
+      ((board.follows || {})[authorKey] || []).length;
+
+    const isFollowing = (meKey, authorKey, board = getBoard()) =>
+      ((board.follows || {})[meKey] || []).includes(authorKey);
 
     const consumeOncePost = (id) => {
       if (!id) return false;
-      const posts = getPosts();
-      const target = posts.find((p) => p.id === id);
+      const board = getBoard();
+      const target = board.posts.find((p) => p.id === id);
       if (!target || !(target.once || target.seeded)) return false;
       markViewedOnce(id);
-      savePosts(posts.filter((p) => p.id !== id));
+      board.posts = board.posts.filter((p) => p.id !== id);
+      saveBoard(board);
       return true;
+    };
+
+    const boardForRemote = (board) => {
+      const slim = normalizeBoard(board);
+      slim.posts = slim.posts
+        .filter((p) => !p.seeded && !p.once && !p.localOnly)
+        .map((p) => {
+          const copy = { ...p };
+          if (copy.image && copy.image.length > BOARD_MAX_IMAGE_CHARS) {
+            copy.image = "";
+            copy.imageDropped = true;
+          }
+          delete copy.localOnly;
+          return copy;
+        })
+        .slice(0, BOARD_MAX_POSTS);
+      return slim;
+    };
+
+    const mergeBoards = (local, remote) => {
+      const a = normalizeBoard(local);
+      const b = normalizeBoard(remote);
+      const byId = new Map();
+      [...a.posts, ...b.posts].forEach((p) => {
+        const prev = byId.get(p.id);
+        if (!prev) {
+          byId.set(p.id, p);
+          return;
+        }
+        const likes = Array.from(new Set([...(prev.likes || []), ...(p.likes || [])]));
+        const image = (p.image && p.image.length >= (prev.image || "").length) ? p.image : prev.image;
+        byId.set(p.id, {
+          ...prev,
+          ...p,
+          text: (p.text && p.text.length >= (prev.text || "").length) ? p.text : prev.text,
+          image,
+          likes,
+          views: Math.max(prev.views || 0, p.views || 0),
+          localOnly: !!(prev.localOnly && p.localOnly),
+          shared: prev.shared || p.shared,
+        });
+      });
+      const follows = { ...(a.follows || {}) };
+      Object.keys(b.follows || {}).forEach((key) => {
+        follows[key] = Array.from(new Set([...(follows[key] || []), ...((b.follows || {})[key] || [])]));
+      });
+      const profiles = { ...(a.profiles || {}), ...(b.profiles || {}) };
+      return normalizeBoard({
+        version: 1,
+        updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0, Date.now()),
+        posts: Array.from(byId.values()),
+        follows,
+        profiles,
+      });
+    };
+
+    const fetchRemoteBoard = async () => {
+      const res = await fetch(BOARD_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("Couldn’t load shared Board.");
+      return normalizeBoard(await res.json());
+    };
+
+    const publishBoardToGithub = async (board) => {
+      const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
+      if (!token) throw new Error("Add the GitHub token in Settings to publish the shared Board.");
+      const payload = boardForRemote(board);
+      const metaRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_BOARD_PATH}`, {
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      let sha = null;
+      if (metaRes.ok) {
+        const meta = await metaRes.json();
+        sha = meta.sha;
+      } else if (metaRes.status !== 404) {
+        throw new Error("Could not read board.json on GitHub. Check the token.");
+      }
+      const body = {
+        message: "Update Senzer shared Board",
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n"))),
+        branch: "main",
+      };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_BOARD_PATH}`, {
+        method: "PUT",
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      if (!putRes.ok) {
+        const errText = await putRes.text();
+        throw new Error("Board publish failed. " + errText.slice(0, 120));
+      }
+      return payload;
+    };
+
+    const syncBoard = async ({ publish = true } = {}) => {
+      if (boardBusy) return getBoard();
+      boardBusy = true;
+      const hint = document.getElementById("boardSyncHint");
+      try {
+        if (hint) hint.textContent = "Syncing Board…";
+        let remote = emptyBoard();
+        try {
+          remote = await fetchRemoteBoard();
+        } catch (e) {}
+        const merged = mergeBoards(getBoard(), remote);
+        saveBoard(merged);
+        const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
+        if (publish && token) {
+          await publishBoardToGithub(merged);
+          if (hint) hint.textContent = "Board shared. Others will see posts, likes, views, and follows after they sync.";
+        } else if (hint) {
+          hint.textContent = token
+            ? "Board updated."
+            : "Pulled shared posts. Add GitHub token in Settings to publish yours for others.";
+        }
+        renderPosts();
+        return merged;
+      } catch (err) {
+        if (hint) hint.textContent = err.message || "Board sync failed.";
+        return getBoard();
+      } finally {
+        boardBusy = false;
+      }
+    };
+
+    const queueBoardSync = () => {
+      clearTimeout(boardSyncTimer);
+      boardSyncTimer = setTimeout(() => {
+        syncBoard({ publish: true });
+      }, 900);
     };
 
     const formatPostWhen = (ts) => {
@@ -2539,13 +2871,22 @@
 
     const currentAuthor = () => {
       const session = getSession();
+      let author;
       if (session && session.username) {
-        return {
+        author = {
           name: session.name || session.username,
           key: "u:" + session.username,
         };
+      } else {
+        author = { name: "Guest", key: "g:" + getGuestId() };
       }
-      return { name: "Guest", key: "g:" + getGuestId() };
+      try {
+        const board = getBoard();
+        board.profiles = board.profiles || {};
+        board.profiles[author.key] = { name: author.name, key: author.key };
+        localStorage.setItem(BOARD_KEY, JSON.stringify(board));
+      } catch (e) {}
+      return author;
     };
 
     const clearPendingPhoto = () => {
@@ -2611,11 +2952,54 @@
         : "";
 
     const getFilteredPosts = () => {
-      let posts = getPosts().slice().sort((a, b) => b.createdAt - a.createdAt);
-      if (postFilter !== "all") {
+      const board = getBoard();
+      let posts = board.posts.slice().sort((a, b) => b.createdAt - a.createdAt);
+      if (postFilter === "following") {
+        const me = currentAuthor().key;
+        const following = new Set(board.follows[me] || []);
+        posts = posts.filter((p) => following.has(p.authorKey) || p.authorKey === me);
+      } else if (postFilter !== "all") {
         posts = posts.filter((p) => p.city === postFilter);
       }
       return posts;
+    };
+
+    const registerPostView = (id) => {
+      if (!id || !markLocalViewed(id)) return;
+      const board = getBoard();
+      const post = board.posts.find((p) => p.id === id);
+      if (!post) return;
+      post.views = (post.views || 0) + 1;
+      saveBoard(board);
+      queueBoardSync();
+      renderPosts();
+    };
+
+    const toggleLike = (id) => {
+      const me = currentAuthor();
+      const board = getBoard();
+      const post = board.posts.find((p) => p.id === id);
+      if (!post) return;
+      const likes = new Set(post.likes || []);
+      if (likes.has(me.key)) likes.delete(me.key);
+      else likes.add(me.key);
+      post.likes = Array.from(likes);
+      saveBoard(board);
+      queueBoardSync();
+      renderPosts();
+    };
+
+    const toggleFollow = (authorKey) => {
+      const me = currentAuthor();
+      if (!authorKey || authorKey === me.key || authorKey === "senzer") return;
+      const board = getBoard();
+      const list = new Set(board.follows[me.key] || []);
+      if (list.has(authorKey)) list.delete(authorKey);
+      else list.add(authorKey);
+      board.follows[me.key] = Array.from(list);
+      saveBoard(board);
+      queueBoardSync();
+      renderPosts();
     };
 
     const watchOnceSlides = (scroller) => {
@@ -2631,6 +3015,7 @@
             const id = entry.target.getAttribute("data-short-id");
             if (!id) return;
             if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+              registerPostView(id);
               if (timers.has(id)) return;
               const t = setTimeout(() => {
                 timers.delete(id);
@@ -2672,6 +3057,7 @@
               : img
                 ? ""
                 : `<p class="shorts-text">${escapeHtml(p.city)} · ${escapeHtml(formatPostWhen(p.createdAt))}</p>`;
+          const likes = (p.likes || []).length;
           return `<article class="shorts-slide" data-short-id="${escapeHtml(p.id)}" data-once="${p.once || p.seeded ? "1" : "0"}">
             ${media}
             <div class="shorts-shade" aria-hidden="true"></div>
@@ -2682,6 +3068,7 @@
                 <span class="shorts-when">${escapeHtml(formatPostWhen(p.createdAt))}</span>
               </div>
               ${caption}
+              <p class="shorts-text">${likes} likes · ${p.views || 0} views</p>
             </div>
             ${i === 0 ? `<div class="shorts-hint">Swipe</div>` : ""}
           </article>`;
@@ -2734,6 +3121,7 @@
       const feed = document.getElementById("postFeed");
       if (!feed) return;
       const me = currentAuthor();
+      const board = getBoard();
       const posts = getFilteredPosts();
       if (!posts.length) {
         feed.innerHTML = `<p class="post-empty">No posts for this filter yet. Be the first.</p>`;
@@ -2742,23 +3130,34 @@
       feed.innerHTML = posts
         .map((p) => {
           const canDelete = !p.seeded && p.authorKey === me.key;
+          const liked = (p.likes || []).includes(me.key);
+          const likeCount = (p.likes || []).length;
+          const following = isFollowing(me.key, p.authorKey, board);
+          const followers = followerCount(p.authorKey, board);
+          const canFollow = p.authorKey !== me.key && p.authorKey !== "senzer";
           const safeImage = safePostImage(p.image);
           const photo = safeImage
             ? `<img class="post-image" src="${safeImage}" alt="Post photo" loading="lazy" data-open-shorts="${escapeHtml(p.id)}">`
             : "";
           const body = p.text ? `<p class="post-body">${escapeHtml(p.text)}</p>` : "";
+          const localBadge = p.localOnly ? `<span class="post-local-badge">only on this phone</span>` : "";
           return `<article class="post-card" data-id="${escapeHtml(p.id)}" data-open-shorts="${escapeHtml(p.id)}">
             <div class="post-card-top">
               <div>
-                <span class="post-author">${escapeHtml(p.author)}</span>
-                <span class="post-when">${escapeHtml(formatPostWhen(p.createdAt))}</span>
+                <span class="post-author">${escapeHtml(p.author)}</span>${localBadge}
+                <span class="post-when">${escapeHtml(formatPostWhen(p.createdAt))} · ${followers} followers</span>
               </div>
               <span class="post-tag">${escapeHtml(p.city)}</span>
             </div>
             ${body}
             ${photo}
-            <button type="button" class="post-open-shorts" data-open-shorts="${escapeHtml(p.id)}">Open in scroll</button>
-            ${canDelete ? `<button type="button" class="post-delete" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}
+            <div class="post-social">
+              <button type="button" class="${liked ? "on" : ""}" data-like="${escapeHtml(p.id)}">${liked ? "Liked" : "Like"} · ${likeCount}</button>
+              <span class="post-stat">${p.views || 0} views</span>
+              ${canFollow ? `<button type="button" class="${following ? "on" : ""}" data-follow="${escapeHtml(p.authorKey)}">${following ? "Following" : "Follow"}</button>` : ""}
+              <button type="button" class="post-open-shorts" data-open-shorts="${escapeHtml(p.id)}">Open in scroll</button>
+              ${canDelete ? `<button type="button" class="post-delete" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}
+            </div>
           </article>`;
         })
         .join("");
@@ -2825,7 +3224,8 @@
         return;
       }
       const author = currentAuthor();
-      const posts = getPosts();
+      const board = getBoard();
+      const hasToken = !!(localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
       const nextPost = {
         id: "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         author: author.name,
@@ -2833,11 +3233,16 @@
         city,
         text: text.slice(0, 280),
         createdAt: Date.now(),
+        likes: [],
+        views: 0,
+        shared: true,
+        localOnly: !hasToken,
       };
       if (pendingPhotoData) nextPost.image = pendingPhotoData;
-      posts.push(nextPost);
+      board.posts.unshift(nextPost);
+      board.profiles[author.key] = { name: author.name, key: author.key };
       try {
-        savePosts(posts);
+        saveBoard(board);
       } catch (err) {
         setPostNote("Storage is full on this device. Delete an older photo post and try again.");
         return;
@@ -2845,8 +3250,31 @@
       input.value = "";
       clearPendingPhoto();
       syncPostCharHint();
-      setPostNote("Posted. Open Scroll feed to swipe through posts.");
+      setPostNote(
+        hasToken
+          ? "Posted. Syncing so others can see it…"
+          : "Posted on this phone. Add GitHub token in Settings, then Sync shared Board, so others can see it."
+      );
       renderPosts();
+      queueBoardSync();
+    });
+
+    document.getElementById("btnSyncBoard").addEventListener("click", async () => {
+      await syncBoard({ publish: true });
+    });
+
+    const boardTokenInput = document.getElementById("boardTokenInput");
+    if (boardTokenInput) {
+      boardTokenInput.value = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+    }
+    document.getElementById("btnSaveBoardToken").addEventListener("click", async () => {
+      const token = (document.getElementById("boardTokenInput").value || "").trim();
+      if (token) localStorage.setItem(GITHUB_TOKEN_KEY, token);
+      else localStorage.removeItem(GITHUB_TOKEN_KEY);
+      const ghInput = document.getElementById("githubTokenInput");
+      if (ghInput) ghInput.value = token;
+      setPostNote(token ? "Token saved. Syncing Board…" : "Token cleared.");
+      await syncBoard({ publish: !!token });
     });
 
     const openLightbox = (src) => {
@@ -2888,19 +3316,39 @@
     });
 
     document.getElementById("postFeed").addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like]");
+      if (likeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleLike(likeBtn.getAttribute("data-like"));
+        return;
+      }
+      const followBtn = e.target.closest("[data-follow]");
+      if (followBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFollow(followBtn.getAttribute("data-follow"));
+        return;
+      }
       const del = e.target.closest("[data-delete]");
       if (del) {
+        e.preventDefault();
+        e.stopPropagation();
         const id = del.getAttribute("data-delete");
         const me = currentAuthor();
-        const next = getPosts().filter((p) => !(p.id === id && !p.seeded && p.authorKey === me.key));
-        savePosts(next);
+        const board = getBoard();
+        board.posts = board.posts.filter((p) => !(p.id === id && !p.seeded && p.authorKey === me.key));
+        saveBoard(board);
+        queueBoardSync();
         renderPosts();
         return;
       }
       const openBtn = e.target.closest("[data-open-shorts]");
       if (openBtn) {
         e.preventDefault();
-        openShorts(openBtn.getAttribute("data-open-shorts"));
+        const id = openBtn.getAttribute("data-open-shorts");
+        registerPostView(id);
+        openShorts(id);
       }
     });
 
@@ -3093,6 +3541,13 @@
     document.getElementById("btnShuffleSpots").addEventListener("click", renderSpots);
     syncPostCharHint();
     renderPosts();
+    syncBoard({ publish: false }).finally(() => {
+      // Soft publish if this phone already has a token
+      if ((localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim()) queueBoardSync();
+    });
+    setInterval(() => {
+      syncBoard({ publish: false });
+    }, 60000);
 
     const THEME_KEY = "senzer_theme";
     const MOOD_KEY = "senzer_mood_sensing";
