@@ -1874,9 +1874,11 @@
         <div class="post-composer">
           <textarea id="postInput" maxlength="280" placeholder="e.g. Anyone free for a Harbourside walk this evening?"></textarea>
           <div class="post-media-row">
-            <button type="button" class="btn-photo" id="btnAddPhoto">Add photo</button>
-            <input type="file" id="postPhotoInput" accept="image/*" capture="environment" hidden>
-            <p class="post-hint">Photos yes · videos not yet</p>
+            <button type="button" class="btn-photo" id="btnAddPhotoGallery">From gallery</button>
+            <button type="button" class="btn-photo" id="btnAddPhotoCamera">Take photo</button>
+            <input type="file" id="postPhotoGallery" accept="image/*" hidden>
+            <input type="file" id="postPhotoCamera" accept="image/*" capture="environment" hidden>
+            <p class="post-hint">Gallery or camera · videos not yet</p>
           </div>
           <div class="post-preview-wrap" id="postPreviewWrap">
             <img id="postPreview" alt="Selected photo preview">
@@ -2550,10 +2552,12 @@
       pendingPhotoData = "";
       const wrap = document.getElementById("postPreviewWrap");
       const img = document.getElementById("postPreview");
-      const fileInput = document.getElementById("postPhotoInput");
+      const galleryInput = document.getElementById("postPhotoGallery");
+      const cameraInput = document.getElementById("postPhotoCamera");
       if (wrap) wrap.classList.remove("show");
       if (img) img.removeAttribute("src");
-      if (fileInput) fileInput.value = "";
+      if (galleryInput) galleryInput.value = "";
+      if (cameraInput) cameraInput.value = "";
     };
 
     const compressImageFile = (file) =>
@@ -2774,8 +2778,11 @@
 
     document.getElementById("postInput").addEventListener("input", syncPostCharHint);
 
-    document.getElementById("btnAddPhoto").addEventListener("click", () => {
-      document.getElementById("postPhotoInput").click();
+    document.getElementById("btnAddPhotoGallery").addEventListener("click", () => {
+      document.getElementById("postPhotoGallery").click();
+    });
+    document.getElementById("btnAddPhotoCamera").addEventListener("click", () => {
+      document.getElementById("postPhotoCamera").click();
     });
 
     document.getElementById("btnClearPhoto").addEventListener("click", () => {
@@ -2783,7 +2790,7 @@
       setPostNote("Posts stay on this device for now. Photos are compressed on your phone. Videos aren’t supported yet.");
     });
 
-    document.getElementById("postPhotoInput").addEventListener("change", async (e) => {
+    const handlePostPhotoPicked = async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       if (file.type.startsWith("video/")) {
@@ -2804,7 +2811,9 @@
         clearPendingPhoto();
         setPostNote(err.message || "Couldn’t add that photo.");
       }
-    });
+    };
+    document.getElementById("postPhotoGallery").addEventListener("change", handlePostPhotoPicked);
+    document.getElementById("postPhotoCamera").addEventListener("change", handlePostPhotoPicked);
 
     document.getElementById("btnPost").addEventListener("click", () => {
       const input = document.getElementById("postInput");
