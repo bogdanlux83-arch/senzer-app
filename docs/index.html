@@ -149,7 +149,56 @@
       z-index: 1;
       max-width: 1100px;
       margin: 0 auto;
-      padding: 0.4rem 1rem 2.5rem;
+      padding: 0.4rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.15rem;
+      padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(10, 8, 16, 0.94);
+      border-top: 1px solid rgba(168, 85, 247, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .tabbar button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #7b8494;
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.35rem 0.2rem 0.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      cursor: pointer;
+    }
+    .tabbar button.active { color: #e9d5ff; }
+    .tabbar .tab-ico {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      line-height: 1;
+      background: rgba(168, 85, 247, 0.08);
+    }
+    .tabbar button.active .tab-ico {
+      background: rgba(168, 85, 247, 0.28);
+      color: #f5e9ff;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
     }
     .app-main { display: block; }
     .top-actions {
@@ -635,87 +684,109 @@
 
   <div class="page app-main" id="appMain">
     <div class="info">
-      <div class="welcome-cta guest-only" id="welcomeCta">
-        <h2>Get started with Senzer</h2>
-        <p>Browse Bath &amp; Bristol ideas below. Create a free login when you’re ready — same vibe as signing in on a normal website.</p>
-        <div class="cta-row">
-          <button type="button" class="cta-start" id="btnGetStarted">Get started</button>
-          <button type="button" class="cta-signin" id="btnSignIn">Sign in</button>
+      <section class="tab-panel active" id="panelHome" data-panel="home">
+        <div class="welcome-cta guest-only" id="welcomeCta">
+          <h2>Get started</h2>
+          <p>Browse below, then make a free login when you’re ready.</p>
+          <div class="cta-row">
+            <button type="button" class="cta-start" id="btnGetStarted">Get started</button>
+            <button type="button" class="cta-signin" id="btnSignIn">Sign in</button>
+          </div>
         </div>
-      </div>
-      <div class="kicker">Bath &amp; Bristol · mobile app coming</div>
-      <h2 class="heading">Cure boredom around Bath and Bristol (for now)</h2>
-      <p class="copy">Senzer helps you figure out where to go and what to do based on where you are. Right now it’s focused on Bath and Bristol — nearby places to visit and things to do alone or with friends when you’re bored.</p>
-      <div class="live">
-        <div class="pill">TIME <em id="sz-time">--:--</em></div>
-        <div class="pill">BATH <em id="sz-bath">--°C</em></div>
-        <div class="pill">BRISTOL <em id="sz-bristol">--°C</em></div>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>Bath</h3>
-          <p>Walks, cafés, sights, and low-effort plans around Bath when you’ve got nothing booked and want something nearby.</p>
+        <div class="kicker">Bath &amp; Bristol</div>
+        <h2 class="heading">Cure boredom nearby</h2>
+        <p class="copy">Quick ideas for Bath and Bristol when you’ve got nothing planned — alone or with friends.</p>
+        <div class="live">
+          <div class="pill">TIME <em id="sz-time">--:--</em></div>
+          <div class="pill">BATH <em id="sz-bath">--°C</em></div>
+          <div class="pill">BRISTOL <em id="sz-bristol">--°C</em></div>
         </div>
-        <div class="card">
-          <h3>Bristol</h3>
-          <p>Hangouts, visits, and easy plans with friends across Bristol — day or evening, solo or as a group.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Bath</h3>
+            <p>Walks, cafés, sights, and easy plans when you’ve got nothing booked.</p>
+          </div>
+          <div class="card">
+            <h3>Bristol</h3>
+            <p>Hangouts and visits with friends — day or evening.</p>
+          </div>
         </div>
-      </div>
-      <div class="more">
-        <h3>How Senzer works</h3>
-        <p>Open the app when you’re bored. Senzer is being built to suggest places and things to do near you, starting with Bath and Bristol. A fuller mobile app is coming later with more cities and smarter picks.</p>
-        <h3>What you can expect</h3>
-        <ul>
-          <li>Local time and live weather for Bath and Bristol</li>
-          <li>Ideas for short trips, hangouts, and “nothing planned” days</li>
-          <li>Suggestions that work alone or with friends</li>
-          <li>More cities and personalised plans in the mobile app</li>
-        </ul>
-        <h3 id="download">How to download Senzer</h3>
-        <p>Senzer installs to your home screen (no App Store needed). Open this page on your phone, then follow the steps for your device.</p>
-        <p><strong style="color:#e9d5ff;">iPhone (Safari)</strong></p>
-        <ul>
-          <li>Open the Senzer link in <strong>Safari</strong> (not Chrome)</li>
-          <li>Tap the <strong>Share</strong> button (square with an arrow)</li>
-          <li>Scroll and tap <strong>Add to Home Screen</strong></li>
-          <li>Name it <strong>Senzer</strong>, then tap <strong>Add</strong></li>
-        </ul>
-        <p><strong style="color:#e9d5ff;">Android (Chrome)</strong></p>
-        <ul>
-          <li>Open the Senzer link in <strong>Chrome</strong></li>
-          <li>Tap the <strong>⋮</strong> menu (top right)</li>
-          <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
-          <li>Confirm <strong>Install</strong> / <strong>Add</strong></li>
-        </ul>
-        <p>After that, Senzer opens from your home screen like a normal app. Share this same link with friends so they can install it too.</p>
-      </div>
-      <div class="sz-footer">
-        <div><strong>Bath &amp; Bristol for now</strong></div>
-        <div class="sz-foot-links">
-          <a href="#terms">Terms &amp; Conditions</a> · <a href="#privacy">Privacy</a>
+      </section>
+
+      <section class="tab-panel" id="panelInstructions" data-panel="instructions">
+        <div class="kicker">Help</div>
+        <h2 class="heading">Instructions</h2>
+        <div class="more" style="border-top:0;padding-top:0;margin-top:0.35rem">
+          <h3>How Senzer works</h3>
+          <p>Open the app when you’re bored. Senzer suggests places and things to do near you, starting with Bath and Bristol. A fuller mobile app is coming later.</p>
+          <h3>What you can expect</h3>
+          <ul>
+            <li>Local time and live weather for Bath and Bristol</li>
+            <li>Ideas for short trips and “nothing planned” days</li>
+            <li>Suggestions that work alone or with friends</li>
+            <li>More cities later in the mobile app</li>
+          </ul>
+          <h3 id="download">How to download Senzer</h3>
+          <p>Install to your home screen (no App Store needed).</p>
+          <p><strong style="color:#e9d5ff;">iPhone (Safari)</strong></p>
+          <ul>
+            <li>Open Senzer in <strong>Safari</strong></li>
+            <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong></li>
+          </ul>
+          <p><strong style="color:#e9d5ff;">Android (Chrome)</strong></p>
+          <ul>
+            <li>Open Senzer in <strong>Chrome</strong></li>
+            <li>Tap <strong>⋮</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>
+          </ul>
+          <p>Share the same link with friends so they can install it too.</p>
         </div>
-        <p class="sz-foot-note">
-          Copyright © 2026 Senzer. All rights reserved.<br>
-          Senzer is a demo product. Features, availability, and coverage may change.
-        </p>
-        <div class="sz-legal" id="terms">
-          <p class="title">Terms &amp; Conditions</p>
+        <div class="sz-footer">
+          <div><strong>Bath &amp; Bristol for now</strong></div>
+          <div class="sz-foot-links">
+            <a href="#terms">Terms &amp; Conditions</a> · <a href="#privacy">Privacy</a>
+          </div>
           <p class="sz-foot-note">
-            By using Senzer you agree that suggestions are for general inspiration only.
-            Always check opening times, travel, and safety yourself. Senzer is currently limited to
-            Bath and Bristol. We are not responsible for third-party venues, events, or services.
+            Copyright © 2026 Senzer. All rights reserved.<br>
+            Senzer is a demo product. Features, availability, and coverage may change.
           </p>
+          <div class="sz-legal" id="terms">
+            <p class="title">Terms &amp; Conditions</p>
+            <p class="sz-foot-note">
+              By using Senzer you agree that suggestions are for general inspiration only.
+              Always check opening times, travel, and safety yourself. Senzer is currently limited to
+              Bath and Bristol. We are not responsible for third-party venues, events, or services.
+            </p>
+          </div>
+          <div class="sz-legal" id="privacy">
+            <p class="title">Privacy</p>
+            <p class="sz-foot-note">
+              This demo may show local time and weather for Bath and Bristol.
+              Do not enter personal data you would not want stored. A fuller privacy policy will ship with the mobile app.
+            </p>
+          </div>
         </div>
-        <div class="sz-legal" id="privacy">
-          <p class="title">Privacy</p>
-          <p class="sz-foot-note">
-            This demo may show local time and weather for Bath and Bristol.
-            Do not enter personal data you would not want stored. A fuller privacy policy will ship with the mobile app.
-          </p>
+      </section>
+
+      <section class="tab-panel" id="panelAccount" data-panel="account">
+        <div class="kicker">You</div>
+        <h2 class="heading">Account</h2>
+        <p class="copy" id="accountCopy">Sign in to save your Senzer login on this device.</p>
+        <div class="cta-row" id="accountGuestActions" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.85rem">
+          <button type="button" class="cta-start" id="btnAccountStart" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:#a855f7;color:#fff;font-weight:700">Get started</button>
+          <button type="button" class="cta-signin" id="btnAccountSignIn" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(148,163,184,.12);color:#e2e8f0;font-weight:700">Sign in</button>
         </div>
-      </div>
+        <div id="accountUserActions" hidden style="margin-top:0.85rem">
+          <button type="button" id="btnAccountLogout" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Log out</button>
+        </div>
+      </section>
     </div>
   </div>
+
+  <nav class="tabbar" aria-label="Senzer navigation">
+    <button type="button" class="active" data-tab="home"><span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
+    <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Instructions</button>
+    <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">☺</span>Account</button>
+  </nav>
 
   <script>
     const USERS_KEY = "senzer_users";
@@ -758,12 +829,29 @@
     const guestActions = document.getElementById("guestActions");
     const welcomeCta = document.getElementById("welcomeCta");
 
+    const accountCopy = document.getElementById("accountCopy");
+    const accountGuestActions = document.getElementById("accountGuestActions");
+    const accountUserActions = document.getElementById("accountUserActions");
+
+    const syncAccountPanel = (user) => {
+      if (user) {
+        accountCopy.textContent = "Signed in as " + (user.name || user.username) + ".";
+        accountGuestActions.hidden = true;
+        accountUserActions.hidden = false;
+      } else {
+        accountCopy.textContent = "Sign in to save your Senzer login on this device.";
+        accountGuestActions.hidden = false;
+        accountUserActions.hidden = true;
+      }
+    };
+
     const showLoggedOut = () => {
       authOverlay.classList.remove("show");
       appMain.classList.add("show");
       topUser.hidden = true;
       guestActions.hidden = false;
       welcomeCta.hidden = false;
+      syncAccountPanel(null);
     };
 
     const enterApp = (user) => {
@@ -773,10 +861,25 @@
       guestActions.hidden = true;
       welcomeCta.hidden = true;
       topUserName.textContent = "Hi, " + (user.name || user.username);
+      syncAccountPanel(user);
       setTimeout(() => {
         if (typeof showInstall === "function") showInstall();
       }, 600);
     };
+
+    const setTab = (name) => {
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.dataset.panel === name);
+      });
+      document.querySelectorAll(".tabbar button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll(".tabbar button").forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
 
     const openSignup = () => {
       pendingName = "";
@@ -800,8 +903,15 @@
 
     document.getElementById("btnGetStarted").addEventListener("click", openSignup);
     document.getElementById("btnTopStart").addEventListener("click", openSignup);
+    document.getElementById("btnAccountStart").addEventListener("click", openSignup);
     document.getElementById("btnSignIn").addEventListener("click", openLogin);
     document.getElementById("btnTopSignIn").addEventListener("click", openLogin);
+    document.getElementById("btnAccountSignIn").addEventListener("click", openLogin);
+    document.getElementById("btnAccountLogout").addEventListener("click", () => {
+      clearSession();
+      startAuth();
+      setTab("home");
+    });
 
     document.getElementById("btnNameNext").addEventListener("click", () => {
       const name = document.getElementById("inputName").value.trim();
