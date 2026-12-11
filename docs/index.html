@@ -54,7 +54,9 @@
     body.light .mood-opt,
     body.light .mood-summary,
     body.light .post-composer,
-    body.light .post-card {
+    body.light .post-card,
+    body.light .plan-card,
+    body.light .growth-card {
       box-shadow: 0 1px 0 rgba(15, 8, 28, 0.04), 0 8px 24px rgba(88, 28, 135, 0.06);
     }
     body.light .tabbar button { color: #6b6580; }
@@ -760,6 +762,98 @@
       background: linear-gradient(90deg, #a855f7, #7e22ce);
     }
     body.light .mood-meter .bar { background: rgba(88,28,135,.12); }
+    .plan-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .plan-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      font: inherit;
+      width: 100%;
+    }
+    .plan-card.active {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: rgba(168, 85, 247, 0.12);
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25);
+    }
+    .plan-card strong {
+      display: block;
+      color: var(--heading);
+      font-size: 0.98rem;
+      margin: 0 0 0.25rem;
+    }
+    .plan-card span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .plan-card em {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-style: normal;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+    .growth-card {
+      margin: 0 0 1rem;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .growth-card strong {
+      display: block;
+      color: var(--heading);
+      margin: 0 0 0.35rem;
+    }
+    .growth-meta {
+      margin: 0 0 0.65rem;
+      color: var(--soft);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .growth-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .growth-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #7e22ce);
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+    body.light .growth-bar { background: rgba(88, 28, 135, 0.12); }
+    .sub-status {
+      margin: 0 0 0.75rem;
+      color: var(--soft);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .mood-growth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.55rem 0 0;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      color: var(--accent-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
     .mood-history {
       margin-top: 0.85rem;
       padding-top: 0.85rem;
@@ -1544,7 +1638,8 @@
 
         <div class="mood-box" id="moodBox" hidden>
           <strong style="color:var(--heading)">Continuous mood sense</strong>
-          <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives 5 options based on this check-in plus your recent ones. Only uses text you type here.</p>
+          <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives options from this check-in plus your recent ones. Only uses text you type here.</p>
+          <div class="mood-growth-pill" id="moodGrowthPill">Growth Lv 1 · Free</div>
           <textarea id="moodInput" placeholder="e.g. tired after school, bored, want something easy in Bristol…"></textarea>
           <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Run sense</button>
           <div class="mood-loading" id="moodLoading"><div class="mood-spinner" aria-hidden="true"></div><span id="moodLoadingText">Sensing patterns…</span></div>
@@ -1647,6 +1742,7 @@
             <li>Suggestions that work alone or with friends</li>
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
+            <li>Optional weekly / monthly / yearly plans — Sensorize grows sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
           <h3 id="download">How to download Senzer</h3>
@@ -1718,11 +1814,44 @@
           <div class="setting-row">
             <div>
               <strong>Mood sensing</strong>
-              <span>On = Sensorize runs a loading sense and gives 5 options from your check-ins over time.</span>
+              <span>On = Sensorize runs a loading sense and gives options from your check-ins over time.</span>
             </div>
             <button type="button" class="toggle" id="toggleMood" aria-pressed="false" aria-label="Toggle mood sensing"><i></i></button>
           </div>
           <p class="note-warn">Senzer cannot read other websites, search history, or social media. Browsers block that. Mood sensing only uses words you choose to type or paste in Sensorize.</p>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Subscription</span>
+          <p class="sub-status" id="subStatus">Free plan · Sensorize grows slowly with check-ins.</p>
+          <div class="growth-card">
+            <strong id="growthTitle">Growth level 1</strong>
+            <p class="growth-meta" id="growthMeta">Keep sensing — Senzer gets a bit sharper over time on a plan.</p>
+            <div class="growth-bar" aria-hidden="true"><i id="growthBarFill"></i></div>
+          </div>
+          <div class="plan-grid" id="planGrid">
+            <button type="button" class="plan-card" data-plan="free">
+              <strong>Free</strong>
+              <span>Basic sense · slower load · grows very gently</span>
+              <em>Always on</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="weekly">
+              <strong>Weekly</strong>
+              <span>7 days · more options · growth ticks faster</span>
+              <em>Demo unlock</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="monthly">
+              <strong>Monthly</strong>
+              <span>30 days · sharper reads · steadier improvement</span>
+              <em>Demo unlock</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="yearly">
+              <strong>Yearly</strong>
+              <span>365 days · fastest soft growth · fullest picks</span>
+              <em>Demo unlock</em>
+            </button>
+          </div>
+          <p class="note-warn">Demo only on this device for now — no real card charge yet. Pick a period and Senzer slowly gets better while it’s active.</p>
         </div>
       </section>
     </div>
@@ -2514,6 +2643,8 @@
     const THEME_KEY = "senzer_theme";
     const MOOD_KEY = "senzer_mood_sensing";
     const MOOD_LOG_KEY = "senzer_mood_log";
+    const SUB_KEY = "senzer_subscription";
+    const GROWTH_KEY = "senzer_growth";
     const toggleTheme = document.getElementById("toggleTheme");
     const toggleMood = document.getElementById("toggleMood");
     const moodBox = document.getElementById("moodBox");
@@ -2525,11 +2656,162 @@
     const moodHistory = document.getElementById("moodHistory");
     const moodHistoryList = document.getElementById("moodHistoryList");
 
+    const clampNum = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+    const PLAN_DEFS = {
+      free: { id: "free", label: "Free", days: 0, growthRate: 0.35, optionBonus: 0, speedBoost: 0 },
+      weekly: { id: "weekly", label: "Weekly", days: 7, growthRate: 1, optionBonus: 1, speedBoost: 0.12 },
+      monthly: { id: "monthly", label: "Monthly", days: 30, growthRate: 1.35, optionBonus: 2, speedBoost: 0.22 },
+      yearly: { id: "yearly", label: "Yearly", days: 365, growthRate: 1.7, optionBonus: 3, speedBoost: 0.32 },
+    };
+
     const getMoodLog = () => {
       try { return JSON.parse(localStorage.getItem(MOOD_LOG_KEY) || "[]"); }
       catch (e) { return []; }
     };
     const saveMoodLog = (log) => localStorage.setItem(MOOD_LOG_KEY, JSON.stringify(log.slice(0, 40)));
+
+    const getSub = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SUB_KEY) || "null");
+        if (!raw || !raw.plan) return { plan: "free", startsAt: Date.now(), endsAt: null };
+        return raw;
+      } catch (e) {
+        return { plan: "free", startsAt: Date.now(), endsAt: null };
+      }
+    };
+
+    const saveSub = (sub) => localStorage.setItem(SUB_KEY, JSON.stringify(sub));
+
+    const getGrowth = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(GROWTH_KEY) || "null");
+        if (!raw) return { xp: 0, senses: 0, updatedAt: Date.now() };
+        return raw;
+      } catch (e) {
+        return { xp: 0, senses: 0, updatedAt: Date.now() };
+      }
+    };
+
+    const saveGrowth = (g) => localStorage.setItem(GROWTH_KEY, JSON.stringify(g));
+
+    const isSubActive = (sub = getSub()) => {
+      if (!sub || sub.plan === "free") return false;
+      if (!sub.endsAt) return false;
+      return Date.now() < sub.endsAt;
+    };
+
+    const activePlanId = () => {
+      const sub = getSub();
+      if (isSubActive(sub)) return sub.plan;
+      if (sub.plan !== "free" && sub.endsAt && Date.now() >= sub.endsAt) {
+        saveSub({ plan: "free", startsAt: Date.now(), endsAt: null, expiredFrom: sub.plan });
+        return "free";
+      }
+      return "free";
+    };
+
+    const growthLevelFromXp = (xp) => clampNum(1 + Math.floor(Math.max(0, xp) / 28), 1, 10);
+
+    const getGrowthState = () => {
+      const planId = activePlanId();
+      const plan = PLAN_DEFS[planId] || PLAN_DEFS.free;
+      const growth = getGrowth();
+      const level = growthLevelFromXp(growth.xp);
+      const intoLevel = growth.xp % 28;
+      const progress = Math.round((intoLevel / 28) * 100);
+      return {
+        planId,
+        plan,
+        growth,
+        level,
+        progress,
+        optionCount: (planId === "free" ? 6 : 8) + plan.optionBonus + Math.floor((level - 1) / 2),
+        deepOptionCount: 20 + plan.optionBonus + level,
+        speedBoost: clampNum(plan.speedBoost + (level - 1) * 0.04, 0, 0.55),
+        wobbleScale: clampNum(1 - (level - 1) * 0.07 - (planId === "free" ? 0 : 0.12), 0.35, 1),
+        confidenceBoost: Math.round((level - 1) * 1.4 + (planId === "free" ? 0 : 3)),
+      };
+    };
+
+    const bumpGrowthFromSense = () => {
+      const state = getGrowthState();
+      const growth = getGrowth();
+      const gain = Math.max(2, Math.round(6 * state.plan.growthRate + state.level * 0.4));
+      growth.xp = Math.min(28 * 10, (growth.xp || 0) + gain);
+      growth.senses = (growth.senses || 0) + 1;
+      growth.updatedAt = Date.now();
+      // Passive drip while subscribed: tiny XP for time on plan
+      if (isSubActive()) {
+        const sub = getSub();
+        const daysOn = Math.max(0, (Date.now() - (sub.startsAt || Date.now())) / 86400000);
+        growth.xp = Math.min(28 * 10, growth.xp + Math.min(4, Math.floor(daysOn) * 0.15));
+      }
+      saveGrowth(growth);
+      return getGrowthState();
+    };
+
+    const formatSubEnd = (endsAt) => {
+      if (!endsAt) return "";
+      return new Date(endsAt).toLocaleDateString("en-GB", {
+        day: "numeric", month: "short", year: "numeric",
+      });
+    };
+
+    const renderSubscriptionUI = () => {
+      const state = getGrowthState();
+      const sub = getSub();
+      const active = isSubActive(sub);
+      const status = document.getElementById("subStatus");
+      const title = document.getElementById("growthTitle");
+      const meta = document.getElementById("growthMeta");
+      const fill = document.getElementById("growthBarFill");
+      const pill = document.getElementById("moodGrowthPill");
+      if (status) {
+        if (active) {
+          status.textContent = `${state.plan.label} active until ${formatSubEnd(sub.endsAt)} · Sensorize is slowly getting better.`;
+        } else if (sub.expiredFrom) {
+          status.textContent = `Back on Free — your ${PLAN_DEFS[sub.expiredFrom]?.label || "paid"} period ended. Growth stays; pace softens.`;
+        } else {
+          status.textContent = "Free plan · Sensorize grows slowly with check-ins. Unlock a period for faster soft improvement.";
+        }
+      }
+      if (title) title.textContent = `Growth level ${state.level}`;
+      if (meta) {
+        meta.textContent = active
+          ? `${state.growth.senses || 0} senses on record · ~${state.optionCount} options · reads sharpen a little each level.`
+          : `${state.growth.senses || 0} senses on record · Free pace · subscribe to grow faster over weeks/months.`;
+      }
+      if (fill) fill.style.width = `${state.progress}%`;
+      if (pill) {
+        pill.textContent = `Growth Lv ${state.level} · ${state.plan.label}`;
+      }
+      document.querySelectorAll("#planGrid .plan-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.plan === state.planId);
+      });
+    };
+
+    const activatePlan = (planId) => {
+      const def = PLAN_DEFS[planId];
+      if (!def) return;
+      if (planId === "free") {
+        saveSub({ plan: "free", startsAt: Date.now(), endsAt: null });
+      } else {
+        const startsAt = Date.now();
+        saveSub({
+          plan: planId,
+          startsAt,
+          endsAt: startsAt + def.days * 86400000,
+          demo: true,
+        });
+        // Small boost when starting a period
+        const growth = getGrowth();
+        growth.xp = Math.min(28 * 10, (growth.xp || 0) + Math.round(8 * def.growthRate));
+        growth.updatedAt = Date.now();
+        saveGrowth(growth);
+      }
+      renderSubscriptionUI();
+    };
 
     const applyTheme = (mode) => {
       const light = mode === "light";
@@ -2572,12 +2854,19 @@
 
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
+    renderSubscriptionUI();
 
     toggleTheme.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("light") ? "dark" : "light");
     });
     toggleMood.addEventListener("click", () => {
       applyMoodSetting(!toggleMood.classList.contains("on"));
+    });
+
+    document.getElementById("planGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".plan-card[data-plan]");
+      if (!card) return;
+      activatePlan(card.dataset.plan);
     });
 
     const scoreWords = (text, words) =>
@@ -2775,8 +3064,12 @@
         96
       );
       // Regular mode: slightly softer / wonkier confidence (not harsh precision)
+      const growthState = typeof getGrowthState === "function" ? getGrowthState() : null;
       if (!deepMode) {
-        confidence = clamp(Math.round(confidence * 0.92 + (hashNudge % 5) - 1), 28, 88);
+        const soft = clamp(Math.round(confidence * 0.92 + (hashNudge % 5) - 1), 28, 88);
+        confidence = clamp(soft + (growthState ? growthState.confidenceBoost : 0), 28, 92);
+      } else if (growthState) {
+        confidence = clamp(confidence + Math.floor(growthState.confidenceBoost / 2), 30, 96);
       }
 
       const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless|easy|quieter/i.test(e.vibe)).length;
@@ -2787,11 +3080,12 @@
       else if (log.length >= 2 && recentHigh >= 3) trend = "Lately you’ve been landing brighter more often — nice. Suggestions lean a bit more active.";
       else if (log.length >= 2) trend = "Your recent check-ins wobble around a bit — today’s words lead, history only nudges. Reading is intentionally a little loose.";
 
-      // Regular mode: mild meter wobble so it feels human, not clinical
+      // Regular mode: mild meter wobble — shrinks as growth level rises
       if (!deepMode) {
+        const wobbleScale = growthState ? growthState.wobbleScale : 1;
         spread.forEach((s, i) => {
-          const wobble = ((hashNudge + i * 3) % 7) - 3;
-          s.value = clamp(s.value + wobble, 4, 94);
+          const wobble = (((hashNudge + i * 3) % 7) - 3) * wobbleScale;
+          s.value = clamp(Math.round(s.value + wobble), 4, 94);
         });
         spread.sort((a, b) => b.value - a.value || a.key.localeCompare(b.key));
         spread.forEach((s, i) => {
@@ -2938,15 +3232,18 @@
         ],
       };
 
-      const optionCount = deepMode ? 24 : 8;
+      const growthForOpts = typeof getGrowthState === "function" ? getGrowthState() : null;
+      const optionCount = deepMode
+        ? (growthForOpts ? growthForOpts.deepOptionCount : 24)
+        : (growthForOpts ? growthForOpts.optionCount : 8);
       let picks = [];
       if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick, pools.boost, pools.social);
-      if (/low|drain/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus, pools.deep.slice(0, 12));
-      if (/upbeat/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social, pools.gentle);
-      if (/restless/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.boost, pools.gentle);
+      if (/low|drain|easy/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus, pools.deep.slice(0, 12));
+      if (/upbeat|brighter|lighter/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social, pools.gentle);
+      if (/restless|fidget|phone/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.boost, pools.gentle);
       if (/company/i.test(primary)) picks = picks.concat(pools.social, pools.boost);
-      if (/quiet/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle, pools.deep.slice(0, 10));
-      if (/mixed|neutral|balanced|hard to read/i.test(primary)) {
+      if (/quiet|quieter/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle, pools.deep.slice(0, 10));
+      if (/mixed|neutral|balanced|hard to|soft read|pin down|gentle/i.test(primary)) {
         picks = picks.concat(pools.quick, pools.gentle, pools.social, pools.boost, pools.focus);
       }
       if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus, pools.boost);
@@ -3032,38 +3329,42 @@
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
 
-      // Regular pace ≈ 50% (about 2× longer). Deep mode stays a touch quicker but still unhurried.
+      // Regular pace ≈ 50%; subscription growth slowly speeds this up a little
+      const growthBefore = getGrowthState();
       const logPeek = getMoodLog();
       const preview = analyzeMood(text, logPeek);
       const slowRegular = !preview.deepMode;
-      const stageDelay = slowRegular ? 1300 : 900;
+      const speed = 1 - growthBefore.speedBoost;
+      const stageDelay = Math.round((slowRegular ? 1300 : 900) * speed);
       const stages = slowRegular
         ? [
             "Taking this slowly…",
             "Reading your words gently…",
             "Checking recent check-ins…",
-            "Sorting soft signals…",
+            `Growth Lv ${growthBefore.level} tuning soft signals…`,
             "Picking places that aren’t too much…",
             "Almost ready…",
           ]
         : [
             "Reading carefully…",
             "Keeping this gentle…",
-            "Gathering easier options…",
+            `Growth Lv ${growthBefore.level} gathering easier options…`,
             "Nearly there…",
           ];
       for (let i = 0; i < stages.length; i++) {
         moodLoadingText.textContent = stages[i];
-        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? 400 : 0)));
+        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? Math.round(400 * speed) : 0)));
       }
 
       const log = getMoodLog();
       const result = analyzeMood(text, log);
       log.unshift({ at: Date.now(), text, vibe: result.vibe });
       saveMoodLog(log);
+      const growthAfter = bumpGrowthFromSense();
+      renderSubscriptionUI();
 
       moodLoading.classList.remove("show");
-      await new Promise((r) => setTimeout(r, slowRegular ? 350 : 180));
+      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 350 : 180) * speed)));
 
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
@@ -3071,13 +3372,15 @@
       const countNote = result.deepMode
         ? `<br><strong>${result.options.length} soft options</strong> — nothing harsh, just tiny ideas if any feel doable.`
         : `<br><strong>${result.options.length} ideas</strong> — a bit loose on purpose, not a strict diagnosis.`;
+      const growthNote = `<br><strong>Growth:</strong> Level ${growthAfter.level} · ${growthAfter.plan.label}` +
+        (growthAfter.planId !== "free" ? " (slowly getting sharper on your plan)" : " (subscribe in Settings to grow faster)");
       moodSummary.innerHTML =
         `<strong>Soft read:</strong> ${result.vibe}<br>` +
         `<strong>Rough confidence:</strong> ${result.confidence}% (take it lightly)<br>` +
-        `${result.trend}${countNote}` + metersHtml;
+        `${result.trend}${countNote}${growthNote}` + metersHtml;
       moodSummary.classList.add("show");
       rememberOptions(result.options.map((o) => o.title));
-      await showMoodOptions(result.options, slowRegular);
+      await showMoodOptions(result.options, slowRegular && growthAfter.level < 6);
       renderMoodHistory();
     });
 
