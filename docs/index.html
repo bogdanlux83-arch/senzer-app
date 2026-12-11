@@ -591,8 +591,8 @@
     }
     .toggle.on i { transform: translateX(20px); }
     .mood-box {
-      margin-top: 1rem;
-      padding: 1rem;
+      margin: 0 0 1.6rem;
+      padding: 1.1rem 1.05rem;
       border-radius: 14px;
       border: 1px solid var(--line);
       background: var(--card);
@@ -609,17 +609,86 @@
       font: inherit;
       resize: vertical;
     }
-    .mood-result {
-      margin: 0.75rem 0 0;
+    .mood-loading {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .mood-loading.show { display: flex; }
+    .mood-spinner {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(168,85,247,.25);
+      border-top-color: #a855f7;
+      animation: moodSpin .8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes moodSpin { to { transform: rotate(360deg); } }
+    .mood-summary {
+      display: none;
+      margin: 0.85rem 0 0.75rem;
       padding: 0.85rem 0.95rem;
       border-radius: 12px;
       border: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.5;
+    }
+    .mood-summary.show { display: block; }
+    .mood-summary strong { color: var(--heading); }
+    .mood-options {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+    .mood-options.show { display: grid; }
+    .mood-opt {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      cursor: pointer;
+      font: inherit;
+    }
+    .mood-opt strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--accent-text);
+      font-size: 0.92rem;
+    }
+    .mood-opt span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .mood-history {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
       display: none;
     }
-    .mood-result.show { display: block; }
+    .mood-history.show { display: block; }
+    .mood-history h4 {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--kicker);
+    }
+    .mood-history li {
+      color: var(--soft);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin: 0 0 0.35rem;
+    }
     .note-warn {
       margin: 0 0 1rem;
       color: var(--soft);
@@ -925,13 +994,19 @@
         <p class="copy">Picks and random plans for when you’re bored around Bath and Bristol.</p>
 
         <div class="mood-box" id="moodBox" hidden>
-          <strong style="color:var(--heading)">Mood check</strong>
-          <p class="note-warn" style="margin:0.35rem 0 0">Type or paste how you’re feeling / what you’ve been thinking about. Senzer only reads text you put here — not other websites.</p>
-          <textarea id="moodInput" placeholder="e.g. kind of tired, scrolling too much, want something chill in Bath…"></textarea>
-          <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Sense mood</button>
-          <div class="mood-result" id="moodResult"></div>
+          <strong style="color:var(--heading)">Continuous mood sense</strong>
+          <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives 5 options based on this check-in plus your recent ones. Only uses text you type here.</p>
+          <textarea id="moodInput" placeholder="e.g. tired after school, bored, want something easy in Bristol…"></textarea>
+          <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Run sense</button>
+          <div class="mood-loading" id="moodLoading"><div class="mood-spinner" aria-hidden="true"></div><span id="moodLoadingText">Sensing patterns…</span></div>
+          <div class="mood-summary" id="moodSummary"></div>
+          <div class="mood-options" id="moodOptions"></div>
+          <div class="mood-history" id="moodHistory">
+            <h4>Over time</h4>
+            <ul id="moodHistoryList"></ul>
+          </div>
         </div>
-        <p class="note-warn" id="moodOffNote">Mood sensing is off. Turn it on in Settings to try a quick in-app check.</p>
+        <p class="note-warn" id="moodOffNote">Mood sensing is off. Turn it on in Settings to use continuous in-app sensing.</p>
 
         <div class="home-block">
           <span class="label">Quick picks</span>
@@ -1044,7 +1119,7 @@
           <div class="setting-row">
             <div>
               <strong>Mood sensing</strong>
-              <span>On = Sensorize can estimate mood from text you type in the app.</span>
+              <span>On = Sensorize runs a loading sense and gives 5 options from your check-ins over time.</span>
             </div>
             <button type="button" class="toggle" id="toggleMood" aria-pressed="false" aria-label="Toggle mood sensing"><i></i></button>
           </div>
@@ -1307,11 +1382,23 @@
 
     const THEME_KEY = "senzer_theme";
     const MOOD_KEY = "senzer_mood_sensing";
+    const MOOD_LOG_KEY = "senzer_mood_log";
     const toggleTheme = document.getElementById("toggleTheme");
     const toggleMood = document.getElementById("toggleMood");
     const moodBox = document.getElementById("moodBox");
     const moodOffNote = document.getElementById("moodOffNote");
-    const moodResult = document.getElementById("moodResult");
+    const moodLoading = document.getElementById("moodLoading");
+    const moodLoadingText = document.getElementById("moodLoadingText");
+    const moodSummary = document.getElementById("moodSummary");
+    const moodOptions = document.getElementById("moodOptions");
+    const moodHistory = document.getElementById("moodHistory");
+    const moodHistoryList = document.getElementById("moodHistoryList");
+
+    const getMoodLog = () => {
+      try { return JSON.parse(localStorage.getItem(MOOD_LOG_KEY) || "[]"); }
+      catch (e) { return []; }
+    };
+    const saveMoodLog = (log) => localStorage.setItem(MOOD_LOG_KEY, JSON.stringify(log.slice(0, 40)));
 
     const applyTheme = (mode) => {
       const light = mode === "light";
@@ -1323,13 +1410,33 @@
       localStorage.setItem(THEME_KEY, light ? "light" : "dark");
     };
 
+    const renderMoodHistory = () => {
+      const log = getMoodLog();
+      if (!log.length) {
+        moodHistory.classList.remove("show");
+        return;
+      }
+      moodHistoryList.innerHTML = log.slice(0, 6).map((entry) => {
+        const when = new Date(entry.at).toLocaleString("en-GB", {
+          day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
+        });
+        return `<li><strong style="color:var(--heading)">${entry.vibe}</strong> · ${when}</li>`;
+      }).join("");
+      moodHistory.classList.add("show");
+    };
+
     const applyMoodSetting = (on) => {
       toggleMood.classList.toggle("on", on);
       toggleMood.setAttribute("aria-pressed", on ? "true" : "false");
       localStorage.setItem(MOOD_KEY, on ? "1" : "0");
       moodBox.hidden = !on;
       moodOffNote.hidden = on;
-      if (!on) moodResult.classList.remove("show");
+      if (on) renderMoodHistory();
+      else {
+        moodSummary.classList.remove("show");
+        moodOptions.classList.remove("show");
+        moodLoading.classList.remove("show");
+      }
     };
 
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
@@ -1342,40 +1449,136 @@
       applyMoodSetting(!toggleMood.classList.contains("on"));
     });
 
-    const senseMood = (text) => {
-      const t = text.toLowerCase();
-      const buckets = {
-        low: ["sad", "tired", "lonely", "anxious", "stress", "bored", "upset", "down", "exhausted", "worried"],
-        high: ["happy", "excited", "great", "good", "love", "fun", "chill", "calm", "ok", "fine", "better"],
-        social: ["friends", "party", "group", "people", "instagram", "tiktok", "scroll", "online"],
-        quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace"],
+    const scoreWords = (text, words) => words.reduce((n, w) => n + (text.includes(w) ? 1 : 0), 0);
+
+    const analyzeMood = (text, log) => {
+      const combined = (text + " " + log.slice(0, 8).map((e) => e.text || "").join(" ")).toLowerCase();
+      const low = scoreWords(combined, ["sad", "tired", "lonely", "anxious", "stress", "bored", "upset", "down", "exhausted", "worried", "meh"]);
+      const high = scoreWords(combined, ["happy", "excited", "great", "good", "love", "fun", "chill", "calm", "ok", "fine", "better", "energetic"]);
+      const social = scoreWords(combined, ["friends", "party", "group", "people", "hang", "together"]);
+      const quiet = scoreWords(combined, ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo"]);
+      const restless = scoreWords(combined, ["scroll", "phone", "online", "nothing", "stuck", "restless", "fidget"]);
+
+      let vibe = "mixed";
+      if (low >= high && low > 0) vibe = "low energy";
+      else if (high > low) vibe = "upbeat";
+      if (restless > 1) vibe = vibe === "upbeat" ? "restless-upbeat" : "restless";
+      if (social > quiet && social > 0) vibe += " · social pull";
+      else if (quiet > social && quiet > 0) vibe += " · quiet pull";
+
+      const recentLow = log.slice(0, 5).filter((e) => /low|restless|drain/i.test(e.vibe)).length;
+      const trend = recentLow >= 3 ? "Over the last checks you’ve been leaning drained." :
+        log.length >= 3 ? "Building from your recent check-ins." :
+        "First readings — keep adding check-ins over time.";
+
+      const pools = {
+        gentle: [
+          { title: "Quiet café sit", detail: "Low effort. Sit with a drink for 20 minutes." },
+          { title: "Short park reset", detail: "Fresh air without a big plan." },
+          { title: "Solo riverside walk", detail: "Easy pace, headphones optional." },
+        ],
+        social: [
+          { title: "Invite one friend", detail: "One person, one simple hangout." },
+          { title: "Harbourside food run", detail: "Grab something and walk together." },
+          { title: "Viewpoint meet-up", detail: "Clifton / Crescent views with company." },
+        ],
+        quick: [
+          { title: "Under 30 mins out", detail: "Leave the house briefly, then decide." },
+          { title: "Snack + stroll", detail: "Buy one thing, walk ten minutes." },
+          { title: "Photo scavenger", detail: "Five photos of purple things nearby." },
+        ],
+        boost: [
+          { title: "City wander", detail: "Keep moving through Bath or Bristol centre." },
+          { title: "New street, same city", detail: "Turn down a road you usually skip." },
+          { title: "Live music / busy spot", detail: "Lean into energy if you want people around." },
+        ],
+        focus: [
+          { title: "No-phone hour outside", detail: "Walk without checking notifications." },
+          { title: "Bench + journal", detail: "Write for 10 minutes, then pick a spot." },
+          { title: "Library / quiet corner", detail: "Reset indoors if outdoors feels loud." },
+        ],
       };
-      const score = (words) => words.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0);
-      const low = score(buckets.low);
-      const high = score(buckets.high);
-      const social = score(buckets.social);
-      const quiet = score(buckets.quiet);
-      let vibe = "mixed / unsure";
-      let tip = "Try a short Bath or Bristol reset — shuffle ideas in Sensorize.";
-      if (low > high && low > 0) {
-        vibe = "a bit low / drained";
-        tip = "Go gentle: Under 30 mins or a quiet café-style plan.";
-      } else if (high > low) {
-        vibe = "lighter / upbeat";
-        tip = "Good moment for With friends or a Harbourside / Crescent walk.";
+
+      let picks = [];
+      if (/low|restless|drain/i.test(vibe)) picks = picks.concat(pools.gentle, pools.quick);
+      if (/upbeat/i.test(vibe)) picks = picks.concat(pools.boost, pools.quick);
+      if (/social/i.test(vibe)) picks = picks.concat(pools.social);
+      if (/quiet/i.test(vibe)) picks = picks.concat(pools.focus, pools.gentle);
+      if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social);
+
+      const unique = [];
+      const seen = new Set();
+      for (const item of shuffle(picks)) {
+        if (seen.has(item.title)) continue;
+        seen.add(item.title);
+        unique.push(item);
+        if (unique.length === 5) break;
       }
-      if (social > quiet && social > 0) tip = "Lean social: Bristol hangout or a low-effort group plan.";
-      if (quiet > social && quiet > 0) tip = "Lean quiet: solo walk or a calm Bath café hop.";
-      if (!t.trim()) return { vibe: "nothing to read yet", tip: "Type a few words first." };
-      return { vibe, tip };
+      while (unique.length < 5) {
+        const extra = shuffle(pools.quick.concat(pools.gentle))[0];
+        if (!seen.has(extra.title)) {
+          seen.add(extra.title);
+          unique.push(extra);
+        }
+      }
+
+      return { vibe, trend, options: unique };
     };
 
-    document.getElementById("btnMoodCheck").addEventListener("click", () => {
-      const text = document.getElementById("moodInput").value || "";
-      const result = senseMood(text);
-      moodResult.textContent = "Reading: " + result.vibe + ". " + result.tip;
-      moodResult.classList.add("show");
+    const showMoodOptions = (options) => {
+      moodOptions.innerHTML = options.map((opt, i) =>
+        `<button type="button" class="mood-opt" data-i="${i}"><strong>${i + 1}. ${opt.title}</strong><span>${opt.detail}</span></button>`
+      ).join("");
+      moodOptions.classList.add("show");
+      moodOptions.querySelectorAll(".mood-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          moodSummary.innerHTML = `<strong>Locked in:</strong> ${btn.querySelector("strong").textContent.replace(/^\d+\.\s*/, "")}. Nice — go do that, then check in again later.`;
+        });
+      });
+    };
+
+    document.getElementById("btnMoodCheck").addEventListener("click", async () => {
+      const text = (document.getElementById("moodInput").value || "").trim();
+      if (!text) {
+        moodSummary.innerHTML = "<strong>Need a bit more.</strong> Type how you’re feeling first.";
+        moodSummary.classList.add("show");
+        moodOptions.classList.remove("show");
+        return;
+      }
+
+      moodSummary.classList.remove("show");
+      moodOptions.classList.remove("show");
+      moodLoading.classList.add("show");
+      const stages = ["Reading your words…", "Comparing recent check-ins…", "Building 5 options…"];
+      for (let i = 0; i < stages.length; i++) {
+        moodLoadingText.textContent = stages[i];
+        await new Promise((r) => setTimeout(r, 700));
+      }
+
+      const log = getMoodLog();
+      const result = analyzeMood(text, log);
+      log.unshift({ at: Date.now(), text, vibe: result.vibe });
+      saveMoodLog(log);
+
+      moodLoading.classList.remove("show");
+      moodSummary.innerHTML = `<strong>Right now:</strong> ${result.vibe}. ${result.trend}`;
+      moodSummary.classList.add("show");
+      showMoodOptions(result.options);
+      renderMoodHistory();
     });
+
+    // Soft reminder to re-check over time while Sensorize is open
+    setInterval(() => {
+      if (moodBox.hidden) return;
+      if (document.visibilityState !== "visible") return;
+      const log = getMoodLog();
+      if (!log.length) return;
+      const age = Date.now() - log[0].at;
+      if (age > 2 * 60 * 60 * 1000 && !moodLoading.classList.contains("show")) {
+        moodSummary.innerHTML = "<strong>Time check:</strong> It’s been a while since your last sense. Add a new check-in when you can.";
+        moodSummary.classList.add("show");
+      }
+    }, 60 * 1000);
 
     const tickClock = () => {
       document.getElementById("sz-time").textContent = new Intl.DateTimeFormat("en-GB", {
