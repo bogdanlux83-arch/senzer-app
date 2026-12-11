@@ -320,8 +320,8 @@
       bottom: 0;
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.1rem;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.05rem;
       padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
       background: var(--tabbar);
       border-top: 1px solid var(--line);
@@ -1922,13 +1922,13 @@
             <li>Suggestions that work alone or with friends</li>
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
-            <li>Optional weekly / monthly / yearly plans via Stripe card payment — Sensorize grows sharper over time</li>
+            <li>Premium tab — weekly / monthly / yearly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
           <h3 id="privacy-gate">Invite only</h3>
           <p>Senzer is allowlist-only. The owner creates a personal invite code for each person. Without an active invite, the app stays locked.</p>
-          <h3 id="payments">Payments (Stripe)</h3>
-          <p>Paid plans use Stripe Checkout. In Settings, pick Weekly / Monthly / Yearly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
+          <h3 id="payments">Premium (Stripe)</h3>
+          <p>Open the <strong>Premium</strong> tab to pick Weekly / Monthly / Yearly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
           <h3 id="download">How to download Senzer</h3>
           <p>Install to your home screen (no App Store needed).</p>
           <p><strong style="color:#e9d5ff;">iPhone (Safari)</strong></p>
@@ -1970,6 +1970,62 @@
         </div>
       </section>
 
+      <section class="tab-panel" id="panelPremium" data-panel="premium">
+        <div class="kicker">Premium</div>
+        <h2 class="heading">Go Premium</h2>
+        <p class="copy">Unlock faster Sensorize growth, more place options, and sharper soft reads for Bath &amp; Bristol.</p>
+
+        <p class="sub-status" id="subStatus">Free plan · Sensorize grows slowly with check-ins.</p>
+        <div class="growth-card">
+          <strong id="growthTitle">Growth level 1</strong>
+          <p class="growth-meta" id="growthMeta">Keep sensing — Senzer gets a bit sharper over time on a plan.</p>
+          <div class="growth-bar" aria-hidden="true"><i id="growthBarFill"></i></div>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Choose a plan</span>
+          <div class="plan-grid" id="planGrid">
+            <button type="button" class="plan-card" data-plan="free">
+              <strong>Free</strong>
+              <span>Basic sense · slower load · grows very gently</span>
+              <em>£0</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="weekly">
+              <strong>Weekly Premium</strong>
+              <span>7 days · more options · growth ticks faster</span>
+              <em id="priceWeekly">£2.49 · Pay with card</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="monthly">
+              <strong>Monthly Premium</strong>
+              <span>30 days · sharper reads · steadier improvement</span>
+              <em id="priceMonthly">£6.99 · Pay with card</em>
+            </button>
+            <button type="button" class="plan-card" data-plan="yearly">
+              <strong>Yearly Premium</strong>
+              <span>365 days · fastest soft growth · fullest picks</span>
+              <em id="priceYearly">£49.99 · Pay with card</em>
+            </button>
+          </div>
+          <p class="note-warn" id="payNote">Paid Premium goes through Stripe Checkout (real card payment). After you pay, that period unlocks on this device.</p>
+          <p class="sub-status" id="payFlash" hidden></p>
+        </div>
+
+        <details class="pay-setup" id="paySetup">
+          <summary>Owner: connect Stripe Payment Links</summary>
+          <p class="note-warn">Create 3 Payment Links in your Stripe Dashboard (Weekly / Monthly / Yearly). Set each Success URL to this app with the plan, e.g. <code>…/senzer-app/?paid=weekly</code>. Paste the Payment Link URLs below.</p>
+          <label class="pay-label" for="stripeLinkWeekly">Weekly Payment Link</label>
+          <input class="pay-input" id="stripeLinkWeekly" type="url" placeholder="https://buy.stripe.com/...">
+          <label class="pay-label" for="stripeLinkMonthly">Monthly Payment Link</label>
+          <input class="pay-input" id="stripeLinkMonthly" type="url" placeholder="https://buy.stripe.com/...">
+          <label class="pay-label" for="stripeLinkYearly">Yearly Payment Link</label>
+          <input class="pay-input" id="stripeLinkYearly" type="url" placeholder="https://buy.stripe.com/...">
+          <div class="cta-row" style="margin-top:0.75rem">
+            <button type="button" class="cta-start" id="btnSaveStripeLinks" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save payment links</button>
+          </div>
+          <p class="note-warn" id="stripeSaveMsg" style="margin-top:0.65rem"></p>
+        </details>
+      </section>
+
       <section class="tab-panel" id="panelAccount" data-panel="account">
         <div class="kicker">Settings</div>
         <h2 class="heading">Settings</h2>
@@ -2003,55 +2059,6 @@
             <button type="button" class="toggle" id="toggleMood" aria-pressed="false" aria-label="Toggle mood sensing"><i></i></button>
           </div>
           <p class="note-warn">Senzer cannot read other websites, search history, or social media. Browsers block that. Mood sensing only uses words you choose to type or paste in Sensorize.</p>
-        </div>
-
-        <div class="home-block">
-          <span class="label">Subscription</span>
-          <p class="sub-status" id="subStatus">Free plan · Sensorize grows slowly with check-ins.</p>
-          <div class="growth-card">
-            <strong id="growthTitle">Growth level 1</strong>
-            <p class="growth-meta" id="growthMeta">Keep sensing — Senzer gets a bit sharper over time on a plan.</p>
-            <div class="growth-bar" aria-hidden="true"><i id="growthBarFill"></i></div>
-          </div>
-          <div class="plan-grid" id="planGrid">
-            <button type="button" class="plan-card" data-plan="free">
-              <strong>Free</strong>
-              <span>Basic sense · slower load · grows very gently</span>
-              <em>£0</em>
-            </button>
-            <button type="button" class="plan-card" data-plan="weekly">
-              <strong>Weekly</strong>
-              <span>7 days · more options · growth ticks faster</span>
-              <em id="priceWeekly">£2.49 · Pay with card</em>
-            </button>
-            <button type="button" class="plan-card" data-plan="monthly">
-              <strong>Monthly</strong>
-              <span>30 days · sharper reads · steadier improvement</span>
-              <em id="priceMonthly">£6.99 · Pay with card</em>
-            </button>
-            <button type="button" class="plan-card" data-plan="yearly">
-              <strong>Yearly</strong>
-              <span>365 days · fastest soft growth · fullest picks</span>
-              <em id="priceYearly">£49.99 · Pay with card</em>
-            </button>
-          </div>
-          <p class="note-warn" id="payNote">Paid plans go through Stripe Checkout (real card payment). After you pay, Senzer unlocks that period on this device.</p>
-          <p class="sub-status" id="payFlash" hidden></p>
-
-          <details class="pay-setup" id="paySetup">
-            <summary>Owner: connect Stripe Payment Links</summary>
-            <p class="note-warn">Create 3 Payment Links in your Stripe Dashboard (Weekly / Monthly / Yearly). Set each Success URL to this app with the plan, e.g. <code>…/senzer-app/?paid=weekly</code>. Paste the Payment Link URLs below.</p>
-            <label class="pay-label" for="stripeLinkWeekly">Weekly Payment Link</label>
-            <input class="pay-input" id="stripeLinkWeekly" type="url" placeholder="https://buy.stripe.com/...">
-            <label class="pay-label" for="stripeLinkMonthly">Monthly Payment Link</label>
-            <input class="pay-input" id="stripeLinkMonthly" type="url" placeholder="https://buy.stripe.com/...">
-            <label class="pay-label" for="stripeLinkYearly">Yearly Payment Link</label>
-            <input class="pay-input" id="stripeLinkYearly" type="url" placeholder="https://buy.stripe.com/...">
-            <div class="cta-row" style="margin-top:0.75rem">
-              <button type="button" class="cta-start" id="btnSaveStripeLinks" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save payment links</button>
-            </div>
-            <p class="note-warn" id="stripeSaveMsg" style="margin-top:0.65rem"></p>
-          </details>
         </div>
 
         <div class="home-block">
@@ -2106,6 +2113,7 @@
     <button type="button" class="active" data-tab="home"><span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
     <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
     <button type="button" data-tab="board"><span class="tab-ico" aria-hidden="true">✎</span>Board</button>
+    <button type="button" data-tab="premium"><span class="tab-ico" aria-hidden="true">◆</span>Premium</button>
     <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
     <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">⚙</span>Settings</button>
   </nav>
@@ -3250,18 +3258,21 @@
         } else if (sub.expiredFrom) {
           status.textContent = `Back on Free — your ${PLAN_DEFS[sub.expiredFrom]?.label || "paid"} period ended. Growth stays; pace softens.`;
         } else {
-          status.textContent = "Free plan · Pay by card for Weekly / Monthly / Yearly to grow faster.";
+          status.textContent = "Free plan · Go Premium (Weekly / Monthly / Yearly) to grow Sensorize faster.";
         }
       }
       if (title) title.textContent = `Growth level ${state.level}`;
       if (meta) {
         meta.textContent = active
-          ? `${state.growth.senses || 0} senses on record · ~${state.optionCount} options · reads sharpen a little each level.`
-          : `${state.growth.senses || 0} senses on record · Free pace · subscribe with Stripe to grow faster.`;
+          ? `${state.growth.senses || 0} senses on record · ~${state.optionCount} options · Premium reads sharpen a little each level.`
+          : `${state.growth.senses || 0} senses on record · Free pace · Premium grows Sensorize faster.`;
       }
       if (fill) fill.style.width = `${state.progress}%`;
       if (pill) {
-        pill.textContent = `Growth Lv ${state.level} · ${state.plan.label}`;
+        const premiumLabel = state.planId === "free" ? "Free" : `${state.plan.label} Premium`;
+        pill.textContent = `Growth Lv ${state.level} · ${premiumLabel}`;
+        pill.style.cursor = "pointer";
+        pill.title = "Open Premium";
       }
       const priceMap = {
         weekly: document.getElementById("priceWeekly"),
@@ -3279,12 +3290,14 @@
       if (payNote) {
         const readyCount = ["weekly", "monthly", "yearly"].filter((id) => isStripeUrl(links[id])).length;
         payNote.textContent = readyCount === 3
-          ? "Paid plans go through Stripe Checkout (real card payment). After you pay, Senzer unlocks that period on this device."
+          ? "Premium goes through Stripe Checkout (real card payment). After you pay, that period unlocks on this device."
           : `Stripe links connected: ${readyCount}/3. Owner: open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`;
       }
       document.querySelectorAll("#planGrid .plan-card").forEach((card) => {
         card.classList.toggle("active", card.dataset.plan === state.planId);
       });
+      const setup = document.getElementById("paySetup");
+      if (setup) setup.hidden = typeof isOwnerSession === "function" ? !isOwnerSession() : false;
       const lw = document.getElementById("stripeLinkWeekly");
       const lm = document.getElementById("stripeLinkMonthly");
       const ly = document.getElementById("stripeLinkYearly");
@@ -3317,10 +3330,13 @@
       const links = getStripeLinks();
       const url = links[planId];
       if (!isStripeUrl(url)) {
-        showPayFlash("Payment link missing. Owner needs to paste Stripe Payment Links in Settings first.");
+        showPayFlash("Payment link missing. Owner needs to paste Stripe Payment Links on the Premium tab first.");
         const setup = document.getElementById("paySetup");
-        if (setup) setup.open = true;
-        setTab("account");
+        if (setup) {
+          setup.hidden = false;
+          setup.open = true;
+        }
+        setTab("premium");
         return;
       }
       showPayFlash("Opening Stripe Checkout…");
@@ -3350,7 +3366,7 @@
       if (canceled) {
         sessionStorage.removeItem("senzer_pending_plan");
         showPayFlash("Payment canceled — no charge. You can try again anytime.");
-        setTab("account");
+        setTab("premium");
         history.replaceState({}, "", window.location.pathname + window.location.hash);
         return;
       }
@@ -3363,8 +3379,8 @@
 
       sessionStorage.removeItem("senzer_pending_plan");
       grantPaidPlan(planId, { returnPaid: paid || pending || planId });
-      showPayFlash(`Payment received — ${PLAN_DEFS[planId].label} is active. Thanks for supporting Senzer.`);
-      setTab("account");
+      showPayFlash(`Payment received — ${PLAN_DEFS[planId].label} Premium is active. Thanks for supporting Senzer.`);
+      setTab("premium");
       history.replaceState({}, "", window.location.pathname + window.location.hash);
     };
 
@@ -3424,6 +3440,8 @@
       if (!card) return;
       activatePlan(card.dataset.plan);
     });
+
+    document.getElementById("moodGrowthPill").addEventListener("click", () => setTab("premium"));
 
     document.getElementById("btnSaveStripeLinks").addEventListener("click", () => {
       const weekly = document.getElementById("stripeLinkWeekly").value.trim();
