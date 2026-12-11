@@ -353,7 +353,13 @@
     .welcome-cta[hidden],
     .guest-only[hidden],
     .top-user[hidden],
-    #guestActions[hidden] { display: none !important; }
+    #guestActions[hidden],
+    #accountGuestActions[hidden] { display: none !important; }
+    body.is-logged-in .guest-only,
+    body.is-logged-in #guestActions,
+    body.is-logged-in #welcomeCta,
+    body.is-logged-in #accountGuestActions { display: none !important; }
+    body.is-logged-in #accountUserActions { display: block !important; }
     .auth-overlay {
       position: fixed;
       inset: 0;
@@ -1162,7 +1168,7 @@
         <div class="kicker">Settings</div>
         <h2 class="heading">Settings</h2>
         <p class="copy" id="accountCopy">Sign in to save your Senzer login on this device.</p>
-        <div class="cta-row" id="accountGuestActions" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin:0 0 1.25rem">
+        <div class="cta-row guest-only" id="accountGuestActions" style="flex-wrap:wrap;gap:0.55rem;margin:0 0 1.25rem">
           <button type="button" class="cta-start" id="btnAccountStart" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:#a855f7;color:#fff;font-weight:700">Get started</button>
           <button type="button" class="cta-signin" id="btnAccountSignIn" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(148,163,184,.12);color:#e2e8f0;font-weight:700">Sign in</button>
         </div>
@@ -1261,6 +1267,7 @@
     };
 
     const showLoggedOut = () => {
+      document.body.classList.remove("is-logged-in");
       authOverlay.classList.remove("show");
       appMain.classList.add("show");
       topUser.hidden = true;
@@ -1270,6 +1277,7 @@
     };
 
     const enterApp = (user) => {
+      document.body.classList.add("is-logged-in");
       authOverlay.classList.remove("show");
       appMain.classList.add("show");
       topUser.hidden = false;
