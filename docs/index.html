@@ -2950,12 +2950,16 @@
       Object.keys(board.profiles || {}).forEach((key) => {
         const row = board.profiles[key];
         if (!row) return;
+        const avatar = typeof row.avatar === "string" && row.avatar.startsWith("data:image/") ? row.avatar : "";
+        const banner = typeof row.banner === "string" && row.banner.startsWith("data:image/") ? row.banner : "";
         profiles[key] = {
           key,
           name: String(row.name || key).slice(0, 40),
           bio: String(row.bio || "").slice(0, 180),
-          avatar: typeof row.avatar === "string" && row.avatar.startsWith("data:image/") ? row.avatar : "",
-          banner: typeof row.banner === "string" && row.banner.startsWith("data:image/") ? row.banner : "",
+          avatar,
+          banner,
+          hasAvatar: !!(row.hasAvatar || avatar),
+          hasBanner: !!(row.hasBanner || banner),
           updatedAt: Number(row.updatedAt) || 0,
         };
       });
@@ -3088,7 +3092,40 @@
           return copy;
         })
         .slice(0, BOARD_MAX_POSTS);
+      // Keep profile text on the board doc; avatar/banner live in separate media docs
+      const profiles = {};
+      Object.keys(slim.profiles || {}).forEach((key) => {
+        const row = slim.profiles[key] || {};
+        profiles[key] = {
+          key,
+          name: row.name || key,
+          bio: row.bio || "",
+          avatar: "",
+          banner: "",
+          hasAvatar: !!(row.avatar || row.hasAvatar),
+          hasBanner: !!(row.banner || row.hasBanner),
+          updatedAt: Number(row.updatedAt) || 0,
+        };
+      });
+      slim.profiles = profiles;
       return slim;
+    };
+
+    const mergeProfileRow = (a, b) => {
+      if (!a) return b;
+      if (!b) return a;
+      const newer = (Number(b.updatedAt) || 0) >= (Number(a.updatedAt) || 0) ? b : a;
+      const older = newer === b ? a : b;
+      return {
+        key: newer.key || older.key,
+        name: newer.name || older.name || "",
+        bio: (newer.bio != null && String(newer.bio).length) ? newer.bio : (older.bio || ""),
+        avatar: newer.avatar || older.avatar || "",
+        banner: newer.banner || older.banner || "",
+        hasAvatar: !!(newer.hasAvatar || older.hasAvatar || newer.avatar || older.avatar),
+        hasBanner: !!(newer.hasBanner || older.hasBanner || newer.banner || older.banner),
+        updatedAt: Math.max(Number(a.updatedAt) || 0, Number(b.updatedAt) || 0),
+      };
     };
 
     const mergeBoards = (local, remote) => {
@@ -3122,7 +3159,14 @@
       Object.keys(b.follows || {}).forEach((key) => {
         follows[key] = Array.from(new Set([...(follows[key] || []), ...((b.follows || {})[key] || [])]));
       });
-      const profiles = { ...(a.profiles || {}), ...(b.profiles || {}) };
+      const profiles = {};
+      const profileKeys = new Set([
+        ...Object.keys(a.profiles || {}),
+        ...Object.keys(b.profiles || {}),
+      ]);
+      profileKeys.forEach((key) => {
+        profiles[key] = mergeProfileRow((a.profiles || {})[key], (b.profiles || {})[key]);
+      });
       return normalizeBoard({
         version: 1,
         updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0, Date.now()),
@@ -3145,10 +3189,15 @@
       const boardRow = rows.find((r) => r && r.kind === "board") || rows.find((r) => r && Array.isArray(r.posts));
       const remote = normalizeBoard(boardRow || emptyBoard());
       const images = {};
+      const profileMedia = {};
       rows.forEach((r) => {
-        if (!r || r.kind !== "image" || !r.postId) return;
-        if (typeof r.image === "string" && r.image.startsWith("data:image/")) {
+        if (!r) return;
+        if (r.kind === "image" && r.postId && typeof r.image === "string" && r.image.startsWith("data:image/")) {
           images[r.postId] = r.image;
+        }
+        if (r.kind === "profile_media" && r.userKey && r.asset && typeof r.image === "string" && r.image.startsWith("data:image/")) {
+          if (!profileMedia[r.userKey]) profileMedia[r.userKey] = {};
+          profileMedia[r.userKey][r.asset] = r.image;
         }
       });
       remote.posts = remote.posts.map((p) => {
@@ -3156,6 +3205,17 @@
           return { ...p, image: images[p.id], hasImage: true };
         }
         return p;
+      });
+      Object.keys(profileMedia).forEach((userKey) => {
+        const prev = remote.profiles[userKey] || { key: userKey, name: userKey };
+        remote.profiles[userKey] = {
+          ...prev,
+          key: userKey,
+          avatar: profileMedia[userKey].avatar || prev.avatar || "",
+          banner: profileMedia[userKey].banner || prev.banner || "",
+          hasAvatar: !!(profileMedia[userKey].avatar || prev.avatar || prev.hasAvatar),
+          hasBanner: !!(profileMedia[userKey].banner || prev.banner || prev.hasBanner),
+        };
       });
       return remote;
     };
@@ -3181,6 +3241,31 @@
         body: JSON.stringify(body),
       });
       if (!postRes.ok) throw new Error("Couldn’t share photo.");
+    };
+
+    const upsertProfileMedia = async (userKey, asset, image, existingRows) => {
+      if (!userKey || !asset || !image) return;
+      const slimImage = await shrinkImageForShare(image);
+      if (!slimImage) return;
+      const body = { kind: "profile_media", userKey, asset, image: slimImage };
+      const existing = (existingRows || []).find(
+        (r) => r && r.kind === "profile_media" && r.userKey === userKey && r.asset === asset
+      );
+      if (existing && existing.id != null) {
+        const putRes = await fetch(`${LIVE_BOARD_API}/${existing.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!putRes.ok) throw new Error("Couldn’t save profile photo.");
+        return;
+      }
+      const postRes = await fetch(LIVE_BOARD_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!postRes.ok) throw new Error("Couldn’t save profile photo.");
     };
 
     const publishLiveBoard = async (board) => {
@@ -3226,6 +3311,18 @@
       );
       for (const p of withPhotos.slice(0, BOARD_MAX_POSTS)) {
         await upsertLiveImage(p.id, p.image, rows);
+      }
+
+      // Publish profile avatar + banner separately so sync can’t wipe them
+      for (const key of Object.keys(liveBoard.profiles || {})) {
+        const row = liveBoard.profiles[key];
+        if (!row) continue;
+        if (row.avatar && row.avatar.startsWith("data:image/")) {
+          await upsertProfileMedia(key, "avatar", row.avatar, rows);
+        }
+        if (row.banner && row.banner.startsWith("data:image/")) {
+          await upsertProfileMedia(key, "banner", row.banner, rows);
+        }
       }
       return payload;
     };
@@ -3413,12 +3510,15 @@
       const me = currentAuthor();
       const board = getBoard();
       const prev = board.profiles[me.key] || { key: me.key, name: me.name };
-      board.profiles[me.key] = {
+      const next = {
         ...prev,
         ...fields,
         key: me.key,
         updatedAt: Date.now(),
       };
+      if (next.avatar) next.hasAvatar = true;
+      if (next.banner) next.hasBanner = true;
+      board.profiles[me.key] = next;
       saveBoard(board);
       queueBoardSync();
       return board.profiles[me.key];
