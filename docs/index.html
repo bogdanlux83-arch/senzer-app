@@ -320,7 +320,7 @@
       bottom: 0;
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 0.05rem;
       padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
       background: var(--tabbar);
@@ -1538,23 +1538,217 @@
       font-weight: 700;
       color: var(--soft);
     }
-    .board-sync-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
+    .profile-banner {
+      position: relative;
+      height: 140px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 20% 30%, rgba(168,85,247,.45), transparent 55%),
+        linear-gradient(135deg, #2e1065, #0f172a 60%);
       margin: 0 0 0.85rem;
     }
-    .board-sync-row button {
+    .profile-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-banner-edit {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 0.7rem;
+      background: rgba(0,0,0,.55);
+      color: #fff;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .profile-head {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-end;
+      margin: -2.6rem 0 0.85rem;
+      padding: 0 0.35rem;
+      position: relative;
+      z-index: 1;
+    }
+    .profile-avatar-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex: 0 0 auto;
+    }
+    .profile-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid var(--bg);
+      background: var(--pill);
+      display: block;
+    }
+    .profile-avatar-fallback {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 3px solid var(--bg);
+      background: rgba(168,85,247,.25);
+      color: var(--heading);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+    }
+    .profile-avatar-edit {
+      position: absolute;
+      right: -0.1rem;
+      bottom: -0.1rem;
+      border: 0;
+      border-radius: 999px;
+      width: 1.7rem;
+      height: 1.7rem;
+      background: #a855f7;
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .profile-name-block { flex: 1; min-width: 0; padding-bottom: 0.2rem; }
+    .profile-name-block h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--heading);
+    }
+    .profile-bio {
+      margin: 0.35rem 0 0;
+      color: var(--soft);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin: 0 0 0.9rem;
+    }
+    .profile-stat {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 0.65rem 0.4rem;
+      text-align: center;
+      color: var(--heading);
+      font: inherit;
+      cursor: default;
+    }
+    .profile-stat.tap {
+      cursor: pointer;
+    }
+    .profile-stat strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .profile-stat span {
+      display: block;
+      margin-top: 0.15rem;
+      color: var(--soft);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .profile-subtabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin: 0 0 0.85rem;
+    }
+    .profile-subtabs button {
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 0.45rem 0.85rem;
+      padding: 0.4rem 0.8rem;
       background: var(--pill);
       color: var(--accent-text);
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+    }
+    .profile-subtabs button.active {
+      background: rgba(168,85,247,.22);
+      border-color: rgba(168,85,247,.45);
+      color: #e9d5ff;
+    }
+    body.light .profile-subtabs button.active { color: #6b21a8; }
+    .profile-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .profile-person {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.65rem 0.75rem;
+      background: var(--card);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+    }
+    .profile-person img,
+    .profile-person .mini-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: rgba(168,85,247,.22);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .profile-person strong {
+      display: block;
+      color: var(--heading);
+      font-size: 0.92rem;
+    }
+    .profile-person span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.75rem;
+    }
+    .profile-edit-box textarea,
+    .profile-edit-box input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--pill);
+      color: var(--heading);
+      font: inherit;
+      padding: 0.7rem 0.8rem;
+      margin: 0 0 0.65rem;
+    }
+    .profile-edit-box textarea { min-height: 90px; resize: vertical; }
+    .post-author-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
     }
     .post-empty {
       margin: 0.5rem 0 0;
@@ -2094,6 +2288,69 @@
         </details>
       </section>
 
+      <section class="tab-panel" id="panelProfile" data-panel="profile">
+        <div class="kicker">Account</div>
+        <div id="profileBackRow" hidden style="margin:0 0 0.55rem">
+          <button type="button" id="btnProfileBack" class="btn-photo">← Back</button>
+        </div>
+
+        <div class="profile-banner" id="profileBanner">
+          <img id="profileBannerImg" alt="" hidden>
+          <button type="button" class="profile-banner-edit" id="btnEditBanner" hidden>Banner</button>
+        </div>
+        <input type="file" id="profileBannerInput" accept="image/*" hidden>
+        <input type="file" id="profileAvatarInput" accept="image/*" hidden>
+
+        <div class="profile-head">
+          <div class="profile-avatar-wrap">
+            <img class="profile-avatar" id="profileAvatarImg" alt="" hidden>
+            <div class="profile-avatar-fallback" id="profileAvatarFallback">S</div>
+            <button type="button" class="profile-avatar-edit" id="btnEditAvatar" hidden aria-label="Change photo">✎</button>
+          </div>
+          <div class="profile-name-block">
+            <h2 id="profileDisplayName">You</h2>
+            <p class="profile-bio" id="profileBioText">Add a short description.</p>
+            <div class="cta-row" style="margin-top:0.55rem;gap:0.45rem;flex-wrap:wrap">
+              <button type="button" id="btnProfileFollow" class="btn-photo" hidden>Follow</button>
+              <button type="button" id="btnProfileEdit" class="btn-photo" hidden>Edit profile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats" id="profileStats">
+          <div class="profile-stat"><strong id="statLikes">0</strong><span>Likes</span></div>
+          <div class="profile-stat"><strong id="statViews">0</strong><span>Views</span></div>
+          <button type="button" class="profile-stat tap" id="statFollowersBtn"><strong id="statFollowers">0</strong><span>Followers</span></button>
+          <button type="button" class="profile-stat tap" id="statFollowingBtn"><strong id="statFollowing">0</strong><span>Following</span></button>
+        </div>
+
+        <div class="profile-subtabs" id="profileSubtabs" role="tablist">
+          <button type="button" class="active" data-profile-tab="posts">Posts</button>
+          <button type="button" data-profile-tab="edit" id="profileEditTabBtn" hidden>Edit</button>
+          <button type="button" data-profile-tab="followers" id="profileFollowersTabBtn" hidden>Followers</button>
+          <button type="button" data-profile-tab="following" id="profileFollowingTabBtn" hidden>Following</button>
+        </div>
+
+        <div id="profilePanePosts">
+          <div class="post-feed" id="profilePostFeed"></div>
+        </div>
+        <div id="profilePaneEdit" hidden>
+          <div class="profile-edit-box home-block">
+            <span class="label">Name</span>
+            <input id="profileNameInput" maxlength="40" placeholder="Display name">
+            <span class="label">Description</span>
+            <textarea id="profileBioInput" maxlength="180" placeholder="A short description about you"></textarea>
+            <div class="cta-row" style="gap:0.55rem;flex-wrap:wrap">
+              <button type="button" class="btn-post" id="btnSaveProfile" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save profile</button>
+            </div>
+            <p class="note-warn" id="profileSaveMsg" style="margin-top:0.65rem"></p>
+          </div>
+        </div>
+        <div id="profilePanePeople" hidden>
+          <div class="profile-list" id="profilePeopleList"></div>
+        </div>
+      </section>
+
       <section class="tab-panel" id="panelAccount" data-panel="account">
         <div class="kicker">Settings</div>
         <h2 class="heading">Settings</h2>
@@ -2182,6 +2439,7 @@
     <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
     <button type="button" data-tab="board"><span class="tab-ico" aria-hidden="true">✎</span>Board</button>
     <button type="button" data-tab="premium"><span class="tab-ico" aria-hidden="true">◆</span>Premium</button>
+    <button type="button" data-tab="profile"><span class="tab-ico" aria-hidden="true">☺</span>Account</button>
     <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
     <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">⚙</span>Settings</button>
   </nav>
@@ -2476,17 +2734,28 @@
     };
 
     const setTab = (name) => {
+      if (name === "profile" && !viewingProfileKey) {
+        viewingProfileKey = currentAuthor().key;
+        profileSubTab = "posts";
+      }
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("active", panel.dataset.panel === name);
       });
       document.querySelectorAll(".tabbar button").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === name);
       });
+      if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     document.querySelectorAll(".tabbar button").forEach((btn) => {
-      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "profile") {
+          viewingProfileKey = currentAuthor().key;
+          profileSubTab = "posts";
+        }
+        setTab(btn.dataset.tab);
+      });
     });
 
     const POSTS_KEY = "senzer_posts";
@@ -2629,8 +2898,12 @@
         const row = board.profiles[key];
         if (!row) return;
         profiles[key] = {
-          name: String(row.name || key).slice(0, 40),
           key,
+          name: String(row.name || key).slice(0, 40),
+          bio: String(row.bio || "").slice(0, 180),
+          avatar: typeof row.avatar === "string" && row.avatar.startsWith("data:image/") ? row.avatar : "",
+          banner: typeof row.banner === "string" && row.banner.startsWith("data:image/") ? row.banner : "",
+          updatedAt: Number(row.updatedAt) || 0,
         };
       });
       return {
@@ -2947,6 +3220,9 @@
           await publishLiveBoard(merged);
         }
         renderPosts();
+        if (typeof renderProfileUI === "function" && document.getElementById("panelProfile")?.classList.contains("active")) {
+          renderProfileUI();
+        }
         return merged;
       } catch (err) {
         setPostNote(err.message || "Couldn’t update the shared Board.");
@@ -2982,6 +3258,9 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 
+    let viewingProfileKey = "";
+    let profileSubTab = "posts";
+
     const currentAuthor = () => {
       const session = getSession();
       let author;
@@ -2996,10 +3275,281 @@
       try {
         const board = getBoard();
         board.profiles = board.profiles || {};
-        board.profiles[author.key] = { name: author.name, key: author.key };
+        const prev = board.profiles[author.key] || {};
+        board.profiles[author.key] = {
+          ...prev,
+          key: author.key,
+          name: prev.name || author.name,
+        };
         localStorage.setItem(BOARD_KEY, JSON.stringify(board));
       } catch (e) {}
       return author;
+    };
+
+    const getProfile = (key) => {
+      const board = getBoard();
+      const row = (board.profiles || {})[key];
+      if (row) return row;
+      const post = board.posts.find((p) => p.authorKey === key);
+      return {
+        key,
+        name: post ? post.author : (key === currentAuthor().key ? currentAuthor().name : key.replace(/^u:|^g:/, "")),
+        bio: "",
+        avatar: "",
+        banner: "",
+        updatedAt: 0,
+      };
+    };
+
+    const profileStatsFor = (key) => {
+      const board = getBoard();
+      const posts = board.posts.filter((p) => p.authorKey === key && !p.seeded);
+      let likes = 0;
+      let views = 0;
+      posts.forEach((p) => {
+        likes += (p.likes || []).length;
+        views += p.views || 0;
+      });
+      return {
+        likes,
+        views,
+        followers: followerCount(key, board),
+        following: followingCount(key, board),
+        posts,
+      };
+    };
+
+    const compressProfileImage = (file, maxSide, maxChars) =>
+      new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Choose a photo."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Couldn’t read that photo."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("That file isn’t a usable image."));
+          img.onload = () => {
+            let { width, height } = img;
+            const scale = Math.min(1, maxSide / Math.max(width, height));
+            width = Math.max(1, Math.round(width * scale));
+            height = Math.max(1, Math.round(height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            let quality = 0.72;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > maxChars && quality > 0.35) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (dataUrl.length > maxChars) {
+              reject(new Error("Photo is still too large. Try another."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+    const saveMyProfileFields = (fields) => {
+      const me = currentAuthor();
+      const board = getBoard();
+      const prev = board.profiles[me.key] || { key: me.key, name: me.name };
+      board.profiles[me.key] = {
+        ...prev,
+        ...fields,
+        key: me.key,
+        updatedAt: Date.now(),
+      };
+      saveBoard(board);
+      queueBoardSync();
+      return board.profiles[me.key];
+    };
+
+    const setProfileSubTab = (tab) => {
+      profileSubTab = tab;
+      document.querySelectorAll("#profileSubtabs button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.profileTab === tab);
+      });
+      document.getElementById("profilePanePosts").hidden = tab !== "posts";
+      document.getElementById("profilePaneEdit").hidden = tab !== "edit";
+      document.getElementById("profilePanePeople").hidden = tab !== "followers" && tab !== "following";
+    };
+
+    const openProfile = (key, tab = "posts") => {
+      viewingProfileKey = key || currentAuthor().key;
+      setProfileSubTab(tab);
+      setTab("profile");
+      renderProfileUI();
+    };
+
+    const renderProfilePeople = (mode) => {
+      const list = document.getElementById("profilePeopleList");
+      if (!list) return;
+      const board = getBoard();
+      const key = viewingProfileKey || currentAuthor().key;
+      let keys = [];
+      if (mode === "following") keys = board.follows[key] || [];
+      else {
+        keys = Object.keys(board.follows || {}).filter((k) => (board.follows[k] || []).includes(key));
+      }
+      if (!keys.length) {
+        list.innerHTML = `<p class="post-empty">No one here yet.</p>`;
+        return;
+      }
+      list.innerHTML = keys
+        .map((k) => {
+          const p = getProfile(k);
+          const av = p.avatar
+            ? `<img src="${p.avatar}" alt="">`
+            : `<div class="mini-av">${escapeHtml((p.name || "?").slice(0, 1).toUpperCase())}</div>`;
+          return `<button type="button" class="profile-person" data-open-profile="${escapeHtml(k)}">
+            ${av}
+            <div>
+              <strong>${escapeHtml(p.name || k)}</strong>
+              <span>${escapeHtml((p.bio || "Senzer user").slice(0, 60))}</span>
+            </div>
+          </button>`;
+        })
+        .join("");
+    };
+
+    const renderProfilePosts = (key) => {
+      const feed = document.getElementById("profilePostFeed");
+      if (!feed) return;
+      const me = currentAuthor();
+      const board = getBoard();
+      const posts = board.posts
+        .filter((p) => p.authorKey === key && !p.seeded)
+        .sort((a, b) => b.createdAt - a.createdAt);
+      if (!posts.length) {
+        feed.innerHTML = `<p class="post-empty">No posts yet.</p>`;
+        return;
+      }
+      feed.innerHTML = posts
+        .map((p) => {
+          const liked = (p.likes || []).includes(me.key);
+          const safeImage = safePostImage(p.image);
+          const photo = safeImage
+            ? `<img class="post-image" src="${safeImage}" alt="Post photo" loading="lazy">`
+            : "";
+          const body = p.text ? `<p class="post-body">${escapeHtml(p.text)}</p>` : "";
+          return `<article class="post-card" data-id="${escapeHtml(p.id)}">
+            <div class="post-card-top">
+              <div>
+                <span class="post-author">${escapeHtml(p.author)}</span>
+                <span class="post-when">${escapeHtml(formatPostWhen(p.createdAt))}</span>
+              </div>
+              <span class="post-tag">${escapeHtml(p.city)}</span>
+            </div>
+            ${body}
+            ${photo}
+            <div class="post-social">
+              <button type="button" class="${liked ? "on" : ""}" data-like="${escapeHtml(p.id)}">${liked ? "Liked" : "Like"} · ${(p.likes || []).length}</button>
+              <span class="post-stat">${p.views || 0} views</span>
+              <button type="button" class="post-open-shorts" data-open-shorts="${escapeHtml(p.id)}">Open in scroll</button>
+            </div>
+          </article>`;
+        })
+        .join("");
+    };
+
+    const renderProfileUI = () => {
+      const me = currentAuthor();
+      const key = viewingProfileKey || me.key;
+      const isSelf = key === me.key;
+      const profile = getProfile(key);
+      const stats = profileStatsFor(key);
+      const board = getBoard();
+
+      const backRow = document.getElementById("profileBackRow");
+      if (backRow) backRow.hidden = isSelf;
+
+      const nameEl = document.getElementById("profileDisplayName");
+      const bioEl = document.getElementById("profileBioText");
+      if (nameEl) nameEl.textContent = profile.name || "Senzer user";
+      if (bioEl) bioEl.textContent = profile.bio || (isSelf ? "Add a short description." : "No description yet.");
+
+      const avImg = document.getElementById("profileAvatarImg");
+      const avFb = document.getElementById("profileAvatarFallback");
+      if (profile.avatar) {
+        if (avImg) {
+          avImg.src = profile.avatar;
+          avImg.hidden = false;
+        }
+        if (avFb) avFb.hidden = true;
+      } else {
+        if (avImg) {
+          avImg.hidden = true;
+          avImg.removeAttribute("src");
+        }
+        if (avFb) {
+          avFb.hidden = false;
+          avFb.textContent = (profile.name || "S").slice(0, 1).toUpperCase();
+        }
+      }
+
+      const bannerImg = document.getElementById("profileBannerImg");
+      if (bannerImg) {
+        if (profile.banner) {
+          bannerImg.src = profile.banner;
+          bannerImg.hidden = false;
+        } else {
+          bannerImg.hidden = true;
+          bannerImg.removeAttribute("src");
+        }
+      }
+
+      document.getElementById("btnEditAvatar").hidden = !isSelf;
+      document.getElementById("btnEditBanner").hidden = !isSelf;
+      document.getElementById("btnProfileEdit").hidden = !isSelf;
+      document.getElementById("profileEditTabBtn").hidden = !isSelf;
+
+      const followBtn = document.getElementById("btnProfileFollow");
+      if (followBtn) {
+        if (isSelf || key === "senzer") {
+          followBtn.hidden = true;
+        } else {
+          followBtn.hidden = false;
+          const on = isFollowing(me.key, key, board);
+          followBtn.textContent = on ? "Following" : "Follow";
+          followBtn.classList.toggle("on", on);
+        }
+      }
+
+      document.getElementById("statLikes").textContent = String(stats.likes);
+      document.getElementById("statViews").textContent = String(stats.views);
+      document.getElementById("statFollowers").textContent = String(stats.followers);
+      document.getElementById("statFollowing").textContent = String(stats.following);
+
+      if (profileSubTab === "edit" && !isSelf) profileSubTab = "posts";
+      const followersTab = document.getElementById("profileFollowersTabBtn");
+      const followingTab = document.getElementById("profileFollowingTabBtn");
+      if (followersTab) followersTab.hidden = profileSubTab !== "followers";
+      if (followingTab) followingTab.hidden = profileSubTab !== "following";
+      document.querySelectorAll("#profileSubtabs button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.profileTab === profileSubTab);
+      });
+      document.getElementById("profilePanePosts").hidden = profileSubTab !== "posts";
+      document.getElementById("profilePaneEdit").hidden = profileSubTab !== "edit";
+      document.getElementById("profilePanePeople").hidden =
+        profileSubTab !== "followers" && profileSubTab !== "following";
+
+      if (isSelf) {
+        const nameInput = document.getElementById("profileNameInput");
+        const bioInput = document.getElementById("profileBioInput");
+        if (nameInput && document.activeElement !== nameInput) nameInput.value = profile.name || "";
+        if (bioInput && document.activeElement !== bioInput) bioInput.value = profile.bio || "";
+      }
+
+      if (profileSubTab === "followers") renderProfilePeople("followers");
+      else if (profileSubTab === "following") renderProfilePeople("following");
+      else if (profileSubTab === "posts") renderProfilePosts(key);
     };
 
     const clearPendingPhoto = () => {
@@ -3100,6 +3650,7 @@
       saveBoard(board);
       queueBoardSync();
       renderPosts();
+      if (typeof renderProfileUI === "function") renderProfileUI();
     };
 
     const toggleFollow = (authorKey) => {
@@ -3113,6 +3664,7 @@
       saveBoard(board);
       queueBoardSync();
       renderPosts();
+      if (typeof renderProfileUI === "function") renderProfileUI();
     };
 
     const watchOnceSlides = (scroller) => {
@@ -3257,7 +3809,7 @@
           return `<article class="post-card" data-id="${escapeHtml(p.id)}" data-open-shorts="${escapeHtml(p.id)}">
             <div class="post-card-top">
               <div>
-                <span class="post-author">${escapeHtml(p.author)}</span>${localBadge}
+                <button type="button" class="post-author-btn post-author" data-open-profile="${escapeHtml(p.authorKey)}">${escapeHtml(p.author)}</button>${localBadge}
                 <span class="post-when">${escapeHtml(formatPostWhen(p.createdAt))} · ${followers} followers</span>
               </div>
               <span class="post-tag">${escapeHtml(p.city)}</span>
@@ -3408,6 +3960,13 @@
     });
 
     document.getElementById("postFeed").addEventListener("click", (e) => {
+      const openProfileBtn = e.target.closest("[data-open-profile]");
+      if (openProfileBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openProfile(openProfileBtn.getAttribute("data-open-profile"), "posts");
+        return;
+      }
       const likeBtn = e.target.closest("[data-like]");
       if (likeBtn) {
         e.preventDefault();
@@ -3446,6 +4005,98 @@
         b.classList.toggle("active", b === btn);
       });
       renderPosts();
+    });
+
+    document.getElementById("btnProfileBack").addEventListener("click", () => {
+      openProfile(currentAuthor().key, "posts");
+    });
+    document.getElementById("btnProfileEdit").addEventListener("click", () => {
+      viewingProfileKey = currentAuthor().key;
+      setProfileSubTab("edit");
+      renderProfileUI();
+    });
+    document.getElementById("btnProfileFollow").addEventListener("click", () => {
+      toggleFollow(viewingProfileKey || currentAuthor().key);
+    });
+    document.getElementById("statFollowersBtn").addEventListener("click", () => {
+      setProfileSubTab("followers");
+      renderProfileUI();
+    });
+    document.getElementById("statFollowingBtn").addEventListener("click", () => {
+      setProfileSubTab("following");
+      renderProfileUI();
+    });
+    document.getElementById("profileSubtabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-profile-tab]");
+      if (!btn) return;
+      setProfileSubTab(btn.dataset.profileTab);
+      renderProfileUI();
+    });
+    document.getElementById("profilePeopleList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-profile]");
+      if (!btn) return;
+      openProfile(btn.getAttribute("data-open-profile"), "posts");
+    });
+    document.getElementById("profilePostFeed").addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like]");
+      if (likeBtn) {
+        toggleLike(likeBtn.getAttribute("data-like"));
+        return;
+      }
+      const openBtn = e.target.closest("[data-open-shorts]");
+      if (openBtn) {
+        const id = openBtn.getAttribute("data-open-shorts");
+        registerPostView(id);
+        openShorts(id);
+      }
+    });
+    document.getElementById("btnEditAvatar").addEventListener("click", () => {
+      document.getElementById("profileAvatarInput").click();
+    });
+    document.getElementById("btnEditBanner").addEventListener("click", () => {
+      document.getElementById("profileBannerInput").click();
+    });
+    document.getElementById("profileAvatarInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressProfileImage(file, 320, 180000);
+        saveMyProfileFields({ avatar: dataUrl });
+        document.getElementById("profileSaveMsg").textContent = "Photo updated.";
+        renderProfileUI();
+      } catch (err) {
+        document.getElementById("profileSaveMsg").textContent = err.message || "Couldn’t update photo.";
+        setProfileSubTab("edit");
+        renderProfileUI();
+      }
+      e.target.value = "";
+    });
+    document.getElementById("profileBannerInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressProfileImage(file, 1100, 320000);
+        saveMyProfileFields({ banner: dataUrl });
+        document.getElementById("profileSaveMsg").textContent = "Banner updated.";
+        renderProfileUI();
+      } catch (err) {
+        document.getElementById("profileSaveMsg").textContent = err.message || "Couldn’t update banner.";
+        setProfileSubTab("edit");
+        renderProfileUI();
+      }
+      e.target.value = "";
+    });
+    document.getElementById("btnSaveProfile").addEventListener("click", () => {
+      const name = (document.getElementById("profileNameInput").value || "").trim().slice(0, 40);
+      const bio = (document.getElementById("profileBioInput").value || "").trim().slice(0, 180);
+      if (name.length < 2) {
+        document.getElementById("profileSaveMsg").textContent = "Add a name (at least 2 characters).";
+        return;
+      }
+      saveMyProfileFields({ name, bio });
+      document.getElementById("profileSaveMsg").textContent = "Profile saved.";
+      setProfileSubTab("posts");
+      renderProfileUI();
     });
 
     const openSignup = () => {
