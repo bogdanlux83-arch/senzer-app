@@ -2012,7 +2012,7 @@
 
         <details class="pay-setup" id="paySetup" open>
           <summary>Owner: connect Stripe Payment Links</summary>
-          <p class="note-warn">Use <strong>Live mode</strong> Payment Links only (not Test). Create Weekly / Monthly / Yearly, set Success URL e.g. <code>…/senzer-app/?paid=weekly</code>, then paste the live <code>buy.stripe.com/…</code> links below (no <code>test_</code>).</p>
+          <p class="note-warn">Test Payment Links are built in for now (fake card <code>4242…</code>). When you’re ready for real money, switch Stripe to Live and paste live <code>buy.stripe.com/…</code> links here. Success URL e.g. <code>…/senzer-app/?paid=weekly</code>.</p>
           <label class="pay-label" for="stripeLinkWeekly">Weekly Payment Link</label>
           <input class="pay-input" id="stripeLinkWeekly" type="url" placeholder="https://buy.stripe.com/...">
           <label class="pay-label" for="stripeLinkMonthly">Monthly Payment Link</label>
@@ -3110,51 +3110,41 @@
       yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.7, optionBonus: 3, speedBoost: 0.32 },
     };
 
-    // Live Payment Links only (no buy.stripe.com/test_…). Paste live links here when ready.
+    // Test Payment Links (fake checkout). Replace with live links when ready for real money.
     const STRIPE_LINK_DEFAULTS = {
-      weekly: "",
-      monthly: "",
-      yearly: "",
+      weekly: "https://buy.stripe.com/test_cNi3cv14L191eoVbcRgw004",
+      monthly: "https://buy.stripe.com/test_4gM5kD5l13h9a8Fep3gw005",
+      yearly: "https://buy.stripe.com/test_6oU6oHdRxbNFeoV94Jgw006",
     };
 
-    const isTestStripeUrl = (url) => /buy\.stripe\.com\/test_/i.test(url || "");
-    const isStripeUrl = (url) => {
-      const u = (url || "").trim();
-      if (!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+/i.test(u)) return false;
-      if (isTestStripeUrl(u)) return false;
-      return true;
-    };
+    const isStripeUrl = (url) => /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+/i.test((url || "").trim());
 
-    const sanitizeStripeLinks = (links) => ({
-      weekly: isStripeUrl(links.weekly) ? links.weekly.trim() : "",
-      monthly: isStripeUrl(links.monthly) ? links.monthly.trim() : "",
-      yearly: isStripeUrl(links.yearly) ? links.yearly.trim() : "",
-    });
-
-    // One-time: wipe test Payment Links + any fake Premium unlock on this device
-    const LIVE_PAY_MIGRATE = "senzer_live_pay_v1";
-    if (!localStorage.getItem(LIVE_PAY_MIGRATE)) {
+    // Prefer built-in test links if device storage was cleared / empty
+    const TEST_LINKS_RESTORE = "senzer_test_links_v2";
+    if (!localStorage.getItem(TEST_LINKS_RESTORE)) {
       localStorage.removeItem(STRIPE_LINKS_KEY);
-      localStorage.removeItem(SUB_KEY);
-      localStorage.setItem(LIVE_PAY_MIGRATE, "1");
+      localStorage.setItem(TEST_LINKS_RESTORE, "1");
     }
 
     const getStripeLinks = () => {
       try {
         const saved = JSON.parse(localStorage.getItem(STRIPE_LINKS_KEY) || "{}");
-        const merged = {
+        return {
           weekly: (saved.weekly || STRIPE_LINK_DEFAULTS.weekly || "").trim(),
           monthly: (saved.monthly || STRIPE_LINK_DEFAULTS.monthly || "").trim(),
           yearly: (saved.yearly || STRIPE_LINK_DEFAULTS.yearly || "").trim(),
         };
-        return sanitizeStripeLinks(merged);
       } catch (e) {
-        return sanitizeStripeLinks(STRIPE_LINK_DEFAULTS);
+        return { ...STRIPE_LINK_DEFAULTS };
       }
     };
 
     const saveStripeLinks = (links) => {
-      localStorage.setItem(STRIPE_LINKS_KEY, JSON.stringify(sanitizeStripeLinks(links)));
+      localStorage.setItem(STRIPE_LINKS_KEY, JSON.stringify({
+        weekly: (links.weekly || "").trim(),
+        monthly: (links.monthly || "").trim(),
+        yearly: (links.yearly || "").trim(),
+      }));
     };
 
     const getMoodLog = () => {
@@ -3351,7 +3341,7 @@
       const links = getStripeLinks();
       const url = links[planId];
       if (!isStripeUrl(url)) {
-        showPayFlash("Live payment link missing. Add Live-mode Stripe links on Premium (test links are disabled).");
+        showPayFlash("Payment link missing. Check Premium → Stripe Payment Links.");
         const setup = document.getElementById("paySetup");
         if (setup) {
           setup.hidden = false;
@@ -3494,15 +3484,11 @@
         yearly && !isStripeUrl(yearly) ? "Yearly" : "",
       ].filter(Boolean);
       if (bad.length) {
-        msg.textContent = `Use live Stripe Payment Links only (buy.stripe.com/… with no test_) for: ${bad.join(", ")}.`;
-        return;
-      }
-      if ([weekly, monthly, yearly].some((u) => u && isTestStripeUrl(u))) {
-        msg.textContent = "Test links are blocked. Turn Test mode OFF in Stripe and paste live Payment Links.";
+        msg.textContent = `Use Stripe Payment Links (buy.stripe.com/…) for: ${bad.join(", ")}.`;
         return;
       }
       saveStripeLinks({ weekly, monthly, yearly });
-      msg.textContent = "Saved live links. Success URLs should be like " + APP_ORIGIN + "?paid=weekly (and monthly / yearly).";
+      msg.textContent = "Saved. Success URLs should be like " + APP_ORIGIN + "?paid=weekly (and monthly / yearly). Test links OK for now.";
       renderSubscriptionUI();
     });
 

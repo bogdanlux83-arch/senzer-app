@@ -1,1 +1,1 @@
-{"version": "2026-12-11-33", "note": "Removed test Stripe links; live payments only"}
+{"version": "2026-12-11-34", "note": "Restored Stripe test Payment Links for fake checkout"}
