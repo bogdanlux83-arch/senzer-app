@@ -2743,50 +2743,67 @@
       restless = byKey.Restless.value;
       heaviness = byKey.Heaviness.value;
 
-      let primary = "balanced / unclear";
+      let primary = "a bit mixed / soft read";
       let confidence = 42;
       const hitStrength = scores.low + scores.high + scores.restless + scores.social + scores.quiet + scores.deep;
       if (hitStrength < 1.2) {
-        primary = "neutral / hard to read";
+        primary = "gentle / hard to pin down";
         confidence = clamp(28 + wordCount * 2, 28, 48);
       } else if (deepMode) {
-        primary = "deep / heavy emotions";
+        primary = "heavy feelings — going soft on you";
         confidence = Math.min(96, 70 + scores.deep * 7 + scores.low * 3);
       } else if (scores.low >= scores.high + 0.8) {
-        primary = scores.low >= 3.2 ? "clearly low / drained" : "leaning low energy";
+        primary = scores.low >= 3.2 ? "running low / needs something easy" : "a little low-energy";
         confidence = Math.min(92, 55 + scores.low * 8);
       } else if (scores.high >= scores.low + 0.8) {
-        primary = scores.high >= 3.2 ? "clearly upbeat" : "leaning upbeat";
+        primary = scores.high >= 3.2 ? "lighter / more upbeat" : "tilting a bit brighter";
         confidence = Math.min(92, 55 + scores.high * 8);
       } else {
-        primary = "mixed emotions";
+        primary = "mixed in a normal way";
         confidence = 50 + Math.abs(scores.high - scores.low) * 6;
       }
       if (scores.restless >= 2 || restless >= 62) {
-        primary += scores.high > scores.low ? " with restlessness" : " + restless/scrolling pull";
+        primary += scores.high > scores.low ? " · a restless buzz" : " · phone-fidgety edge";
         confidence = Math.min(94, confidence + 6);
       }
-      if (social >= 60 && social > energy - 5) primary += " · wants company";
-      else if (social <= 40 || scores.quiet > scores.social + 0.7) primary += " · wants quiet";
+      if (social >= 60 && social > energy - 5) primary += " · maybe company";
+      else if (social <= 40 || scores.quiet > scores.social + 0.7) primary += " · quieter vibe";
 
       confidence = clamp(
         Math.round(confidence + Math.min(12, hitStrength * 2) + (wordCount >= 8 ? 4 : 0)),
         30,
         96
       );
+      // Regular mode: slightly softer / wonkier confidence (not harsh precision)
+      if (!deepMode) {
+        confidence = clamp(Math.round(confidence * 0.92 + (hashNudge % 5) - 1), 28, 88);
+      }
 
-      const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless/i.test(e.vibe)).length;
-      const recentHigh = log.slice(0, 6).filter((e) => /upbeat|clearly upbeat/i.test(e.vibe)).length;
-      let trend = "Not enough history yet — keep checking in so Senzer can track your pattern.";
-      if (deepMode) trend = "This reading looks deep and heavy. Below are lots of gentler options — pick anything tiny that feels doable. If you’re in crisis, contact local emergency services or someone you trust.";
-      else if (log.length >= 2 && recentLow >= 3) trend = "Across recent check-ins, you’ve been landing low/drained more often than upbeat.";
-      else if (log.length >= 2 && recentHigh >= 3) trend = "Across recent check-ins, you’ve been landing upbeat more often.";
-      else if (log.length >= 2) trend = "Your recent check-ins swing around — this reading ranks today’s words first, history only nudges.";
+      const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless|easy|quieter/i.test(e.vibe)).length;
+      const recentHigh = log.slice(0, 6).filter((e) => /upbeat|brighter|lighter/i.test(e.vibe)).length;
+      let trend = "Still getting to know your pattern — another check-in later helps.";
+      if (deepMode) trend = "This one feels heavier. Options below stay small and kind — pick anything tiny. If you’re unsafe, contact emergency services or someone you trust (Samaritans 116 123).";
+      else if (log.length >= 2 && recentLow >= 3) trend = "Lately you’ve been landing on the low/easy side more than the bright side — that’s okay, we’ll keep suggestions soft.";
+      else if (log.length >= 2 && recentHigh >= 3) trend = "Lately you’ve been landing brighter more often — nice. Suggestions lean a bit more active.";
+      else if (log.length >= 2) trend = "Your recent check-ins wobble around a bit — today’s words lead, history only nudges. Reading is intentionally a little loose.";
+
+      // Regular mode: mild meter wobble so it feels human, not clinical
+      if (!deepMode) {
+        spread.forEach((s, i) => {
+          const wobble = ((hashNudge + i * 3) % 7) - 3;
+          s.value = clamp(s.value + wobble, 4, 94);
+        });
+        spread.sort((a, b) => b.value - a.value || a.key.localeCompare(b.key));
+        spread.forEach((s, i) => {
+          s.rank = i + 1;
+          if (i > 0 && s.value >= spread[i - 1].value) s.value = clamp(spread[i - 1].value - 5, 4, 94);
+        });
+      }
 
       const top = spread[0];
-      const rankLine =
-        `Ranked for this check-in: ${spread.map((s) => `#${s.rank} ${s.key} ${s.value}%`).join(" · ")}. ` +
-        `Strongest right now: <strong>${top.key}</strong>.`;
+      const rankLine = deepMode
+        ? `Soft ranking: ${spread.map((s) => `#${s.rank} ${s.key} ${s.value}%`).join(" · ")}. Loudest signal: <strong>${top.key}</strong>.`
+        : `Loose ranking (not gospel): ${spread.map((s) => `#${s.rank} ${s.key} ${s.value}%`).join(" · ")}. Leaning toward <strong>${top.key}</strong> — take it lightly.`;
 
       const meters = spread.map((s) => ({
         label: `#${s.rank} ${s.key}`,
@@ -2971,23 +2988,41 @@
       };
     };
 
-    const showMoodOptions = (options) => {
-      moodOptions.innerHTML = options.map((opt, i) =>
-        `<button type="button" class="mood-opt" data-i="${i}"><strong>${i + 1}. ${opt.title}</strong><span>${opt.detail}</span></button>`
-      ).join("");
+    const softenOptionDetail = (detail) => {
+      if (!detail) return detail;
+      return detail
+        .replace(/^Why:\s*/i, "Soft why: ")
+        .replace(/\bTip:\s*/i, "Gentle tip: ")
+        .replace(/\bdo that\b/gi, "try that")
+        .replace(/\bmust\b/gi, "could")
+        .replace(/\bDon't force\b/g, "No need to force")
+        .replace(/\bdon’t force\b/g, "no need to force");
+    };
+
+    const showMoodOptions = async (options, slow) => {
+      moodOptions.innerHTML = "";
       moodOptions.classList.add("show");
-      moodOptions.querySelectorAll(".mood-opt").forEach((btn) => {
+      for (let i = 0; i < options.length; i++) {
+        const opt = options[i];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mood-opt";
+        btn.dataset.i = String(i);
+        btn.innerHTML = `<strong>${i + 1}. ${opt.title}</strong><span>${softenOptionDetail(opt.detail)}</span>`;
         btn.addEventListener("click", () => {
-          const title = btn.querySelector("strong").textContent.replace(/^\d+\.\s*/, "");
-          moodSummary.innerHTML = `<strong>Locked in:</strong> ${title}. Do that when you can, then run another sense later so the pattern stays accurate.`;
+          const title = opt.title;
+          moodSummary.innerHTML = `<strong>Nice pick:</strong> ${title}. No pressure — do it if it still feels okay later, or sense again whenever.`;
+          moodSummary.classList.add("show");
         });
-      });
+        moodOptions.appendChild(btn);
+        if (slow) await new Promise((r) => setTimeout(r, i < 3 ? 220 : 140));
+      }
     };
 
     document.getElementById("btnMoodCheck").addEventListener("click", async () => {
       const text = (document.getElementById("moodInput").value || "").trim();
       if (!text) {
-        moodSummary.innerHTML = "<strong>Need a bit more.</strong> Type how you’re feeling first.";
+        moodSummary.innerHTML = "<strong>Just a little more.</strong> Type how you’re feeling when you can.";
         moodSummary.classList.add("show");
         moodOptions.classList.remove("show");
         return;
@@ -2996,10 +3031,30 @@
       moodSummary.classList.remove("show");
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
-      const stages = ["Reading your words…", "Comparing recent check-ins…", "Mapping deep signals…", "Building options…"];
+
+      // Regular pace ≈ 50% (about 2× longer). Deep mode stays a touch quicker but still unhurried.
+      const logPeek = getMoodLog();
+      const preview = analyzeMood(text, logPeek);
+      const slowRegular = !preview.deepMode;
+      const stageDelay = slowRegular ? 1300 : 900;
+      const stages = slowRegular
+        ? [
+            "Taking this slowly…",
+            "Reading your words gently…",
+            "Checking recent check-ins…",
+            "Sorting soft signals…",
+            "Picking places that aren’t too much…",
+            "Almost ready…",
+          ]
+        : [
+            "Reading carefully…",
+            "Keeping this gentle…",
+            "Gathering easier options…",
+            "Nearly there…",
+          ];
       for (let i = 0; i < stages.length; i++) {
         moodLoadingText.textContent = stages[i];
-        await new Promise((r) => setTimeout(r, 650));
+        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? 400 : 0)));
       }
 
       const log = getMoodLog();
@@ -3008,19 +3063,21 @@
       saveMoodLog(log);
 
       moodLoading.classList.remove("show");
+      await new Promise((r) => setTimeout(r, slowRegular ? 350 : 180));
+
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
       ).join("")}</div><p class="mood-rankline">${result.rankLine || ""}</p>`;
       const countNote = result.deepMode
-        ? `<br><strong>${result.options.length} gentler options</strong> unlocked because this reading is deep/heavy — scroll and pick anything tiny that feels possible.`
-        : `<br><strong>${result.options.length} options</strong> matched to this reading.`;
+        ? `<br><strong>${result.options.length} soft options</strong> — nothing harsh, just tiny ideas if any feel doable.`
+        : `<br><strong>${result.options.length} ideas</strong> — a bit loose on purpose, not a strict diagnosis.`;
       moodSummary.innerHTML =
-        `<strong>Calculated feel:</strong> ${result.vibe}<br>` +
-        `<strong>Confidence:</strong> ${result.confidence}% (this check-in’s words ranked first)<br>` +
+        `<strong>Soft read:</strong> ${result.vibe}<br>` +
+        `<strong>Rough confidence:</strong> ${result.confidence}% (take it lightly)<br>` +
         `${result.trend}${countNote}` + metersHtml;
       moodSummary.classList.add("show");
       rememberOptions(result.options.map((o) => o.title));
-      showMoodOptions(result.options);
+      await showMoodOptions(result.options, slowRegular);
       renderMoodHistory();
     });
 
