@@ -3352,12 +3352,31 @@
     const activatePlan = (planId) => {
       const def = PLAN_DEFS[planId];
       if (!def) return;
+      const sub = getSub();
+      const activePaid = isSubActive(sub);
+
       if (planId === "free") {
+        // Don't cancel an active paid Premium period
+        if (activePaid) {
+          showPayFlash(
+            `${PLAN_DEFS[sub.plan]?.label || "Premium"} stays active until ${formatSubEnd(sub.endsAt)}. Free won’t cancel a paid plan.`
+          );
+          renderSubscriptionUI();
+          return;
+        }
         saveSub({ plan: "free", startsAt: Date.now(), endsAt: null });
-        showPayFlash("Back on Free.");
+        showPayFlash("On Free.");
         renderSubscriptionUI();
         return;
       }
+
+      // Already on this paid plan — no need to pay again
+      if (activePaid && sub.plan === planId) {
+        showPayFlash(`${def.label} Premium is already active until ${formatSubEnd(sub.endsAt)}.`);
+        renderSubscriptionUI();
+        return;
+      }
+
       startStripeCheckout(planId);
     };
 
