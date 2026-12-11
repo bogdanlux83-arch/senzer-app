@@ -1,1 +1,1 @@
-{"version": "2026-12-11-34", "note": "Restored Stripe test Payment Links for fake checkout"}
+{"version": "2026-12-11-35", "note": "Premium stays unlocked after Stripe pay; confirm button if redirect misses"}

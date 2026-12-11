@@ -2007,6 +2007,9 @@
             </button>
           </div>
           <p class="note-warn" id="payNote">Premium uses Stripe test checkout for now (fake card 4242…). After “pay”, that period unlocks on this device.</p>
+          <div class="cta-row" id="payConfirmRow" hidden style="margin-top:0.75rem">
+            <button type="button" class="cta-start" id="btnConfirmPaid" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">I paid — unlock Premium</button>
+          </div>
           <p class="sub-status" id="payFlash" hidden></p>
         </div>
 
@@ -3089,7 +3092,9 @@
     const SUB_KEY = "senzer_subscription";
     const GROWTH_KEY = "senzer_growth";
     const STRIPE_LINKS_KEY = "senzer_stripe_links";
+    const PENDING_PLAN_KEY = "senzer_pending_plan";
     const APP_ORIGIN = "https://bogdanlux83-arch.github.io/senzer-app/";
+    const PENDING_PLAN_TTL_MS = 6 * 60 * 60 * 1000; // 6h window to finish / confirm checkout
     const toggleTheme = document.getElementById("toggleTheme");
     const toggleMood = document.getElementById("toggleMood");
     const moodBox = document.getElementById("moodBox");
@@ -3164,6 +3169,39 @@
     };
 
     const saveSub = (sub) => localStorage.setItem(SUB_KEY, JSON.stringify(sub));
+
+    const clearPendingPlan = () => {
+      try { localStorage.removeItem(PENDING_PLAN_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(PENDING_PLAN_KEY); } catch (e) {}
+      try { sessionStorage.removeItem("senzer_pending_plan"); } catch (e) {}
+    };
+
+    const setPendingPlan = (planId) => {
+      if (!["weekly", "monthly", "yearly"].includes(planId)) return;
+      const payload = JSON.stringify({ plan: planId, at: Date.now() });
+      try { localStorage.setItem(PENDING_PLAN_KEY, payload); } catch (e) {}
+      try { sessionStorage.setItem(PENDING_PLAN_KEY, payload); } catch (e) {}
+    };
+
+    const getPendingPlan = () => {
+      const read = (store) => {
+        try {
+          const raw = store.getItem(PENDING_PLAN_KEY) || store.getItem("senzer_pending_plan");
+          if (!raw) return null;
+          // legacy: plain plan id string
+          if (raw === "weekly" || raw === "monthly" || raw === "yearly") {
+            return { plan: raw, at: Date.now() };
+          }
+          const data = JSON.parse(raw);
+          if (!data || !["weekly", "monthly", "yearly"].includes(data.plan)) return null;
+          if (data.at && Date.now() - data.at > PENDING_PLAN_TTL_MS) return null;
+          return data;
+        } catch (e) {
+          return null;
+        }
+      };
+      return read(localStorage) || read(sessionStorage);
+    };
 
     const getGrowth = () => {
       try {
@@ -3297,8 +3335,18 @@
       if (payNote) {
         const readyCount = ["weekly", "monthly", "yearly"].filter((id) => isStripeUrl(links[id])).length;
         payNote.textContent = readyCount === 3
-          ? "Premium goes through Stripe Checkout (real card payment). After you pay, that period unlocks on this device."
+          ? "Premium uses Stripe test checkout (fake card 4242…). After you pay, that period stays unlocked on this device."
           : `Stripe links connected: ${readyCount}/3. Owner: open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`;
+      }
+      const pending = getPendingPlan();
+      const confirmRow = document.getElementById("payConfirmRow");
+      const confirmBtn = document.getElementById("btnConfirmPaid");
+      if (confirmRow && confirmBtn) {
+        const showConfirm = !!pending && !isSubActive(getSub());
+        confirmRow.hidden = !showConfirm;
+        if (showConfirm) {
+          confirmBtn.textContent = `I paid — unlock ${PLAN_DEFS[pending.plan].label} Premium`;
+        }
       }
       document.querySelectorAll("#planGrid .plan-card").forEach((card) => {
         card.classList.toggle("active", card.dataset.plan === state.planId);
@@ -3319,7 +3367,7 @@
 
     const grantPaidPlan = (planId, meta = {}) => {
       const def = PLAN_DEFS[planId];
-      if (!def || planId === "free") return;
+      if (!def || planId === "free") return false;
       const startsAt = Date.now();
       saveSub({
         plan: planId,
@@ -3330,11 +3378,13 @@
         provider: "stripe",
         ...meta,
       });
+      clearPendingPlan();
       const growth = getGrowth();
       growth.xp = Math.min(28 * 10, (growth.xp || 0) + Math.round(8 * def.growthRate));
       growth.updatedAt = Date.now();
       saveGrowth(growth);
       renderSubscriptionUI();
+      return true;
     };
 
     const startStripeCheckout = (planId) => {
@@ -3350,10 +3400,12 @@
         setTab("premium");
         return;
       }
-      showPayFlash("Opening Stripe Checkout…");
-      // Remember which plan we intended to buy (backup if return URL is generic)
-      sessionStorage.setItem("senzer_pending_plan", planId);
-      window.location.href = url;
+      setPendingPlan(planId);
+      showPayFlash("Opening Stripe Checkout… Come back here after paying — Premium will unlock and stay on this device.");
+      renderSubscriptionUI();
+      // client_reference_id helps match the plan if Stripe returns without ?paid=
+      const sep = url.includes("?") ? "&" : "?";
+      window.location.href = `${url}${sep}client_reference_id=${encodeURIComponent("senzer_" + planId)}`;
     };
 
     const activatePlan = (planId) => {
@@ -3387,31 +3439,67 @@
       startStripeCheckout(planId);
     };
 
-    const handlePaymentReturn = () => {
+    const handlePaymentReturn = (opts = {}) => {
       const params = new URLSearchParams(window.location.search);
-      const paid = (params.get("paid") || params.get("plan") || "").toLowerCase();
-      const canceled = params.get("canceled") === "1" || params.get("cancelled") === "1";
-      const pending = sessionStorage.getItem("senzer_pending_plan");
+      const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, "").replace(/^\?/, ""));
+      const paidRaw = (
+        params.get("paid") ||
+        params.get("plan") ||
+        hashParams.get("paid") ||
+        hashParams.get("plan") ||
+        ""
+      ).toLowerCase();
+      const canceled =
+        params.get("canceled") === "1" ||
+        params.get("cancelled") === "1" ||
+        hashParams.get("canceled") === "1";
+      const sessionId = params.get("session_id") || hashParams.get("session_id") || "";
+      const ref = String(document.referrer || "");
+      const fromStripe = /stripe\.com/i.test(ref);
+      const pending = getPendingPlan();
+      const pendingPlan = pending && pending.plan ? pending.plan : "";
 
       if (canceled) {
-        sessionStorage.removeItem("senzer_pending_plan");
+        clearPendingPlan();
         showPayFlash("Payment canceled — no charge. You can try again anytime.");
         setTab("premium");
         history.replaceState({}, "", window.location.pathname + window.location.hash);
-        return;
+        renderSubscriptionUI();
+        return true;
       }
 
-      const planId = ["weekly", "monthly", "yearly"].includes(paid)
-        ? paid
-        : (["weekly", "monthly", "yearly"].includes(pending) ? pending : "");
+      let planId = ["weekly", "monthly", "yearly"].includes(paidRaw) ? paidRaw : "";
+      if (!planId && pendingPlan) {
+        // Stripe success redirect often only has session_id, or user returns from checkout
+        if (sessionId || fromStripe || opts.forcePending || opts.confirm) {
+          planId = pendingPlan;
+        }
+      }
 
-      if (!planId) return;
+      if (!planId) {
+        if (pendingPlan) renderSubscriptionUI();
+        return false;
+      }
 
-      sessionStorage.removeItem("senzer_pending_plan");
-      grantPaidPlan(planId, { returnPaid: paid || pending || planId });
-      showPayFlash(`Payment received — ${PLAN_DEFS[planId].label} Premium is active. Thanks for supporting Senzer.`);
+      // Already active on this plan — just clean URL / pending
+      const sub = getSub();
+      if (isSubActive(sub) && sub.plan === planId) {
+        clearPendingPlan();
+        history.replaceState({}, "", window.location.pathname + (window.location.hash || "").replace(/\?.*/, ""));
+        renderSubscriptionUI();
+        return true;
+      }
+
+      const ok = grantPaidPlan(planId, {
+        returnPaid: paidRaw || pendingPlan || planId,
+        stripeSessionId: sessionId || undefined,
+        confirmedManually: !!opts.confirm,
+      });
+      if (!ok) return false;
+      showPayFlash(`Payment received — ${PLAN_DEFS[planId].label} Premium is active until ${formatSubEnd(getSub().endsAt)}.`);
       setTab("premium");
-      history.replaceState({}, "", window.location.pathname + window.location.hash);
+      history.replaceState({}, "", window.location.pathname + (window.location.hash.split("?")[0] || ""));
+      return true;
     };
 
     const applyTheme = (mode) => {
@@ -3458,6 +3546,17 @@
     renderSubscriptionUI();
     handlePaymentReturn();
 
+    window.addEventListener("pageshow", () => {
+      handlePaymentReturn();
+      renderSubscriptionUI();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        handlePaymentReturn();
+        renderSubscriptionUI();
+      }
+    });
+
     toggleTheme.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("light") ? "dark" : "light");
     });
@@ -3469,6 +3568,20 @@
       const card = e.target.closest(".plan-card[data-plan]");
       if (!card) return;
       activatePlan(card.dataset.plan);
+    });
+
+    document.getElementById("btnConfirmPaid").addEventListener("click", () => {
+      const pending = getPendingPlan();
+      if (!pending || !pending.plan) {
+        showPayFlash("No pending payment on this device. Pick a plan and pay first.");
+        return;
+      }
+      const ok = handlePaymentReturn({ confirm: true });
+      if (!ok) {
+        grantPaidPlan(pending.plan, { confirmedManually: true });
+        showPayFlash(`Payment received — ${PLAN_DEFS[pending.plan].label} Premium is active until ${formatSubEnd(getSub().endsAt)}.`);
+        setTab("premium");
+      }
     });
 
     document.getElementById("moodGrowthPill").addEventListener("click", () => setTab("premium"));
@@ -4196,7 +4309,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=3").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=4").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
