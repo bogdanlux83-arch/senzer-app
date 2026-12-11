@@ -2010,6 +2010,9 @@
           <div class="cta-row" id="payConfirmRow" hidden style="margin-top:0.75rem">
             <button type="button" class="cta-start" id="btnConfirmPaid" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">I paid — unlock Premium</button>
           </div>
+          <div class="cta-row" id="payCancelRow" hidden style="margin-top:0.75rem">
+            <button type="button" class="cta-start" id="btnCancelPremium" style="border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:0.7rem 1rem;background:transparent;color:var(--heading);font-weight:700">Cancel Premium</button>
+          </div>
           <p class="sub-status" id="payFlash" hidden></p>
         </div>
 
@@ -3342,12 +3345,14 @@
       const confirmRow = document.getElementById("payConfirmRow");
       const confirmBtn = document.getElementById("btnConfirmPaid");
       if (confirmRow && confirmBtn) {
-        const showConfirm = !!pending && !isSubActive(getSub());
+        const showConfirm = !!pending && !active;
         confirmRow.hidden = !showConfirm;
         if (showConfirm) {
           confirmBtn.textContent = `I paid — unlock ${PLAN_DEFS[pending.plan].label} Premium`;
         }
       }
+      const cancelRow = document.getElementById("payCancelRow");
+      if (cancelRow) cancelRow.hidden = !active;
       document.querySelectorAll("#planGrid .plan-card").forEach((card) => {
         card.classList.toggle("active", card.dataset.plan === state.planId);
       });
@@ -3408,6 +3413,38 @@
       window.location.href = `${url}${sep}client_reference_id=${encodeURIComponent("senzer_" + planId)}`;
     };
 
+    const cancelPremium = ({ confirm = true } = {}) => {
+      const sub = getSub();
+      if (!isSubActive(sub)) {
+        showPayFlash("You’re already on Free.");
+        renderSubscriptionUI();
+        return false;
+      }
+      const label = PLAN_DEFS[sub.plan]?.label || "Premium";
+      if (confirm) {
+        const ok = window.confirm(
+          `Cancel ${label} Premium now?\n\nYou’ll go back to Free on this device. Growth level stays. (Stripe test charges aren’t auto-refunded.)`
+        );
+        if (!ok) {
+          showPayFlash("Kept Premium — nothing changed.");
+          return false;
+        }
+      }
+      clearPendingPlan();
+      saveSub({
+        plan: "free",
+        startsAt: Date.now(),
+        endsAt: null,
+        expiredFrom: sub.plan,
+        canceledAt: Date.now(),
+        canceledFrom: sub.plan,
+        wasPaid: !!sub.paid,
+      });
+      showPayFlash(`${label} Premium canceled. You’re on Free again.`);
+      renderSubscriptionUI();
+      return true;
+    };
+
     const activatePlan = (planId) => {
       const def = PLAN_DEFS[planId];
       if (!def) return;
@@ -3415,12 +3452,8 @@
       const activePaid = isSubActive(sub);
 
       if (planId === "free") {
-        // Don't cancel an active paid Premium period
         if (activePaid) {
-          showPayFlash(
-            `${PLAN_DEFS[sub.plan]?.label || "Premium"} stays active until ${formatSubEnd(sub.endsAt)}. Free won’t cancel a paid plan.`
-          );
-          renderSubscriptionUI();
+          cancelPremium({ confirm: true });
           return;
         }
         saveSub({ plan: "free", startsAt: Date.now(), endsAt: null });
@@ -3582,6 +3615,10 @@
         showPayFlash(`Payment received — ${PLAN_DEFS[pending.plan].label} Premium is active until ${formatSubEnd(getSub().endsAt)}.`);
         setTab("premium");
       }
+    });
+
+    document.getElementById("btnCancelPremium").addEventListener("click", () => {
+      cancelPremium({ confirm: true });
     });
 
     document.getElementById("moodGrowthPill").addEventListener("click", () => setTab("premium"));
