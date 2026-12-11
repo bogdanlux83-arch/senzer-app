@@ -320,9 +320,9 @@
       bottom: 0;
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0.05rem;
-      padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+      padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
       background: var(--tabbar);
       border-top: 1px solid var(--line);
       backdrop-filter: blur(14px);
@@ -334,10 +334,11 @@
       background: transparent;
       color: #7b8494;
       font-family: Manrope, system-ui, sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.55rem;
       font-weight: 700;
       letter-spacing: 0.01em;
-      padding: 0.35rem 0.1rem 0.2rem;
+      padding: 0.3rem 0.05rem 0.15rem;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1538,16 +1539,22 @@
       font-weight: 700;
       color: var(--soft);
     }
+    #panelProfile {
+      max-width: 520px;
+    }
+    .profile-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card);
+      margin: 0 0 1rem;
+    }
     .profile-banner {
       position: relative;
-      height: 140px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
+      height: 120px;
       background:
         radial-gradient(circle at 20% 30%, rgba(168,85,247,.45), transparent 55%),
         linear-gradient(135deg, #2e1065, #0f172a 60%);
-      margin: 0 0 0.85rem;
     }
     .profile-banner img {
       width: 100%;
@@ -1557,119 +1564,136 @@
     }
     .profile-banner-edit {
       position: absolute;
-      right: 0.6rem;
-      bottom: 0.6rem;
+      right: 0.55rem;
+      bottom: 0.55rem;
       border: 0;
       border-radius: 999px;
-      padding: 0.4rem 0.7rem;
+      padding: 0.35rem 0.65rem;
       background: rgba(0,0,0,.55);
       color: #fff;
       font: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
+      z-index: 2;
     }
-    .profile-head {
+    .profile-main {
+      padding: 0 0.9rem 0.95rem;
+    }
+    .profile-avatar-row {
       display: flex;
-      gap: 0.85rem;
       align-items: flex-end;
-      margin: -2.6rem 0 0.85rem;
-      padding: 0 0.35rem;
-      position: relative;
-      z-index: 1;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: -2.2rem;
+      margin-bottom: 0.7rem;
     }
     .profile-avatar-wrap {
       position: relative;
-      width: 88px;
-      height: 88px;
+      width: 76px;
+      height: 76px;
       flex: 0 0 auto;
     }
-    .profile-avatar {
-      width: 88px;
-      height: 88px;
+    .profile-avatar,
+    .profile-avatar-fallback {
+      width: 76px;
+      height: 76px;
       border-radius: 999px;
+      border: 3px solid var(--card);
+      box-sizing: border-box;
+    }
+    .profile-avatar {
       object-fit: cover;
-      border: 3px solid var(--bg);
       background: var(--pill);
       display: block;
     }
     .profile-avatar-fallback {
-      width: 88px;
-      height: 88px;
-      border-radius: 999px;
-      border: 3px solid var(--bg);
-      background: rgba(168,85,247,.25);
+      background: rgba(168,85,247,.28);
       color: var(--heading);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.4rem;
+      font-size: 1.25rem;
     }
     .profile-avatar-edit {
       position: absolute;
-      right: -0.1rem;
-      bottom: -0.1rem;
+      right: 0;
+      bottom: 0;
       border: 0;
       border-radius: 999px;
-      width: 1.7rem;
-      height: 1.7rem;
+      width: 1.55rem;
+      height: 1.55rem;
       background: #a855f7;
       color: #fff;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       line-height: 1;
     }
-    .profile-name-block { flex: 1; min-width: 0; padding-bottom: 0.2rem; }
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      padding-bottom: 0.15rem;
+    }
+    .profile-actions .btn-photo {
+      margin: 0;
+    }
+    .profile-name-block {
+      min-width: 0;
+    }
     .profile-name-block h2 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
+      line-height: 1.2;
       color: var(--heading);
     }
     .profile-bio {
-      margin: 0.35rem 0 0;
+      margin: 0.4rem 0 0;
       color: var(--soft);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.45;
       white-space: pre-wrap;
     }
     .profile-stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.4rem;
-      margin: 0 0 0.9rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin: 0.85rem 0 0;
     }
     .profile-stat {
       border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--card);
-      padding: 0.65rem 0.4rem;
+      border-radius: 12px;
+      background: var(--pill);
+      padding: 0.55rem 0.25rem;
       text-align: center;
       color: var(--heading);
       font: inherit;
       cursor: default;
+      min-width: 0;
     }
-    .profile-stat.tap {
-      cursor: pointer;
-    }
+    .profile-stat.tap { cursor: pointer; }
     .profile-stat strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 800;
+      line-height: 1.1;
     }
     .profile-stat span {
       display: block;
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
       color: var(--soft);
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
     }
     .profile-subtabs {
       display: flex;
       gap: 0.4rem;
       flex-wrap: wrap;
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.75rem;
     }
     .profile-subtabs button {
       border: 1px solid var(--line);
@@ -1728,6 +1752,16 @@
       color: var(--soft);
       font-size: 0.75rem;
     }
+    .profile-edit-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 0.9rem;
+    }
+    .profile-edit-box .label {
+      display: block;
+      margin: 0 0 0.35rem;
+    }
     .profile-edit-box textarea,
     .profile-edit-box input {
       width: 100%;
@@ -1737,7 +1771,8 @@
       color: var(--heading);
       font: inherit;
       padding: 0.7rem 0.8rem;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.75rem;
+      box-sizing: border-box;
     }
     .profile-edit-box textarea { min-height: 90px; resize: vertical; }
     .post-author-btn {
@@ -2290,38 +2325,41 @@
 
       <section class="tab-panel" id="panelProfile" data-panel="profile">
         <div class="kicker">Account</div>
-        <div id="profileBackRow" hidden style="margin:0 0 0.55rem">
+        <div id="profileBackRow" hidden style="margin:0 0 0.65rem">
           <button type="button" id="btnProfileBack" class="btn-photo">← Back</button>
         </div>
 
-        <div class="profile-banner" id="profileBanner">
-          <img id="profileBannerImg" alt="" hidden>
-          <button type="button" class="profile-banner-edit" id="btnEditBanner" hidden>Banner</button>
-        </div>
-        <input type="file" id="profileBannerInput" accept="image/*" hidden>
-        <input type="file" id="profileAvatarInput" accept="image/*" hidden>
-
-        <div class="profile-head">
-          <div class="profile-avatar-wrap">
-            <img class="profile-avatar" id="profileAvatarImg" alt="" hidden>
-            <div class="profile-avatar-fallback" id="profileAvatarFallback">S</div>
-            <button type="button" class="profile-avatar-edit" id="btnEditAvatar" hidden aria-label="Change photo">✎</button>
+        <div class="profile-card">
+          <div class="profile-banner" id="profileBanner">
+            <img id="profileBannerImg" alt="" hidden>
+            <button type="button" class="profile-banner-edit" id="btnEditBanner" hidden>Banner</button>
           </div>
-          <div class="profile-name-block">
-            <h2 id="profileDisplayName">You</h2>
-            <p class="profile-bio" id="profileBioText">Add a short description.</p>
-            <div class="cta-row" style="margin-top:0.55rem;gap:0.45rem;flex-wrap:wrap">
-              <button type="button" id="btnProfileFollow" class="btn-photo" hidden>Follow</button>
-              <button type="button" id="btnProfileEdit" class="btn-photo" hidden>Edit profile</button>
+          <input type="file" id="profileBannerInput" accept="image/*" hidden>
+          <input type="file" id="profileAvatarInput" accept="image/*" hidden>
+
+          <div class="profile-main">
+            <div class="profile-avatar-row">
+              <div class="profile-avatar-wrap">
+                <img class="profile-avatar" id="profileAvatarImg" alt="" hidden>
+                <div class="profile-avatar-fallback" id="profileAvatarFallback">S</div>
+                <button type="button" class="profile-avatar-edit" id="btnEditAvatar" hidden aria-label="Change photo">✎</button>
+              </div>
+              <div class="profile-actions">
+                <button type="button" id="btnProfileFollow" class="btn-photo" hidden>Follow</button>
+                <button type="button" id="btnProfileEdit" class="btn-photo" hidden>Edit profile</button>
+              </div>
+            </div>
+            <div class="profile-name-block">
+              <h2 id="profileDisplayName">You</h2>
+              <p class="profile-bio" id="profileBioText">Add a short description.</p>
+            </div>
+            <div class="profile-stats" id="profileStats">
+              <div class="profile-stat"><strong id="statLikes">0</strong><span>Likes</span></div>
+              <div class="profile-stat"><strong id="statViews">0</strong><span>Views</span></div>
+              <button type="button" class="profile-stat tap" id="statFollowersBtn"><strong id="statFollowers">0</strong><span>Followers</span></button>
+              <button type="button" class="profile-stat tap" id="statFollowingBtn"><strong id="statFollowing">0</strong><span>Following</span></button>
             </div>
           </div>
-        </div>
-
-        <div class="profile-stats" id="profileStats">
-          <div class="profile-stat"><strong id="statLikes">0</strong><span>Likes</span></div>
-          <div class="profile-stat"><strong id="statViews">0</strong><span>Views</span></div>
-          <button type="button" class="profile-stat tap" id="statFollowersBtn"><strong id="statFollowers">0</strong><span>Followers</span></button>
-          <button type="button" class="profile-stat tap" id="statFollowingBtn"><strong id="statFollowing">0</strong><span>Following</span></button>
         </div>
 
         <div class="profile-subtabs" id="profileSubtabs" role="tablist">
@@ -2335,7 +2373,7 @@
           <div class="post-feed" id="profilePostFeed"></div>
         </div>
         <div id="profilePaneEdit" hidden>
-          <div class="profile-edit-box home-block">
+          <div class="profile-edit-box">
             <span class="label">Name</span>
             <input id="profileNameInput" maxlength="40" placeholder="Display name">
             <span class="label">Description</span>
@@ -2343,7 +2381,7 @@
             <div class="cta-row" style="gap:0.55rem;flex-wrap:wrap">
               <button type="button" class="btn-post" id="btnSaveProfile" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save profile</button>
             </div>
-            <p class="note-warn" id="profileSaveMsg" style="margin-top:0.65rem"></p>
+            <p class="note-warn" id="profileSaveMsg" style="margin-top:0.35rem"></p>
           </div>
         </div>
         <div id="profilePanePeople" hidden>
