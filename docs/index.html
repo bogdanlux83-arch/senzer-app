@@ -32,19 +32,60 @@
     }
     body.light {
       color-scheme: light;
-      --bg: #f6f3fb;
-      --ink: #1e1533;
-      --muted: #5b5670;
-      --soft: #6b6580;
-      --card: rgba(126,34,206,.06);
-      --line: rgba(126,34,206,.18);
+      --bg: #f4f0fa;
+      --ink: #140a24;
+      --muted: #3f3558;
+      --soft: #4a4063;
+      --card: #ffffff;
+      --line: rgba(88, 28, 135, 0.28);
       --panel: #ffffff;
-      --pill: rgba(126,34,206,.08);
-      --tabbar: rgba(255,255,255,0.94);
-      --heading: #160b28;
-      --accent-text: #6b21a8;
-      --kicker: #7e22ce;
+      --pill: #efe6fb;
+      --tabbar: rgba(255,255,255,0.97);
+      --heading: #0f081c;
+      --accent-text: #5b21b6;
+      --kicker: #6d28d9;
     }
+    body.light .card,
+    body.light .feature,
+    body.light .spot,
+    body.light .setting-row,
+    body.light .mood-box,
+    body.light .welcome-cta,
+    body.light .mood-opt,
+    body.light .mood-summary {
+      box-shadow: 0 1px 0 rgba(15, 8, 28, 0.04), 0 8px 24px rgba(88, 28, 135, 0.06);
+    }
+    body.light .tabbar button { color: #6b6580; }
+    body.light .tabbar button.active { color: #5b21b6; }
+    body.light .pill { color: #4c1d95; background: var(--pill); border-color: rgba(88,28,135,.25); }
+    body.light .pill em { color: #5b21b6; }
+    body.light .copy,
+    body.light .card p,
+    body.light .feature span,
+    body.light .spot p,
+    body.light .note-warn { color: var(--soft); }
+    body.light .auth-sheet,
+    body.light .update-sheet,
+    body.light .install-sheet {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: rgba(88, 28, 135, 0.22);
+    }
+    body.light .auth-sheet h3,
+    body.light .update-sheet h3,
+    body.light .install-sheet h3 { color: var(--heading); }
+    body.light .auth-sheet .auth-sub,
+    body.light .update-sheet p,
+    body.light .install-sheet p { color: var(--muted); }
+    body.light .auth-sheet input {
+      background: #f7f3fc;
+      color: var(--ink);
+      border-color: rgba(88, 28, 135, 0.25);
+    }
+    body.light .loader {
+      background: radial-gradient(circle at 50% 40%, rgba(126,34,206,.16), transparent 55%), #f4f0fa;
+    }
+    body.light .loader-name { color: var(--heading); }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -659,16 +700,42 @@
     }
     .mood-opt strong {
       display: block;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
       color: var(--accent-text);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
     .mood-opt span {
       display: block;
       color: var(--soft);
-      font-size: 0.84rem;
-      line-height: 1.4;
+      font-size: 0.86rem;
+      line-height: 1.5;
     }
+    .mood-meters {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0.75rem 0 0;
+    }
+    .mood-meter {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr 2.4rem;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+    .mood-meter .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148,163,184,.25);
+      overflow: hidden;
+    }
+    .mood-meter .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #7e22ce);
+    }
+    body.light .mood-meter .bar { background: rgba(88,28,135,.12); }
     .mood-history {
       margin-top: 0.85rem;
       padding-top: 0.85rem;
@@ -1406,7 +1473,7 @@
       toggleTheme.classList.toggle("on", light);
       toggleTheme.setAttribute("aria-pressed", light ? "true" : "false");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", light ? "#f6f3fb" : "#7e22ce");
+      if (meta) meta.setAttribute("content", light ? "#f4f0fa" : "#7e22ce");
       localStorage.setItem(THEME_KEY, light ? "light" : "dark");
     };
 
@@ -1449,63 +1516,174 @@
       applyMoodSetting(!toggleMood.classList.contains("on"));
     });
 
-    const scoreWords = (text, words) => words.reduce((n, w) => n + (text.includes(w) ? 1 : 0), 0);
+    const scoreWords = (text, words) =>
+      words.reduce((n, w) => n + (text.includes(w) ? (w.length > 6 ? 1.35 : 1) : 0), 0);
+
+    const pct = (n, max) => Math.max(0, Math.min(100, Math.round((n / Math.max(max, 0.01)) * 100)));
 
     const analyzeMood = (text, log) => {
-      const combined = (text + " " + log.slice(0, 8).map((e) => e.text || "").join(" ")).toLowerCase();
-      const low = scoreWords(combined, ["sad", "tired", "lonely", "anxious", "stress", "bored", "upset", "down", "exhausted", "worried", "meh"]);
-      const high = scoreWords(combined, ["happy", "excited", "great", "good", "love", "fun", "chill", "calm", "ok", "fine", "better", "energetic"]);
-      const social = scoreWords(combined, ["friends", "party", "group", "people", "hang", "together"]);
-      const quiet = scoreWords(combined, ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo"]);
-      const restless = scoreWords(combined, ["scroll", "phone", "online", "nothing", "stuck", "restless", "fidget"]);
+      const recentText = log.slice(0, 10).map((e) => e.text || "").join(" ");
+      const now = text.toLowerCase();
+      const history = recentText.toLowerCase();
+      const combined = (now + " " + history).trim();
 
-      let vibe = "mixed";
-      if (low >= high && low > 0) vibe = "low energy";
-      else if (high > low) vibe = "upbeat";
-      if (restless > 1) vibe = vibe === "upbeat" ? "restless-upbeat" : "restless";
-      if (social > quiet && social > 0) vibe += " · social pull";
-      else if (quiet > social && quiet > 0) vibe += " · quiet pull";
+      const lex = {
+        low: ["sad", "tired", "lonely", "anxious", "anxiety", "stress", "stressed", "bored", "boring", "upset", "down", "exhausted", "worried", "meh", "empty", "numb", "overwhelmed", "cry", "crying", "hopeless", "drained", "burnt", "burned", "miserable", "depressed", "heavy"],
+        high: ["happy", "excited", "great", "good", "amazing", "love", "fun", "chill", "calm", "ok", "okay", "fine", "better", "energetic", "pumped", "buzzing", "motivated", "hopeful", "grateful", "proud"],
+        social: ["friends", "friend", "party", "group", "people", "hang", "together", "mate", "mates", "crowd", "social", "dating", "club"],
+        quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo", "silence", "introvert", "space", "away"],
+        restless: ["scroll", "scrolling", "phone", "online", "nothing", "stuck", "restless", "fidget", "tiktok", "instagram", "addicted", "distract", "procrastinate", "can't sit", "cant sit"],
+        angry: ["angry", "annoyed", "mad", "furious", "irritated", "hate", "rage", "pissed"],
+        tiredBody: ["sleepy", "fatigue", "sore", "ill", "sick", "headache", "hungover"],
+      };
 
-      const recentLow = log.slice(0, 5).filter((e) => /low|restless|drain/i.test(e.vibe)).length;
-      const trend = recentLow >= 3 ? "Over the last checks you’ve been leaning drained." :
-        log.length >= 3 ? "Building from your recent check-ins." :
-        "First readings — keep adding check-ins over time.";
+      // Weight current text more than history
+      const wNow = 1.75;
+      const wHist = 0.85;
+      const dim = (key) => scoreWords(now, lex[key]) * wNow + scoreWords(history, lex[key]) * wHist;
+
+      const scores = {
+        low: dim("low") + dim("tiredBody") * 0.7 + dim("angry") * 0.55,
+        high: dim("high"),
+        social: dim("social"),
+        quiet: dim("quiet"),
+        restless: dim("restless"),
+      };
+
+      // Negation dampener: "not sad", "not tired"
+      ["not sad", "not tired", "not bored", "not lonely", "not anxious", "not stressed"].forEach((phrase) => {
+        if (now.includes(phrase)) scores.low = Math.max(0, scores.low - 1.5);
+      });
+      ["not happy", "not good", "not fine", "not ok", "not okay"].forEach((phrase) => {
+        if (now.includes(phrase)) {
+          scores.high = Math.max(0, scores.high - 1.5);
+          scores.low += 1.1;
+        }
+      });
+
+      const intensity = Math.max(scores.low, scores.high, 0.4);
+      const energy = Math.round(((scores.high - scores.low) / (intensity + scores.restless * 0.35 + 0.01)) * 50 + 50);
+      const energyClamped = Math.max(5, Math.min(95, energy));
+      const socialBalance = Math.round(((scores.social - scores.quiet) / (Math.max(scores.social + scores.quiet, 0.4) + 0.01)) * 50 + 50);
+      const restlessness = pct(scores.restless, 4.5);
+
+      let primary = "balanced / unclear";
+      let confidence = 42;
+      if (scores.low <= 0.2 && scores.high <= 0.2 && scores.restless <= 0.2) {
+        primary = "neutral / hard to read";
+        confidence = 35;
+      } else if (scores.low >= scores.high + 0.8) {
+        primary = scores.low >= 3.2 ? "clearly low / drained" : "leaning low energy";
+        confidence = Math.min(92, 55 + scores.low * 8);
+      } else if (scores.high >= scores.low + 0.8) {
+        primary = scores.high >= 3.2 ? "clearly upbeat" : "leaning upbeat";
+        confidence = Math.min(92, 55 + scores.high * 8);
+      } else {
+        primary = "mixed emotions";
+        confidence = 50 + Math.abs(scores.high - scores.low) * 6;
+      }
+      if (scores.restless >= 2) {
+        primary += scores.high > scores.low ? " with restlessness" : " + restless/scrolling pull";
+        confidence = Math.min(94, confidence + 6);
+      }
+      if (scores.social > scores.quiet + 0.7) primary += " · wants company";
+      else if (scores.quiet > scores.social + 0.7) primary += " · wants quiet";
+
+      const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless/i.test(e.vibe)).length;
+      const recentHigh = log.slice(0, 6).filter((e) => /upbeat|clearly upbeat/i.test(e.vibe)).length;
+      let trend = "Not enough history yet — keep checking in so Senzer can track your pattern.";
+      if (log.length >= 2 && recentLow >= 3) trend = "Across recent check-ins, you’ve been landing low/drained more often than upbeat.";
+      else if (log.length >= 2 && recentHigh >= 3) trend = "Across recent check-ins, you’ve been landing upbeat more often.";
+      else if (log.length >= 2) trend = "Your recent check-ins swing around — this reading blends today’s words with that history.";
+
+      const meters = [
+        { label: "Energy", value: energyClamped },
+        { label: "Social", value: Math.max(5, Math.min(95, socialBalance)) },
+        { label: "Restless", value: Math.max(4, restlessness) },
+      ];
 
       const pools = {
         gentle: [
-          { title: "Quiet café sit", detail: "Low effort. Sit with a drink for 20 minutes." },
-          { title: "Short park reset", detail: "Fresh air without a big plan." },
-          { title: "Solo riverside walk", detail: "Easy pace, headphones optional." },
+          {
+            title: "Quiet café reset (Bath or Bristol)",
+            detail: "Why: your words point to low load capacity. What: pick a calm café, order one drink, stay 20–30 mins with no pressure to be productive. Where: near Bath Abbey / a quiet Bristol side street. Tip: sit by a window and people-watch instead of scrolling.",
+          },
+          {
+            title: "Riverside / canal walk — slow pace",
+            detail: "Why: movement without intensity helps drained moods. What: 15–25 minutes easy walking, headphones optional. Where: Bath riverside / Pulteney area, or Bristol harbourside. Tip: turn around the moment it feels like a chore.",
+          },
+          {
+            title: "Park bench + snack",
+            detail: "Why: outdoors + almost zero planning. What: grab something small to eat, sit outside, and breathe for one song’s length. Where: any nearby green patch. Tip: leave when you’ve had enough — short wins count.",
+          },
         ],
         social: [
-          { title: "Invite one friend", detail: "One person, one simple hangout." },
-          { title: "Harbourside food run", detail: "Grab something and walk together." },
-          { title: "Viewpoint meet-up", detail: "Clifton / Crescent views with company." },
+          {
+            title: "One-friend hang (low stakes)",
+            detail: "Why: your text leans toward company more than solitude. What: message one person for a short meet — food, walk, or coffee. Where: somewhere you already know. Tip: keep it to 45–90 minutes so it doesn’t drain you.",
+          },
+          {
+            title: "Harbourside / centre food walk",
+            detail: "Why: light social energy without a heavy night-out vibe. What: walk, pick food, talk. Where: Bristol Harbourside or Bath centre. Tip: decide food first so the plan feels concrete.",
+          },
+          {
+            title: "Viewpoint with company",
+            detail: "Why: shared scenery lowers awkward silence. What: go to a view, take one photo, leave. Where: Clifton Suspension Bridge area or Royal Crescent. Tip: invite someone who doesn’t need constant chatting.",
+          },
         ],
         quick: [
-          { title: "Under 30 mins out", detail: "Leave the house briefly, then decide." },
-          { title: "Snack + stroll", detail: "Buy one thing, walk ten minutes." },
-          { title: "Photo scavenger", detail: "Five photos of purple things nearby." },
+          {
+            title: "30-minute out-and-back",
+            detail: "Why: good when you’re stuck indoors or restless. What: leave home for half an hour with one destination. Where: nearest shop, bridge, or café. Tip: set a timer so you actually return — completion feels good.",
+          },
+          {
+            title: "Snack mission + 10-minute stroll",
+            detail: "Why: tiny goal + movement. What: buy one snack you like, then walk around the block. Where: closest high street. Tip: no extra errands — keep the win small and clear.",
+          },
+          {
+            title: "Five-photo city scavenger",
+            detail: "Why: gives your brain a playful focus. What: take 5 photos of interesting colours/shapes nearby. Where: wherever you are in Bath or Bristol. Tip: don’t post them — just collect.",
+          },
         ],
         boost: [
-          { title: "City wander", detail: "Keep moving through Bath or Bristol centre." },
-          { title: "New street, same city", detail: "Turn down a road you usually skip." },
-          { title: "Live music / busy spot", detail: "Lean into energy if you want people around." },
+          {
+            title: "City wander with purpose",
+            detail: "Why: upbeat readings suit longer movement. What: walk a route through centre for 40–60 mins. Where: Bath centre loop or Bristol old city → harbour. Tip: pick a playlist that matches your energy.",
+          },
+          {
+            title: "New-street challenge",
+            detail: "Why: curiosity fits higher energy. What: turn down 3 streets you’ve never properly walked. Where: your usual area, but off-route. Tip: stop for one interesting shop window or mural.",
+          },
+          {
+            title: "Busy-spot energy dip",
+            detail: "Why: if you feel upbeat and restless, lean into people-energy briefly. What: sit somewhere lively for 20 minutes then leave. Where: a busier café or harbour edge. Tip: exit before overstimulation hits.",
+          },
         ],
         focus: [
-          { title: "No-phone hour outside", detail: "Walk without checking notifications." },
-          { title: "Bench + journal", detail: "Write for 10 minutes, then pick a spot." },
-          { title: "Library / quiet corner", detail: "Reset indoors if outdoors feels loud." },
+          {
+            title: "No-phone outdoor hour",
+            detail: "Why: restless/scrolling signals need a hard boundary. What: phone on Do Not Disturb, walk or sit outside. Where: park or riverside. Tip: tell one person you’ll be offline so you don’t panic-check.",
+          },
+          {
+            title: "Bench journal for 10 minutes",
+            detail: "Why: mixed or heavy feelings clear when written down. What: write what’s true right now, then pick one tiny next step. Where: any bench. Tip: three sentences is enough.",
+          },
+          {
+            title: "Quiet indoor corner",
+            detail: "Why: if outside feels like too much. What: library / calm café / bookshop browse for 25 minutes. Where: nearest quiet public spot. Tip: no social apps until you’re home.",
+          },
         ],
       };
 
       let picks = [];
-      if (/low|restless|drain/i.test(vibe)) picks = picks.concat(pools.gentle, pools.quick);
-      if (/upbeat/i.test(vibe)) picks = picks.concat(pools.boost, pools.quick);
-      if (/social/i.test(vibe)) picks = picks.concat(pools.social);
-      if (/quiet/i.test(vibe)) picks = picks.concat(pools.focus, pools.gentle);
-      if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social);
+      if (/low|drain/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus);
+      if (/upbeat/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social);
+      if (/restless/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.gentle);
+      if (/company/i.test(primary)) picks = picks.concat(pools.social);
+      if (/quiet/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle);
+      if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus);
 
+      // Prefer detail-rich unique titles
       const unique = [];
       const seen = new Set();
       for (const item of shuffle(picks)) {
@@ -1514,15 +1692,21 @@
         unique.push(item);
         if (unique.length === 5) break;
       }
-      while (unique.length < 5) {
-        const extra = shuffle(pools.quick.concat(pools.gentle))[0];
-        if (!seen.has(extra.title)) {
-          seen.add(extra.title);
-          unique.push(extra);
-        }
+      const fallback = shuffle(pools.gentle.concat(pools.quick, pools.social, pools.boost, pools.focus));
+      for (const extra of fallback) {
+        if (unique.length >= 5) break;
+        if (seen.has(extra.title)) continue;
+        seen.add(extra.title);
+        unique.push(extra);
       }
 
-      return { vibe, trend, options: unique };
+      return {
+        vibe: primary,
+        confidence: Math.round(Math.min(94, confidence)),
+        trend,
+        meters,
+        options: unique.slice(0, 5),
+      };
     };
 
     const showMoodOptions = (options) => {
@@ -1532,7 +1716,8 @@
       moodOptions.classList.add("show");
       moodOptions.querySelectorAll(".mood-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
-          moodSummary.innerHTML = `<strong>Locked in:</strong> ${btn.querySelector("strong").textContent.replace(/^\d+\.\s*/, "")}. Nice — go do that, then check in again later.`;
+          const title = btn.querySelector("strong").textContent.replace(/^\d+\.\s*/, "");
+          moodSummary.innerHTML = `<strong>Locked in:</strong> ${title}. Do that when you can, then run another sense later so the pattern stays accurate.`;
         });
       });
     };
@@ -1561,7 +1746,13 @@
       saveMoodLog(log);
 
       moodLoading.classList.remove("show");
-      moodSummary.innerHTML = `<strong>Right now:</strong> ${result.vibe}. ${result.trend}`;
+      const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
+        `<div class="mood-meter"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
+      ).join("")}</div>`;
+      moodSummary.innerHTML =
+        `<strong>Calculated feel:</strong> ${result.vibe}<br>` +
+        `<strong>Confidence:</strong> ${result.confidence}% (from this check-in + your history)<br>` +
+        `${result.trend}` + metersHtml;
       moodSummary.classList.add("show");
       showMoodOptions(result.options);
       renderMoodHistory();
