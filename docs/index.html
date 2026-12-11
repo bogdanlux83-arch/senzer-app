@@ -2556,6 +2556,7 @@
       posts: [],
       follows: {},
       profiles: {},
+      deletedIds: [],
     });
 
     const seedPosts = () => {
@@ -2599,16 +2600,20 @@
     };
 
     const normalizeBoard = (raw) => {
-      const base = emptyBoard();
       const board = raw && typeof raw === "object" ? raw : {};
+      const deletedIds = Array.from(
+        new Set([...(Array.isArray(board.deletedIds) ? board.deletedIds : [])].map(String))
+      ).slice(-300);
+      const deletedSet = new Set(deletedIds);
       const seen = getViewedOnce();
       let posts = (Array.isArray(board.posts) ? board.posts : [])
         .map(normalizePost)
         .filter(Boolean)
+        .filter((p) => !deletedSet.has(p.id))
         .filter((p) => !(p.seeded && p.id !== FIRST_SEED_ID))
         .filter((p) => !(p.once || p.seeded) || !seen.includes(p.id));
       const hasFirstSeed = posts.some((p) => p.id === FIRST_SEED_ID);
-      if (!hasFirstSeed && !seen.includes(FIRST_SEED_ID)) {
+      if (!hasFirstSeed && !seen.includes(FIRST_SEED_ID) && !deletedSet.has(FIRST_SEED_ID)) {
         posts = seedPosts().concat(posts.filter((p) => !p.seeded));
       }
       posts.sort((a, b) => b.createdAt - a.createdAt);
@@ -2634,6 +2639,7 @@
         posts,
         follows,
         profiles,
+        deletedIds,
       };
     };
 
@@ -2762,8 +2768,11 @@
     const mergeBoards = (local, remote) => {
       const a = normalizeBoard(local);
       const b = normalizeBoard(remote);
+      const deletedIds = Array.from(new Set([...(a.deletedIds || []), ...(b.deletedIds || [])])).slice(-300);
+      const deletedSet = new Set(deletedIds);
       const byId = new Map();
       [...a.posts, ...b.posts].forEach((p) => {
+        if (!p || deletedSet.has(p.id)) return;
         const prev = byId.get(p.id);
         if (!prev) {
           byId.set(p.id, p);
@@ -2794,6 +2803,7 @@
         posts: Array.from(byId.values()),
         follows,
         profiles,
+        deletedIds,
       });
     };
 
@@ -2872,14 +2882,54 @@
       }
       if (!putRes.ok) throw new Error("Couldn’t share that post.");
 
+      const liveBoard = normalizeBoard(board);
+      const deletedSet = new Set(liveBoard.deletedIds || []);
+
+      // Remove photos for deleted posts
+      for (const row of rows) {
+        if (!row || row.kind !== "image" || row.id == null) continue;
+        if (!deletedSet.has(row.postId)) continue;
+        try {
+          await fetch(`${LIVE_BOARD_API}/${row.id}`, { method: "DELETE" });
+        } catch (e) {}
+      }
+
       // Publish photos as their own docs so other phones can load them
-      const withPhotos = normalizeBoard(board).posts.filter(
-        (p) => !p.seeded && !p.once && p.image && p.image.startsWith("data:image/")
+      const withPhotos = liveBoard.posts.filter(
+        (p) => !p.seeded && !p.once && !deletedSet.has(p.id) && p.image && p.image.startsWith("data:image/")
       );
       for (const p of withPhotos.slice(0, BOARD_MAX_POSTS)) {
         await upsertLiveImage(p.id, p.image, rows);
       }
       return payload;
+    };
+
+    const deletePostById = async (id) => {
+      if (!id) return false;
+      const board = getBoard();
+      const target = board.posts.find((p) => p.id === id);
+      if (!target) {
+        // Still tombstone it so sync can't bring it back
+        board.deletedIds = Array.from(new Set([...(board.deletedIds || []), id])).slice(-300);
+        saveBoard(board);
+        await syncBoard({ publish: true });
+        renderPosts();
+        return true;
+      }
+      const me = currentAuthor();
+      const canDelete = target.seeded || target.once || target.authorKey === me.key || target.authorKey === "senzer";
+      if (!canDelete) {
+        setPostNote("You can only delete your own posts.");
+        return false;
+      }
+      if (target.once || target.seeded) markViewedOnce(id);
+      board.deletedIds = Array.from(new Set([...(board.deletedIds || []), id])).slice(-300);
+      board.posts = board.posts.filter((p) => p.id !== id);
+      saveBoard(board);
+      renderPosts();
+      setPostNote("Post removed.");
+      await syncBoard({ publish: true });
+      return true;
     };
 
     const syncBoard = async ({ publish = true } = {}) => {
@@ -3192,7 +3242,7 @@
       }
       feed.innerHTML = posts
         .map((p) => {
-          const canDelete = !p.seeded && p.authorKey === me.key;
+          const canDelete = p.seeded || p.once || p.authorKey === me.key || p.authorKey === "senzer";
           const liked = (p.likes || []).includes(me.key);
           const likeCount = (p.likes || []).length;
           const following = isFollowing(me.key, p.authorKey, board);
@@ -3376,13 +3426,7 @@
       if (del) {
         e.preventDefault();
         e.stopPropagation();
-        const id = del.getAttribute("data-delete");
-        const me = currentAuthor();
-        const board = getBoard();
-        board.posts = board.posts.filter((p) => !(p.id === id && !p.seeded && p.authorKey === me.key));
-        saveBoard(board);
-        queueBoardSync();
-        renderPosts();
+        deletePostById(del.getAttribute("data-delete"));
         return;
       }
       const openBtn = e.target.closest("[data-open-shorts]");
