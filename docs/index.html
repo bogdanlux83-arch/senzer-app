@@ -1529,6 +1529,7 @@
 
       const lex = {
         low: ["sad", "tired", "lonely", "anxious", "anxiety", "stress", "stressed", "bored", "boring", "upset", "down", "exhausted", "worried", "meh", "empty", "numb", "overwhelmed", "cry", "crying", "hopeless", "drained", "burnt", "burned", "miserable", "depressed", "heavy"],
+        deep: ["heartbroken", "heart broken", "grief", "grieving", "panic", "panic attack", "worthless", "suicidal", "self harm", "self-harm", "hate myself", "can't cope", "cant cope", "breaking down", "broken", "trauma", "devastated", "desperate", "unbearable", "dark place", "give up", "ending it", "no point", "nobody cares", "abandoned", "ashamed", "humiliated", "terrified", "petrified", "dissociat", "spiraling", "spiralling", "breakdown", "mental breakdown", "crying all day", "can't stop crying", "cant stop crying", "feel nothing", "dead inside"],
         high: ["happy", "excited", "great", "good", "amazing", "love", "fun", "chill", "calm", "ok", "okay", "fine", "better", "energetic", "pumped", "buzzing", "motivated", "hopeful", "grateful", "proud"],
         social: ["friends", "friend", "party", "group", "people", "hang", "together", "mate", "mates", "crowd", "social", "dating", "club"],
         quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo", "silence", "introvert", "space", "away"],
@@ -1544,11 +1545,13 @@
 
       const scores = {
         low: dim("low") + dim("tiredBody") * 0.7 + dim("angry") * 0.55,
+        deep: dim("deep") * 2.2,
         high: dim("high"),
         social: dim("social"),
         quiet: dim("quiet"),
         restless: dim("restless"),
       };
+      const deepMode = scores.deep >= 1.6 || (scores.low >= 4.2 && scores.deep >= 0.8);
 
       // Negation dampener: "not sad", "not tired"
       ["not sad", "not tired", "not bored", "not lonely", "not anxious", "not stressed"].forEach((phrase) => {
@@ -1572,6 +1575,9 @@
       if (scores.low <= 0.2 && scores.high <= 0.2 && scores.restless <= 0.2) {
         primary = "neutral / hard to read";
         confidence = 35;
+      } else if (deepMode) {
+        primary = "deep / heavy emotions";
+        confidence = Math.min(96, 70 + scores.deep * 7 + scores.low * 3);
       } else if (scores.low >= scores.high + 0.8) {
         primary = scores.low >= 3.2 ? "clearly low / drained" : "leaning low energy";
         confidence = Math.min(92, 55 + scores.low * 8);
@@ -1592,17 +1598,63 @@
       const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless/i.test(e.vibe)).length;
       const recentHigh = log.slice(0, 6).filter((e) => /upbeat|clearly upbeat/i.test(e.vibe)).length;
       let trend = "Not enough history yet — keep checking in so Senzer can track your pattern.";
-      if (log.length >= 2 && recentLow >= 3) trend = "Across recent check-ins, you’ve been landing low/drained more often than upbeat.";
+      if (deepMode) trend = "This reading looks deep and heavy. Below are lots of gentler options — pick anything tiny that feels doable. If you’re in crisis, contact local emergency services or someone you trust.";
+      else if (log.length >= 2 && recentLow >= 3) trend = "Across recent check-ins, you’ve been landing low/drained more often than upbeat.";
       else if (log.length >= 2 && recentHigh >= 3) trend = "Across recent check-ins, you’ve been landing upbeat more often.";
       else if (log.length >= 2) trend = "Your recent check-ins swing around — this reading blends today’s words with that history.";
 
       const meters = [
-        { label: "Energy", value: energyClamped },
+        { label: "Energy", value: deepMode ? Math.min(energyClamped, 28) : energyClamped },
         { label: "Social", value: Math.max(5, Math.min(95, socialBalance)) },
         { label: "Restless", value: Math.max(4, restlessness) },
+        { label: "Heaviness", value: deepMode ? Math.min(96, pct(scores.deep + scores.low, 8)) : Math.max(4, pct(scores.low, 5)) },
+      ];
+
+      const deepPool = [
+        { title: "Drink water + sit still for 3 minutes", detail: "Why: deep emotions overload the body. What: one glass of water, sit, feet on floor, 3 slow breaths. Where: wherever you are. Tip: don’t force a smile — just survive the next 3 minutes." },
+        { title: "Text one safe person: “had a rough moment”", detail: "Why: isolation makes heaviness louder. What: send one short honest message to someone safe. Where: your phone, then put it down. Tip: you don’t need a full explanation." },
+        { title: "Step outside for 5 minutes only", detail: "Why: a tiny environment change can interrupt a spiral. What: coat on, outside, then back in. Where: doorstep / street corner. Tip: 5 minutes is enough — no route needed." },
+        { title: "Warm shower or wash your face", detail: "Why: temperature + water can ground panic or numbness. What: warm water on face/hands or a short shower. Where: bathroom. Tip: no pressure to “feel better,” just finish the wash." },
+        { title: "Eat something small now", detail: "Why: deep dips often skip food. What: toast, banana, yoghurt, anything easy. Where: kitchen / nearest shop. Tip: boring food counts." },
+        { title: "Lie down and name 5 things you can see", detail: "Why: grounding pulls you out of mental free-fall. What: list 5 visible objects out loud or in notes. Where: bed / sofa. Tip: keep going until the list is done." },
+        { title: "Put on one comfort show episode", detail: "Why: familiar media lowers decision load. What: one episode you already know. Where: home. Tip: no new series — comfort only." },
+        { title: "Wrap up warm + timed rest", detail: "Why: deep emotion is exhausting. What: blanket, set a 20-minute timer, rest. Where: bed/sofa. Tip: when the timer ends, drink water before deciding anything else." },
+        { title: "Write a “right now” note", detail: "Why: getting words out reduces pressure. What: write 5 lines starting with “Right now I…”. Where: notes app or paper. Tip: don’t edit — dump only." },
+        { title: "Hold ice or a cold can briefly", detail: "Why: cold sensation can cut through dissociation. What: hold something cold for 30–60 seconds. Where: fridge/freezer. Tip: stop if it hurts — mild cold is enough." },
+        { title: "Play one slow song and breathe with it", detail: "Why: rhythm helps regulate. What: one calm track, breathe in for 4, out for 6. Where: headphones or speaker. Tip: repeat the song once if needed." },
+        { title: "Tidy one tiny surface", detail: "Why: a visible micro-win helps when everything feels huge. What: clear one desk corner or bedside table. Where: your room. Tip: stop after that one surface." },
+        { title: "Change into clean comfy clothes", detail: "Why: body cues affect mood loops. What: soft clean clothes / hoodie. Where: home. Tip: pyjamas in daytime are allowed." },
+        { title: "Open a window for fresh air", detail: "Why: stale rooms intensify heaviness. What: open window 2 minutes, breathe. Where: home. Tip: sit near the air, don’t force a walk yet." },
+        { title: "Look at old photos that feel safe", detail: "Why: gentle connection without conversation. What: scroll 5–10 safe memories. Where: your phone camera roll. Tip: skip anything triggering." },
+        { title: "Make a hot drink ritual", detail: "Why: warmth + process calms nerves. What: tea/hot chocolate, hold the cup with both hands. Where: kitchen. Tip: focus on heat and smell, not thoughts." },
+        { title: "Sit in a quieter public place", detail: "Why: sometimes home spirals harder. What: library corner, calm café, bookshop seat. Where: Bath/Bristol quiet spots. Tip: one drink max, leave when done." },
+        { title: "Short bus ride with no destination pressure", detail: "Why: motion can soften stuck feelings. What: ride a few stops and return. Where: local bus. Tip: earbuds in, no obligation to explore." },
+        { title: "Walk to the nearest green patch and sit", detail: "Why: nature reduces intensity even briefly. What: walk there, sit, leave. Where: closest park/grass. Tip: no fitness goals." },
+        { title: "Call a helpline or trusted adult if unsafe", detail: "Why: deep crisis needs real support, not only ideas. What: contact emergency services if in danger, or a trusted person/helpline. Where: phone. Tip: asking for help is a strong move, not a weak one." },
+        { title: "Bath Abbey area slow loop", detail: "Why: familiar Bath scenery + gentle pace. What: short loop, no photos required. Where: around Bath Abbey. Tip: turn back early if crowded feels bad." },
+        { title: "Pulteney Bridge standstill minute", detail: "Why: water + stillness. What: stand, watch the river 60 seconds, leave. Where: Pulteney Bridge area. Tip: one minute is a complete plan." },
+        { title: "Bristol harbourside edge sit", detail: "Why: open space without needing chat. What: sit at the edge, watch boats/people, leave. Where: Harbourside. Tip: go alone unless company feels safer." },
+        { title: "Clifton quiet look then home", detail: "Why: distance view can shrink spiral thoughts. What: brief look at the bridge view, then straight home. Where: Clifton. Tip: no long hike — arrival and leave." },
+        { title: "Stokes Croft short mural glance", detail: "Why: colour/distraction without social pressure. What: look at 2–3 murals, then exit. Where: Stokes Croft area. Tip: keep it under 15 minutes." },
+        { title: "Royal Crescent bench minute", detail: "Why: open sky helps heavy chests. What: sit one minute, breathe, leave. Where: Royal Crescent grass/edge. Tip: ignore perfect photos." },
+        { title: "Supermarket slow aisle walk", detail: "Why: bright mundane spaces can interrupt dark loops. What: walk one aisle, buy water, exit. Where: nearest supermarket. Tip: no big shop." },
+        { title: "Pet any friendly animal if available", detail: "Why: soft contact regulates nerves. What: home pet / brief calm animal interaction. Where: home or safe known place. Tip: only if it feels comforting." },
+        { title: "Draw scribbles for 2 minutes", detail: "Why: non-verbal release. What: scribble hard then soft on paper/notes. Where: anywhere. Tip: throw it away after if you want." },
+        { title: "Count backwards from 70 by 3s", detail: "Why: cognitive interrupt for panic spikes. What: 70, 67, 64… out loud. Where: wherever you are. Tip: restart if you lose place." },
+        { title: "Hands under warm water", detail: "Why: sensory reset. What: warm water over hands 60 seconds. Where: sink. Tip: notice temperature only." },
+        { title: "Name the emotion in one word", detail: "Why: labeling reduces intensity. What: pick one word: sad / scared / angry / numb. Where: notes app. Tip: one word is enough." },
+        { title: "Ask: what would help the next hour only?", detail: "Why: deep pain makes “life” too big. What: choose only for the next 60 minutes. Where: your room. Tip: ignore tomorrow." },
+        { title: "Put shoes on even if you don’t leave", detail: "Why: readiness cue without pressure. What: shoes on, sit, decide later. Where: home. Tip: leaving is optional." },
+        { title: "Listen to rain sounds / brown noise", detail: "Why: steady sound masks spiraling thoughts. What: 10 minutes noise track. Where: headphones. Tip: volume low." },
+        { title: "Message yourself kindness", detail: "Why: counter the inner attack. What: text yourself one kind line. Where: notes/messages. Tip: write what you’d tell a friend." },
+        { title: "Stretch neck and shoulders gently", detail: "Why: emotion locks into muscles. What: slow shoulder rolls, neck side to side. Where: chair/bed. Tip: stop if pain." },
+        { title: "Make the room slightly brighter or dimmer", detail: "Why: light changes state. What: adjust lamps/curtains to what feels safer. Where: your room. Tip: pick comfort, not productivity." },
+        { title: "Plan tomorrow’s smallest kindness to yourself", detail: "Why: hope in tiny form. What: write one small kind plan for tomorrow morning. Where: notes. Tip: breakfast counts." },
+        { title: "If thoughts of harming yourself appear — get help now", detail: "Why: safety first above any outing idea. What: contact emergency services / trusted adult / crisis line immediately. Where: phone. Tip: stay with someone if possible." },
       ];
 
       const pools = {
+        deep: deepPool,
         gentle: [
           {
             title: "Quiet café reset (Bath or Bristol)",
@@ -1675,7 +1727,9 @@
         ],
       };
 
+      const optionCount = deepMode ? 24 : 5;
       let picks = [];
+      if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick);
       if (/low|drain/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus);
       if (/upbeat/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social);
       if (/restless/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.gentle);
@@ -1683,18 +1737,21 @@
       if (/quiet/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle);
       if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus);
 
-      // Prefer detail-rich unique titles
       const unique = [];
       const seen = new Set();
-      for (const item of shuffle(picks)) {
+      // In deep mode, keep crisis/safety cards near the top
+      const prioritized = deepMode
+        ? pools.deep.filter((p) => /help|harm|unsafe|crisis|helpline/i.test(p.title + p.detail)).concat(shuffle(picks))
+        : shuffle(picks);
+      for (const item of prioritized) {
         if (seen.has(item.title)) continue;
         seen.add(item.title);
         unique.push(item);
-        if (unique.length === 5) break;
+        if (unique.length === optionCount) break;
       }
-      const fallback = shuffle(pools.gentle.concat(pools.quick, pools.social, pools.boost, pools.focus));
+      const fallback = shuffle(pools.deep.concat(pools.gentle, pools.quick, pools.social, pools.boost, pools.focus));
       for (const extra of fallback) {
-        if (unique.length >= 5) break;
+        if (unique.length >= optionCount) break;
         if (seen.has(extra.title)) continue;
         seen.add(extra.title);
         unique.push(extra);
@@ -1702,10 +1759,11 @@
 
       return {
         vibe: primary,
-        confidence: Math.round(Math.min(94, confidence)),
+        confidence: Math.round(Math.min(96, confidence)),
         trend,
         meters,
-        options: unique.slice(0, 5),
+        deepMode,
+        options: unique.slice(0, optionCount),
       };
     };
 
@@ -1734,10 +1792,10 @@
       moodSummary.classList.remove("show");
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
-      const stages = ["Reading your words…", "Comparing recent check-ins…", "Building 5 options…"];
+      const stages = ["Reading your words…", "Comparing recent check-ins…", "Mapping deep signals…", "Building options…"];
       for (let i = 0; i < stages.length; i++) {
         moodLoadingText.textContent = stages[i];
-        await new Promise((r) => setTimeout(r, 700));
+        await new Promise((r) => setTimeout(r, 650));
       }
 
       const log = getMoodLog();
@@ -1749,10 +1807,13 @@
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
       ).join("")}</div>`;
+      const countNote = result.deepMode
+        ? `<br><strong>${result.options.length} gentler options</strong> unlocked because this reading is deep/heavy — scroll and pick anything tiny that feels possible.`
+        : `<br><strong>${result.options.length} options</strong> matched to this reading.`;
       moodSummary.innerHTML =
         `<strong>Calculated feel:</strong> ${result.vibe}<br>` +
         `<strong>Confidence:</strong> ${result.confidence}% (from this check-in + your history)<br>` +
-        `${result.trend}` + metersHtml;
+        `${result.trend}${countNote}` + metersHtml;
       moodSummary.classList.add("show");
       showMoodOptions(result.options);
       renderMoodHistory();
