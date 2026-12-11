@@ -2125,8 +2125,9 @@
         <div class="mood-box" id="moodBox" hidden>
           <strong style="color:var(--heading)">Continuous mood sense</strong>
           <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives options from this check-in plus your recent ones. Only uses text you type here.</p>
-          <div class="mood-growth-pill" id="moodGrowthPill">Growth Lv 1 · Streak 0 · Free</div>
-          <p class="note-warn" id="senseQuotaNote" style="margin:0.45rem 0 0">Today: 3 senses left on Free</p>
+          <div class="mood-growth-pill" id="moodGrowthPill">Growth Lv 1 · Streak 0 · 3/3 today · Free</div>
+          <p class="note-warn" id="senseStreakNote" style="margin:0.45rem 0 0">Sensing streak: 0 days</p>
+          <p class="note-warn" id="senseQuotaNote" style="margin:0.35rem 0 0">Today: 3 senses left on Free</p>
           <textarea id="moodInput" placeholder="e.g. tired after school, bored, want something easy in Bristol…"></textarea>
           <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Run sense</button>
           <div class="mood-loading" id="moodLoading"><div class="mood-spinner" aria-hidden="true"></div><span id="moodLoadingText">Sensing patterns…</span></div>
@@ -4808,6 +4809,7 @@
       const quotaMeta = document.getElementById("growthQuotaMeta");
       const fill = document.getElementById("growthBarFill");
       const pill = document.getElementById("moodGrowthPill");
+      const streakNote = document.getElementById("senseStreakNote");
       const quotaNote = document.getElementById("senseQuotaNote");
       const senseBtn = document.getElementById("btnMoodCheck");
       const payNote = document.getElementById("payNote");
@@ -4841,9 +4843,15 @@
       if (fill) fill.style.width = `${state.progress}%`;
       if (pill) {
         const premiumLabel = state.planId === "free" ? "Free" : `${state.plan.label} Premium`;
-        pill.textContent = `Growth Lv ${state.level} · ${state.sensesLeft}/${state.sensesLimit} today · ${premiumLabel}`;
+        pill.textContent = `Growth Lv ${state.level} · Streak ${state.streak} · ${state.sensesLeft}/${state.sensesLimit} today · ${premiumLabel}`;
         pill.style.cursor = "pointer";
         pill.title = "Open Premium";
+      }
+      if (streakNote) {
+        const best = state.bestStreak || 0;
+        streakNote.textContent = state.streak > 0
+          ? `Sensing streak: ${state.streak} day${state.streak === 1 ? "" : "s"} · best ${best}`
+          : `Sensing streak: 0 · sense today to start · best ${best}`;
       }
       if (quotaNote) {
         if (state.sensesAtCap) {
