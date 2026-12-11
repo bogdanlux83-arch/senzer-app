@@ -1933,19 +1933,6 @@
           <p class="post-hint">Swipe up/down like Shorts. The starter tip shows once, then it’s gone.</p>
         </div>
 
-        <div class="board-sync-row">
-          <button type="button" id="btnSyncBoard">Sync shared Board</button>
-          <p class="post-hint" id="boardSyncHint">Pulls posts others shared. Needs the GitHub token below to publish yours.</p>
-        </div>
-        <details class="pay-setup" id="boardTokenBox" style="margin:0 0 0.85rem">
-          <summary>Board share token (so others see your posts)</summary>
-          <p class="note-warn">Same GitHub token the owner uses for invites (Contents write on senzer-app). Saved only on this phone.</p>
-          <input class="pay-input" id="boardTokenInput" type="password" placeholder="ghp_… or github_pat_…">
-          <div class="cta-row" style="margin-top:0.55rem">
-            <button type="button" class="cta-start" id="btnSaveBoardToken" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save &amp; sync</button>
-          </div>
-        </details>
-
         <div class="post-composer">
           <textarea id="postInput" maxlength="280" placeholder="e.g. Anyone free for a Harbourside walk this evening?"></textarea>
           <div class="post-media-row">
@@ -1971,7 +1958,7 @@
             <button type="button" class="btn-post" id="btnPost">Post</button>
             <p class="post-hint" id="postCharHint">0 / 280</p>
           </div>
-          <p class="note-warn" style="margin:0.75rem 0 0" id="postMediaNote">Shared Board: others can see posts after Sync. Likes, views, and follows sync too. Photos are compressed.</p>
+          <p class="note-warn" style="margin:0.75rem 0 0" id="postMediaNote">Hit Post and others on Senzer see it. Likes, views, and follows update live. Photos are compressed.</p>
         </div>
 
         <div class="home-block">
@@ -1999,7 +1986,7 @@
             <li>Ideas for short trips and “nothing planned” days</li>
             <li>Suggestions that work alone or with friends</li>
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
-            <li>Shared Board with likes, views, and followers (Sync shared Board)</li>
+            <li>Shared Board — post once and others see it, with likes, views, and followers</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
             <li>Premium tab — weekly / monthly / yearly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
@@ -2162,7 +2149,7 @@
             </div>
             <details class="pay-setup" style="margin-top:0.85rem">
               <summary>Publish invites (GitHub token)</summary>
-              <p class="note-warn">So new codes work on every phone — and so the Board can sync posts/likes/follows — paste a GitHub fine-grained token with Contents access to <code>senzer-app</code>. Stored only on this device.</p>
+              <p class="note-warn">So new invite codes work on every phone, paste a GitHub fine-grained token with Contents access to <code>senzer-app</code>. Stored only on this device. Board posts share automatically without this.</p>
               <input class="pay-input" id="githubTokenInput" type="password" placeholder="ghp_… or github_pat_…">
               <div class="cta-row" style="margin-top:0.55rem">
                 <button type="button" id="btnSaveGithubToken" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Save token</button>
@@ -2208,10 +2195,11 @@
     const ALLOWLIST_DRAFT_KEY = "senzer_allowlist_draft";
     const GITHUB_TOKEN_KEY = "senzer_github_token";
     const ALLOWLIST_URL = "./allowlist.json";
-    const BOARD_URL = "./board.json";
     const GH_REPO = "bogdanlux83-arch/senzer-app";
     const GH_ALLOWLIST_PATH = "docs/allowlist.json";
-    const GH_BOARD_PATH = "docs/board.json";
+    // Live shared Board store (no Sync button — Post publishes automatically)
+    const LIVE_BOARD_API = "https://dynamic-db.val.run/senzer_bogdanlux83_board";
+    const LIVE_BOARD_DOC = LIVE_BOARD_API + "/1";
     const authOverlay = document.getElementById("authOverlay");
     const appMain = document.getElementById("appMain");
     const topUser = document.getElementById("topUser");
@@ -2508,7 +2496,7 @@
     const VIEWED_COUNTS_KEY = "senzer_viewed_post_ids";
     const FIRST_SEED_ID = "seed_1";
     const BOARD_MAX_POSTS = 60;
-    const BOARD_MAX_IMAGE_CHARS = 160000;
+    const BOARD_MAX_IMAGE_CHARS = 90000;
     let postFilter = "all";
     let pendingPhotoData = "";
     let shortsViewObserver = null;
@@ -2768,75 +2756,61 @@
     };
 
     const fetchRemoteBoard = async () => {
-      const res = await fetch(BOARD_URL + "?t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch(LIVE_BOARD_DOC + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("Couldn’t load shared Board.");
-      return normalizeBoard(await res.json());
+      const payload = await res.json();
+      const data = payload && payload.data ? payload.data : payload;
+      return normalizeBoard(data);
     };
 
-    const publishBoardToGithub = async (board) => {
-      const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
-      if (!token) throw new Error("Add the GitHub token in Settings to publish the shared Board.");
-      const payload = boardForRemote(board);
-      const metaRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_BOARD_PATH}`, {
-        headers: {
-          Accept: "application/vnd.github+json",
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      let sha = null;
-      if (metaRes.ok) {
-        const meta = await metaRes.json();
-        sha = meta.sha;
-      } else if (metaRes.status !== 404) {
-        throw new Error("Could not read board.json on GitHub. Check the token.");
-      }
-      const body = {
-        message: "Update Senzer shared Board",
-        content: btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n"))),
-        branch: "main",
+    const publishLiveBoard = async (board) => {
+      const payload = {
+        kind: "board",
+        ...boardForRemote(board),
       };
-      if (sha) body.sha = sha;
-      const putRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_BOARD_PATH}`, {
+      const putRes = await fetch(LIVE_BOARD_DOC, {
         method: "PUT",
-        headers: {
-          Accept: "application/vnd.github+json",
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-      if (!putRes.ok) {
-        const errText = await putRes.text();
-        throw new Error("Board publish failed. " + errText.slice(0, 120));
+      if (putRes.ok) return payload;
+      // If doc missing, create then retry once
+      if (putRes.status === 404) {
+        await fetch(LIVE_BOARD_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const retry = await fetch(LIVE_BOARD_DOC, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!retry.ok) throw new Error("Couldn’t share that post.");
+        return payload;
       }
-      return payload;
+      throw new Error("Couldn’t share that post.");
     };
 
     const syncBoard = async ({ publish = true } = {}) => {
       if (boardBusy) return getBoard();
       boardBusy = true;
-      const hint = document.getElementById("boardSyncHint");
       try {
-        if (hint) hint.textContent = "Syncing Board…";
         let remote = emptyBoard();
         try {
           remote = await fetchRemoteBoard();
         } catch (e) {}
         const merged = mergeBoards(getBoard(), remote);
+        // Clear localOnly once shared
+        merged.posts = merged.posts.map((p) => ({ ...p, localOnly: false, shared: true }));
         saveBoard(merged);
-        const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
-        if (publish && token) {
-          await publishBoardToGithub(merged);
-          if (hint) hint.textContent = "Board shared. Others will see posts, likes, views, and follows after they sync.";
-        } else if (hint) {
-          hint.textContent = token
-            ? "Board updated."
-            : "Pulled shared posts. Add GitHub token in Settings to publish yours for others.";
+        if (publish) {
+          await publishLiveBoard(merged);
         }
         renderPosts();
         return merged;
       } catch (err) {
-        if (hint) hint.textContent = err.message || "Board sync failed.";
+        setPostNote(err.message || "Couldn’t update the shared Board.");
         return getBoard();
       } finally {
         boardBusy = false;
@@ -2847,7 +2821,7 @@
       clearTimeout(boardSyncTimer);
       boardSyncTimer = setTimeout(() => {
         syncBoard({ publish: true });
-      }, 900);
+      }, 400);
     };
 
     const formatPostWhen = (ts) => {
@@ -3225,7 +3199,6 @@
       }
       const author = currentAuthor();
       const board = getBoard();
-      const hasToken = !!(localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
       const nextPost = {
         id: "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         author: author.name,
@@ -3236,7 +3209,7 @@
         likes: [],
         views: 0,
         shared: true,
-        localOnly: !hasToken,
+        localOnly: false,
       };
       if (pendingPhotoData) nextPost.image = pendingPhotoData;
       board.posts.unshift(nextPost);
@@ -3250,31 +3223,11 @@
       input.value = "";
       clearPendingPhoto();
       syncPostCharHint();
-      setPostNote(
-        hasToken
-          ? "Posted. Syncing so others can see it…"
-          : "Posted on this phone. Add GitHub token in Settings, then Sync shared Board, so others can see it."
-      );
+      setPostNote("Posted — sharing so others can see it…");
       renderPosts();
-      queueBoardSync();
-    });
-
-    document.getElementById("btnSyncBoard").addEventListener("click", async () => {
-      await syncBoard({ publish: true });
-    });
-
-    const boardTokenInput = document.getElementById("boardTokenInput");
-    if (boardTokenInput) {
-      boardTokenInput.value = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
-    }
-    document.getElementById("btnSaveBoardToken").addEventListener("click", async () => {
-      const token = (document.getElementById("boardTokenInput").value || "").trim();
-      if (token) localStorage.setItem(GITHUB_TOKEN_KEY, token);
-      else localStorage.removeItem(GITHUB_TOKEN_KEY);
-      const ghInput = document.getElementById("githubTokenInput");
-      if (ghInput) ghInput.value = token;
-      setPostNote(token ? "Token saved. Syncing Board…" : "Token cleared.");
-      await syncBoard({ publish: !!token });
+      syncBoard({ publish: true }).then(() => {
+        setPostNote("Posted. Others on Senzer can see it now.");
+      });
     });
 
     const openLightbox = (src) => {
@@ -3541,13 +3494,10 @@
     document.getElementById("btnShuffleSpots").addEventListener("click", renderSpots);
     syncPostCharHint();
     renderPosts();
-    syncBoard({ publish: false }).finally(() => {
-      // Soft publish if this phone already has a token
-      if ((localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim()) queueBoardSync();
-    });
+    syncBoard({ publish: false });
     setInterval(() => {
       syncBoard({ publish: false });
-    }, 60000);
+    }, 8000);
 
     const THEME_KEY = "senzer_theme";
     const MOOD_KEY = "senzer_mood_sensing";
