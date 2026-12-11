@@ -1987,22 +1987,22 @@
           <div class="plan-grid" id="planGrid">
             <button type="button" class="plan-card" data-plan="free">
               <strong>Free</strong>
-              <span>Basic sense · slower load · grows very gently</span>
+              <span>Basic sense · baseline pace</span>
               <em>£0</em>
             </button>
             <button type="button" class="plan-card" data-plan="weekly">
               <strong>Weekly Premium</strong>
-              <span>7 days · more options · growth ticks faster</span>
+              <span>7 days · ~25% better than Free</span>
               <em id="priceWeekly">£7.99 · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="monthly">
               <strong>Monthly Premium</strong>
-              <span>30 days · sharper reads · steadier improvement</span>
+              <span>30 days · ~30% better than Free</span>
               <em id="priceMonthly">£29.99 · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="yearly">
               <strong>Yearly Premium</strong>
-              <span>365 days · fastest soft growth · fullest picks</span>
+              <span>365 days · ~40% better than Free</span>
               <em id="priceYearly">£89.99 · Pay with card</em>
             </button>
           </div>
@@ -3093,6 +3093,7 @@
     const MOOD_KEY = "senzer_mood_sensing";
     const MOOD_LOG_KEY = "senzer_mood_log";
     const SUB_KEY = "senzer_subscription";
+    const OWNED_KEY = "senzer_owned_plans";
     const GROWTH_KEY = "senzer_growth";
     const STRIPE_LINKS_KEY = "senzer_stripe_links";
     const PENDING_PLAN_KEY = "senzer_pending_plan";
@@ -3111,11 +3112,12 @@
 
     const clampNum = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
+    // Free = baseline. Weekly / Monthly / Yearly are +25% / +30% / +40% vs Free.
     const PLAN_DEFS = {
-      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 0.35, optionBonus: 0, speedBoost: 0 },
-      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1, optionBonus: 1, speedBoost: 0.12 },
-      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.35, optionBonus: 2, speedBoost: 0.22 },
-      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.7, optionBonus: 3, speedBoost: 0.32 },
+      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0, betterPct: 0 },
+      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25, betterPct: 25 },
+      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3, betterPct: 30 },
+      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4, betterPct: 40 },
     };
 
     // Test Payment Links (fake checkout). Replace with live links when ready for real money.
@@ -3172,6 +3174,67 @@
     };
 
     const saveSub = (sub) => localStorage.setItem(SUB_KEY, JSON.stringify(sub));
+
+    const getOwnedPlans = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OWNED_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch (e) {
+        return {};
+      }
+    };
+
+    const saveOwnedPlans = (owned) => localStorage.setItem(OWNED_KEY, JSON.stringify(owned || {}));
+
+    const pruneOwnedPlans = () => {
+      const owned = getOwnedPlans();
+      const next = {};
+      let changed = false;
+      Object.keys(owned).forEach((id) => {
+        const row = owned[id];
+        if (!row || !row.endsAt || Date.now() >= row.endsAt) {
+          changed = true;
+          return;
+        }
+        next[id] = row;
+      });
+      if (changed || Object.keys(next).length !== Object.keys(owned).length) saveOwnedPlans(next);
+      return next;
+    };
+
+    const isOwnedValid = (planId) => {
+      if (!["weekly", "monthly", "yearly"].includes(planId)) return false;
+      const owned = pruneOwnedPlans();
+      return !!(owned[planId] && owned[planId].endsAt && Date.now() < owned[planId].endsAt);
+    };
+
+    const markPlanOwned = (planId, endsAt, meta = {}) => {
+      if (!["weekly", "monthly", "yearly"].includes(planId)) return;
+      const owned = pruneOwnedPlans();
+      const prev = owned[planId] || {};
+      owned[planId] = {
+        ...prev,
+        endsAt: Math.max(prev.endsAt || 0, endsAt || 0),
+        paidAt: meta.paidAt || Date.now(),
+        paid: true,
+      };
+      saveOwnedPlans(owned);
+    };
+
+    const switchToOwnedPlan = (planId) => {
+      if (!isOwnedValid(planId)) return false;
+      const owned = getOwnedPlans()[planId];
+      saveSub({
+        plan: planId,
+        startsAt: Date.now(),
+        endsAt: owned.endsAt,
+        paid: true,
+        paidAt: owned.paidAt || Date.now(),
+        provider: "stripe",
+        switchedAt: Date.now(),
+      });
+      return true;
+    };
 
     const clearPendingPlan = () => {
       try { localStorage.removeItem(PENDING_PLAN_KEY); } catch (e) {}
@@ -3288,7 +3351,15 @@
       el.textContent = msg || "";
     };
 
+    const syncOwnedFromSub = () => {
+      const sub = getSub();
+      if (isSubActive(sub) && ["weekly", "monthly", "yearly"].includes(sub.plan)) {
+        markPlanOwned(sub.plan, sub.endsAt, { paidAt: sub.paidAt || sub.startsAt || Date.now() });
+      }
+    };
+
     const renderSubscriptionUI = () => {
+      syncOwnedFromSub();
       const state = getGrowthState();
       const sub = getSub();
       const active = isSubActive(sub);
@@ -3322,6 +3393,7 @@
         pill.style.cursor = "pointer";
         pill.title = "Open Premium";
       }
+      const owned = pruneOwnedPlans();
       const priceMap = {
         weekly: document.getElementById("priceWeekly"),
         monthly: document.getElementById("priceMonthly"),
@@ -3331,14 +3403,21 @@
         const el = priceMap[id];
         if (!el) return;
         const ready = isStripeUrl(links[id]);
-        el.textContent = ready
-          ? `${PLAN_DEFS[id].price} · Pay with card`
-          : `${PLAN_DEFS[id].price} · Link not set`;
+        const ownedValid = !!(owned[id] && owned[id].endsAt && Date.now() < owned[id].endsAt);
+        if (active && sub.plan === id) {
+          el.textContent = `${PLAN_DEFS[id].price} · Active · +${PLAN_DEFS[id].betterPct}%`;
+        } else if (ownedValid) {
+          el.textContent = `${PLAN_DEFS[id].price} · Switch · until ${formatSubEnd(owned[id].endsAt)}`;
+        } else if (ready) {
+          el.textContent = `${PLAN_DEFS[id].price} · Pay with card · +${PLAN_DEFS[id].betterPct}%`;
+        } else {
+          el.textContent = `${PLAN_DEFS[id].price} · Link not set`;
+        }
       });
       if (payNote) {
         const readyCount = ["weekly", "monthly", "yearly"].filter((id) => isStripeUrl(links[id])).length;
         payNote.textContent = readyCount === 3
-          ? "Premium uses Stripe test checkout (fake card 4242…). After you pay, that period stays unlocked on this device."
+          ? "Buy a plan once, then switch Free ↔ any plan you’ve paid for while it still lasts. Weekly +25% / Monthly +30% / Yearly +40% vs Free."
           : `Stripe links connected: ${readyCount}/3. Owner: open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`;
       }
       const pending = getPendingPlan();
@@ -3352,7 +3431,10 @@
         }
       }
       const cancelRow = document.getElementById("payCancelRow");
-      if (cancelRow) cancelRow.hidden = !active;
+      if (cancelRow) {
+        // Only while a paid plan is currently selected — hide as soon as you’re on Free
+        cancelRow.hidden = !(active && sub.plan !== "free");
+      }
       document.querySelectorAll("#planGrid .plan-card").forEach((card) => {
         card.classList.toggle("active", card.dataset.plan === state.planId);
       });
@@ -3374,10 +3456,12 @@
       const def = PLAN_DEFS[planId];
       if (!def || planId === "free") return false;
       const startsAt = Date.now();
+      const endsAt = startsAt + def.days * 86400000;
+      markPlanOwned(planId, endsAt, { paidAt: startsAt });
       saveSub({
         plan: planId,
         startsAt,
-        endsAt: startsAt + def.days * 86400000,
+        endsAt,
         paid: true,
         paidAt: startsAt,
         provider: "stripe",
@@ -3415,7 +3499,9 @@
 
     const cancelPremium = ({ confirm = true } = {}) => {
       const sub = getSub();
+      const cancelRow = document.getElementById("payCancelRow");
       if (!isSubActive(sub)) {
+        if (cancelRow) cancelRow.hidden = true;
         showPayFlash("You’re already on Free.");
         renderSubscriptionUI();
         return false;
@@ -3423,7 +3509,7 @@
       const label = PLAN_DEFS[sub.plan]?.label || "Premium";
       if (confirm) {
         const ok = window.confirm(
-          `Cancel ${label} Premium now?\n\nYou’ll go back to Free on this device. Growth level stays. (Stripe test charges aren’t auto-refunded.)`
+          `Switch off ${label} Premium now?\n\nYou’ll go back to Free. Plans you already bought stay available to switch back to until they expire.`
         );
         if (!ok) {
           showPayFlash("Kept Premium — nothing changed.");
@@ -3440,7 +3526,8 @@
         canceledFrom: sub.plan,
         wasPaid: !!sub.paid,
       });
-      showPayFlash(`${label} Premium canceled. You’re on Free again.`);
+      if (cancelRow) cancelRow.hidden = true;
+      showPayFlash(`${label} Premium canceled. You’re on Free — tap a bought plan anytime to switch back.`);
       renderSubscriptionUI();
       return true;
     };
@@ -3457,14 +3544,24 @@
           return;
         }
         saveSub({ plan: "free", startsAt: Date.now(), endsAt: null });
+        const cancelRow = document.getElementById("payCancelRow");
+        if (cancelRow) cancelRow.hidden = true;
         showPayFlash("On Free.");
         renderSubscriptionUI();
         return;
       }
 
-      // Already on this paid plan — no need to pay again
+      // Already on this paid plan
       if (activePaid && sub.plan === planId) {
         showPayFlash(`${def.label} Premium is already active until ${formatSubEnd(sub.endsAt)}.`);
+        renderSubscriptionUI();
+        return;
+      }
+
+      // Already bought this plan — switch without paying again
+      if (isOwnedValid(planId)) {
+        switchToOwnedPlan(planId);
+        showPayFlash(`Switched to ${def.label} Premium until ${formatSubEnd(getSub().endsAt)}.`);
         renderSubscriptionUI();
         return;
       }
