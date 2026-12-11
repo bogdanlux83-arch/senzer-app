@@ -1987,22 +1987,18 @@
           <div class="plan-grid" id="planGrid">
             <button type="button" class="plan-card" data-plan="free">
               <strong>Free</strong>
-              <span>Basic sense · baseline pace</span>
               <em>£0</em>
             </button>
             <button type="button" class="plan-card" data-plan="weekly">
               <strong>Weekly Premium</strong>
-              <span>7 days · ~25% better than Free</span>
               <em id="priceWeekly">£7.99 · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="monthly">
               <strong>Monthly Premium</strong>
-              <span>30 days · ~30% better than Free</span>
               <em id="priceMonthly">£29.99 · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="yearly">
               <strong>Yearly Premium</strong>
-              <span>365 days · ~40% better than Free</span>
               <em id="priceYearly">£89.99 · Pay with card</em>
             </button>
           </div>
@@ -3112,12 +3108,11 @@
 
     const clampNum = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-    // Free = baseline. Weekly / Monthly / Yearly are +25% / +30% / +40% vs Free.
     const PLAN_DEFS = {
-      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0, betterPct: 0 },
-      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25, betterPct: 25 },
-      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3, betterPct: 30 },
-      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4, betterPct: 40 },
+      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0 },
+      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25 },
+      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3 },
+      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4 },
     };
 
     // Test Payment Links (fake checkout). Replace with live links when ready for real money.
@@ -3405,11 +3400,11 @@
         const ready = isStripeUrl(links[id]);
         const ownedValid = !!(owned[id] && owned[id].endsAt && Date.now() < owned[id].endsAt);
         if (active && sub.plan === id) {
-          el.textContent = `${PLAN_DEFS[id].price} · Active · +${PLAN_DEFS[id].betterPct}%`;
+          el.textContent = `${PLAN_DEFS[id].price} · Active`;
         } else if (ownedValid) {
           el.textContent = `${PLAN_DEFS[id].price} · Switch · until ${formatSubEnd(owned[id].endsAt)}`;
         } else if (ready) {
-          el.textContent = `${PLAN_DEFS[id].price} · Pay with card · +${PLAN_DEFS[id].betterPct}%`;
+          el.textContent = `${PLAN_DEFS[id].price} · Pay with card`;
         } else {
           el.textContent = `${PLAN_DEFS[id].price} · Link not set`;
         }
@@ -3417,7 +3412,7 @@
       if (payNote) {
         const readyCount = ["weekly", "monthly", "yearly"].filter((id) => isStripeUrl(links[id])).length;
         payNote.textContent = readyCount === 3
-          ? "Buy a plan once, then switch Free ↔ any plan you’ve paid for while it still lasts. Weekly +25% / Monthly +30% / Yearly +40% vs Free."
+          ? "Buy a plan once, then switch Free ↔ any plan you’ve paid for while it still lasts."
           : `Stripe links connected: ${readyCount}/3. Owner: open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`;
       }
       const pending = getPendingPlan();
