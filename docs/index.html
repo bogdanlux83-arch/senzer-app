@@ -2010,7 +2010,7 @@
           <p class="sub-status" id="payFlash" hidden></p>
         </div>
 
-        <details class="pay-setup" id="paySetup">
+        <details class="pay-setup" id="paySetup" open>
           <summary>Owner: connect Stripe Payment Links</summary>
           <p class="note-warn">Create 3 Payment Links in your Stripe Dashboard (Weekly / Monthly / Yearly). Set each Success URL to this app with the plan, e.g. <code>…/senzer-app/?paid=weekly</code>. Paste the Payment Link URLs below.</p>
           <label class="pay-label" for="stripeLinkWeekly">Weekly Payment Link</label>
@@ -3297,7 +3297,11 @@
         card.classList.toggle("active", card.dataset.plan === state.planId);
       });
       const setup = document.getElementById("paySetup");
-      if (setup) setup.hidden = typeof isOwnerSession === "function" ? !isOwnerSession() : false;
+      if (setup) {
+        const owner = typeof isOwnerSession === "function" ? isOwnerSession() : false;
+        setup.hidden = !owner;
+        if (owner) setup.open = true;
+      }
       const lw = document.getElementById("stripeLinkWeekly");
       const lm = document.getElementById("stripeLinkMonthly");
       const ly = document.getElementById("stripeLinkYearly");
