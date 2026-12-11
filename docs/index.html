@@ -160,7 +160,7 @@
       bottom: 0;
       z-index: 40;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
       gap: 0.15rem;
       padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
       background: rgba(10, 8, 16, 0.94);
@@ -174,10 +174,10 @@
       background: transparent;
       color: #7b8494;
       font-family: Manrope, system-ui, sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 0.35rem 0.2rem 0.2rem;
+      letter-spacing: 0.01em;
+      padding: 0.35rem 0.1rem 0.2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -805,6 +805,12 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="tab-panel" id="panelSensorize" data-panel="sensorize">
+        <div class="kicker">Sensorize</div>
+        <h2 class="heading">Ideas &amp; modes</h2>
+        <p class="copy">Picks and random plans for when you’re bored around Bath and Bristol.</p>
 
         <div class="home-block">
           <span class="label">Quick picks</span>
@@ -906,7 +912,8 @@
 
   <nav class="tabbar" aria-label="Senzer navigation">
     <button type="button" class="active" data-tab="home"><span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
-    <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Instructions</button>
+    <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
+    <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
     <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">☺</span>Account</button>
   </nav>
 
