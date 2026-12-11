@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "invites": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "role": "owner",
+      "active": true,
+      "hash": "38441aebd4defc581f6f4c66722ab8a4a2bda506a572171a4b717e66a0132185"
+    }
+  ]
+}
