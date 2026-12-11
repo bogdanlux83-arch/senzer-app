@@ -2450,7 +2450,34 @@
       { city: "Bristol", title: "St Nick’s Market snack", detail: "One snack from St Nicholas Market, then step outside." },
       { city: "Bath", title: "Abbey courtyard photos", detail: "5 detail photos around Bath Abbey courtyard." },
       { city: "Bristol", title: "Castle Park grass sit", detail: "Sit near the ruins/grass in Castle Park for a short break." },
+      { city: "Bath", title: "Alice Park café pause", detail: "Short sit near Alice Park / Larkhall if you’re northeast Bath." },
+      { city: "Bath", title: "Henrietta Park loop", detail: "Quiet green near Laura Place — one slow circuit." },
+      { city: "Bath", title: "Walcot Street browse", detail: "Independent shops stroll — Walcot Street, then peel off." },
+      { city: "Bath", title: "Thermae Spa exterior glance", detail: "Look up at the rooftop steam / Hot Bath Street area without booking." },
+      { city: "Bath", title: "Kennet & Avon towpath start", detail: "Walk 10 minutes from Bathwick / canal edge and turn back." },
+      { city: "Bath", title: "Beckford’s Tower view (if up for hill)", detail: "Lansdown viewpoint energy — only if legs feel okay." },
+      { city: "Bristol", title: "Wapping Wharf container snack", detail: "One snack at Wapping Wharf, then harbour path." },
+      { city: "Bristol", title: "Arnos Vale cemetery paths", detail: "Calm tree paths at Arnos Vale if you want quiet elsewhere." },
+      { city: "Bristol", title: "Bedminster Tobacco Factory corner", detail: "Quick look around North Street / Tobacco Factory area." },
+      { city: "Bristol", title: "Blaise Castle Estate edge", detail: "Big park reset on the north side if you can travel a bit." },
+      { city: "Bristol", title: "St George Park lake sit", detail: "East Bristol park + water — short bench break." },
+      { city: "Bristol", title: "Paintworks / Bath Road glance", detail: "Creative estate wander near Paintworks, then leave." },
+      { city: "Bristol", title: "Brandon Hill Cabot Tower path", detail: "Climb as far as you want toward Cabot Tower, then down." },
+      { city: "Bristol", title: "Gloucester Road charity hop", detail: "Two charity shops on Gloucester Road, then bus home." },
     ];
+    const RECENT_OPTS_KEY = "senzer_recent_options";
+    const getRecentOptions = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(RECENT_OPTS_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    };
+    const rememberOptions = (titles) => {
+      const prev = getRecentOptions().filter((t) => !titles.includes(t));
+      localStorage.setItem(RECENT_OPTS_KEY, JSON.stringify(titles.concat(prev).slice(0, 36)));
+    };
 
     const shuffle = (arr) => {
       const copy = arr.slice();
@@ -2687,103 +2714,116 @@
       const pools = {
         deep: deepPool,
         gentle: [
-          {
-            title: "Parade Gardens → Pulteney Bridge sit",
-            detail: "Why: low-energy outdoor reset with a clear end point. What: walk from Parade Gardens to Pulteney Bridge, sit 10 minutes. Where: Parade Gardens / Pulteney Bridge, Bath. Tip: turn back the second it feels like effort.",
-          },
-          {
-            title: "College Green → Cathedral grass (Bristol)",
-            detail: "Why: central green without a long plan. What: sit on College Green facing Bristol Cathedral for 15 minutes. Where: College Green, Bristol. Tip: one bench, then leave.",
-          },
-          {
-            title: "Castle Park quiet corner",
-            detail: "Why: city nature pocket when you need air. What: enter Castle Park, sit near the ruins/grass 12 minutes. Where: Castle Park, Bristol. Tip: no loop of the whole park required.",
-          },
+          { title: "Parade Gardens → Pulteney Bridge sit", detail: "Why: low-energy outdoor reset with a clear end point. What: walk from Parade Gardens to Pulteney Bridge, sit 10 minutes. Where: Parade Gardens / Pulteney Bridge, Bath. Tip: turn back the second it feels like effort." },
+          { title: "College Green → Cathedral grass (Bristol)", detail: "Why: central green without a long plan. What: sit on College Green facing Bristol Cathedral for 15 minutes. Where: College Green, Bristol. Tip: one bench, then leave." },
+          { title: "Castle Park quiet corner", detail: "Why: city nature pocket when you need air. What: enter Castle Park, sit near the ruins/grass 12 minutes. Where: Castle Park, Bristol. Tip: no loop of the whole park required." },
+          { title: "Henrietta Park soft loop (Bath)", detail: "Why: quieter than the Crescent tourist strip. What: one slow circuit, sit once, leave. Where: Henrietta Park, Bathwick. Tip: keep under 20 minutes." },
+          { title: "Alice Park edge sit", detail: "Why: neighbourhood green if you’re near Larkhall. What: bench + water, 15 minutes. Where: Alice Park, Bath. Tip: skip the café queue if money/energy is low." },
+          { title: "Sydney Gardens canal glance", detail: "Why: trees + water without a hike. What: enter from Sydney Place side, sit near the canal edge briefly. Where: Sydney Gardens, Bath. Tip: out-and-back only." },
+          { title: "Brandon Hill lower path (Bristol)", detail: "Why: green climb you can stop early. What: walk partway toward Cabot Tower, turn around when tired. Where: Brandon Hill, Bristol. Tip: no summit goal." },
+          { title: "St George Park lake bench", detail: "Why: east Bristol calm water. What: sit by the lake 12 minutes. Where: St George Park, Bristol. Tip: headphones optional." },
+          { title: "Arnos Vale tree path", detail: "Why: quiet historic grounds for low mood. What: short path under trees, then leave. Where: Arnos Vale, Bristol. Tip: check daylight/opening feel first." },
+          { title: "Redland Green short sit", detail: "Why: neighbourhood grass without city-centre noise. What: first bench, 10 minutes. Where: Redland Green, Bristol. Tip: no full lap needed." },
+          { title: "Victoria Park Windmill Hill glance", detail: "Why: south Bristol skyline reset. What: walk to a view edge, breathe, return. Where: Victoria Park, Windmill Hill, Bristol. Tip: keep it short." },
+          { title: "Bathampton canal towpath 10 mins", detail: "Why: flat water walk outside the tourist core. What: start near Bathampton / canal and turn back. Where: Kennet & Avon Canal toward Bathampton. Tip: stop early anytime." },
+          { title: "Queen Square Bristol edge sit", detail: "Why: open Georgian square, easy to leave. What: sit one side for 8 minutes. Where: Queen Square, Bristol. Tip: face the grass, not your phone." },
+          { title: "The Racks / Lyncombe Hill view peek", detail: "Why: Bath hillside view shrinks spirals. What: short uphill only as far as comfortable. Where: Lyncombe / Widcombe hillside paths, Bath. Tip: skip if legs feel gone." },
         ],
         social: [
-          {
-            title: "Friend meet at Boston Tea Party (Bath)",
-            detail: "Why: company helps when you want people but not chaos. What: invite one person for one drink. Where: Boston Tea Party, Bath. Tip: keep it to 60–90 minutes.",
-          },
-          {
-            title: "Harbourside food walk from Pero’s Bridge",
-            detail: "Why: walking + food is an easy social script. What: meet at Pero’s Bridge, pick nearby food, stroll the harbourside. Where: Pero’s Bridge / Harbourside, Bristol. Tip: decide food before you meet.",
-          },
-          {
-            title: "Clifton viewpoint with one friend",
-            detail: "Why: shared view reduces awkward silence. What: meet near Clifton Suspension Bridge viewpoint, stay 20–40 minutes. Where: Clifton Suspension Bridge / Observatory area, Bristol. Tip: invite someone who can do quiet.",
-          },
+          { title: "Friend meet at Boston Tea Party (Bath)", detail: "Why: company helps when you want people but not chaos. What: invite one person for one drink. Where: Boston Tea Party, Bath. Tip: keep it to 60–90 minutes." },
+          { title: "Harbourside food walk from Pero’s Bridge", detail: "Why: walking + food is an easy social script. What: meet at Pero’s Bridge, pick nearby food, stroll the harbourside. Where: Pero’s Bridge / Harbourside, Bristol. Tip: decide food before you meet." },
+          { title: "Clifton viewpoint with one friend", detail: "Why: shared view reduces awkward silence. What: meet near Clifton Suspension Bridge viewpoint, stay 20–40 minutes. Where: Clifton Suspension Bridge / Observatory area, Bristol. Tip: invite someone who can do quiet." },
+          { title: "Wapping Wharf snack with a mate", detail: "Why: containers make choosing food easy. What: meet at Wapping Wharf, share one snack, harbour sit. Where: Wapping Wharf, Bristol. Tip: one person only if crowds stress you." },
+          { title: "St Nick’s Market browse duo", detail: "Why: browsing gives conversation prompts. What: meet outside St Nicholas Market, walk one aisle together. Where: St Nicholas Market, Bristol. Tip: leave if it’s too loud." },
+          { title: "Walcot Street indie hop (Bath)", detail: "Why: quirky shops beat awkward silence. What: two shops with a friend, then a cheap drink. Where: Walcot Street, Bath. Tip: set a 45-minute cap." },
+          { title: "Gloucester Road charity duo", detail: "Why: low-pressure social mission. What: hit 2 charity shops together. Where: Gloucester Road, Bristol. Tip: budget £5 each." },
+          { title: "Green Park Station food court meet (Bath)", detail: "Why: lots of options, easy exit. What: meet at Green Park / nearby food, one meal. Where: Green Park Station area, Bath. Tip: choose place before arriving." },
+          { title: "Millennium Square hang 30 mins", detail: "Why: public plaza is free and central. What: sit/people-watch with one friend. Where: Millennium Square, Bristol. Tip: no need to go into Cabot." },
+          { title: "Royal Victoria Park picnic tiny", detail: "Why: outdoor hang without a venue bill. What: snacks on the grass with one person. Where: Royal Victoria Park, Bath. Tip: leave when energy dips." },
+          { title: "Bedminster North Street wander", detail: "Why: different Bristol vibe from Harbourside. What: short stroll + one café with a friend. Where: North Street / Tobacco Factory area, Bristol. Tip: keep plans loose." },
+          { title: "Bath Abbey courtyard photo challenge", detail: "Why: shared silly goal. What: each take 3 detail photos, compare. Where: Bath Abbey courtyard. Tip: no posting required." },
         ],
         quick: [
-          {
-            title: "SouthGate Bath 30-minute out-and-back",
-            detail: "Why: restless energy needs a destination. What: walk to SouthGate, buy water, return. Where: SouthGate Shopping Centre, Bath. Tip: set a 30-minute timer.",
-          },
-          {
-            title: "Cabot Circus water mission",
-            detail: "Why: tiny goal + indoor option. What: go in, buy water, walk one level, exit. Where: Cabot Circus, Bristol. Tip: no clothes browsing.",
-          },
-          {
-            title: "5 photos around Bath Abbey",
-            detail: "Why: playful focus interrupts stuck thoughts. What: take 5 photos of details (stone, windows, sky). Where: Bath Abbey courtyard / nearby streets. Tip: don’t post — just collect.",
-          },
+          { title: "SouthGate Bath 30-minute out-and-back", detail: "Why: restless energy needs a destination. What: walk to SouthGate, buy water, return. Where: SouthGate Shopping Centre, Bath. Tip: set a 30-minute timer." },
+          { title: "Galleries arcade water stop (not Cabot)", detail: "Why: indoor public space without defaulting to Cabot Circus. What: buy water, one short walkthrough, exit. Where: The Galleries, Broadmead, Bristol. Tip: no clothes browsing." },
+          { title: "5 photos around Bath Abbey", detail: "Why: playful focus interrupts stuck thoughts. What: take 5 photos of details (stone, windows, sky). Where: Bath Abbey courtyard / nearby streets. Tip: don’t post — just collect." },
+          { title: "Milsom Street window count", detail: "Why: tiny mission for restless minds. What: walk Milsom Street counting 10 interesting windows, then leave. Where: Milsom Street, Bath. Tip: no shopping cart." },
+          { title: "Corn Street → Cascade Steps dash", detail: "Why: short old-city route burns fidget energy. What: walk Corn Street down toward Cascade Steps / harbour edge. Where: Bristol Old City. Tip: 15–20 minutes total." },
+          { title: "Kingsmead Square people-watch 10", detail: "Why: outdoor sit without a long trip. What: sit 10 minutes, then leave. Where: Kingsmead Square, Bath. Tip: one drink optional." },
+          { title: "Temple Meads concourse loop", detail: "Why: bright motion + easy exit. What: walk the public station area once, buy water, leave. Where: Bristol Temple Meads concourse. Tip: stay in public zones." },
+          { title: "Bath Spa platform glance + leave", detail: "Why: trains give movement without committing to a trip. What: watch one arrival/departure, exit. Where: Bath Spa station. Tip: no ticket needed for concourse." },
+          { title: "Park Street hill 8-minute push", detail: "Why: short physical reset. What: walk up Park Street as far as comfortable, then down. Where: Park Street, Bristol. Tip: turn around early." },
+          { title: "Pulteney Bridge photo + exit", detail: "Why: landmark micro-mission. What: one photo of the weir, leave immediately. Where: Pulteney Bridge, Bath. Tip: don’t linger scrolling." },
+          { title: "Spike Island 12-minute out-and-back", detail: "Why: flat harbour path. What: walk 6 minutes out, 6 back. Where: Spike Island path, Bristol. Tip: timer on." },
+          { title: "Waitrose Bath trolley-free aisle", detail: "Why: ordinary bright shop interrupts loops. What: one aisle for fruit/water, pay, leave. Where: Waitrose / SouthGate, Bath. Tip: no big shop." },
+          { title: "Stokes Croft 3-mural sprint", detail: "Why: colour focus for restless scrolling energy. What: find 3 murals in 15 minutes, done. Where: Stokes Croft, Bristol. Tip: leave after three." },
+          { title: "Clifton Village square sit short", detail: "Why: different Bristol pocket. What: sit in Clifton Village briefly, people-watch, leave. Where: Clifton Village, Bristol. Tip: skip the bridge if short on time." },
         ],
         boost: [
-          {
-            title: "Bath centre loop: Abbey → Milsom → Crescent edge",
-            detail: "Why: upbeat mood suits a longer route. What: 40–60 min walk Abbey area up toward Milsom Street and glance Royal Crescent. Where: Bath city centre. Tip: playlist on, stop for one drink if you want.",
-          },
-          {
-            title: "Old City Bristol → Harbourside push",
-            detail: "Why: movement + changing scenery. What: start near Corn Street / Castle Park, end at Harbourside. Where: Bristol Old City to Harbourside. Tip: celebrate arriving at Pero’s Bridge.",
-          },
-          {
-            title: "Stokes Croft colour walk",
-            detail: "Why: high visual stimulation matches restless-upbeat. What: 20 minutes of murals then exit to a calmer street. Where: Stokes Croft, Bristol. Tip: leave before overstimulation.",
-          },
+          { title: "Bath centre loop: Abbey → Milsom → Crescent edge", detail: "Why: upbeat mood suits a longer route. What: 40–60 min walk Abbey area up toward Milsom Street and glance Royal Crescent. Where: Bath city centre. Tip: playlist on, stop for one drink if you want." },
+          { title: "Old City Bristol → Harbourside push", detail: "Why: movement + changing scenery. What: start near Corn Street / Castle Park, end at Harbourside. Where: Bristol Old City to Harbourside. Tip: celebrate arriving at Pero’s Bridge." },
+          { title: "Stokes Croft colour walk", detail: "Why: high visual stimulation matches restless-upbeat. What: 20 minutes of murals then exit to a calmer street. Where: Stokes Croft, Bristol. Tip: leave before overstimulation." },
+          { title: "Clifton Downs kite-energy stroll", detail: "Why: big sky matches upbeat restless. What: 30–40 minutes across The Downs. Where: Clifton Downs, Bristol. Tip: no need to reach the bridge." },
+          { title: "Kennet & Avon longer towpath", detail: "Why: steady walking clears buzzing. What: 40 minutes along the canal from Bathwick / Bathampton direction. Where: Kennet & Avon Canal, Bath. Tip: turn around at any lock." },
+          { title: "Leigh Woods short trail", detail: "Why: trees + effort feel good when energy is up. What: 25–40 minute woodland out-and-back. Where: Leigh Woods / Nightingale Valley, near Clifton. Tip: shoes you can walk in." },
+          { title: "Prior Park / Widcombe climb & view", detail: "Why: elevation + payoff view. What: walk toward Prior Park area for a view, then down. Where: Widcombe / Prior Park area, Bath. Tip: check access if entering paid garden." },
+          { title: "Paintworks + Bath Road creative loop", detail: "Why: different Bristol creative strip. What: wander Paintworks exterior, then nearby streets. Where: Paintworks, Bristol. Tip: 25 minutes max." },
+          { title: "Beckford’s Tower / Lansdown push", detail: "Why: bigger outing when mood is high. What: head Lansdown direction for views if travel/energy allows. Where: Lansdown / Beckford’s Tower area, Bath. Tip: bus up, walk down is fine." },
+          { title: "Wapping Wharf → SS Great Britain quay", detail: "Why: harbour landmarks in a row. What: snack then walk to the quay glance. Where: Wapping Wharf to Great Western Dockyard, Bristol. Tip: celebrate the end point." },
+          { title: "Royal Victoria Park Botanic + bandstand", detail: "Why: pretty route for good-mood energy. What: Botanic Gardens path then bandstand area. Where: Royal Victoria Park, Bath. Tip: 30–45 minutes." },
+          { title: "Blaise Estate wander", detail: "Why: bigger park day when you want out of centre. What: short estate walk if you can get there. Where: Blaise Castle Estate, Bristol. Tip: pick one path only." },
         ],
         focus: [
-          {
-            title: "No-phone hour in Royal Victoria Park",
-            detail: "Why: scrolling/restless signals need a boundary. What: DND on, walk/sit in the park 40–60 minutes. Where: Royal Victoria Park, Bath. Tip: tell one person you’re offline.",
-          },
-          {
-            title: "Journal on a Castle Park bench",
-            detail: "Why: mixed feelings clear when written down. What: write for 10 minutes, then pick one tiny next step. Where: Castle Park, Bristol. Tip: three sentences is enough.",
-          },
-          {
-            title: "Bath Central Library quiet corner",
-            detail: "Why: indoor calm when outside feels loud. What: sit 25 minutes, no social apps. Where: Bath Central Library (The Podium). Tip: water only — no study guilt.",
-          },
+          { title: "No-phone hour in Royal Victoria Park", detail: "Why: scrolling/restless signals need a boundary. What: DND on, walk/sit in the park 40–60 minutes. Where: Royal Victoria Park, Bath. Tip: tell one person you’re offline." },
+          { title: "Journal on a Castle Park bench", detail: "Why: mixed feelings clear when written down. What: write for 10 minutes, then pick one tiny next step. Where: Castle Park, Bristol. Tip: three sentences is enough." },
+          { title: "Bath Central Library quiet corner", detail: "Why: indoor calm when outside feels loud. What: sit 25 minutes, no social apps. Where: Bath Central Library (The Podium). Tip: water only — no study guilt." },
+          { title: "Bristol Central Library silent sit", detail: "Why: civic quiet resets phone brain. What: 20–30 minutes inside if open. Where: Bristol Central Library, College Green. Tip: leave phone in bag." },
+          { title: "Topping & Co one-shelf focus (Bath)", detail: "Why: browsing with a rule beats doomscrolling. What: pick one shelf, stay 12 minutes, leave. Where: Topping & Company, York Street, Bath. Tip: timer on." },
+          { title: "Mr B’s Emporium single-browse", detail: "Why: small shop contains attention. What: one room browse, then exit to street air. Where: Mr B’s, John Street, Bath. Tip: buying optional." },
+          { title: "Watershed cinema foyer reset", detail: "Why: creative public space without needing a ticket. What: sit in foyer/café area briefly, people-watch, leave. Where: Watershed, Harbourside, Bristol. Tip: no laptop work." },
+          { title: "University of Bath parade glance (if nearby)", detail: "Why: campus paths are calm mid-day. What: short walk on public paths if you’re Claverton side. Where: University of Bath / Claverton Down area. Tip: skip if travel is far." },
+          { title: "UWE Frenchay green edge (if nearby)", detail: "Why: open campus green for focus walks. What: one short loop if you’re north Bristol. Where: UWE Frenchay campus edges. Tip: public areas only." },
+          { title: "Paper + pen at College Green", detail: "Why: outside journaling without a café bill. What: write 8 minutes on College Green. Where: College Green, Bristol. Tip: one page max." },
+          { title: "No-scroll bus ride Bath↔Twerton", detail: "Why: motion + phone ban. What: short bus ride with DND, then return. Where: start Bath Spa Bus Station. Tip: look out the window only." },
+          { title: "Harbour sketch 10 lines", detail: "Why: drawing pulls attention off rumination. What: 10 rough lines of boats/buildings. Where: Bristol Harbourside bench. Tip: ugly sketches count." },
         ],
       };
 
-      const optionCount = deepMode ? 24 : 5;
+      const optionCount = deepMode ? 24 : 8;
       let picks = [];
-      if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick);
-      if (/low|drain/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus);
-      if (/upbeat/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social);
-      if (/restless/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.gentle);
-      if (/company/i.test(primary)) picks = picks.concat(pools.social);
-      if (/quiet/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle);
-      if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus);
+      if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick, pools.boost, pools.social);
+      if (/low|drain/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus, pools.deep.slice(0, 12));
+      if (/upbeat/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social, pools.gentle);
+      if (/restless/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.boost, pools.gentle);
+      if (/company/i.test(primary)) picks = picks.concat(pools.social, pools.boost);
+      if (/quiet/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle, pools.deep.slice(0, 10));
+      if (/mixed|neutral|balanced|hard to read/i.test(primary)) {
+        picks = picks.concat(pools.quick, pools.gentle, pools.social, pools.boost, pools.focus);
+      }
+      if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus, pools.boost);
 
+      const recent = new Set(getRecentOptions());
       const unique = [];
       const seen = new Set();
-      // In deep mode, keep crisis/safety cards near the top
-      const prioritized = deepMode
-        ? pools.deep.filter((p) => /help|harm|unsafe|crisis|helpline/i.test(p.title + p.detail)).concat(shuffle(picks))
-        : shuffle(picks);
+      const crisis = deepMode
+        ? pools.deep.filter((p) => /help|harm|unsafe|crisis|helpline|Samaritans/i.test(p.title + p.detail))
+        : [];
+      const fresh = shuffle(picks.filter((p) => !recent.has(p.title)));
+      const reused = shuffle(picks.filter((p) => recent.has(p.title)));
+      const prioritized = crisis.concat(fresh, reused);
       for (const item of prioritized) {
         if (seen.has(item.title)) continue;
         seen.add(item.title);
         unique.push(item);
         if (unique.length === optionCount) break;
       }
-      const fallback = shuffle(pools.deep.concat(pools.gentle, pools.quick, pools.social, pools.boost, pools.focus));
+      const fallback = shuffle(
+        pools.deep.concat(pools.gentle, pools.quick, pools.social, pools.boost, pools.focus)
+      );
       for (const extra of fallback) {
         if (unique.length >= optionCount) break;
         if (seen.has(extra.title)) continue;
+        if (recent.has(extra.title) && unique.length + 2 < optionCount) continue;
         seen.add(extra.title);
         unique.push(extra);
       }
@@ -2846,6 +2886,7 @@
         `<strong>Confidence:</strong> ${result.confidence}% (from this check-in + your history)<br>` +
         `${result.trend}${countNote}` + metersHtml;
       moodSummary.classList.add("show");
+      rememberOptions(result.options.map((o) => o.title));
       showMoodOptions(result.options);
       renderMoodHistory();
     });
