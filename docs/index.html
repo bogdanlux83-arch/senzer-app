@@ -1582,7 +1582,7 @@
 
         <div class="shorts-launch">
           <button type="button" class="btn-shorts" id="btnOpenShorts">Scroll feed</button>
-          <p class="post-hint">Swipe up/down like Shorts — one post per screen.</p>
+          <p class="post-hint">Swipe up/down like Shorts. The starter tip shows once, then it’s gone.</p>
         </div>
 
         <div class="post-composer">
@@ -1837,8 +1837,11 @@
 
     const POSTS_KEY = "senzer_posts";
     const GUEST_ID_KEY = "senzer_guest_id";
+    const VIEWED_ONCE_KEY = "senzer_viewed_once_posts";
+    const FIRST_SEED_ID = "seed_1";
     let postFilter = "all";
     let pendingPhotoData = "";
+    let shortsViewObserver = null;
 
     const getGuestId = () => {
       let id = localStorage.getItem(GUEST_ID_KEY);
@@ -1849,35 +1852,53 @@
       return id;
     };
 
-    const seedPosts = () => [
-      {
-        id: "seed_1",
-        author: "Senzer",
-        authorKey: "senzer",
-        city: "Bath",
-        text: "Quiet reset tip: sit by the weir at Pulteney Bridge for 5 minutes, then leave.",
-        createdAt: Date.now() - 1000 * 60 * 60 * 6,
-        seeded: true,
-      },
-      {
-        id: "seed_2",
-        author: "Senzer",
-        authorKey: "senzer",
-        city: "Bristol",
-        text: "Anyone else doing a short Harbourside walk from Pero’s Bridge when the weather holds?",
-        createdAt: Date.now() - 1000 * 60 * 60 * 3,
-        seeded: true,
-      },
-      {
-        id: "seed_3",
-        author: "Senzer",
-        authorKey: "senzer",
-        city: "Either",
-        text: "Post a hangout ask here — city + time. Keep it short.",
-        createdAt: Date.now() - 1000 * 60 * 45,
-        seeded: true,
-      },
-    ];
+    const getViewedOnce = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(VIEWED_ONCE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    };
+
+    const markViewedOnce = (id) => {
+      if (!id) return;
+      const seen = getViewedOnce();
+      if (seen.includes(id)) return;
+      seen.push(id);
+      localStorage.setItem(VIEWED_ONCE_KEY, JSON.stringify(seen));
+    };
+
+    const hasViewedOnce = (id) => getViewedOnce().includes(id);
+
+    const seedPosts = () => {
+      if (hasViewedOnce(FIRST_SEED_ID)) return [];
+      return [
+        {
+          id: FIRST_SEED_ID,
+          author: "Senzer",
+          authorKey: "senzer",
+          city: "Bath",
+          text: "Quiet reset tip: sit by the weir at Pulteney Bridge for 5 minutes, then leave.",
+          createdAt: Date.now() - 1000 * 60 * 60 * 6,
+          seeded: true,
+          once: true,
+        },
+      ];
+    };
+
+    const normalizePosts = (posts) => {
+      const seen = getViewedOnce();
+      let next = (Array.isArray(posts) ? posts : [])
+        .filter((p) => p && p.id)
+        .filter((p) => !(p.seeded && p.id !== FIRST_SEED_ID))
+        .filter((p) => !(p.once || p.seeded) || !seen.includes(p.id));
+      const hasFirstSeed = next.some((p) => p.id === FIRST_SEED_ID);
+      if (!hasFirstSeed && !seen.includes(FIRST_SEED_ID)) {
+        next = seedPosts().concat(next.filter((p) => !p.seeded));
+      }
+      return next;
+    };
 
     const getPosts = () => {
       try {
@@ -1888,13 +1909,27 @@
           return starter;
         }
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : seedPosts();
+        const normalized = normalizePosts(parsed);
+        if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
+          localStorage.setItem(POSTS_KEY, JSON.stringify(normalized));
+        }
+        return normalized;
       } catch (e) {
         return seedPosts();
       }
     };
 
-    const savePosts = (posts) => localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
+    const savePosts = (posts) => localStorage.setItem(POSTS_KEY, JSON.stringify(normalizePosts(posts)));
+
+    const consumeOncePost = (id) => {
+      if (!id) return false;
+      const posts = getPosts();
+      const target = posts.find((p) => p.id === id);
+      if (!target || !(target.once || target.seeded)) return false;
+      markViewedOnce(id);
+      savePosts(posts.filter((p) => p.id !== id));
+      return true;
+    };
 
     const formatPostWhen = (ts) => {
       const diff = Date.now() - ts;
@@ -1994,6 +2029,40 @@
       return posts;
     };
 
+    const watchOnceSlides = (scroller) => {
+      if (shortsViewObserver) {
+        shortsViewObserver.disconnect();
+        shortsViewObserver = null;
+      }
+      if (!scroller || !("IntersectionObserver" in window)) return;
+      const timers = new Map();
+      shortsViewObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const id = entry.target.getAttribute("data-short-id");
+            if (!id) return;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+              if (timers.has(id)) return;
+              const t = setTimeout(() => {
+                timers.delete(id);
+                if (consumeOncePost(id)) {
+                  // keep showing this slide until they close; list updates on close
+                }
+              }, 700);
+              timers.set(id, t);
+            } else if (timers.has(id)) {
+              clearTimeout(timers.get(id));
+              timers.delete(id);
+            }
+          });
+        },
+        { root: scroller, threshold: [0.55, 0.75] }
+      );
+      scroller.querySelectorAll(".shorts-slide[data-short-id]").forEach((slide) => {
+        shortsViewObserver.observe(slide);
+      });
+    };
+
     const renderShorts = (startId) => {
       const scroller = document.getElementById("shortsScroller");
       if (!scroller) return;
@@ -2014,7 +2083,7 @@
               : img
                 ? ""
                 : `<p class="shorts-text">${escapeHtml(p.city)} · ${escapeHtml(formatPostWhen(p.createdAt))}</p>`;
-          return `<article class="shorts-slide" data-short-id="${escapeHtml(p.id)}">
+          return `<article class="shorts-slide" data-short-id="${escapeHtml(p.id)}" data-once="${p.once || p.seeded ? "1" : "0"}">
             ${media}
             <div class="shorts-shade" aria-hidden="true"></div>
             <div class="shorts-meta">
@@ -2039,6 +2108,7 @@
             ) || target;
         }
         if (target) target.scrollIntoView({ block: "start" });
+        watchOnceSlides(scroller);
       });
     };
 
@@ -2058,12 +2128,17 @@
     };
 
     const closeShorts = () => {
+      if (shortsViewObserver) {
+        shortsViewObserver.disconnect();
+        shortsViewObserver = null;
+      }
       const overlay = document.getElementById("shortsOverlay");
       const scroller = document.getElementById("shortsScroller");
       overlay.classList.remove("show");
       overlay.hidden = true;
       document.body.classList.remove("shorts-open");
       if (scroller) scroller.innerHTML = "";
+      renderPosts();
     };
 
     const renderPosts = () => {
