@@ -70,18 +70,22 @@
     body.light .note-warn { color: var(--soft); }
     body.light .auth-sheet,
     body.light .update-sheet,
-    body.light .install-sheet {
+    body.light .install-sheet,
+    body.light .site-gate-sheet {
       background: #ffffff;
       color: var(--ink);
       border-color: rgba(88, 28, 135, 0.22);
     }
     body.light .auth-sheet h3,
     body.light .update-sheet h3,
-    body.light .install-sheet h3 { color: var(--heading); }
+    body.light .install-sheet h3,
+    body.light .site-gate-sheet h3 { color: var(--heading); }
     body.light .auth-sheet .auth-sub,
     body.light .update-sheet p,
-    body.light .install-sheet p { color: var(--muted); }
-    body.light .auth-sheet input {
+    body.light .install-sheet p,
+    body.light .site-gate-sheet p { color: var(--muted); }
+    body.light .auth-sheet input,
+    body.light .site-gate-sheet input {
       background: #f7f3fc;
       color: var(--ink);
       border-color: rgba(88, 28, 135, 0.25);
@@ -99,6 +103,87 @@
       font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       transition: background .25s ease, color .25s ease;
+    }
+    body.site-locked .topbar,
+    body.site-locked .page,
+    body.site-locked .tabbar,
+    body.site-locked .sz-strip,
+    body.site-locked .auth-overlay,
+    body.site-locked .update-overlay,
+    body.site-locked .install-overlay,
+    body.site-locked .shorts-overlay,
+    body.site-locked .post-lightbox {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .site-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(126,34,206,.28), transparent 55%),
+        rgba(5, 5, 8, 0.96);
+    }
+    body.site-locked .site-gate { display: flex; }
+    .site-gate-sheet {
+      width: min(420px, 100%);
+      padding: 1.35rem 1.2rem 1.25rem;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .site-gate-sheet h3 {
+      margin: 0 0 0.4rem;
+      font-family: Syne, sans-serif;
+      font-size: 1.35rem;
+      color: var(--heading);
+    }
+    .site-gate-sheet p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .site-gate-sheet label {
+      display: block;
+      margin: 0 0 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kicker);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .site-gate-sheet input {
+      width: 100%;
+      margin: 0 0 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+    }
+    .site-gate-sheet .auth-error {
+      min-height: 1.2rem;
+      margin: 0 0 0.65rem;
+      color: #f87171;
+      font-size: 0.84rem;
+    }
+    .site-gate-sheet .auth-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      background: #a855f7;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
     .loader {
       position: fixed;
@@ -1545,7 +1630,18 @@
     }
   </style>
 </head>
-<body>
+<body class="site-locked">
+  <div class="site-gate" id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
+    <div class="site-gate-sheet">
+      <h3 id="siteGateTitle">Private access</h3>
+      <p>Senzer isn’t open to the public. Enter the invite password to continue.</p>
+      <label for="sitePassInput">Invite password</label>
+      <input id="sitePassInput" type="password" autocomplete="current-password" placeholder="Password">
+      <p class="auth-error" id="sitePassErr"></p>
+      <button type="button" class="auth-primary" id="btnSiteUnlock">Enter Senzer</button>
+    </div>
+  </div>
+
   <div class="loader" id="loader" aria-live="polite" aria-label="Loading Senzer">
     <div class="loader-inner">
       <div class="loader-logo"><span>S</span></div>
@@ -1792,6 +1888,8 @@
             <li>Optional weekly / monthly / yearly plans via Stripe card payment — Sensorize grows sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
+          <h3 id="privacy-gate">Private access</h3>
+          <p>GitHub Pages needs a public repo to load on a free account. Senzer uses an <strong>invite password</strong> gate instead, so random visitors can’t use the app. Default invite password is shared with you by the owner.</p>
           <h3 id="payments">Payments (Stripe)</h3>
           <p>Paid plans use Stripe Checkout. In Settings, pick Weekly / Monthly / Yearly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
           <h3 id="download">How to download Senzer</h3>
@@ -1918,6 +2016,19 @@
             <p class="note-warn" id="stripeSaveMsg" style="margin-top:0.65rem"></p>
           </details>
         </div>
+
+        <div class="home-block">
+          <span class="label">Site access</span>
+          <p class="note-warn">Keep the GitHub repo <strong>public</strong> so Pages loads. This invite password stops casual visitors (not full bank-level privacy).</p>
+          <label class="pay-label" for="sitePassCurrent">Change invite password</label>
+          <input class="pay-input" id="sitePassCurrent" type="password" placeholder="Current password">
+          <input class="pay-input" id="sitePassNew" type="password" placeholder="New invite password" style="margin-top:0.45rem">
+          <div class="cta-row" style="margin-top:0.75rem;gap:0.55rem;flex-wrap:wrap">
+            <button type="button" id="btnChangeSitePass" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Update password</button>
+            <button type="button" id="btnLockSite" style="border-radius:999px;padding:0.7rem 1rem;background:transparent;color:#94a3b8;font-weight:700;border:1px solid var(--line)">Lock this device</button>
+          </div>
+          <p class="note-warn" id="sitePassMsg" style="margin-top:0.65rem"></p>
+        </div>
       </section>
     </div>
   </div>
@@ -1946,6 +2057,10 @@
   <script>
     const USERS_KEY = "senzer_users";
     const SESSION_KEY = "senzer_session";
+    const SITE_UNLOCK_KEY = "senzer_site_unlocked";
+    const SITE_HASH_KEY = "senzer_site_pass_hash";
+    // Default invite password: BathBristol (change in Settings after unlock)
+    const SITE_PASS_DEFAULT_HASH = "532c4df127e7a881b544f7b4a21eb9d18ca1f959d60f4f587a60f97737004340";
     const authOverlay = document.getElementById("authOverlay");
     const appMain = document.getElementById("appMain");
     const topUser = document.getElementById("topUser");
@@ -1969,6 +2084,56 @@
       const buf = await crypto.subtle.digest("SHA-256", data);
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     };
+
+    const hashSitePass = async (pass) => {
+      const data = new TextEncoder().encode("senzer-site:" + pass);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    };
+
+    const getSitePassHash = () => localStorage.getItem(SITE_HASH_KEY) || SITE_PASS_DEFAULT_HASH;
+
+    const isSiteUnlocked = () => localStorage.getItem(SITE_UNLOCK_KEY) === "1";
+
+    const unlockSite = () => {
+      localStorage.setItem(SITE_UNLOCK_KEY, "1");
+      document.body.classList.remove("site-locked");
+    };
+
+    const lockSite = () => {
+      localStorage.removeItem(SITE_UNLOCK_KEY);
+      document.body.classList.add("site-locked");
+      const input = document.getElementById("sitePassInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+    };
+
+    const tryUnlockSite = async () => {
+      const input = document.getElementById("sitePassInput");
+      const err = document.getElementById("sitePassErr");
+      const pass = (input && input.value) || "";
+      if (!pass) {
+        if (err) err.textContent = "Enter the invite password.";
+        return;
+      }
+      const hash = await hashSitePass(pass);
+      if (hash !== getSitePassHash()) {
+        if (err) err.textContent = "Wrong password.";
+        return;
+      }
+      if (err) err.textContent = "";
+      unlockSite();
+    };
+
+    if (isSiteUnlocked()) {
+      document.body.classList.remove("site-locked");
+    }
+    document.getElementById("btnSiteUnlock").addEventListener("click", () => { tryUnlockSite(); });
+    document.getElementById("sitePassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlockSite();
+    });
 
     const showStep = (id) => {
       document.querySelectorAll(".auth-step").forEach((el) => el.classList.remove("show"));
@@ -3072,6 +3237,31 @@
       saveStripeLinks({ weekly, monthly, yearly });
       msg.textContent = "Saved. Success URLs should be like " + APP_ORIGIN + "?paid=weekly (and monthly / yearly).";
       renderSubscriptionUI();
+    });
+
+    document.getElementById("btnChangeSitePass").addEventListener("click", async () => {
+      const current = document.getElementById("sitePassCurrent").value;
+      const next = document.getElementById("sitePassNew").value;
+      const msg = document.getElementById("sitePassMsg");
+      if (!next || next.length < 4) {
+        msg.textContent = "New password needs at least 4 characters.";
+        return;
+      }
+      const curHash = await hashSitePass(current);
+      if (curHash !== getSitePassHash()) {
+        msg.textContent = "Current password is wrong.";
+        return;
+      }
+      localStorage.setItem(SITE_HASH_KEY, await hashSitePass(next));
+      document.getElementById("sitePassCurrent").value = "";
+      document.getElementById("sitePassNew").value = "";
+      msg.textContent = "Invite password updated on this device. Tell friends the new one.";
+    });
+
+    document.getElementById("btnLockSite").addEventListener("click", () => {
+      const msg = document.getElementById("sitePassMsg");
+      lockSite();
+      if (msg) msg.textContent = "Locked. Enter the invite password to open Senzer again.";
     });
 
     const scoreWords = (text, words) =>
