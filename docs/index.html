@@ -797,6 +797,58 @@
       line-height: 1.5;
     }
     .post-composer textarea::placeholder { color: var(--muted); opacity: 0.85; }
+    .post-media-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.75rem;
+    }
+    .btn-photo {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      background: var(--pill);
+      color: var(--accent-text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .post-preview-wrap {
+      display: none;
+      position: relative;
+      margin: 0 0 0.75rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      max-width: 220px;
+    }
+    .post-preview-wrap.show { display: block; }
+    .post-preview-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: cover;
+      background: var(--bg);
+    }
+    .post-preview-clear {
+      position: absolute;
+      top: 0.4rem;
+      right: 0.4rem;
+      border: 0;
+      border-radius: 999px;
+      width: 1.7rem;
+      height: 1.7rem;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
     .post-meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -913,6 +965,48 @@
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
+    }
+    .post-body:empty { display: none; }
+    .post-image {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0.65rem 0 0;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: zoom-in;
+    }
+    .post-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(5, 5, 8, 0.88);
+    }
+    .post-lightbox.show { display: flex; }
+    .post-lightbox img {
+      max-width: min(960px, 100%);
+      max-height: 88vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .post-lightbox button {
+      position: absolute;
+      top: calc(0.85rem + env(safe-area-inset-top, 0px));
+      right: 0.85rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
     .post-delete {
       margin-top: 0.65rem;
@@ -1288,6 +1382,15 @@
 
         <div class="post-composer">
           <textarea id="postInput" maxlength="280" placeholder="e.g. Anyone free for a Harbourside walk this evening?"></textarea>
+          <div class="post-media-row">
+            <button type="button" class="btn-photo" id="btnAddPhoto">Add photo</button>
+            <input type="file" id="postPhotoInput" accept="image/*" capture="environment" hidden>
+            <p class="post-hint">Photos yes · videos not yet</p>
+          </div>
+          <div class="post-preview-wrap" id="postPreviewWrap">
+            <img id="postPreview" alt="Selected photo preview">
+            <button type="button" class="post-preview-clear" id="btnClearPhoto" aria-label="Remove photo">×</button>
+          </div>
           <div class="post-meta-row">
             <label class="post-hint" for="postCity">City</label>
             <select class="post-city" id="postCity" aria-label="City for this post">
@@ -1300,7 +1403,7 @@
             <button type="button" class="btn-post" id="btnPost">Post</button>
             <p class="post-hint" id="postCharHint">0 / 280</p>
           </div>
-          <p class="note-warn" style="margin:0.75rem 0 0">Posts stay on this device for now. Sign in so your name shows on what you post.</p>
+          <p class="note-warn" style="margin:0.75rem 0 0" id="postMediaNote">Posts stay on this device for now. Photos are compressed on your phone. Videos aren’t supported yet.</p>
         </div>
 
         <div class="home-block">
@@ -1406,6 +1509,11 @@
         </div>
       </section>
     </div>
+  </div>
+
+  <div class="post-lightbox" id="postLightbox" role="dialog" aria-modal="true" aria-label="Photo">
+    <button type="button" id="btnCloseLightbox">Close</button>
+    <img id="postLightboxImg" alt="Full size post photo">
   </div>
 
   <nav class="tabbar" aria-label="Senzer navigation">
@@ -1516,6 +1624,7 @@
     const POSTS_KEY = "senzer_posts";
     const GUEST_ID_KEY = "senzer_guest_id";
     let postFilter = "all";
+    let pendingPhotoData = "";
 
     const getGuestId = () => {
       let id = localStorage.getItem(GUEST_ID_KEY);
@@ -1603,6 +1712,61 @@
       return { name: "Guest", key: "g:" + getGuestId() };
     };
 
+    const clearPendingPhoto = () => {
+      pendingPhotoData = "";
+      const wrap = document.getElementById("postPreviewWrap");
+      const img = document.getElementById("postPreview");
+      const fileInput = document.getElementById("postPhotoInput");
+      if (wrap) wrap.classList.remove("show");
+      if (img) img.removeAttribute("src");
+      if (fileInput) fileInput.value = "";
+    };
+
+    const compressImageFile = (file) =>
+      new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Please choose a photo (videos aren’t supported yet)."));
+          return;
+        }
+        if (file.size > 12 * 1024 * 1024) {
+          reject(new Error("Photo is too large. Try one under 12 MB."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Couldn’t read that photo."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("That file isn’t a usable image."));
+          img.onload = () => {
+            const maxSide = 1080;
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              const scale = maxSide / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            let quality = 0.72;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > 750000 && quality > 0.4) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (dataUrl.length > 900000) {
+              reject(new Error("Couldn’t compress that photo enough. Try another."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
     const renderPosts = () => {
       const feed = document.getElementById("postFeed");
       if (!feed) return;
@@ -1618,6 +1782,14 @@
       feed.innerHTML = posts
         .map((p) => {
           const canDelete = !p.seeded && p.authorKey === me.key;
+          const safeImage =
+            typeof p.image === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(p.image)
+              ? p.image
+              : "";
+          const photo = safeImage
+            ? `<img class="post-image" src="${safeImage}" alt="Post photo" loading="lazy" data-full="1">`
+            : "";
+          const body = p.text ? `<p class="post-body">${escapeHtml(p.text)}</p>` : "";
           return `<article class="post-card" data-id="${escapeHtml(p.id)}">
             <div class="post-card-top">
               <div>
@@ -1626,7 +1798,8 @@
               </div>
               <span class="post-tag">${escapeHtml(p.city)}</span>
             </div>
-            <p class="post-body">${escapeHtml(p.text)}</p>
+            ${body}
+            ${photo}
             ${canDelete ? `<button type="button" class="post-delete" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}
           </article>`;
         })
@@ -1640,33 +1813,104 @@
       hint.textContent = input.value.length + " / 280";
     };
 
+    const setPostNote = (msg) => {
+      const note = document.getElementById("postMediaNote");
+      if (note) note.textContent = msg;
+    };
+
     document.getElementById("postInput").addEventListener("input", syncPostCharHint);
+
+    document.getElementById("btnAddPhoto").addEventListener("click", () => {
+      document.getElementById("postPhotoInput").click();
+    });
+
+    document.getElementById("btnClearPhoto").addEventListener("click", () => {
+      clearPendingPhoto();
+      setPostNote("Posts stay on this device for now. Photos are compressed on your phone. Videos aren’t supported yet.");
+    });
+
+    document.getElementById("postPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.type.startsWith("video/")) {
+        clearPendingPhoto();
+        setPostNote("Videos aren’t supported yet — add a photo instead.");
+        return;
+      }
+      try {
+        setPostNote("Compressing photo…");
+        const dataUrl = await compressImageFile(file);
+        pendingPhotoData = dataUrl;
+        const img = document.getElementById("postPreview");
+        const wrap = document.getElementById("postPreviewWrap");
+        img.src = dataUrl;
+        wrap.classList.add("show");
+        setPostNote("Photo ready. Add text if you want, then Post.");
+      } catch (err) {
+        clearPendingPhoto();
+        setPostNote(err.message || "Couldn’t add that photo.");
+      }
+    });
 
     document.getElementById("btnPost").addEventListener("click", () => {
       const input = document.getElementById("postInput");
       const city = document.getElementById("postCity").value;
       const text = input.value.trim();
-      if (text.length < 3) {
+      if (text.length < 3 && !pendingPhotoData) {
         input.focus();
+        setPostNote("Add a short note or a photo before posting.");
         return;
       }
       const author = currentAuthor();
       const posts = getPosts();
-      posts.push({
+      const nextPost = {
         id: "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         author: author.name,
         authorKey: author.key,
         city,
         text: text.slice(0, 280),
         createdAt: Date.now(),
-      });
-      savePosts(posts);
+      };
+      if (pendingPhotoData) nextPost.image = pendingPhotoData;
+      posts.push(nextPost);
+      try {
+        savePosts(posts);
+      } catch (err) {
+        setPostNote("Storage is full on this device. Delete an older photo post and try again.");
+        return;
+      }
       input.value = "";
+      clearPendingPhoto();
       syncPostCharHint();
+      setPostNote("Posted. Photos stay on this device for now.");
       renderPosts();
     });
 
+    const openLightbox = (src) => {
+      const box = document.getElementById("postLightbox");
+      const img = document.getElementById("postLightboxImg");
+      img.src = src;
+      box.classList.add("show");
+    };
+
+    const closeLightbox = () => {
+      const box = document.getElementById("postLightbox");
+      const img = document.getElementById("postLightboxImg");
+      box.classList.remove("show");
+      img.removeAttribute("src");
+    };
+
+    document.getElementById("btnCloseLightbox").addEventListener("click", closeLightbox);
+    document.getElementById("postLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "postLightbox") closeLightbox();
+    });
+
     document.getElementById("postFeed").addEventListener("click", (e) => {
+      const full = e.target.closest("img.post-image");
+      if (full && full.src && full.src.indexOf("data:image/") === 0) {
+        openLightbox(full.src);
+        return;
+      }
       const btn = e.target.closest("[data-delete]");
       if (!btn) return;
       const id = btn.getAttribute("data-delete");
