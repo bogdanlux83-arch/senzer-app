@@ -151,26 +151,89 @@
       margin: 0 auto;
       padding: 0.4rem 1rem 2.5rem;
     }
-    .app-main { display: none; }
-    .app-main.show { display: block; }
-    .top-user {
+    .app-main { display: block; }
+    .top-actions {
       margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .top-user {
       color: #c4b5d9;
       font-size: 0.85rem;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
+    .top-actions button,
     .top-user button {
-      margin-left: 0.55rem;
       border: 0;
-      background: rgba(168,85,247,.18);
-      color: #e9d5ff;
       border-radius: 999px;
-      padding: 0.35rem 0.7rem;
+      padding: 0.45rem 0.85rem;
       font: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .btn-signin {
+      background: transparent;
+      color: #e9d5ff;
+      border: 1px solid rgba(168,85,247,.4) !important;
+    }
+    .btn-start {
+      background: #a855f7;
+      color: #fff;
+    }
+    .top-user button {
+      background: rgba(168,85,247,.18);
+      color: #e9d5ff;
+    }
+    .welcome-cta {
+      margin: 0 0 1.25rem;
+      padding: 1.15rem 1.1rem;
+      border: 1px solid rgba(168,85,247,.28);
+      border-radius: 16px;
+      background: rgba(168,85,247,.07);
+    }
+    .welcome-cta h2 {
+      margin: 0 0 0.4rem;
+      font-family: Syne, sans-serif;
+      font-size: 1.25rem;
+      color: #f8fafc;
+    }
+    .welcome-cta p {
+      margin: 0 0 0.95rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .welcome-cta .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .welcome-cta .cta-row button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1.1rem;
+      font-family: Manrope, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .welcome-cta .cta-start {
+      background: #a855f7;
+      color: #fff;
+    }
+    .welcome-cta .cta-signin {
+      background: rgba(148,163,184,.12);
+      color: #e2e8f0;
+    }
+    .welcome-cta[hidden],
+    .guest-only[hidden],
+    .top-user[hidden],
+    #guestActions[hidden] { display: none !important; }
     .auth-overlay {
       position: fixed;
       inset: 0;
@@ -560,6 +623,10 @@
       <div class="logo"><span>S</span></div>
       <span class="brand-name">Senzer</span>
     </a>
+    <div class="top-actions" id="guestActions">
+      <button type="button" class="btn-signin" id="btnTopSignIn">Sign in</button>
+      <button type="button" class="btn-start" id="btnTopStart">Get started</button>
+    </div>
     <div class="top-user" id="topUser" hidden>
       <span id="topUserName"></span>
       <button type="button" id="btnLogout">Log out</button>
@@ -568,6 +635,14 @@
 
   <div class="page app-main" id="appMain">
     <div class="info">
+      <div class="welcome-cta guest-only" id="welcomeCta">
+        <h2>Get started with Senzer</h2>
+        <p>Browse Bath &amp; Bristol ideas below. Create a free login when you’re ready — same vibe as signing in on a normal website.</p>
+        <div class="cta-row">
+          <button type="button" class="cta-start" id="btnGetStarted">Get started</button>
+          <button type="button" class="cta-signin" id="btnSignIn">Sign in</button>
+        </div>
+      </div>
       <div class="kicker">Bath &amp; Bristol · mobile app coming</div>
       <h2 class="heading">Cure boredom around Bath and Bristol (for now)</h2>
       <p class="copy">Senzer helps you figure out where to go and what to do based on where you are. Right now it’s focused on Bath and Bristol — nearby places to visit and things to do alone or with friends when you’re bored.</p>
@@ -680,14 +755,38 @@
       el.classList.toggle("show", !!msg);
     };
 
+    const guestActions = document.getElementById("guestActions");
+    const welcomeCta = document.getElementById("welcomeCta");
+
+    const showLoggedOut = () => {
+      authOverlay.classList.remove("show");
+      appMain.classList.add("show");
+      topUser.hidden = true;
+      guestActions.hidden = false;
+      welcomeCta.hidden = false;
+    };
+
     const enterApp = (user) => {
       authOverlay.classList.remove("show");
       appMain.classList.add("show");
       topUser.hidden = false;
+      guestActions.hidden = true;
+      welcomeCta.hidden = true;
       topUserName.textContent = "Hi, " + (user.name || user.username);
       setTimeout(() => {
         if (typeof showInstall === "function") showInstall();
       }, 600);
+    };
+
+    const openSignup = () => {
+      pendingName = "";
+      document.getElementById("inputName").value = "";
+      showStep("stepName");
+    };
+
+    const openLogin = () => {
+      showErr("errLogin", "");
+      showStep("stepLogin");
     };
 
     const startAuth = () => {
@@ -696,11 +795,13 @@
         enterApp(session);
         return;
       }
-      appMain.classList.remove("show");
-      topUser.hidden = true;
-      if (getUsers().length) showStep("stepLogin");
-      else showStep("stepName");
+      showLoggedOut();
     };
+
+    document.getElementById("btnGetStarted").addEventListener("click", openSignup);
+    document.getElementById("btnTopStart").addEventListener("click", openSignup);
+    document.getElementById("btnSignIn").addEventListener("click", openLogin);
+    document.getElementById("btnTopSignIn").addEventListener("click", openLogin);
 
     document.getElementById("btnNameNext").addEventListener("click", () => {
       const name = document.getElementById("inputName").value.trim();
