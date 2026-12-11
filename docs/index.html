@@ -15,15 +15,45 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+      --bg: #050508;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --soft: #8b93a3;
+      --card: rgba(168,85,247,.05);
+      --line: rgba(168,85,247,.24);
+      --panel: #12081c;
+      --pill: rgba(168,85,247,.06);
+      --tabbar: rgba(10, 8, 16, 0.94);
+      --heading: #f8fafc;
+      --accent-text: #e9d5ff;
+      --kicker: #c084fc;
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #f6f3fb;
+      --ink: #1e1533;
+      --muted: #5b5670;
+      --soft: #6b6580;
+      --card: rgba(126,34,206,.06);
+      --line: rgba(126,34,206,.18);
+      --panel: #ffffff;
+      --pill: rgba(126,34,206,.08);
+      --tabbar: rgba(255,255,255,0.94);
+      --heading: #160b28;
+      --accent-text: #6b21a8;
+      --kicker: #7e22ce;
+    }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       min-height: 100%;
-      background: #050508;
-      color: #e2e8f0;
+      background: var(--bg);
+      color: var(--ink);
       font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
     }
     .loader {
       position: fixed;
@@ -163,8 +193,8 @@
       grid-template-columns: 1fr 1fr 1fr 1fr;
       gap: 0.15rem;
       padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
-      background: rgba(10, 8, 16, 0.94);
-      border-top: 1px solid rgba(168, 85, 247, 0.28);
+      background: var(--tabbar);
+      border-top: 1px solid var(--line);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -392,16 +422,16 @@
     .kicker {
       font-family: Outfit, Manrope, sans-serif;
       font-size: .8rem; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: #c084fc; margin: 0 0 .85rem;
+      text-transform: uppercase; color: var(--kicker); margin: 0 0 .85rem;
     }
     .heading {
       font-family: Outfit, Syne, sans-serif;
       font-size: clamp(1.4rem, 3.1vw, 2rem);
       font-weight: 700; letter-spacing: -.025em;
-      color: #f8fafc; margin: 0 0 .9rem; line-height: 1.28;
+      color: var(--heading); margin: 0 0 .9rem; line-height: 1.28;
     }
     .copy {
-      margin: 0 0 1.45rem; color: #a8b0bf; font-size: 1.02rem;
+      margin: 0 0 1.45rem; color: var(--muted); font-size: 1.02rem;
       line-height: 1.7; max-width: 44rem;
     }
     .live { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0 0 1.6rem; }
@@ -503,8 +533,8 @@
       margin: 0 0 1.75rem;
     }
     .card {
-      background: rgba(168,85,247,.05);
-      border: 1px solid rgba(168,85,247,.24);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 1.15rem 1.15rem;
       min-width: 0;
@@ -513,7 +543,89 @@
       font-family: Syne, sans-serif; font-size: 1.05rem; font-weight: 700;
       color: #d8b4fe; margin: 0 0 .45rem;
     }
-    .card p { margin: 0; color: #8b93a3; font-size: .95rem; line-height: 1.55; }
+    .card p { margin: 0; color: var(--soft); font-size: .95rem; line-height: 1.55; }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.05rem;
+      margin: 0 0 0.75rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .setting-row strong {
+      display: block;
+      color: var(--heading);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .setting-row span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .toggle {
+      flex-shrink: 0;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(148,163,184,.35);
+      position: relative;
+      cursor: pointer;
+      padding: 0;
+    }
+    .toggle.on { background: #a855f7; }
+    .toggle i {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s ease;
+    }
+    .toggle.on i { transform: translateX(20px); }
+    .mood-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .mood-box textarea {
+      width: 100%;
+      min-height: 110px;
+      margin: 0.55rem 0 0.75rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+    .mood-result {
+      margin: 0.75rem 0 0;
+      padding: 0.85rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .mood-result.show { display: block; }
+    .note-warn {
+      margin: 0 0 1rem;
+      color: var(--soft);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
     .more {
       margin: 1.25rem 0 0;
       padding-top: 1.1rem;
@@ -812,6 +924,15 @@
         <h2 class="heading">Ideas &amp; modes</h2>
         <p class="copy">Picks and random plans for when you’re bored around Bath and Bristol.</p>
 
+        <div class="mood-box" id="moodBox" hidden>
+          <strong style="color:var(--heading)">Mood check</strong>
+          <p class="note-warn" style="margin:0.35rem 0 0">Type or paste how you’re feeling / what you’ve been thinking about. Senzer only reads text you put here — not other websites.</p>
+          <textarea id="moodInput" placeholder="e.g. kind of tired, scrolling too much, want something chill in Bath…"></textarea>
+          <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Sense mood</button>
+          <div class="mood-result" id="moodResult"></div>
+        </div>
+        <p class="note-warn" id="moodOffNote">Mood sensing is off. Turn it on in Settings to try a quick in-app check.</p>
+
         <div class="home-block">
           <span class="label">Quick picks</span>
           <div class="feature-row" style="margin-bottom:0">
@@ -896,15 +1017,38 @@
       </section>
 
       <section class="tab-panel" id="panelAccount" data-panel="account">
-        <div class="kicker">You</div>
-        <h2 class="heading">Account</h2>
+        <div class="kicker">Settings</div>
+        <h2 class="heading">Settings</h2>
         <p class="copy" id="accountCopy">Sign in to save your Senzer login on this device.</p>
-        <div class="cta-row" id="accountGuestActions" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.85rem">
+        <div class="cta-row" id="accountGuestActions" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin:0 0 1.25rem">
           <button type="button" class="cta-start" id="btnAccountStart" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:#a855f7;color:#fff;font-weight:700">Get started</button>
           <button type="button" class="cta-signin" id="btnAccountSignIn" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(148,163,184,.12);color:#e2e8f0;font-weight:700">Sign in</button>
         </div>
-        <div id="accountUserActions" hidden style="margin-top:0.85rem">
+        <div id="accountUserActions" hidden style="margin:0 0 1.25rem">
           <button type="button" id="btnAccountLogout" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Log out</button>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Appearance</span>
+          <div class="setting-row">
+            <div>
+              <strong>Light mode</strong>
+              <span>Switch between dark and light look.</span>
+            </div>
+            <button type="button" class="toggle" id="toggleTheme" aria-pressed="false" aria-label="Toggle light mode"><i></i></button>
+          </div>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Sensorize</span>
+          <div class="setting-row">
+            <div>
+              <strong>Mood sensing</strong>
+              <span>On = Sensorize can estimate mood from text you type in the app.</span>
+            </div>
+            <button type="button" class="toggle" id="toggleMood" aria-pressed="false" aria-label="Toggle mood sensing"><i></i></button>
+          </div>
+          <p class="note-warn">Senzer cannot read other websites, search history, or social media. Browsers block that. Mood sensing only uses words you choose to type or paste in Sensorize.</p>
         </div>
       </section>
     </div>
@@ -914,7 +1058,7 @@
     <button type="button" class="active" data-tab="home"><span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
     <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
     <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
-    <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">☺</span>Account</button>
+    <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">⚙</span>Settings</button>
   </nav>
 
   <script>
@@ -1160,6 +1304,78 @@
     };
     renderSpots();
     document.getElementById("btnShuffleSpots").addEventListener("click", renderSpots);
+
+    const THEME_KEY = "senzer_theme";
+    const MOOD_KEY = "senzer_mood_sensing";
+    const toggleTheme = document.getElementById("toggleTheme");
+    const toggleMood = document.getElementById("toggleMood");
+    const moodBox = document.getElementById("moodBox");
+    const moodOffNote = document.getElementById("moodOffNote");
+    const moodResult = document.getElementById("moodResult");
+
+    const applyTheme = (mode) => {
+      const light = mode === "light";
+      document.body.classList.toggle("light", light);
+      toggleTheme.classList.toggle("on", light);
+      toggleTheme.setAttribute("aria-pressed", light ? "true" : "false");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", light ? "#f6f3fb" : "#7e22ce");
+      localStorage.setItem(THEME_KEY, light ? "light" : "dark");
+    };
+
+    const applyMoodSetting = (on) => {
+      toggleMood.classList.toggle("on", on);
+      toggleMood.setAttribute("aria-pressed", on ? "true" : "false");
+      localStorage.setItem(MOOD_KEY, on ? "1" : "0");
+      moodBox.hidden = !on;
+      moodOffNote.hidden = on;
+      if (!on) moodResult.classList.remove("show");
+    };
+
+    applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
+    applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
+
+    toggleTheme.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("light") ? "dark" : "light");
+    });
+    toggleMood.addEventListener("click", () => {
+      applyMoodSetting(!toggleMood.classList.contains("on"));
+    });
+
+    const senseMood = (text) => {
+      const t = text.toLowerCase();
+      const buckets = {
+        low: ["sad", "tired", "lonely", "anxious", "stress", "bored", "upset", "down", "exhausted", "worried"],
+        high: ["happy", "excited", "great", "good", "love", "fun", "chill", "calm", "ok", "fine", "better"],
+        social: ["friends", "party", "group", "people", "instagram", "tiktok", "scroll", "online"],
+        quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace"],
+      };
+      const score = (words) => words.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0);
+      const low = score(buckets.low);
+      const high = score(buckets.high);
+      const social = score(buckets.social);
+      const quiet = score(buckets.quiet);
+      let vibe = "mixed / unsure";
+      let tip = "Try a short Bath or Bristol reset — shuffle ideas in Sensorize.";
+      if (low > high && low > 0) {
+        vibe = "a bit low / drained";
+        tip = "Go gentle: Under 30 mins or a quiet café-style plan.";
+      } else if (high > low) {
+        vibe = "lighter / upbeat";
+        tip = "Good moment for With friends or a Harbourside / Crescent walk.";
+      }
+      if (social > quiet && social > 0) tip = "Lean social: Bristol hangout or a low-effort group plan.";
+      if (quiet > social && quiet > 0) tip = "Lean quiet: solo walk or a calm Bath café hop.";
+      if (!t.trim()) return { vibe: "nothing to read yet", tip: "Type a few words first." };
+      return { vibe, tip };
+    };
+
+    document.getElementById("btnMoodCheck").addEventListener("click", () => {
+      const text = document.getElementById("moodInput").value || "";
+      const result = senseMood(text);
+      moodResult.textContent = "Reading: " + result.vibe + ". " + result.tip;
+      moodResult.classList.add("show");
+    });
 
     const tickClock = () => {
       document.getElementById("sz-time").textContent = new Intl.DateTimeFormat("en-GB", {
