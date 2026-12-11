@@ -151,44 +151,130 @@
       margin: 0 auto;
       padding: 0.4rem 1rem 2.5rem;
     }
-    .wrap {
-      display: flex;
-      flex-direction: column;
+    .app-main { display: none; }
+    .app-main.show { display: block; }
+    .top-user {
+      margin-left: auto;
+      color: #c4b5d9;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .top-user button {
+      margin-left: 0.55rem;
+      border: 0;
+      background: rgba(168,85,247,.18);
+      color: #e9d5ff;
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.6rem 0 1.2rem;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .bubble {
-      --tx: 0px; --ty: 0px; --br: 36px;
-      position: relative;
-      display: inline-flex; align-items: center; justify-content: center;
-      width: min(78vw, 760px);
-      min-height: clamp(6.5rem, 18vh, 11rem);
-      padding: clamp(1.1rem, 2.8vw, 2.1rem) clamp(1.4rem, 4vw, 3.2rem);
-      border-radius: var(--br);
-      border: 4px solid #a855f7;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(168,85,247,.28), transparent 55%),
-        rgba(10,6,18,.92);
-      box-shadow: 0 0 0 1px rgba(168,85,247,.25), 0 0 40px rgba(168,85,247,.4);
-      cursor: grab; user-select: none; touch-action: none;
-      transform: translate3d(var(--tx), var(--ty), 0);
+    .auth-overlay.show { display: flex; }
+    .auth-sheet {
+      width: min(100%, 24rem);
+      background: #12081c;
+      border: 1px solid rgba(168,85,247,.4);
+      border-radius: 18px;
+      padding: 1.35rem 1.2rem 1.2rem;
+      box-shadow: 0 16px 50px rgba(0,0,0,.5);
     }
-    .title {
-      margin: 0;
+    .auth-sheet h3 {
+      margin: 0 0 0.35rem;
       font-family: Syne, sans-serif;
-      font-size: clamp(2.35rem, 8.5vw, 5.4rem);
-      font-weight: 800;
-      letter-spacing: -.045em;
-      line-height: 1;
-      color: #1e3a8a;
-      display: flex; gap: .02em; pointer-events: none;
+      font-size: 1.25rem;
+      color: #f8fafc;
+      text-align: center;
     }
-    .title span {
-      display: inline-block;
-      transform: scale(var(--mag, 1));
-      transform-origin: center bottom;
-      transition: transform .12s ease-out;
+    .auth-sheet .auth-sub {
+      margin: 0 0 1rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .auth-sheet label {
+      display: block;
+      margin: 0 0 0.35rem;
+      color: #c4b5d9;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .auth-sheet input {
+      width: 100%;
+      margin: 0 0 0.85rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(168,85,247,.35);
+      background: rgba(5,5,8,.85);
+      color: #f8fafc;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    .auth-sheet input:focus {
+      outline: none;
+      border-color: #a855f7;
+    }
+    .auth-error {
+      display: none;
+      margin: -0.35rem 0 0.75rem;
+      color: #fca5a5;
+      font-size: 0.82rem;
+    }
+    .auth-error.show { display: block; }
+    .auth-step { display: none; }
+    .auth-step.show { display: block; }
+    .auth-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+    .auth-actions button,
+    .auth-sheet .auth-primary {
+      flex: 1;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      font-family: Manrope, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .auth-primary, .auth-actions .go {
+      background: #a855f7;
+      color: #fff;
+    }
+    .auth-actions .alt {
+      background: rgba(148,163,184,.12);
+      color: #cbd5e1;
+    }
+    .auth-switch {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .auth-switch button {
+      border: 0;
+      background: none;
+      color: #c084fc;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
     }
     .info { max-width: 52rem; margin: 0 auto; width: 100%; }
     .kicker {
@@ -387,8 +473,6 @@
       .copy { font-size: .95rem; }
       .kicker { letter-spacing: .1em; font-size: .72rem; }
       .topbar { padding-top: calc(3.6rem + env(safe-area-inset-top, 0px)); }
-      .title { font-size: clamp(2.1rem, 9vw, 3.2rem); }
-      .bubble { min-height: 6.2rem; }
     }
   </style>
 </head>
@@ -428,20 +512,61 @@
     </div>
   </div>
 
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-sheet">
+      <div class="auth-step" id="stepName">
+        <h3 id="authTitle">Welcome to Senzer</h3>
+        <p class="auth-sub">What’s your name?</p>
+        <label for="inputName">Name</label>
+        <input id="inputName" type="text" autocomplete="name" placeholder="Your name">
+        <p class="auth-error" id="errName"></p>
+        <button type="button" class="auth-primary" id="btnNameNext">Continue</button>
+      </div>
+      <div class="auth-step" id="stepSignup">
+        <h3>Create your login</h3>
+        <p class="auth-sub">Choose a username and password for Senzer.</p>
+        <label for="inputUser">Username</label>
+        <input id="inputUser" type="text" autocomplete="username" placeholder="Username">
+        <label for="inputPass">Password</label>
+        <input id="inputPass" type="password" autocomplete="new-password" placeholder="Password">
+        <p class="auth-error" id="errSignup"></p>
+        <button type="button" class="auth-primary" id="btnSignup">Create account</button>
+        <div class="auth-switch">Already have an account? <button type="button" id="toLogin">Log in</button></div>
+      </div>
+      <div class="auth-step" id="stepLogin">
+        <h3>Log in</h3>
+        <p class="auth-sub">Enter your Senzer username and password.</p>
+        <label for="loginUser">Username</label>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="Username">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+        <p class="auth-error" id="errLogin"></p>
+        <button type="button" class="auth-primary" id="btnLogin">Log in</button>
+        <div class="auth-switch">New here? <button type="button" id="toSignup">Create account</button></div>
+      </div>
+      <div class="auth-step" id="stepNotify">
+        <h3>Turn on notifications?</h3>
+        <p class="auth-sub">Get alerts when Senzer has new ideas near Bath and Bristol. You can change this later in phone settings.</p>
+        <div class="auth-actions">
+          <button type="button" class="alt" id="btnNotifyNo">Not now</button>
+          <button type="button" class="go" id="btnNotifyYes">Turn on</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="topbar">
     <a class="brand" href="#" id="brandRefresh" aria-label="Refresh Senzer">
       <div class="logo"><span>S</span></div>
       <span class="brand-name">Senzer</span>
     </a>
+    <div class="top-user" id="topUser" hidden>
+      <span id="topUserName"></span>
+      <button type="button" id="btnLogout">Log out</button>
+    </div>
   </div>
 
-  <div class="page">
-    <div class="wrap">
-      <button class="bubble" id="bubble" type="button" aria-label="Senzer">
-        <p class="title" id="title"></p>
-      </button>
-    </div>
-
+  <div class="page app-main" id="appMain">
     <div class="info">
       <div class="kicker">Bath &amp; Bristol · mobile app coming</div>
       <h2 class="heading">Cure boredom around Bath and Bristol (for now)</h2>
@@ -518,57 +643,151 @@
   </div>
 
   <script>
-    const bubble = document.getElementById("bubble");
-    const title = document.getElementById("title");
-    const MAX = 14;
-    let tx = 0, ty = 0, targetX = 0, targetY = 0, hovering = false;
-    const letters = "Senzer".split("").map((ch) => {
-      const span = document.createElement("span");
-      span.textContent = ch;
-      title.appendChild(span);
-      return span;
-    });
-    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
-    const setLiquid = (x, y) => {
-      const nx = x / MAX, ny = y / MAX, base = 36;
-      const tl = Math.round(base - nx * 10 - ny * 10);
-      const tr = Math.round(base + nx * 10 - ny * 10);
-      const br = Math.round(base + nx * 10 + ny * 10);
-      const bl = Math.round(base - nx * 10 + ny * 10);
-      bubble.style.setProperty("--br", `${Math.max(22, tl)}px ${Math.max(22, tr)}px ${Math.max(22, br)}px ${Math.max(22, bl)}px`);
+    const USERS_KEY = "senzer_users";
+    const SESSION_KEY = "senzer_session";
+    const authOverlay = document.getElementById("authOverlay");
+    const appMain = document.getElementById("appMain");
+    const topUser = document.getElementById("topUser");
+    const topUserName = document.getElementById("topUserName");
+    let pendingName = "";
+
+    const getUsers = () => {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+      catch (e) { return []; }
     };
-    const magnifyAt = (clientX) => {
-      letters.forEach((span) => {
-        const r = span.getBoundingClientRect();
-        const dist = Math.abs(clientX - (r.left + r.width / 2));
-        span.style.setProperty("--mag", (1 + Math.max(0, 1 - dist / 70) * 0.38).toFixed(3));
-      });
+    const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    const getSession = () => {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+      catch (e) { return null; }
     };
-    bubble.addEventListener("pointerenter", () => { hovering = true; });
-    bubble.addEventListener("pointerleave", () => {
-      hovering = false; targetX = 0; targetY = 0;
-      letters.forEach((s) => s.style.setProperty("--mag", "1"));
-    });
-    bubble.addEventListener("pointermove", (e) => {
-      if (!hovering) return;
-      const r = bubble.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width * 0.5);
-      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height * 0.5);
-      targetX = clamp(dx * MAX * 0.55, MAX);
-      targetY = clamp(dy * MAX * 0.55, MAX);
-      magnifyAt(e.clientX);
-    });
-    const tick = () => {
-      const ease = hovering ? 0.16 : 0.12;
-      tx += (targetX - tx) * ease;
-      ty += (targetY - ty) * ease;
-      if (!hovering) { tx *= 0.9; ty *= 0.9; }
-      bubble.style.setProperty("--tx", tx.toFixed(2) + "px");
-      bubble.style.setProperty("--ty", ty.toFixed(2) + "px");
-      setLiquid(tx, ty);
-      requestAnimationFrame(tick);
+    const setSession = (user) => localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    const clearSession = () => localStorage.removeItem(SESSION_KEY);
+
+    const hashPass = async (pass) => {
+      const data = new TextEncoder().encode("senzer:" + pass);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     };
-    tick();
+
+    const showStep = (id) => {
+      document.querySelectorAll(".auth-step").forEach((el) => el.classList.remove("show"));
+      document.getElementById(id).classList.add("show");
+      authOverlay.classList.add("show");
+    };
+    const showErr = (id, msg) => {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.toggle("show", !!msg);
+    };
+
+    const enterApp = (user) => {
+      authOverlay.classList.remove("show");
+      appMain.classList.add("show");
+      topUser.hidden = false;
+      topUserName.textContent = "Hi, " + (user.name || user.username);
+      setTimeout(() => {
+        if (typeof showInstall === "function") showInstall();
+      }, 600);
+    };
+
+    const startAuth = () => {
+      const session = getSession();
+      if (session && session.username) {
+        enterApp(session);
+        return;
+      }
+      appMain.classList.remove("show");
+      topUser.hidden = true;
+      if (getUsers().length) showStep("stepLogin");
+      else showStep("stepName");
+    };
+
+    document.getElementById("btnNameNext").addEventListener("click", () => {
+      const name = document.getElementById("inputName").value.trim();
+      if (name.length < 2) {
+        showErr("errName", "Please enter your name.");
+        return;
+      }
+      showErr("errName", "");
+      pendingName = name;
+      showStep("stepSignup");
+    });
+
+    document.getElementById("btnSignup").addEventListener("click", async () => {
+      const username = document.getElementById("inputUser").value.trim().toLowerCase();
+      const password = document.getElementById("inputPass").value;
+      if (username.length < 3) {
+        showErr("errSignup", "Username must be at least 3 characters.");
+        return;
+      }
+      if (password.length < 4) {
+        showErr("errSignup", "Password must be at least 4 characters.");
+        return;
+      }
+      const users = getUsers();
+      if (users.some((u) => u.username === username)) {
+        showErr("errSignup", "That username is taken. Try another or log in.");
+        return;
+      }
+      showErr("errSignup", "");
+      const passwordHash = await hashPass(password);
+      const user = {
+        name: pendingName || username,
+        username,
+        passwordHash,
+        notifications: false,
+      };
+      users.push(user);
+      saveUsers(users);
+      setSession({ name: user.name, username: user.username });
+      showStep("stepNotify");
+    });
+
+    document.getElementById("btnLogin").addEventListener("click", async () => {
+      const username = document.getElementById("loginUser").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+      const users = getUsers();
+      const user = users.find((u) => u.username === username);
+      const passwordHash = await hashPass(password);
+      if (!user || user.passwordHash !== passwordHash) {
+        showErr("errLogin", "Wrong username or password.");
+        return;
+      }
+      showErr("errLogin", "");
+      setSession({ name: user.name, username: user.username });
+      if (user.notificationsAsked) enterApp(user);
+      else showStep("stepNotify");
+    });
+
+    document.getElementById("toLogin").addEventListener("click", () => showStep("stepLogin"));
+    document.getElementById("toSignup").addEventListener("click", () => showStep("stepName"));
+
+    const finishNotify = (enabled) => {
+      const session = getSession();
+      const users = getUsers();
+      const idx = users.findIndex((u) => u.username === session.username);
+      if (idx >= 0) {
+        users[idx].notifications = !!enabled;
+        users[idx].notificationsAsked = true;
+        saveUsers(users);
+      }
+      enterApp(session);
+    };
+
+    document.getElementById("btnNotifyYes").addEventListener("click", async () => {
+      try {
+        if ("Notification" in window) await Notification.requestPermission();
+      } catch (e) {}
+      finishNotify(true);
+    });
+    document.getElementById("btnNotifyNo").addEventListener("click", () => finishNotify(false));
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      clearSession();
+      startAuth();
+    });
+
+    startAuth();
 
     const tickClock = () => {
       document.getElementById("sz-time").textContent = new Intl.DateTimeFormat("en-GB", {
@@ -685,7 +904,9 @@
 
     const showInstall = () => {
       if (isStandalone) return;
+      if (!getSession()) return;
       if (localStorage.getItem("senzer_install_dismissed") === "1") return;
+      if (authOverlay.classList.contains("show")) return;
       installOverlay.classList.add("show");
     };
 
@@ -738,7 +959,7 @@
       showInstall();
     });
 
-    setTimeout(showInstall, 1100);
+    // Install prompt waits until after login (see enterApp)
   </script>
 </body>
 </html>
