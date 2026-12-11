@@ -2126,6 +2126,7 @@
           <strong style="color:var(--heading)">Continuous mood sense</strong>
           <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives options from this check-in plus your recent ones. Only uses text you type here.</p>
           <div class="mood-growth-pill" id="moodGrowthPill">Growth Lv 1 · Streak 0 · Free</div>
+          <p class="note-warn" id="senseQuotaNote" style="margin:0.45rem 0 0">Today: 3 senses left on Free</p>
           <textarea id="moodInput" placeholder="e.g. tired after school, bored, want something easy in Bristol…"></textarea>
           <button type="button" id="btnMoodCheck" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700;font-family:Manrope,system-ui,sans-serif;cursor:pointer">Run sense</button>
           <div class="mood-loading" id="moodLoading"><div class="mood-spinner" aria-hidden="true"></div><span id="moodLoadingText">Sensing patterns…</span></div>
@@ -2290,6 +2291,7 @@
           <strong id="growthTitle">Growth level 1</strong>
           <p class="growth-meta" id="growthMeta">Keep sensing — Senzer gets a bit sharper over time on a plan.</p>
           <p class="growth-meta" id="growthStreakMeta" style="margin-top:0.35rem">Sensing streak: 0 days</p>
+          <p class="growth-meta" id="growthQuotaMeta" style="margin-top:0.35rem">Daily senses: 0 / 3 on Free</p>
           <div class="growth-bar" aria-hidden="true"><i id="growthBarFill"></i></div>
         </div>
 
@@ -2298,19 +2300,19 @@
           <div class="plan-grid" id="planGrid">
             <button type="button" class="plan-card" data-plan="free">
               <strong>Free</strong>
-              <em>£0</em>
+              <em>£0 · 3 senses / day</em>
             </button>
             <button type="button" class="plan-card" data-plan="weekly">
               <strong>Weekly Premium</strong>
-              <em id="priceWeekly">£7.99 · Pay with card</em>
+              <em id="priceWeekly">£7.99 · 8 / day · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="monthly">
               <strong>Monthly Premium</strong>
-              <em id="priceMonthly">£29.99 · Pay with card</em>
+              <em id="priceMonthly">£29.99 · 15 / day · Pay with card</em>
             </button>
             <button type="button" class="plan-card" data-plan="yearly">
               <strong>Yearly Premium</strong>
-              <em id="priceYearly">£89.99 · Pay with card</em>
+              <em id="priceYearly">£89.99 · 30 / day · Pay with card</em>
             </button>
           </div>
           <p class="note-warn" id="payNote">Premium uses Stripe test checkout for now (fake card 4242…). After “pay”, that period unlocks on this device.</p>
@@ -4441,6 +4443,7 @@
     const MOOD_KEY = "senzer_mood_sensing";
     const MOOD_LOG_KEY = "senzer_mood_log";
     const SUB_KEY = "senzer_subscription";
+    const SENSE_QUOTA_KEY = "senzer_sense_quota_v1";
     const OWNED_KEY = "senzer_owned_plans";
     const GROWTH_KEY = "senzer_growth";
     const STRIPE_LINKS_KEY = "senzer_stripe_links";
@@ -4461,10 +4464,10 @@
     const clampNum = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
     const PLAN_DEFS = {
-      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0 },
-      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25 },
-      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3 },
-      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4 },
+      free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0, dailySenses: 3 },
+      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£7.99", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25, dailySenses: 8 },
+      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£29.99", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3, dailySenses: 15 },
+      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4, dailySenses: 30 },
     };
 
     // Test Payment Links (fake checkout). Replace with live links when ready for real money.
@@ -4672,6 +4675,40 @@
       return growth;
     };
 
+    const getSenseQuota = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SENSE_QUOTA_KEY) || "null");
+        const today = senseDayKey();
+        if (!raw || raw.day !== today) return { day: today, count: 0 };
+        return { day: today, count: Math.max(0, Number(raw.count) || 0) };
+      } catch (e) {
+        return { day: senseDayKey(), count: 0 };
+      }
+    };
+
+    const saveSenseQuota = (q) => localStorage.setItem(SENSE_QUOTA_KEY, JSON.stringify(q));
+
+    const dailySenseLimitFor = (planId = activePlanId()) => {
+      const plan = PLAN_DEFS[planId] || PLAN_DEFS.free;
+      return Math.max(1, Number(plan.dailySenses) || 3);
+    };
+
+    const getSenseQuotaState = () => {
+      const planId = activePlanId();
+      const plan = PLAN_DEFS[planId] || PLAN_DEFS.free;
+      const limit = dailySenseLimitFor(planId);
+      const used = getSenseQuota().count;
+      const left = Math.max(0, limit - used);
+      return { planId, plan, limit, used, left, atCap: left <= 0 };
+    };
+
+    const consumeSenseQuota = () => {
+      const q = getSenseQuota();
+      q.count = (q.count || 0) + 1;
+      saveSenseQuota(q);
+      return getSenseQuotaState();
+    };
+
     const isSubActive = (sub = getSub()) => {
       if (!sub || sub.plan === "free") return false;
       if (!sub.endsAt) return false;
@@ -4698,6 +4735,7 @@
       const intoLevel = growth.xp % 28;
       const progress = Math.round((intoLevel / 28) * 100);
       const streak = getLiveStreak(growth);
+      const quota = getSenseQuotaState();
       return {
         planId,
         plan,
@@ -4706,6 +4744,10 @@
         progress,
         streak,
         bestStreak: Math.max(growth.bestStreak || 0, streak),
+        sensesLeft: quota.left,
+        sensesLimit: quota.limit,
+        sensesUsed: quota.used,
+        sensesAtCap: quota.atCap,
         optionCount: (planId === "free" ? 6 : 8) + plan.optionBonus + Math.floor((level - 1) / 2),
         deepOptionCount: 20 + plan.optionBonus + level,
         speedBoost: clampNum(plan.speedBoost + (level - 1) * 0.04, 0, 0.55),
@@ -4763,17 +4805,20 @@
       const title = document.getElementById("growthTitle");
       const meta = document.getElementById("growthMeta");
       const streakMeta = document.getElementById("growthStreakMeta");
+      const quotaMeta = document.getElementById("growthQuotaMeta");
       const fill = document.getElementById("growthBarFill");
       const pill = document.getElementById("moodGrowthPill");
+      const quotaNote = document.getElementById("senseQuotaNote");
+      const senseBtn = document.getElementById("btnMoodCheck");
       const payNote = document.getElementById("payNote");
       if (status) {
         if (active) {
           const paidNote = sub.paid ? " · paid via Stripe" : "";
-          status.textContent = `${state.plan.label} active until ${formatSubEnd(sub.endsAt)}${paidNote} · Sensorize is slowly getting better.`;
+          status.textContent = `${state.plan.label} active until ${formatSubEnd(sub.endsAt)}${paidNote} · ${state.sensesLimit} senses / day.`;
         } else if (sub.expiredFrom) {
-          status.textContent = `Back on Free — your ${PLAN_DEFS[sub.expiredFrom]?.label || "paid"} period ended. Growth stays; pace softens.`;
+          status.textContent = `Back on Free — your ${PLAN_DEFS[sub.expiredFrom]?.label || "paid"} period ended. Daily senses drop to ${PLAN_DEFS.free.dailySenses}.`;
         } else {
-          status.textContent = "Free plan · Go Premium (Weekly / Monthly / Yearly) to grow Sensorize faster.";
+          status.textContent = `Free · ${PLAN_DEFS.free.dailySenses}/day · Weekly ${PLAN_DEFS.weekly.dailySenses} · Monthly ${PLAN_DEFS.monthly.dailySenses} · Yearly ${PLAN_DEFS.yearly.dailySenses}.`;
         }
       }
       if (title) title.textContent = `Growth level ${state.level}`;
@@ -4788,12 +4833,37 @@
           ? `Sensing streak: ${state.streak} day${state.streak === 1 ? "" : "s"} · best ${best}`
           : `Sensing streak: 0 · run a sense today to start · best ${best}`;
       }
+      if (quotaMeta) {
+        quotaMeta.textContent = state.sensesAtCap
+          ? `Daily senses: ${state.sensesUsed} / ${state.sensesLimit} on ${state.plan.label} · done for today`
+          : `Daily senses: ${state.sensesUsed} / ${state.sensesLimit} on ${state.plan.label} · ${state.sensesLeft} left`;
+      }
       if (fill) fill.style.width = `${state.progress}%`;
       if (pill) {
         const premiumLabel = state.planId === "free" ? "Free" : `${state.plan.label} Premium`;
-        pill.textContent = `Growth Lv ${state.level} · Streak ${state.streak} · ${premiumLabel}`;
+        pill.textContent = `Growth Lv ${state.level} · ${state.sensesLeft}/${state.sensesLimit} today · ${premiumLabel}`;
         pill.style.cursor = "pointer";
         pill.title = "Open Premium";
+      }
+      if (quotaNote) {
+        if (state.sensesAtCap) {
+          const nextTier = state.planId === "free"
+            ? "Weekly unlocks 8/day"
+            : state.planId === "weekly"
+              ? "Monthly unlocks 15/day"
+              : state.planId === "monthly"
+                ? "Yearly unlocks 30/day"
+                : "resets tomorrow";
+          quotaNote.textContent = `Out of senses for today (${state.sensesLimit} on ${state.plan.label}). ${nextTier}.`;
+        } else {
+          quotaNote.textContent = `Today: ${state.sensesLeft} sense${state.sensesLeft === 1 ? "" : "s"} left on ${state.plan.label} (${state.sensesLimit}/day)`;
+        }
+      }
+      if (senseBtn) {
+        senseBtn.disabled = !!state.sensesAtCap;
+        senseBtn.style.opacity = state.sensesAtCap ? "0.55" : "1";
+        senseBtn.style.cursor = state.sensesAtCap ? "not-allowed" : "pointer";
+        senseBtn.textContent = state.sensesAtCap ? "Daily limit reached" : "Run sense";
       }
       const owned = pruneOwnedPlans();
       const priceMap = {
@@ -4806,14 +4876,15 @@
         if (!el) return;
         const ready = isStripeUrl(links[id]);
         const ownedValid = !!(owned[id] && owned[id].endsAt && Date.now() < owned[id].endsAt);
+        const dayBit = `${PLAN_DEFS[id].dailySenses}/day`;
         if (active && sub.plan === id) {
-          el.textContent = `${PLAN_DEFS[id].price} · Active`;
+          el.textContent = `${PLAN_DEFS[id].price} · ${dayBit} · Active`;
         } else if (ownedValid) {
-          el.textContent = `${PLAN_DEFS[id].price} · Switch · until ${formatSubEnd(owned[id].endsAt)}`;
+          el.textContent = `${PLAN_DEFS[id].price} · ${dayBit} · Switch · until ${formatSubEnd(owned[id].endsAt)}`;
         } else if (ready) {
-          el.textContent = `${PLAN_DEFS[id].price} · Pay with card`;
+          el.textContent = `${PLAN_DEFS[id].price} · ${dayBit} · Pay with card`;
         } else {
-          el.textContent = `${PLAN_DEFS[id].price} · Link not set`;
+          el.textContent = `${PLAN_DEFS[id].price} · ${dayBit} · Link not set`;
         }
       });
       if (payNote) {
@@ -5677,6 +5748,22 @@
         return;
       }
 
+      const quotaBefore = getSenseQuotaState();
+      if (quotaBefore.atCap) {
+        const tip = quotaBefore.planId === "free"
+          ? "Weekly Premium raises the daily cap to 8."
+          : quotaBefore.planId === "weekly"
+            ? "Monthly raises it to 15; Yearly to 30."
+            : quotaBefore.planId === "monthly"
+              ? "Yearly Premium raises the daily cap to 30."
+              : "Your senses refresh tomorrow.";
+        moodSummary.innerHTML = `<strong>Daily limit reached.</strong> ${quotaBefore.plan.label} allows ${quotaBefore.limit} senses/day. ${tip}`;
+        moodSummary.classList.add("show");
+        moodOptions.classList.remove("show");
+        renderSubscriptionUI();
+        return;
+      }
+
       moodSummary.classList.remove("show");
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
@@ -5713,6 +5800,7 @@
       log.unshift({ at: Date.now(), text, vibe: result.vibe });
       saveMoodLog(log);
       const growthAfter = bumpGrowthFromSense();
+      const quotaAfter = consumeSenseQuota();
       renderSubscriptionUI();
 
       moodLoading.classList.remove("show");
@@ -5727,8 +5815,9 @@
       const streakBit = growthAfter.streak
         ? ` · streak ${growthAfter.streak} day${growthAfter.streak === 1 ? "" : "s"}`
         : "";
-      const growthNote = `<br><strong>Growth:</strong> Level ${growthAfter.level}${streakBit} · ${growthAfter.plan.label}` +
-        (growthAfter.planId !== "free" ? " (slowly getting sharper on your plan)" : " (subscribe in Settings to grow faster)");
+      const quotaBit = ` · ${quotaAfter.left} of ${quotaAfter.limit} senses left today`;
+      const growthNote = `<br><strong>Growth:</strong> Level ${growthAfter.level}${streakBit}${quotaBit} · ${growthAfter.plan.label}` +
+        (growthAfter.planId !== "free" ? " (slowly getting sharper on your plan)" : " (subscribe in Premium for more daily senses)");
       moodSummary.innerHTML =
         `<strong>Soft read:</strong> ${result.vibe}<br>` +
         `<strong>Rough confidence:</strong> ${result.confidence}% (take it lightly)<br>` +
