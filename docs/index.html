@@ -730,11 +730,22 @@
     }
     .mood-meter {
       display: grid;
-      grid-template-columns: 5.5rem 1fr 2.4rem;
+      grid-template-columns: 7.2rem 1fr 2.6rem;
       gap: 0.45rem;
       align-items: center;
       font-size: 0.78rem;
       color: var(--soft);
+    }
+    .mood-meter[data-rank="1"] { color: var(--accent-text); font-weight: 700; }
+    .mood-meter[data-rank="1"] .bar i {
+      background: linear-gradient(90deg, #c084fc, #a855f7);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+    }
+    .mood-rankline {
+      margin: 0.65rem 0 0;
+      color: var(--soft);
+      font-size: 0.84rem;
+      line-height: 1.5;
     }
     .mood-meter .bar {
       height: 8px;
@@ -2570,64 +2581,174 @@
     });
 
     const scoreWords = (text, words) =>
-      words.reduce((n, w) => n + (text.includes(w) ? (w.length > 6 ? 1.35 : 1) : 0), 0);
+      words.reduce((n, w) => {
+        if (!text.includes(w)) return n;
+        const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        const hits = (text.match(re) || []).length;
+        return n + hits * (w.length > 6 ? 1.4 : 1);
+      }, 0);
 
-    const pct = (n, max) => Math.max(0, Math.min(100, Math.round((n / Math.max(max, 0.01)) * 100)));
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    const pct = (n, max) => clamp(Math.round((n / Math.max(max, 0.01)) * 100), 0, 100);
 
     const analyzeMood = (text, log) => {
-      const recentText = log.slice(0, 10).map((e) => e.text || "").join(" ");
+      const recentText = log.slice(0, 8).map((e) => e.text || "").join(" ");
       const now = text.toLowerCase();
       const history = recentText.toLowerCase();
-      const combined = (now + " " + history).trim();
+      const words = now.trim().split(/\s+/).filter(Boolean);
+      const wordCount = words.length;
 
       const lex = {
-        low: ["sad", "tired", "lonely", "anxious", "anxiety", "stress", "stressed", "bored", "boring", "upset", "down", "exhausted", "worried", "meh", "empty", "numb", "overwhelmed", "cry", "crying", "hopeless", "drained", "burnt", "burned", "miserable", "depressed", "heavy"],
+        low: ["sad", "tired", "lonely", "anxious", "anxiety", "stress", "stressed", "bored", "boring", "upset", "down", "exhausted", "worried", "meh", "empty", "numb", "overwhelmed", "cry", "crying", "hopeless", "drained", "burnt", "burned", "miserable", "depressed", "heavy", "low", "bleh", "ugh", "fed up", "fedup", "rough", "awful", "bad day", "can't be bothered", "cant be bothered", "no energy", "wiped"],
         deep: ["heartbroken", "heart broken", "grief", "grieving", "panic", "panic attack", "worthless", "suicidal", "self harm", "self-harm", "hate myself", "can't cope", "cant cope", "breaking down", "broken", "trauma", "devastated", "desperate", "unbearable", "dark place", "give up", "ending it", "no point", "nobody cares", "abandoned", "ashamed", "humiliated", "terrified", "petrified", "dissociat", "spiraling", "spiralling", "breakdown", "mental breakdown", "crying all day", "can't stop crying", "cant stop crying", "feel nothing", "dead inside"],
-        high: ["happy", "excited", "great", "good", "amazing", "love", "fun", "chill", "calm", "ok", "okay", "fine", "better", "energetic", "pumped", "buzzing", "motivated", "hopeful", "grateful", "proud"],
-        social: ["friends", "friend", "party", "group", "people", "hang", "together", "mate", "mates", "crowd", "social", "dating", "club"],
-        quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo", "silence", "introvert", "space", "away"],
-        restless: ["scroll", "scrolling", "phone", "online", "nothing", "stuck", "restless", "fidget", "tiktok", "instagram", "addicted", "distract", "procrastinate", "can't sit", "cant sit"],
-        angry: ["angry", "annoyed", "mad", "furious", "irritated", "hate", "rage", "pissed"],
-        tiredBody: ["sleepy", "fatigue", "sore", "ill", "sick", "headache", "hungover"],
+        high: ["happy", "excited", "great", "good", "amazing", "love", "fun", "chill", "calm", "ok", "okay", "fine", "better", "energetic", "pumped", "buzzing", "motivated", "hopeful", "grateful", "proud", "hype", "keen", "ready", "up for", "nice", "solid", "buzzing", "alive", "fresh"],
+        social: ["friends", "friend", "party", "group", "people", "hang", "together", "mate", "mates", "crowd", "social", "dating", "club", "with someone", "meet up", "meetup", "invite", "go out", "night out", "company", "someone"],
+        quiet: ["alone", "quiet", "walk", "cafe", "café", "book", "park", "peace", "solo", "silence", "introvert", "space", "away", "by myself", "on my own", "no people", "don't want people", "dont want people", "need space"],
+        restless: ["scroll", "scrolling", "phone", "online", "nothing", "stuck", "restless", "fidget", "tiktok", "instagram", "addicted", "distract", "procrastinate", "can't sit", "cant sit", "can't focus", "cant focus", "bored out", "pacing", "wired", "jittery", "antsy", "doomscroll"],
+        angry: ["angry", "annoyed", "mad", "furious", "irritated", "hate", "rage", "pissed", "frustrated", "argh"],
+        tiredBody: ["sleepy", "fatigue", "sore", "ill", "sick", "headache", "hungover", "achy", "knackered", "shattered"],
+        placeBath: ["bath", "pulteney", "crescent", "abbey", "southgate", "walcot", "lansdown"],
+        placeBristol: ["bristol", "harbour", "clifton", "cabot", "stokes", "bedminster", "temple meads"],
       };
 
-      // Weight current text more than history
-      const wNow = 1.75;
-      const wHist = 0.85;
+      // Meters are driven mostly by THIS check-in; history only nudges slightly
+      const wNow = 2.4;
+      const wHist = 0.35;
       const dim = (key) => scoreWords(now, lex[key]) * wNow + scoreWords(history, lex[key]) * wHist;
 
-      const scores = {
-        low: dim("low") + dim("tiredBody") * 0.7 + dim("angry") * 0.55,
-        deep: dim("deep") * 2.2,
-        high: dim("high"),
-        social: dim("social"),
-        quiet: dim("quiet"),
-        restless: dim("restless"),
-      };
-      const deepMode = scores.deep >= 1.6 || (scores.low >= 4.2 && scores.deep >= 0.8);
-
-      // Negation dampener: "not sad", "not tired"
-      ["not sad", "not tired", "not bored", "not lonely", "not anxious", "not stressed"].forEach((phrase) => {
-        if (now.includes(phrase)) scores.low = Math.max(0, scores.low - 1.5);
+      let boost = 1;
+      ["really", "so ", "very", "extremely", "super", "proper", "literally", "honestly"].forEach((w) => {
+        if (now.includes(w.trim())) boost += 0.18;
       });
-      ["not happy", "not good", "not fine", "not ok", "not okay"].forEach((phrase) => {
+      const bangs = (now.match(/!/g) || []).length;
+      const questions = (now.match(/\?/g) || []).length;
+      const ellipsis = (now.match(/\.\.\.|…/g) || []).length;
+
+      const tiredBody = dim("tiredBody");
+      const angry = dim("angry");
+      const scores = {
+        low: (dim("low") + tiredBody * 0.75 + angry * 0.5) * boost,
+        deep: dim("deep") * 2.4 * boost,
+        high: dim("high") * boost + bangs * 0.35,
+        social: dim("social") * boost,
+        quiet: dim("quiet") * boost,
+        restless: dim("restless") * boost + questions * 0.25 + ellipsis * 0.3,
+        tiredBody,
+        angry,
+      };
+
+      ["not sad", "not tired", "not bored", "not lonely", "not anxious", "not stressed", "not low"].forEach((phrase) => {
+        if (now.includes(phrase)) scores.low = Math.max(0, scores.low - 2.2);
+      });
+      ["not happy", "not good", "not fine", "not ok", "not okay", "not great"].forEach((phrase) => {
         if (now.includes(phrase)) {
-          scores.high = Math.max(0, scores.high - 1.5);
-          scores.low += 1.1;
+          scores.high = Math.max(0, scores.high - 2.2);
+          scores.low += 1.4;
+        }
+      });
+      ["don't want friends", "dont want friends", "don't want people", "dont want people", "no mates"].forEach((phrase) => {
+        if (now.includes(phrase)) {
+          scores.social = Math.max(0, scores.social - 2);
+          scores.quiet += 1.6;
         }
       });
 
-      const intensity = Math.max(scores.low, scores.high, 0.4);
-      const energy = Math.round(((scores.high - scores.low) / (intensity + scores.restless * 0.35 + 0.01)) * 50 + 50);
-      const energyClamped = Math.max(5, Math.min(95, energy));
-      const socialBalance = Math.round(((scores.social - scores.quiet) / (Math.max(scores.social + scores.quiet, 0.4) + 0.01)) * 50 + 50);
-      const restlessness = pct(scores.restless, 4.5);
+      // Text-shape baselines so short/vague notes still differ
+      const lengthPulse = clamp(wordCount * 2.2, 6, 28);
+      const hashNudge = (words.join("").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 17) - 8;
+      if (scores.low + scores.high + scores.restless + scores.social + scores.quiet + scores.deep < 1.2) {
+        scores.restless += lengthPulse * 0.04 + (ellipsis ? 0.8 : 0.2);
+        scores.quiet += /walk|park|cafe|café|book|alone|quiet/.test(now) ? 1.2 : 0.35;
+        scores.low += /bad|meh|idk|dunno|whatever|blah/.test(now) ? 1.1 : 0.25;
+        scores.high += /alright|fine|ok|okay|good|nice/.test(now) ? 0.9 : 0.15;
+        scores.social += /someone|anyone|friend|mate|people/.test(now) ? 1 : 0.2;
+      }
+
+      const deepMode = scores.deep >= 1.6 || (scores.low >= 4.2 && scores.deep >= 0.8);
+
+      // Raw axis scores (not forced to midpoints)
+      let energyRaw =
+        42 +
+        scores.high * 14 -
+        scores.low * 12 -
+        scores.deep * 10 -
+        scores.tiredBody * 6 +
+        bangs * 3 -
+        ellipsis * 4 +
+        hashNudge * 0.35;
+      if (/energetic|pumped|buzzing|motivated|up for|keen|ready/.test(now)) energyRaw += 18;
+      if (/tired|exhausted|drained|knackered|shattered|no energy|sleepy|wiped/.test(now)) energyRaw -= 22;
+      if (/bored|nothing|stuck|meh/.test(now)) energyRaw -= 8;
+
+      let socialRaw =
+        38 +
+        scores.social * 16 -
+        scores.quiet * 14 +
+        (dim("placeBath") + dim("placeBristol")) * 1.5 +
+        hashNudge * 0.25;
+      if (/want company|want friends|wanna hang|go out|night out|meet/.test(now)) socialRaw += 20;
+      if (/alone|solo|by myself|on my own|need space|quiet/.test(now)) socialRaw -= 18;
+
+      let restlessRaw =
+        18 +
+        scores.restless * 15 +
+        questions * 4 +
+        bangs * 2 +
+        ellipsis * 5 +
+        (wordCount < 4 ? 8 : 0) +
+        hashNudge * 0.4;
+      if (/scroll|phone|tiktok|instagram|can't sit|cant sit|restless|wired|antsy|fidget/.test(now)) restlessRaw += 22;
+      if (/calm|peace|focused|chill|settle/.test(now)) restlessRaw -= 14;
+
+      let heavyRaw =
+        12 +
+        scores.low * 12 +
+        scores.deep * 18 +
+        scores.angry * 4 +
+        ellipsis * 3 -
+        scores.high * 8 +
+        hashNudge * 0.2;
+      if (deepMode) heavyRaw += 28;
+      if (/sad|depressed|hopeless|empty|numb|cry|miserable|heartbroken/.test(now)) heavyRaw += 16;
+      if (/happy|excited|great|amazing|grateful|proud/.test(now)) heavyRaw -= 12;
+
+      let energy = clamp(Math.round(energyRaw), 4, 96);
+      let social = clamp(Math.round(socialRaw), 4, 96);
+      let restless = clamp(Math.round(restlessRaw), 4, 96);
+      let heaviness = clamp(Math.round(heavyRaw), 4, 96);
+      if (deepMode) energy = Math.min(energy, 34);
+
+      // Force a clear ranking spread so bars don't look identical
+      const ranked = [
+        { key: "Energy", value: energy },
+        { key: "Social", value: social },
+        { key: "Restless", value: restless },
+        { key: "Heaviness", value: heaviness },
+      ].sort((a, b) => b.value - a.value || a.key.localeCompare(b.key));
+
+      // Stretch gaps: top stays high, each lower rank drops more
+      const spread = ranked.map((item, i) => {
+        const stretched = clamp(item.value - i * 7 + (3 - i) * 2, 4, 96);
+        return { ...item, value: stretched, rank: i + 1 };
+      });
+      // Re-apply tiny uniqueness if two still tie after stretch
+      for (let i = 1; i < spread.length; i++) {
+        if (spread[i].value >= spread[i - 1].value) {
+          spread[i].value = clamp(spread[i - 1].value - 6, 4, 96);
+        }
+      }
+      const byKey = Object.fromEntries(spread.map((s) => [s.key, s]));
+      energy = byKey.Energy.value;
+      social = byKey.Social.value;
+      restless = byKey.Restless.value;
+      heaviness = byKey.Heaviness.value;
 
       let primary = "balanced / unclear";
       let confidence = 42;
-      if (scores.low <= 0.2 && scores.high <= 0.2 && scores.restless <= 0.2) {
+      const hitStrength = scores.low + scores.high + scores.restless + scores.social + scores.quiet + scores.deep;
+      if (hitStrength < 1.2) {
         primary = "neutral / hard to read";
-        confidence = 35;
+        confidence = clamp(28 + wordCount * 2, 28, 48);
       } else if (deepMode) {
         primary = "deep / heavy emotions";
         confidence = Math.min(96, 70 + scores.deep * 7 + scores.low * 3);
@@ -2641,12 +2762,18 @@
         primary = "mixed emotions";
         confidence = 50 + Math.abs(scores.high - scores.low) * 6;
       }
-      if (scores.restless >= 2) {
+      if (scores.restless >= 2 || restless >= 62) {
         primary += scores.high > scores.low ? " with restlessness" : " + restless/scrolling pull";
         confidence = Math.min(94, confidence + 6);
       }
-      if (scores.social > scores.quiet + 0.7) primary += " · wants company";
-      else if (scores.quiet > scores.social + 0.7) primary += " · wants quiet";
+      if (social >= 60 && social > energy - 5) primary += " · wants company";
+      else if (social <= 40 || scores.quiet > scores.social + 0.7) primary += " · wants quiet";
+
+      confidence = clamp(
+        Math.round(confidence + Math.min(12, hitStrength * 2) + (wordCount >= 8 ? 4 : 0)),
+        30,
+        96
+      );
 
       const recentLow = log.slice(0, 6).filter((e) => /low|drain|restless/i.test(e.vibe)).length;
       const recentHigh = log.slice(0, 6).filter((e) => /upbeat|clearly upbeat/i.test(e.vibe)).length;
@@ -2654,14 +2781,19 @@
       if (deepMode) trend = "This reading looks deep and heavy. Below are lots of gentler options — pick anything tiny that feels doable. If you’re in crisis, contact local emergency services or someone you trust.";
       else if (log.length >= 2 && recentLow >= 3) trend = "Across recent check-ins, you’ve been landing low/drained more often than upbeat.";
       else if (log.length >= 2 && recentHigh >= 3) trend = "Across recent check-ins, you’ve been landing upbeat more often.";
-      else if (log.length >= 2) trend = "Your recent check-ins swing around — this reading blends today’s words with that history.";
+      else if (log.length >= 2) trend = "Your recent check-ins swing around — this reading ranks today’s words first, history only nudges.";
 
-      const meters = [
-        { label: "Energy", value: deepMode ? Math.min(energyClamped, 28) : energyClamped },
-        { label: "Social", value: Math.max(5, Math.min(95, socialBalance)) },
-        { label: "Restless", value: Math.max(4, restlessness) },
-        { label: "Heaviness", value: deepMode ? Math.min(96, pct(scores.deep + scores.low, 8)) : Math.max(4, pct(scores.low, 5)) },
-      ];
+      const top = spread[0];
+      const rankLine =
+        `Ranked for this check-in: ${spread.map((s) => `#${s.rank} ${s.key} ${s.value}%`).join(" · ")}. ` +
+        `Strongest right now: <strong>${top.key}</strong>.`;
+
+      const meters = spread.map((s) => ({
+        label: `#${s.rank} ${s.key}`,
+        value: s.value,
+        rank: s.rank,
+        key: s.key,
+      }));
 
       const deepPool = [
         { title: "Sit by the weir at Pulteney Bridge", detail: "Why: water + steady noise can interrupt a spiral. What: stand or sit 5–10 minutes watching the river, then leave. Where: Pulteney Bridge / Parade Gardens side, Bath. Tip: one song on headphones max." },
@@ -2832,6 +2964,7 @@
         vibe: primary,
         confidence: Math.round(Math.min(96, confidence)),
         trend,
+        rankLine,
         meters,
         deepMode,
         options: unique.slice(0, optionCount),
@@ -2876,14 +3009,14 @@
 
       moodLoading.classList.remove("show");
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
-        `<div class="mood-meter"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
-      ).join("")}</div>`;
+        `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
+      ).join("")}</div><p class="mood-rankline">${result.rankLine || ""}</p>`;
       const countNote = result.deepMode
         ? `<br><strong>${result.options.length} gentler options</strong> unlocked because this reading is deep/heavy — scroll and pick anything tiny that feels possible.`
         : `<br><strong>${result.options.length} options</strong> matched to this reading.`;
       moodSummary.innerHTML =
         `<strong>Calculated feel:</strong> ${result.vibe}<br>` +
-        `<strong>Confidence:</strong> ${result.confidence}% (from this check-in + your history)<br>` +
+        `<strong>Confidence:</strong> ${result.confidence}% (this check-in’s words ranked first)<br>` +
         `${result.trend}${countNote}` + metersHtml;
       moodSummary.classList.add("show");
       rememberOptions(result.options.map((o) => o.title));
