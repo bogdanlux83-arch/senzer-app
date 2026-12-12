@@ -475,6 +475,85 @@
         0 0 16px rgba(168, 85, 247, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+    .tabbar button.tab-account {
+      color: #c4b5fd;
+    }
+    .tabbar button.tab-account .tab-account-ico {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 999px;
+      padding: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.38), rgba(168,85,247,0.18) 48%, rgba(88,28,135,0.35)),
+        rgba(24, 12, 40, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.25),
+        0 4px 14px rgba(76, 29, 149, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -4px 10px rgba(126, 34, 206, 0.2);
+      position: relative;
+    }
+    .tabbar button.tab-account .tab-account-img,
+    .tabbar button.tab-account .tab-account-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+    }
+    .tabbar button.tab-account .tab-account-img {
+      object-fit: cover;
+      display: block;
+    }
+    .tabbar button.tab-account .tab-account-img[hidden] { display: none !important; }
+    .tabbar button.tab-account .tab-account-fallback {
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #f5e9ff;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,0.35), transparent 42%),
+        linear-gradient(160deg, #a855f7, #6d28d9 70%);
+    }
+    .tabbar button.tab-account .tab-account-fallback[hidden] { display: none !important; }
+    .tabbar button.tab-account.active,
+    .tabbar button.tab-account:hover,
+    .tabbar button.tab-account:focus-visible,
+    .tabbar button.tab-account:active,
+    .tabbar button.tab-account.glass-press {
+      color: #f3e8ff;
+    }
+    .tabbar button.tab-account.active .tab-account-ico,
+    .tabbar button.tab-account:hover .tab-account-ico,
+    .tabbar button.tab-account:focus-visible .tab-account-ico,
+    .tabbar button.tab-account:active .tab-account-ico,
+    .tabbar button.tab-account.glass-press .tab-account-ico {
+      transform: scale(1.12);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 0 0 2px rgba(233, 213, 255, 0.35),
+        0 0 22px rgba(192, 132, 252, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -6px 12px rgba(126, 34, 206, 0.22);
+    }
+    body.light .tabbar button.tab-account { color: #6d28d9; }
+    body.light .tabbar button.tab-account .tab-account-ico {
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 1px rgba(109, 40, 217, 0.18),
+        0 4px 14px rgba(88, 28, 135, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    body.light .tabbar button.tab-account .tab-account-fallback {
+      color: #fff;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45), transparent 42%),
+        linear-gradient(160deg, #c084fc, #7e22ce 72%);
+    }
     /* Phones: no sticky :hover after tap — magnify only while finger is down */
     @media (hover: none) {
       .tabbar button:hover {
@@ -2657,7 +2736,13 @@
     <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
     <button type="button" data-tab="board"><span class="tab-ico" aria-hidden="true">✎</span>Board</button>
     <button type="button" data-tab="premium"><span class="tab-ico" aria-hidden="true">◆</span>Premium</button>
-    <button type="button" data-tab="profile"><span class="tab-ico" aria-hidden="true">☺</span>Account</button>
+    <button type="button" class="tab-account" data-tab="profile" aria-label="Account">
+      <span class="tab-ico tab-account-ico" aria-hidden="true">
+        <img class="tab-account-img" id="tabAccountAvatar" alt="" hidden>
+        <span class="tab-account-fallback" id="tabAccountFallback">A</span>
+      </span>
+      Account
+    </button>
     <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
     <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">⚙</span>Settings</button>
   </nav>
@@ -2934,6 +3019,7 @@
       welcomeCta.hidden = false;
       syncAccountPanel(null);
       if (typeof renderPosts === "function") renderPosts();
+      if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     };
 
     const enterApp = (user) => {
@@ -2946,6 +3032,7 @@
       topUserName.textContent = "Hi, " + (user.name || user.username);
       syncAccountPanel(user);
       if (typeof renderPosts === "function") renderPosts();
+      if (typeof syncTabAccountButton === "function") syncTabAccountButton();
       setTimeout(() => {
         if (typeof showInstall === "function") showInstall();
       }, 600);
@@ -3631,6 +3718,26 @@
       };
     };
 
+    const syncTabAccountButton = () => {
+      const img = document.getElementById("tabAccountAvatar");
+      const fb = document.getElementById("tabAccountFallback");
+      if (!img || !fb) return;
+      let me;
+      try { me = currentAuthor(); } catch (e) { me = { name: "Account", key: "" }; }
+      const profile = me.key ? getProfile(me.key) : { name: me.name || "A", avatar: "" };
+      const initial = String(profile.name || me.name || "A").trim().slice(0, 1).toUpperCase() || "A";
+      if (profile.avatar && String(profile.avatar).startsWith("data:image/")) {
+        img.src = profile.avatar;
+        img.hidden = false;
+        fb.hidden = true;
+      } else {
+        img.hidden = true;
+        img.removeAttribute("src");
+        fb.hidden = false;
+        fb.textContent = initial;
+      }
+    };
+
     const profileStatsFor = (key) => {
       const board = getBoard();
       const posts = board.posts.filter((p) => p.authorKey === key && !p.seeded);
@@ -3701,6 +3808,7 @@
       board.profiles[me.key] = next;
       saveBoard(board);
       queueBoardSync();
+      if (typeof syncTabAccountButton === "function") syncTabAccountButton();
       return board.profiles[me.key];
     };
 
@@ -3826,6 +3934,7 @@
           avFb.textContent = (profile.name || "S").slice(0, 1).toUpperCase();
         }
       }
+      if (typeof syncTabAccountButton === "function") syncTabAccountButton();
 
       const bannerImg = document.getElementById("profileBannerImg");
       if (bannerImg) {
@@ -5331,6 +5440,7 @@
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
     renderSubscriptionUI();
+    if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     handlePaymentReturn();
 
     window.addEventListener("pageshow", () => {
