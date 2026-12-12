@@ -80,14 +80,12 @@
         inset 0 1px 0 rgba(255,255,255,0.95),
         inset 0 -1px 0 rgba(88, 28, 135, 0.08);
       color: #5b21b6;
-      transform: none;
     }
     body.light .tabbar button:active .tab-ico,
     body.light .tabbar button.glass-press .tab-ico {
       background: linear-gradient(160deg, rgba(255,255,255,0.95), rgba(216, 180, 254, 0.45));
       box-shadow: 0 0 18px rgba(126, 34, 206, 0.22), inset 0 1px 0 rgba(255,255,255,0.9);
       color: #5b21b6;
-      transform: none;
     }
     @media (hover: none), (pointer: coarse) {
       body.light .tabbar button:hover {
@@ -436,8 +434,10 @@
       border-radius: 16px;
       position: relative;
       z-index: 1;
-      transform: none;
+      transform: translateZ(0);
+      transform-origin: center bottom;
       transition:
+        transform 0.22s var(--ease-out),
         background 0.2s ease,
         border-color 0.2s ease,
         box-shadow 0.22s ease,
@@ -446,19 +446,19 @@
       -webkit-tap-highlight-color: transparent;
     }
     .tabbar button.active { color: #f3e8ff; }
-    /* Shared glass highlight — never moves the button */
+    /* Glass magnify while pressing (phone + desktop) */
     .tabbar button.glass-press,
     .tabbar button:active {
       z-index: 5;
       color: #f8fafc;
       outline: none;
-      transform: none;
+      transform: translateY(-6px) scale(1.2);
       background:
         linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
         rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.38);
       box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.28),
+        0 14px 30px rgba(0, 0, 0, 0.35),
         0 0 0 1px rgba(255, 255, 255, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
         inset 0 -8px 18px rgba(168, 85, 247, 0.12);
@@ -479,17 +479,18 @@
         rgba(168, 85, 247, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      transition: box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
       transform: none;
     }
     .tabbar button.glass-press .tab-ico,
     .tabbar button:active .tab-ico {
+      transform: scale(1.14);
       background:
         linear-gradient(160deg, rgba(255,255,255,0.42), rgba(216,180,254,0.18) 50%, rgba(168,85,247,0.22)),
         rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.45);
       box-shadow:
-        0 0 18px rgba(192, 132, 252, 0.4),
+        0 0 22px rgba(192, 132, 252, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.7),
         inset 0 -6px 12px rgba(126, 34, 206, 0.15);
     }
@@ -555,15 +556,23 @@
     .tabbar button.tab-account:active {
       color: #f3e8ff;
     }
-    .tabbar button.tab-account.active .tab-account-ico,
-    .tabbar button.tab-account.glass-press .tab-account-ico,
-    .tabbar button.tab-account:active .tab-account-ico {
+    .tabbar button.tab-account.active .tab-account-ico {
       transform: none;
       border-color: rgba(255, 255, 255, 0.7);
       box-shadow:
         0 0 0 2px rgba(233, 213, 255, 0.35),
         0 0 18px rgba(192, 132, 252, 0.5),
         inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -6px 12px rgba(126, 34, 206, 0.22);
+    }
+    .tabbar button.tab-account.glass-press .tab-account-ico,
+    .tabbar button.tab-account:active .tab-account-ico {
+      transform: scale(1.1);
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 0 0 2px rgba(233, 213, 255, 0.4),
+        0 0 22px rgba(192, 132, 252, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
         inset 0 -6px 12px rgba(126, 34, 206, 0.22);
     }
     body.light .tabbar button.tab-account { color: #6d28d9; }
@@ -625,38 +634,13 @@
         color: #5b21b6;
       }
     }
-    /* Phones / touch: lock every tab on one level — no lift, no sticky hover */
+    /* Phones: glass magnify on finger press — but not sticky after lift */
     @media (hover: none), (pointer: coarse) {
-      .tabbar button,
+      .tabbar { overflow: visible; }
       .tabbar button:hover,
       .tabbar button:focus,
-      .tabbar button:focus-visible,
-      .tabbar button:active,
-      .tabbar button.glass-press,
-      .tabbar button.active,
-      .tabbar button.tab-account,
-      .tabbar button.tab-account:hover,
-      .tabbar button.tab-account:focus-visible,
-      .tabbar button.tab-account:active,
-      .tabbar button.tab-account.glass-press,
-      .tabbar button.tab-account.active {
-        transform: none !important;
-      }
-      .tabbar .tab-ico,
-      .tabbar button:hover .tab-ico,
-      .tabbar button:focus-visible .tab-ico,
-      .tabbar button:active .tab-ico,
-      .tabbar button.glass-press .tab-ico,
-      .tabbar button.active .tab-ico,
-      .tabbar button.tab-account .tab-account-ico,
-      .tabbar button.tab-account:hover .tab-account-ico,
-      .tabbar button.tab-account:focus-visible .tab-account-ico,
-      .tabbar button.tab-account:active .tab-account-ico,
-      .tabbar button.tab-account.glass-press .tab-account-ico,
-      .tabbar button.tab-account.active .tab-account-ico {
-        transform: none !important;
-      }
-      .tabbar button:hover {
+      .tabbar button:focus-visible {
+        transform: none;
         background: transparent;
         border-color: transparent;
         box-shadow: none;
@@ -664,20 +648,62 @@
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
-      .tabbar button.active:hover { color: #f3e8ff; }
+      .tabbar button.active:hover,
+      .tabbar button.active:focus-visible { color: #f3e8ff; }
       .tabbar button.tab-account:hover { color: #c4b5fd; }
       .tabbar button.tab-account.active:hover { color: #f3e8ff; }
+      .tabbar button:hover .tab-ico,
+      .tabbar button:focus-visible .tab-ico {
+        transform: none;
+      }
+      .tabbar button:active,
+      .tabbar button.glass-press {
+        z-index: 5;
+        color: #f8fafc;
+        transform: translateY(-6px) scale(1.2) !important;
+        background:
+          linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
+          rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.38);
+        box-shadow:
+          0 14px 30px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          inset 0 -8px 18px rgba(168, 85, 247, 0.12);
+        backdrop-filter: blur(18px) saturate(1.5);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      }
+      .tabbar button:active .tab-ico,
+      .tabbar button.glass-press .tab-ico {
+        transform: scale(1.14) !important;
+      }
+      .tabbar button.tab-account:active .tab-account-ico,
+      .tabbar button.tab-account.glass-press .tab-account-ico {
+        transform: scale(1.1) !important;
+      }
+      /* Resting / selected tabs stay flat */
+      .tabbar button.active:not(:active):not(.glass-press) {
+        transform: none !important;
+      }
     }
-    body.touch-ui .tabbar button,
     body.touch-ui .tabbar button:hover,
     body.touch-ui .tabbar button:focus,
-    body.touch-ui .tabbar button:focus-visible,
-    body.touch-ui .tabbar button:active,
-    body.touch-ui .tabbar button.glass-press,
-    body.touch-ui .tabbar button.active,
-    body.touch-ui .tabbar .tab-ico,
-    body.touch-ui .tabbar .tab-account-ico {
+    body.touch-ui .tabbar button:focus-visible {
       transform: none !important;
+    }
+    body.touch-ui .tabbar button:active,
+    body.touch-ui .tabbar button.glass-press {
+      transform: translateY(-6px) scale(1.2) !important;
+    }
+    body.light .tabbar button:active,
+    body.light .tabbar button.glass-press {
+      background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(237, 228, 255, 0.55));
+      border-color: rgba(88, 28, 135, 0.22);
+      box-shadow:
+        0 10px 28px rgba(88, 28, 135, 0.16),
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 0 -1px 0 rgba(88, 28, 135, 0.08);
+      color: #5b21b6;
     }
     .app-main { display: block; }
     .top-actions {
