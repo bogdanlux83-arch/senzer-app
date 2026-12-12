@@ -29,6 +29,11 @@
       --heading: #f8fafc;
       --accent-text: #e9d5ff;
       --kicker: #c084fc;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+      --motion-fast: 0.18s;
+      --motion: 0.28s;
+      --motion-slow: 0.42s;
     }
     body.light {
       color-scheme: light;
@@ -133,6 +138,10 @@
     }
     body.light .loader-name { color: var(--heading); }
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
     html, body {
       margin: 0;
       min-height: 100%;
@@ -140,7 +149,33 @@
       color: var(--ink);
       font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background .25s ease, color .25s ease;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      transition: background var(--motion) var(--ease-soft), color var(--motion) var(--ease-soft);
+    }
+    body {
+      touch-action: manipulation;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes softPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
     }
     body.site-locked .topbar,
     body.site-locked .page,
@@ -348,9 +383,16 @@
       max-width: 1100px;
       margin: 0 auto;
       padding: 0.4rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      -webkit-overflow-scrolling: touch;
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel {
+      display: none;
+      opacity: 0;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn var(--motion) var(--ease-out) both;
+    }
     .tabbar {
       position: fixed;
       left: 0;
@@ -2246,6 +2288,139 @@
       .copy { font-size: .95rem; }
       .kicker { letter-spacing: .1em; font-size: .72rem; }
       .topbar { padding-top: calc(3.6rem + env(safe-area-inset-top, 0px)); }
+      .tabbar {
+        gap: 0.18rem;
+        padding: 0.42rem 0.28rem calc(0.42rem + env(safe-area-inset-bottom, 0px));
+      }
+      .tabbar button {
+        min-height: 3.25rem;
+        font-size: 0.52rem;
+        padding: 0.32rem 0.04rem 0.18rem;
+      }
+    }
+
+    /* Smooth motion + easier taps across the app */
+    .feature,
+    .spot,
+    .post-card,
+    .plan-card,
+    .mood-opt,
+    .setting-row,
+    .growth-card,
+    .home-block .card {
+      transition:
+        transform var(--motion-fast) var(--ease-out),
+        border-color var(--motion) var(--ease-soft),
+        box-shadow var(--motion) var(--ease-soft),
+        background var(--motion) var(--ease-soft),
+        opacity var(--motion) var(--ease-soft);
+    }
+    .mood-opt,
+    .plan-card,
+    .post-card,
+    .btn-post,
+    .btn-photo,
+    .btn-shorts,
+    .cta-start,
+    .top-actions button,
+    .auth-actions button,
+    #btnMoodCheck,
+    #btnShuffleSpots,
+    #btnConfirmPaid,
+    #btnCancelPremium {
+      transition:
+        transform var(--motion-fast) var(--ease-out),
+        background var(--motion-fast) var(--ease-soft),
+        border-color var(--motion-fast) var(--ease-soft),
+        box-shadow var(--motion-fast) var(--ease-soft),
+        opacity var(--motion-fast) var(--ease-soft),
+        color var(--motion-fast) var(--ease-soft);
+    }
+    .mood-opt:active,
+    .plan-card:active,
+    .post-card:active,
+    .btn-post:active,
+    .btn-photo:active,
+    .btn-shorts:active,
+    .cta-start:active,
+    .top-actions button:active,
+    .auth-actions button:active,
+    #btnMoodCheck:active,
+    #btnShuffleSpots:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .feature:hover,
+      .spot:hover,
+      .post-card:hover,
+      .plan-card:hover,
+      .mood-opt:hover {
+        transform: translateY(-2px);
+        border-color: rgba(168, 85, 247, 0.42);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      }
+    }
+    .mood-summary.show,
+    .mood-options.show,
+    .mood-loading.show {
+      animation: fadeRise var(--motion) var(--ease-out) both;
+    }
+    .mood-opt {
+      animation: softPop var(--motion) var(--ease-out) both;
+    }
+    .mood-options.show .mood-opt:nth-child(1) { animation-delay: 0.02s; }
+    .mood-options.show .mood-opt:nth-child(2) { animation-delay: 0.05s; }
+    .mood-options.show .mood-opt:nth-child(3) { animation-delay: 0.08s; }
+    .mood-options.show .mood-opt:nth-child(4) { animation-delay: 0.11s; }
+    .mood-options.show .mood-opt:nth-child(5) { animation-delay: 0.14s; }
+    .mood-options.show .mood-opt:nth-child(n+6) { animation-delay: 0.17s; }
+    .post-feed .post-card {
+      animation: fadeRise var(--motion) var(--ease-out) both;
+    }
+    .post-feed .post-card:nth-child(1) { animation-delay: 0.02s; }
+    .post-feed .post-card:nth-child(2) { animation-delay: 0.05s; }
+    .post-feed .post-card:nth-child(3) { animation-delay: 0.08s; }
+    .post-feed .post-card:nth-child(4) { animation-delay: 0.11s; }
+    .post-feed .post-card:nth-child(5) { animation-delay: 0.14s; }
+    .toggle {
+      transition: background var(--motion) var(--ease-out);
+    }
+    .toggle i {
+      transition: transform var(--motion) var(--ease-out);
+    }
+    .auth-overlay,
+    .update-overlay,
+    .install-overlay,
+    .site-gate,
+    .post-lightbox {
+      transition: opacity var(--motion) var(--ease-soft), visibility var(--motion) var(--ease-soft);
+    }
+    .auth-sheet,
+    .update-sheet,
+    .install-sheet,
+    .site-gate-sheet {
+      animation: softPop var(--motion-slow) var(--ease-out) both;
+    }
+    .mood-meter .bar i {
+      transition: width var(--motion-slow) var(--ease-out);
+    }
+    .growth-bar i {
+      transition: width var(--motion-slow) var(--ease-out);
+    }
+    textarea,
+    input,
+    select {
+      transition: border-color var(--motion-fast) var(--ease-soft), box-shadow var(--motion-fast) var(--ease-soft), background var(--motion-fast) var(--ease-soft);
+    }
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    }
+    .tabbar {
+      transition: background var(--motion) var(--ease-soft), box-shadow var(--motion) var(--ease-soft);
     }
   </style>
 </head>
@@ -3097,7 +3272,9 @@
         btn.blur();
       });
       if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const smoothScroll = !document.body.classList.contains("touch-ui")
+        && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: smoothScroll ? "smooth" : "auto" });
     };
 
     const syncTouchUiClass = () => {
@@ -6448,7 +6625,7 @@
           moodSummary.classList.add("show");
         });
         moodOptions.appendChild(btn);
-        if (slow) await new Promise((r) => setTimeout(r, i < 3 ? 220 : 140));
+        if (slow) await new Promise((r) => setTimeout(r, i < 3 ? 90 : 55));
       }
     };
 
@@ -6487,25 +6664,23 @@
       const preview = analyzeMood(text, logPeek);
       const slowRegular = !preview.deepMode;
       const speed = 1 - growthBefore.speedBoost;
-      const stageDelay = Math.round((slowRegular ? 1300 : 900) * speed);
+      // Snappier stages — still soft, less waiting
+      const stageDelay = Math.round((slowRegular ? 720 : 480) * speed);
       const stages = slowRegular
         ? [
-            "Taking this slowly…",
-            "Reading your words gently…",
+            "Reading your words…",
             "Checking recent check-ins…",
-            `Growth Lv ${growthBefore.level} tuning soft signals…`,
-            "Picking places that aren’t too much…",
+            `Growth Lv ${growthBefore.level} picking soft ideas…`,
             "Almost ready…",
           ]
         : [
             "Reading carefully…",
-            "Keeping this gentle…",
             `Growth Lv ${growthBefore.level} gathering easier options…`,
             "Nearly there…",
           ];
       for (let i = 0; i < stages.length; i++) {
         moodLoadingText.textContent = stages[i];
-        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? Math.round(400 * speed) : 0)));
+        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? Math.round(180 * speed) : 0)));
       }
 
       const log = getMoodLog();
@@ -6517,7 +6692,7 @@
       renderSubscriptionUI();
 
       moodLoading.classList.remove("show");
-      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 350 : 180) * speed)));
+      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 160 : 90) * speed)));
 
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
