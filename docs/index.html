@@ -5329,10 +5329,12 @@
         tiredBody: ["sleepy", "fatigue", "sore", "ill", "sick", "headache", "hungover", "achy", "knackered", "shattered"],
         placeBath: ["bath", "pulteney", "crescent", "abbey", "southgate", "walcot", "lansdown"],
         placeBristol: ["bristol", "harbour", "clifton", "cabot", "stokes", "bedminster", "temple meads"],
-        pets: ["pet", "pets", "dog", "dogs", "puppy", "pup", "cat", "cats", "kitten", "walk the dog", "dog walk", "with my dog", "bring my dog", "dog-friendly", "dog friendly", "pet friendly", "pet-friendly", "guinea pig", "rabbit", "hamster"],
-        food: ["eat", "eating", "food", "hungry", "hunger", "restaurant", "restaurants", "dinner", "lunch", "brunch", "breakfast", "takeaway", "takeaway", "take out", "takeout", "meal", "meals", "bite", "bites", "snack", "snacks", "pizza", "burger", "burgers", "noodles", "curry", "sushi", "chippy", "chips", "kebab", "pub food", "go out to eat", "wanna eat", "want to eat", "grab food", "somewhere to eat", "foodie"],
+        pets: ["pet", "pets", "dog", "dogs", "puppy", "pup", "cat", "cats", "kitten", "walk the dog", "dog walk", "with my dog", "bring my dog", "dog-friendly", "dog friendly", "pet friendly", "pet-friendly", "guinea pig", "rabbit", "hamster", "my dog", "my cat", "my pets", "fur baby", "furbaby", "walk dog", "feed the", "litter"],
+        food: ["eat", "eating", "food", "hungry", "hunger", "restaurant", "restaurants", "dinner", "lunch", "brunch", "breakfast", "takeaway", "take out", "takeout", "meal", "meals", "bite", "bites", "snack", "snacks", "pizza", "burger", "burgers", "noodles", "curry", "sushi", "chippy", "chips", "kebab", "pub food", "go out to eat", "wanna eat", "want to eat", "grab food", "somewhere to eat", "foodie"],
         cafe: ["coffee", "café", "cafe", "cappuccino", "latte", "espresso", "tea", "matcha", "bakery", "pastry", "pastries", "brunch spot"],
         indoor: ["indoor", "indoors", "inside", "rain", "raining", "cold", "wet", "museum", "gallery", "cinema", "movie", "film", "shopping centre", "shopping center", "mall", "arcade", "stay in", "don't want outside", "dont want outside", "not outside", "hate the weather"],
+        home: ["home", "at home", "stay home", "staying in", "house", "flat", "apartment", "bedroom", "sofa", "couch", "blanket", "netflix in", "don't wanna go out", "dont wanna go out", "can't be bothered to go out", "cant be bothered to go out", "no going out", "indoors at home", "cosy", "cozy", "hyyge", "hygge"],
+        gaming: ["game", "games", "gaming", "gamer", "play station", "playstation", "ps5", "ps4", "xbox", "nintendo", "switch", "steam", "pc game", "pc gaming", "fortnite", "minecraft", "roblox", "valorant", "cod", "call of duty", "fifa", "ea fc", "league of legends", "wow", "multiplayer", "co-op", "coop", "controller", "console", "sim", "rpg", "fps", "wanna game", "want to game", "play games", "gaming session", "online friends"],
         shopping: ["shop", "shopping", "buy", "stores", "retail", "browse", "browsing", "charity shop", "thrift", "clothes", "outfit"],
         nature: ["nature", "trees", "woods", "woodland", "park", "parks", "canal", "river", "green", "outdoors", "outside", "fresh air", "hike", "trail"],
         nightlife: ["night out", "tonight", "evening", "pub", "pubs", "bar", "bars", "club", "drinks", "pint", "cocktail", "late"],
@@ -5398,9 +5400,11 @@
       // Specific ask branches (pets, food, indoor, etc.) — drive option pools harder than vibe alone
       const intentScore = (key) => scoreWords(now, lex[key]) * 2.8 + scoreWords(history, lex[key]) * 0.25;
       const intents = {
-        pets: intentScore("pets") + (/dog-?friendly|bring (?:my |the )?dog|walk (?:my |the )?dog|with (?:my |the )?dog|pet(?:s)? with me/i.test(now) ? 3 : 0),
+        pets: intentScore("pets") + (/dog-?friendly|bring (?:my |the )?dog|walk (?:my |the )?dog|with (?:my |the )?dog|pet(?:s)? with me|\b(?:my )?(?:dog|cat|puppy|kitten|rabbit|hamster)s?\b|play with (?:my )?pet/i.test(now) ? 4 : 0),
         food: intentScore("food") + (/go out to eat|wanna eat|want to eat|grab (?:some )?food|somewhere to eat|get dinner|get lunch|take ?away/i.test(now) ? 3 : 0),
         cafe: intentScore("cafe"),
+        home: intentScore("home") + (/\b(?:stay|staying) (?:in|home)\b|at home|don't wanna go out|dont wanna go out|cosy night in|cozy night in|sofa day|couch day/i.test(now) ? 4 : 0),
+        gaming: intentScore("gaming") + (/\b(?:play|playing|wanna play|want to play)\b.*\b(?:game|games|ps5|xbox|switch|fortnite|minecraft|roblox)\b|\bgaming\b|\bgamer\b|console|steam deck/i.test(now) ? 4.5 : 0),
         indoor: intentScore("indoor") + (/don't want (?:to go )?outside|dont want (?:to go )?outside|hate the weather|too cold|too wet/i.test(now) ? 2.5 : 0),
         shopping: intentScore("shopping"),
         nature: intentScore("nature"),
@@ -5408,8 +5412,12 @@
         study: intentScore("study"),
         active: intentScore("active"),
       };
+      // "home" beats vague "indoor" if both fire; "gaming" beats generic "home" if both fire hard
+      if (intents.gaming >= 1 && intents.home > 0) intents.gaming += 1.2;
+      if (intents.home >= 1 && intents.indoor > 0) intents.home += 1.2;
+      if (intents.pets >= 1 && intents.nature > 0) intents.pets += 1.5; // dog+park still pets-first
       const intentHits = Object.entries(intents)
-        .filter(([, v]) => v >= 1.1)
+        .filter(([, v]) => v >= 0.9)
         .sort((a, b) => b[1] - a[1]);
       const topIntents = intentHits.slice(0, 3).map(([k]) => k);
       const strongIntent = intentHits.length ? intentHits[0][0] : "";
@@ -5517,9 +5525,11 @@
       if (social >= 60 && social > energy - 5) primary += " · maybe company";
       else if (social <= 40 || scores.quiet > scores.social + 0.7) primary += " · quieter vibe";
 
-      if (strongIntent === "pets") primary += " · pet / dog-friendly lean";
+      if (strongIntent === "pets") primary += " · pet lean";
       else if (strongIntent === "food") primary += " · food / eat-out lean";
       else if (strongIntent === "cafe") primary += " · café lean";
+      else if (strongIntent === "home") primary += " · stay-home lean";
+      else if (strongIntent === "gaming") primary += " · gaming lean";
       else if (strongIntent === "indoor") primary += " · indoor lean";
       else if (strongIntent === "shopping") primary += " · browse / shop lean";
       else if (strongIntent === "nature") primary += " · outdoors lean";
@@ -5728,6 +5738,85 @@
           { title: "Night lead-walk lamp route", detail: "Why: evening energy for dogs when days are busy. What: 15-minute lit street/park-edge walk. Where: well-lit Bath/Bristol streets you know. Tip: reflective gear." },
           { title: "Training focus: sit-stay on a bench path", detail: "Why: structure calms anxious pets and people. What: 10 minutes of calm sits between short walks. Where: quiet park path. Tip: high-value treats." },
           { title: "Bath Skyline sniff section (if energy high)", detail: "Why: bigger nature day for fit dogs. What: one short Skyline section only, then down. Where: Bath Skyline / National Trust paths (check access). Tip: skip if mud/heat is rough." },
+          { title: "Home: puzzle feeder slow-lunch", detail: "Why: tires their brain without leaving the house. What: put part of a meal in a puzzle toy / snuffle mat. Where: home. Tip: start easy so they don’t give up." },
+          { title: "Home: 10-trick treat training", detail: "Why: short training = bond + dopamine. What: sit, paw, spin, middle — 10 minutes then stop. Where: living room. Tip: end on a success." },
+          { title: "Home: brush + cuddle block", detail: "Why: grooming calms many pets (and you). What: gentle brush session + quiet sit together. Where: sofa / floor. Tip: stop if they walk away." },
+          { title: "Home: cardboard castle for cats", detail: "Why: new territory indoors. What: cut doors in a box fort, add a treat trail. Where: home. Tip: one box is enough." },
+          { title: "Home: window bird TV with your cat", detail: "Why: safe hunting feels. What: clear a window perch, watch birds 15 minutes together. Where: home window. Tip: no forced holding." },
+          { title: "Home: laser / wand toy sprint (cats)", detail: "Why: burns zoomies indoors. What: 5–8 minute play, then a real snack “catch”. Where: hallway/living room. Tip: always end with food so they “win”." },
+          { title: "Home: dog nose-work find-it", detail: "Why: sniffing settles restless dogs. What: hide 5 treats around one room, say find it. Where: home. Tip: easy hides first." },
+          { title: "Home: lick-mat wind-down", detail: "Why: licking lowers arousal. What: smear wet food/yogurt on a lick mat after walk or instead. Where: kitchen floor. Tip: freeze it for longer calm." },
+          { title: "Home: pet photo studio silly", detail: "Why: playful attention on them. What: 10 photos with a prop (scarf, box). Where: home. Tip: no posting needed." },
+          { title: "Home: rearrange pet corner refresh", detail: "Why: small environment change is enrichment. What: move bed/toys/scratcher to a new spot. Where: home. Tip: keep food bowls stable." },
+          { title: "Home: bath / paw wipe spa (gentle)", detail: "Why: care ritual without a full wash freak-out. What: wipe paws/belly after muddy day or do a calm dry shampoo if they tolerate. Where: bathroom/home. Tip: one treat per wipe." },
+          { title: "Home: rabbit / guinea floor picnic", detail: "Why: supervised free-roam. What: clean floor time + veg scatter. Where: pet-proofed room. Tip: block wires first." },
+          { title: "Home: hamster / small pet explore tub", detail: "Why: safe novelty. What: supervised playpen/tub with paper tunnels. Where: home. Tip: stay in the room the whole time." },
+          { title: "Home: teach a new cue on the sofa", detail: "Why: rainy-day progress. What: one new cue (chin rest, touch). Where: sofa. Tip: 3-minute sessions." },
+          { title: "Home: pet + you nap protocol", detail: "Why: co-regulation. What: blanket, them nearby, 20-minute rest, phones face-down. Where: bed/sofa. Tip: alarm so it doesn’t become all day guilt." },
+          { title: "Home: cook a simple pet-safe snack", detail: "Why: care task with a finish line. What: plain cooked veg/meat your pet can have (check safety). Where: kitchen. Tip: no onion/garlic for dogs/cats." },
+          { title: "Home: toy rotation bin", detail: "Why: old toys feel new. What: put half the toys away, bring 3 “new” ones out. Where: home. Tip: rotate weekly." },
+        ],
+        home: [
+          { title: "Sofa reset: one episode rule", detail: "Why: staying in on purpose beats doomscrolling by accident. What: pick one show episode, blanket, done. Where: home sofa. Tip: next episode needs a 5-minute stretch first." },
+          { title: "Bedroom nest rebuild", detail: "Why: environment change lifts flat days. What: remake bed, clear floor pile, open one window 2 minutes. Where: bedroom. Tip: 15-minute timer." },
+          { title: "Kitchen comfort: easy toast feast", detail: "Why: feeding yourself is a full plan. What: fancy toast / eggs / noodles — plated properly. Where: kitchen. Tip: sit at table even alone." },
+          { title: "Bath / shower steam reset", detail: "Why: body cue to switch mood. What: hot shower, clean hoodie after. Where: bathroom. Tip: playlist of 3 songs max." },
+          { title: "Blanket fort + fairy-light hour", detail: "Why: playful cosy without leaving. What: fort on sofa/bed, one podcast or film. Where: living room. Tip: silly is allowed." },
+          { title: "Home spa: face mask + tea", detail: "Why: small care ritual. What: mask, tea, no mirrors doom. Where: home. Tip: 15 minutes then rinse." },
+          { title: "Declutter one surface only", detail: "Why: tiny control when brain feels messy. What: clear desk OR bedside OR sink — just one. Where: home. Tip: bag donations for later." },
+          { title: "Cook a “restaurant at home” plate", detail: "Why: eat-in can still feel special. What: one nice plate, napkin, put phone in other room while eating. Where: kitchen/table. Tip: dessert optional." },
+          { title: "Stretch on the carpet 12 minutes", detail: "Why: movement without gym energy. What: YouTube stretch or just reach + breathe. Where: living room floor. Tip: socks off." },
+          { title: "Journal three lines on the sofa", detail: "Why: unload without going out. What: write what you feel / need / next tiny step. Where: sofa. Tip: ugly handwriting fine." },
+          { title: "Deep-clean playlist room (one room)", detail: "Why: music + motion. What: one room tidy-clean with a 3-song playlist. Where: home. Tip: stop when playlist ends." },
+          { title: "Bake something simple", detail: "Why: warm house + finish line. What: cookies, mug cake, or ready dough. Where: kitchen. Tip: lick the spoon if that’s your culture." },
+          { title: "At-home cinema: lights down", detail: "Why: full film night without travel. What: dim lights, film, snacks in bowls. Where: sofa. Tip: put phones in a drawer till credits." },
+          { title: "Call one person from bed/sofa", detail: "Why: company without leaving. What: 10–20 minute voice note or call. Where: home. Tip: text first “quick call?”." },
+          { title: "Online order night (intentional)", detail: "Why: staying in with a treat. What: one takeaway, plate it, eat without extra tabs. Where: home. Tip: no second order “just because”." },
+          { title: "Puzzle / colouring / craft tray", detail: "Why: hands busy, brain quieter. What: 25 minutes colouring, Lego, embroidery, model. Where: table. Tip: leave it out for tomorrow." },
+          { title: "Plant care + open window air", detail: "Why: tiny nurture loop. What: water plants, wipe leaves, 2 minutes outside air at window. Where: home. Tip: even one plant counts." },
+          { title: "Laundry reset + fresh layers", detail: "Why: clean clothes change how the day feels. What: start a wash OR fold one basket. Where: home. Tip: put on the cosiest clean thing after." },
+          { title: "Home workout: 15-minute no-equipment", detail: "Why: energy without leaving. What: walk-in-place, squats, stretch — any easy set. Where: living room. Tip: stop at 15." },
+          { title: "Read in bed until sleepy", detail: "Why: off-ramp from screens. What: paper book or e-ink, lamp, 20 pages or 20 minutes. Where: bed. Tip: phone charging elsewhere." },
+          { title: "Breakfast-for-dinner on the sofa", detail: "Why: low-effort joy. What: pancakes/cereal/eggs at night, no apology. Where: home. Tip: still use a real plate." },
+          { title: "Photo memories hour (old camera roll)", detail: "Why: nostalgia without leaving. What: make a 10-photo album of a good week. Where: sofa. Tip: don’t spiral into comparing." },
+          { title: "Tea ceremony slow brew", detail: "Why: ritual slows racing thoughts. What: brew properly, sit with the mug till it’s done. Where: kitchen → sofa. Tip: no scrolling until mug empty." },
+          { title: "Reorganise a hobby drawer", detail: "Why: rediscover stuff you forgot you own. What: one drawer/box of games, art, cables. Where: home. Tip: pick ONE thing to use after." },
+          { title: "Nap protocol (guilt-free 25)", detail: "Why: rest is a plan. What: alarm 25 minutes, eye mask/hoodie, dark-ish room. Where: bed. Tip: water after." },
+          { title: "Write a letter you don’t send", detail: "Why: get feelings out safely. What: messy letter to someone/situation, then put it away. Where: desk/sofa. Tip: shred later if you want." },
+          { title: "Home karaoke / shower concert", detail: "Why: silly release. What: 3 songs full volume (headphones ok). Where: home. Tip: commit to the chorus." },
+          { title: "Candle / lamp evening mode", detail: "Why: lighting shifts the whole mood. What: switch big lights off, lamps/candles (safe), quiet hour. Where: living room. Tip: fire-safe sense." },
+        ],
+        gaming: [
+          { title: "Solo story session: 1 quest / 1 chapter", detail: "Why: progress without an endless grind spiral. What: play until one quest/chapter ends, then stop. Where: home setup. Tip: put a sticky note with the stop rule." },
+          { title: "Co-op night: invite one friend", detail: "Why: social without leaving the house. What: message one person for a 60–90 min co-op. Where: Discord/party chat + your game. Tip: set an end time in the invite." },
+          { title: "Comfort replay: old favourite 40 mins", detail: "Why: nostalgia games regulate better than ranked rage. What: load a safe old save / chill game. Where: home. Tip: no new competitive mode tonight." },
+          { title: "Creative mode build hour (Minecraft etc.)", detail: "Why: making > winning when mood is fragile. What: build one room/base detail only. Where: PC/console. Tip: screenshot the before/after." },
+          { title: "Racing / sports chill cups", detail: "Why: short matches with clear endings. What: 3 races or 1–2 matches max. Where: home. Tip: quit after the set even if “one more”." },
+          { title: "Indie gem night (short game)", detail: "Why: finishable sessions feel good. What: pick a short indie or a game under ~3 hours total. Where: Steam/Switch/etc. Tip: wishlist later, play now." },
+          { title: "Split-screen / same-room multiplayer", detail: "Why: company in the room beats solo scroll. What: invite housemate/sibling/partner for 45 minutes. Where: sofa + console. Tip: pick a chill party game." },
+          { title: "Ranked detox: unranked / casual only", detail: "Why: protects mood when already low. What: casual playlist only for this session. Where: home. Tip: if you die angry twice, switch game." },
+          { title: "Game + tea sofa setup", detail: "Why: turns gaming into a cosy ritual. What: drink ready, headphones, comfy seat, 50-minute timer. Where: home. Tip: pause when timer hits." },
+          { title: "Tutorial / new game soft start", detail: "Why: novelty without pressure. What: only do the tutorial or first mission. Where: home. Tip: you’re allowed to uninstall tomorrow." },
+          { title: "Emulator / retro evening", detail: "Why: low-stakes fun. What: one retro game, one world/level. Where: home. Tip: save states are self-care." },
+          { title: "Watch a stream instead of playing", detail: "Why: gaming vibe when hands/energy are tired. What: one VOD/stream episode, chat optional. Where: sofa. Tip: still counts as a gaming night." },
+          { title: "Photo mode / fashion / car customise", detail: "Why: creative sandbox inside games. What: 20 minutes dressing characters or tuning a car. Where: home. Tip: share one shot if you want." },
+          { title: "Puzzle / chill cosy game block", detail: "Why: gentler than shooters. What: Stardew-like / puzzle / narrative cosy title for 45 mins. Where: home. Tip: day ends when in-game day ends — nice boundary." },
+          { title: "LAN energy online: duo queue", detail: "Why: teamwork focus. What: duo with one friend, two games, done. Where: voice chat. Tip: no third “last one”." },
+          { title: "Speedrun practice soft (PB optional)", detail: "Why: skill focus without social stress. What: practice one segment 25 minutes. Where: home. Tip: PB is bonus, not the point." },
+          { title: "Controller clean + cable reset", detail: "Why: tiny care task before play. What: wipe controller, free a socket, update one game. Where: desk/TV stand. Tip: then reward with a short session." },
+          { title: "Achievements / challenges checklist", detail: "Why: clear goals. What: knock out 1–2 easy achievements. Where: home. Tip: pick easy ones if mood is low." },
+          { title: "Switch / handheld sofa gaming", detail: "Why: low setup friction. What: handheld on sofa under a blanket, 30 minutes. Where: sofa. Tip: brightness down at night." },
+          { title: "Sim management evening (cities/farms)", detail: "Why: control + calm. What: one in-game day/week only. Where: PC/console. Tip: pause and stretch every 20 mins." },
+          { title: "Horror game? only if you want the scare", detail: "Why: intentional feelings. What: one chapter with lights on if needed — or pick something else. Where: home. Tip: exit the second it’s not fun." },
+          { title: "Fighting game friendlies not tournaments", detail: "Why: practice without ladder stress. What: vs CPU or friendlies 20 minutes. Where: home. Tip: stop on a win streak of 2." },
+          { title: "Build a weekend games shortlist", detail: "Why: reduces decision fatigue later. What: write 3 games you’ll allow yourself this week. Where: notes app / paper. Tip: sticky that list on the monitor." },
+          { title: "Offline mode evening (no chat)", detail: "Why: protect peace. What: single-player with notifications off. Where: home. Tip: airplane mode on phone." },
+          { title: "Game OST focus: listen not play", detail: "Why: same world, less stimulation. What: put a favourite soundtrack on while tidying one corner. Where: home. Tip: 15 minutes." },
+          { title: "Backlog triage: uninstall 2, keep 1", detail: "Why: guilt pile makes gaming heavier. What: remove two games you won’t play, keep one joy title. Where: library screen. Tip: reinstall anytime." },
+          { title: "Party game night over video call", detail: "Why: laughter with friends remote. What: Jackbox-style / party picks for 1 hour. Where: call + screen share/console. Tip: invite 2–3 people max." },
+          { title: "Racing chill with lo-fi / podcast", detail: "Why: movement on screen, calm in ears. What: time trial laps while listening. Where: home. Tip: no online lobbies." },
+          { title: "VR / motion short blast (if you have it)", detail: "Why: full-body reset indoors. What: 15–20 minutes then water. Where: clear play space. Tip: stop if dizzy." },
+          { title: "Game then walk 8 minutes after", detail: "Why: breaks the stuck-on-sofa fog. What: session ends → shoes → tiny outdoor/corridor loop. Where: home → outside/stairs. Tip: non-negotiable tiny walk." },
         ],
         food: [
           { title: "Wapping Wharf food containers (Bristol)", detail: "Why: lots of cuisines, low decision drama. What: pick one stall, eat harbourside. Where: Wapping Wharf, Bristol. Tip: choose before you queue-hop forever." },
@@ -5870,6 +5959,8 @@
         pets: pools.pets,
         food: pools.food,
         cafe: pools.cafe,
+        home: pools.home,
+        gaming: pools.gaming,
         indoor: pools.indoor,
         shopping: pools.shopping,
         nature: pools.nature,
@@ -5878,82 +5969,87 @@
         active: pools.active,
       };
 
-      let picks = [];
-      // Specific asks win: dump the matching branch(es) in first, heavily
-      if (topIntents.length) {
-        topIntents.forEach((key, idx) => {
-          const branch = intentPoolMap[key] || [];
-          // Lead intent gets full pool twice so shuffle still yields mostly that theme
-          if (idx === 0) picks = picks.concat(branch, branch, branch);
-          else picks = picks.concat(branch, branch);
-        });
-        // Light seasoning from related mood pools so it doesn’t feel like a directory only
-        if (strongIntent === "pets") picks = picks.concat(pools.gentle.slice(0, 4), pools.nature.slice(0, 4));
-        if (strongIntent === "food" || strongIntent === "cafe") picks = picks.concat(pools.social.slice(0, 4), pools.quick.slice(0, 3));
-        if (strongIntent === "indoor") picks = picks.concat(pools.focus.slice(0, 4), pools.cafe.slice(0, 4));
-        if (strongIntent === "shopping") picks = picks.concat(pools.quick.slice(0, 4), pools.social.slice(0, 3));
-        if (strongIntent === "nature") picks = picks.concat(pools.boost.slice(0, 4), pools.gentle.slice(0, 4));
-        if (strongIntent === "nightlife") picks = picks.concat(pools.social.slice(0, 5), pools.food.slice(0, 4));
-        if (strongIntent === "study") picks = picks.concat(pools.focus, pools.cafe.slice(0, 4));
-        if (strongIntent === "active") picks = picks.concat(pools.boost.slice(0, 5), pools.quick.slice(0, 4));
-      } else {
-        if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick, pools.boost, pools.social);
-        if (/low|drain|easy/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus, pools.deep.slice(0, 12));
-        if (/upbeat|brighter|lighter/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social, pools.gentle);
-        if (/restless|fidget|phone/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.boost, pools.gentle);
-        if (/company/i.test(primary)) picks = picks.concat(pools.social, pools.boost);
-        if (/quiet|quieter/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle, pools.deep.slice(0, 10));
-        if (/mixed|neutral|balanced|hard to|soft read|pin down|gentle/i.test(primary)) {
-          picks = picks.concat(pools.quick, pools.gentle, pools.social, pools.boost, pools.focus);
-        }
-        if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.social, pools.focus, pools.boost);
-      }
-
       const recent = new Set(getRecentOptions());
       const unique = [];
       const seen = new Set();
+      const pushUnique = (item) => {
+        if (!item || seen.has(item.title)) return false;
+        seen.add(item.title);
+        unique.push(item);
+        return true;
+      };
+
       const crisis = deepMode
         ? pools.deep.filter((p) => /help|harm|unsafe|crisis|helpline|Samaritans/i.test(p.title + p.detail))
         : [];
-      // Prefer theme-matching titles first when an intent is strong
-      const intentTitleHint = {
-        pets: /dog|pet|cat|rabbit|guinea|lead|sniff|downs|leigh|ashton|blaise|towpath|park/i,
-        food: /food|eat|meal|chippy|curry|pizza|burger|noodle|sushi|brunch|wapping|market|dinner|lunch|takeaway|restaurant|pub roast|dessert/i,
-        cafe: /café|cafe|coffee|espresso|tea|bakery|pastry|colonna|boston|watershed|matcha/i,
-        indoor: /museum|cinema|library|indoor|cabot|southgate|gallery|m shed|climbing|bowling|fort|spa|arcade/i,
-        shopping: /shop|charity|browse|milsom|walcot|cabot|gloucester|bookstore|supermarket|vintage/i,
-        nature: /skyline|woods|canal|downs|estate|park|valley|botanic|towpath|trees/i,
-        nightlife: /pint|pub|evening|night|gig|cinema evening|quiz|harbour.*drink|clifton.*evening/i,
-        study: /library|study|pomodoro|revision|notes|accountability|past-paper|laptop/i,
-        active: /hill|jog|cycle|swim|climb|stretch|skate|power-walk|downs easy|canal power/i,
-      };
-      const hint = strongIntent ? intentTitleHint[strongIntent] : null;
-      const fresh = shuffle(picks.filter((p) => !recent.has(p.title)));
-      const reused = shuffle(picks.filter((p) => recent.has(p.title)));
-      const themeFresh = hint ? fresh.filter((p) => hint.test(p.title + " " + p.detail)) : [];
-      const otherFresh = hint ? fresh.filter((p) => !hint.test(p.title + " " + p.detail)) : fresh;
-      const prioritized = crisis.concat(themeFresh, otherFresh, reused);
-      for (const item of prioritized) {
-        if (seen.has(item.title)) continue;
-        seen.add(item.title);
-        unique.push(item);
-        if (unique.length === targetCount) break;
+      crisis.forEach(pushUnique);
+
+      // Force the matched branch to dominate (was getting diluted by outdoor pools)
+      if (strongIntent && intentPoolMap[strongIntent]) {
+        const leadPool = intentPoolMap[strongIntent];
+        const leadTarget = Math.max(5, Math.ceil(targetCount * 0.85));
+        const leadFresh = shuffle(leadPool.filter((p) => !recent.has(p.title)));
+        const leadReuse = shuffle(leadPool.filter((p) => recent.has(p.title)));
+        for (const item of leadFresh.concat(leadReuse)) {
+          if (unique.length >= leadTarget) break;
+          pushUnique(item);
+        }
+        // Small secondary from next intents only
+        topIntents.slice(1).forEach((key) => {
+          shuffle(intentPoolMap[key] || []).slice(0, 3).forEach((item) => {
+            if (unique.length >= targetCount) return;
+            pushUnique(item);
+          });
+        });
+        // Tiny seasoning so it isn't ONLY a directory
+        const seasoning =
+          strongIntent === "pets" ? pools.home.slice(0, 3).concat(pools.nature.slice(0, 2))
+          : strongIntent === "home" ? pools.gaming.slice(0, 2).concat(pools.cafe.slice(0, 2), pools.focus.slice(0, 2))
+          : strongIntent === "gaming" ? pools.home.slice(0, 3).concat(pools.quick.slice(0, 2))
+          : strongIntent === "food" || strongIntent === "cafe" ? pools.social.slice(0, 3)
+          : strongIntent === "indoor" ? pools.home.slice(0, 3).concat(pools.cafe.slice(0, 2))
+          : pools.quick.slice(0, 2);
+        shuffle(seasoning).forEach((item) => {
+          if (unique.length >= targetCount) return;
+          pushUnique(item);
+        });
+      } else {
+        let picks = [];
+        if (deepMode) picks = picks.concat(pools.deep, pools.gentle, pools.focus, pools.quick, pools.boost, pools.social, pools.home.slice(0, 6));
+        if (/low|drain|easy/i.test(primary)) picks = picks.concat(pools.gentle, pools.quick, pools.focus, pools.home.slice(0, 8), pools.deep.slice(0, 12));
+        if (/upbeat|brighter|lighter/i.test(primary)) picks = picks.concat(pools.boost, pools.quick, pools.social, pools.gentle);
+        if (/restless|fidget|phone/i.test(primary)) picks = picks.concat(pools.focus, pools.quick, pools.gaming.slice(0, 6), pools.home.slice(0, 4));
+        if (/company/i.test(primary)) picks = picks.concat(pools.social, pools.boost, pools.gaming.slice(0, 4));
+        if (/quiet|quieter/i.test(primary)) picks = picks.concat(pools.focus, pools.gentle, pools.home, pools.deep.slice(0, 10));
+        if (/mixed|neutral|balanced|hard to|soft read|pin down|gentle/i.test(primary)) {
+          picks = picks.concat(pools.quick, pools.gentle, pools.home.slice(0, 6), pools.social, pools.boost, pools.focus);
+        }
+        if (!picks.length) picks = pools.quick.concat(pools.gentle, pools.home, pools.social, pools.focus, pools.boost);
+        const fresh = shuffle(picks.filter((p) => !recent.has(p.title)));
+        const reused = shuffle(picks.filter((p) => recent.has(p.title)));
+        for (const item of fresh.concat(reused)) {
+          if (unique.length >= targetCount) break;
+          pushUnique(item);
+        }
       }
+
       const fallback = shuffle(
         (intentPoolMap[strongIntent] || [])
-          .concat(pools.deep, pools.gentle, pools.quick, pools.social, pools.boost, pools.focus,
-            pools.pets, pools.food, pools.cafe, pools.indoor, pools.shopping, pools.nature, pools.nightlife, pools.study, pools.active)
+          .concat(pools.home, pools.gaming, pools.pets, pools.food, pools.cafe, pools.indoor,
+            pools.deep, pools.gentle, pools.quick, pools.social, pools.boost, pools.focus,
+            pools.shopping, pools.nature, pools.nightlife, pools.study, pools.active)
       );
       for (const extra of fallback) {
         if (unique.length >= targetCount) break;
         if (seen.has(extra.title)) continue;
         if (recent.has(extra.title) && unique.length + 2 < targetCount) continue;
-        seen.add(extra.title);
-        unique.push(extra);
+        pushUnique(extra);
       }
 
       let intentNote = "";
-      if (strongIntent === "pets") intentNote = " Leaning hard into pet / dog-friendly ideas from what you wrote.";
+      if (strongIntent === "pets") intentNote = " Leaning hard into pet ideas (home + walks) from what you wrote.";
+      else if (strongIntent === "home") intentNote = " Leaning hard into stay-home ideas from what you wrote.";
+      else if (strongIntent === "gaming") intentNote = " Leaning hard into gaming ideas from what you wrote.";
       else if (strongIntent === "food") intentNote = " Leaning hard into places to eat from what you wrote.";
       else if (strongIntent === "cafe") intentNote = " Leaning into café / drink stops from what you wrote.";
       else if (strongIntent === "indoor") intentNote = " Leaning into indoor options from what you wrote.";
@@ -6077,10 +6173,12 @@
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
       ).join("")}</div><p class="mood-rankline">${result.rankLine || ""}</p>`;
       const intentLabels = {
-        pets: "pet / dog-friendly",
+        pets: "pets (home + out)",
         food: "eat-out / food",
         cafe: "café",
-        indoor: "indoor",
+        home: "stay home",
+        gaming: "gaming",
+        indoor: "indoor out-and-about",
         shopping: "browse / shop",
         nature: "outdoors",
         nightlife: "evening out",
