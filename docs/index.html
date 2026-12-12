@@ -169,6 +169,8 @@
       font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      overscroll-behavior-x: none;
       overscroll-behavior-y: none;
       transition: background var(--motion) var(--ease-soft), color var(--motion) var(--ease-soft);
     }
@@ -387,15 +389,8 @@
       top: 0; left: 0; right: 0; height: 8px;
       background: linear-gradient(90deg, rgba(168,85,247,.08), rgba(192,132,252,.45) 12%, rgba(168,85,247,.28) 28%, rgba(216,180,254,.5) 45%, rgba(168,85,247,.28) 62%, rgba(192,132,252,.45) 78%, rgba(168,85,247,.08));
     }
-    .sz-strip.side {
-      top: 0; bottom: 0; width: 6px;
-      background: linear-gradient(180deg, rgba(168,85,247,.1), rgba(192,132,252,.4) 14%, rgba(168,85,247,.22) 50%, rgba(192,132,252,.4) 86%, rgba(168,85,247,.1));
-    }
-    .sz-strip.left { left: 0; }
-    .sz-strip.right { right: 0; }
     @media (max-width: 700px) {
       .sz-strip.top { height: 4px; opacity: .45; }
-      .sz-strip.side { width: 3px; opacity: .4; }
     }
     .topbar {
       position: relative;
@@ -443,6 +438,7 @@
       padding: 0.4rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
+      overscroll-behavior-x: none;
     }
     .tab-panel {
       display: none;
@@ -2651,8 +2647,6 @@
   </div>
 
   <div class="sz-strip top" aria-hidden="true"></div>
-  <div class="sz-strip side left" aria-hidden="true"></div>
-  <div class="sz-strip side right" aria-hidden="true"></div>
 
   <div class="update-overlay" id="updateOverlay" role="dialog" aria-labelledby="updateTitle" aria-modal="true">
     <div class="update-sheet">
