@@ -554,10 +554,19 @@
         radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45), transparent 42%),
         linear-gradient(160deg, #c084fc, #7e22ce 72%);
     }
-    /* Phones: no sticky :hover after tap — magnify only while finger is down */
+    /* Phones: glass press in place — no lift, so every tab stays on one level */
     @media (hover: none) {
+      .tabbar {
+        align-items: end;
+      }
+      .tabbar button {
+        transform: none !important;
+        transform-origin: center center;
+        min-height: 3.15rem;
+        justify-content: flex-end;
+      }
       .tabbar button:hover {
-        transform: none;
+        transform: none !important;
         background: transparent;
         border-color: transparent;
         box-shadow: none;
@@ -574,13 +583,13 @@
       .tabbar button:focus-visible {
         z-index: 5;
         color: #f8fafc;
-        transform: translateY(-6px) scale(1.22);
+        transform: none !important;
         background:
           linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
           rgba(255, 255, 255, 0.08);
         border-color: rgba(255, 255, 255, 0.38);
         box-shadow:
-          0 14px 30px rgba(0, 0, 0, 0.35),
+          0 8px 20px rgba(0, 0, 0, 0.28),
           0 0 0 1px rgba(255, 255, 255, 0.08),
           inset 0 1px 0 rgba(255, 255, 255, 0.55),
           inset 0 -8px 18px rgba(168, 85, 247, 0.12);
@@ -590,15 +599,21 @@
       .tabbar button:active .tab-ico,
       .tabbar button.glass-press .tab-ico,
       .tabbar button:focus-visible .tab-ico {
-        transform: scale(1.18);
+        transform: scale(1.12);
         background:
           linear-gradient(160deg, rgba(255,255,255,0.42), rgba(216,180,254,0.18) 50%, rgba(168,85,247,0.22)),
           rgba(255, 255, 255, 0.1);
         border-color: rgba(255, 255, 255, 0.45);
         box-shadow:
-          0 0 22px rgba(192, 132, 252, 0.45),
+          0 0 18px rgba(192, 132, 252, 0.4),
           inset 0 1px 0 rgba(255, 255, 255, 0.7),
           inset 0 -6px 12px rgba(126, 34, 206, 0.15);
+      }
+      .tabbar button.tab-account:active .tab-account-ico,
+      .tabbar button.tab-account.glass-press .tab-account-ico,
+      .tabbar button.tab-account:focus-visible .tab-account-ico,
+      .tabbar button.tab-account.active .tab-account-ico {
+        transform: scale(1.08);
       }
     }
     .app-main { display: block; }
