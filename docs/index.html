@@ -167,6 +167,14 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: none; }
     }
+    @keyframes panelInFromRight {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes panelInFromLeft {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: none; }
+    }
     @keyframes softPop {
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: none; }
@@ -382,6 +390,7 @@
       margin: 0 auto;
       padding: 0.4rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
     .tab-panel {
       display: none;
@@ -390,6 +399,12 @@
     .tab-panel.active {
       display: block;
       animation: panelIn var(--motion) var(--ease-out) both;
+    }
+    body.swipe-next .tab-panel.active {
+      animation: panelInFromRight var(--motion) var(--ease-out) both;
+    }
+    body.swipe-prev .tab-panel.active {
+      animation: panelInFromLeft var(--motion) var(--ease-out) both;
     }
     .tabbar {
       position: fixed;
@@ -3283,12 +3298,23 @@
       });
     };
 
-    const setTab = (name) => {
+    const TAB_ORDER = ["home", "sensorize", "board", "premium", "profile", "instructions", "account"];
+
+    const currentTabName = () => {
+      const activeBtn = document.querySelector(".tabbar button.active");
+      return (activeBtn && activeBtn.dataset.tab) || "home";
+    };
+
+    const setTab = (name, opts = {}) => {
+      if (!TAB_ORDER.includes(name)) return;
       if (name === "profile" && !viewingProfileKey) {
         viewingProfileKey = currentAuthor().key;
         profileSubTab = "posts";
       }
       clearTabPress();
+      document.body.classList.remove("swipe-next", "swipe-prev");
+      if (opts.dir === "next") document.body.classList.add("swipe-next");
+      if (opts.dir === "prev") document.body.classList.add("swipe-prev");
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("active", panel.dataset.panel === name);
       });
@@ -3301,6 +3327,22 @@
       const smoothScroll = !document.body.classList.contains("touch-ui")
         && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: smoothScroll ? "smooth" : "auto" });
+      window.clearTimeout(setTab._swipeAnimTimer);
+      setTab._swipeAnimTimer = window.setTimeout(() => {
+        document.body.classList.remove("swipe-next", "swipe-prev");
+      }, 360);
+    };
+
+    const shiftTab = (delta) => {
+      const idx = TAB_ORDER.indexOf(currentTabName());
+      if (idx < 0) return;
+      const next = TAB_ORDER[idx + delta];
+      if (!next) return;
+      if (next === "profile") {
+        viewingProfileKey = currentAuthor().key;
+        profileSubTab = "posts";
+      }
+      setTab(next, { dir: delta > 0 ? "next" : "prev" });
     };
 
     const syncTouchUiClass = () => {
@@ -3344,6 +3386,91 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") clearTabPress();
     });
+
+    // Sideways swipe between tabs (phone-friendly)
+    (() => {
+      const page = document.querySelector(".page");
+      if (!page) return;
+      let startX = 0;
+      let startY = 0;
+      let startT = 0;
+      let tracking = false;
+      let ignored = false;
+
+      const overlayOpen = () =>
+        document.body.classList.contains("shorts-open")
+        || document.body.classList.contains("site-locked")
+        || !!document.querySelector(".auth-overlay.show, .update-overlay.show, .install-overlay.show, .post-lightbox.show, .shorts-overlay.show");
+
+      const shouldIgnoreTarget = (target) => {
+        if (!target || !target.closest) return true;
+        if (target.closest(".tabbar, .shorts-overlay, .auth-overlay, .update-overlay, .install-overlay, .post-lightbox, .site-gate")) return true;
+        if (target.closest("input, textarea, select, [contenteditable='true']")) return true;
+        const scrollParent = target.closest("[data-no-tab-swipe], .shorts-scroller");
+        if (scrollParent) return true;
+        return false;
+      };
+
+      const onStart = (x, y, target) => {
+        ignored = overlayOpen() || shouldIgnoreTarget(target);
+        tracking = !ignored;
+        startX = x;
+        startY = y;
+        startT = Date.now();
+      };
+
+      const onEnd = (x, y) => {
+        if (!tracking || ignored) {
+          tracking = false;
+          return;
+        }
+        tracking = false;
+        const dx = x - startX;
+        const dy = y - startY;
+        const dt = Date.now() - startT;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (dt > 700) return;
+        if (absX < 56) return;
+        if (absX < absY * 1.25) return; // mostly vertical scroll
+        if (overlayOpen()) return;
+        if (dx < 0) shiftTab(1); // swipe left → next
+        else shiftTab(-1); // swipe right → previous
+      };
+
+      page.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) {
+          tracking = false;
+          return;
+        }
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+
+      page.addEventListener("touchend", (e) => {
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        onEnd(t.clientX, t.clientY);
+      }, { passive: true });
+
+      page.addEventListener("touchcancel", () => {
+        tracking = false;
+      }, { passive: true });
+
+      // Trackpad / mouse drag fallback on touch-ui devices
+      page.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && !document.body.classList.contains("touch-ui")) return;
+        if (e.pointerType === "touch") return; // touchstart handles it
+        onStart(e.clientX, e.clientY, e.target);
+      });
+      page.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "touch") return;
+        onEnd(e.clientX, e.clientY);
+      });
+      page.addEventListener("pointercancel", () => {
+        tracking = false;
+      });
+    })();
 
     const POSTS_KEY = "senzer_posts";
     const BOARD_KEY = "senzer_board_v1";
