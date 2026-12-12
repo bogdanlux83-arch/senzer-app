@@ -66,8 +66,6 @@
     }
     body.light .tabbar button { color: #6b6580; }
     body.light .tabbar button.active { color: #5b21b6; }
-    body.light .tabbar button:hover,
-    body.light .tabbar button:focus-visible,
     body.light .tabbar button:active,
     body.light .tabbar button.glass-press {
       background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(237, 228, 255, 0.55));
@@ -77,34 +75,24 @@
         inset 0 1px 0 rgba(255,255,255,0.95),
         inset 0 -1px 0 rgba(88, 28, 135, 0.08);
       color: #5b21b6;
+      transform: none;
     }
-    body.light .tabbar button:hover .tab-ico,
-    body.light .tabbar button:focus-visible .tab-ico,
     body.light .tabbar button:active .tab-ico,
     body.light .tabbar button.glass-press .tab-ico {
       background: linear-gradient(160deg, rgba(255,255,255,0.95), rgba(216, 180, 254, 0.45));
       box-shadow: 0 0 18px rgba(126, 34, 206, 0.22), inset 0 1px 0 rgba(255,255,255,0.9);
       color: #5b21b6;
+      transform: none;
     }
-    @media (hover: none) {
+    @media (hover: none), (pointer: coarse) {
       body.light .tabbar button:hover {
         background: transparent;
         border-color: transparent;
         box-shadow: none;
         color: #6b6580;
+        transform: none !important;
       }
       body.light .tabbar button.active:hover { color: #5b21b6; }
-      body.light .tabbar button:active,
-      body.light .tabbar button.glass-press,
-      body.light .tabbar button:focus-visible {
-        background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(237, 228, 255, 0.55));
-        border-color: rgba(88, 28, 135, 0.22);
-        box-shadow:
-          0 10px 28px rgba(88, 28, 135, 0.16),
-          inset 0 1px 0 rgba(255,255,255,0.95),
-          inset 0 -1px 0 rgba(88, 28, 135, 0.08);
-        color: #5b21b6;
-      }
     }
     body.light .tabbar button.active .tab-ico {
       background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(196, 181, 253, 0.55));
@@ -396,18 +384,18 @@
       letter-spacing: 0.01em;
       padding: 0.38rem 0.1rem 0.22rem;
       min-width: 0;
+      min-height: 3.05rem;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 0.22rem;
       cursor: pointer;
       border-radius: 16px;
       position: relative;
       z-index: 1;
-      transform: translateZ(0) scale(1);
-      transform-origin: center bottom;
+      transform: none;
       transition:
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         background 0.2s ease,
         border-color 0.2s ease,
         box-shadow 0.22s ease,
@@ -416,20 +404,19 @@
       -webkit-tap-highlight-color: transparent;
     }
     .tabbar button.active { color: #f3e8ff; }
-    .tabbar button:hover,
-    .tabbar button:focus-visible,
-    .tabbar button:active,
-    .tabbar button.glass-press {
+    /* Shared glass highlight — never moves the button */
+    .tabbar button.glass-press,
+    .tabbar button:active {
       z-index: 5;
       color: #f8fafc;
       outline: none;
-      transform: translateY(-6px) scale(1.22);
+      transform: none;
       background:
         linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
         rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.38);
       box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.28),
         0 0 0 1px rgba(255, 255, 255, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
         inset 0 -8px 18px rgba(168, 85, 247, 0.12);
@@ -439,6 +426,7 @@
     .tabbar .tab-ico {
       width: 1.55rem;
       height: 1.55rem;
+      flex: 0 0 1.55rem;
       border-radius: 11px;
       display: grid;
       place-items: center;
@@ -449,19 +437,17 @@
         rgba(168, 85, 247, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+      transform: none;
     }
-    .tabbar button:hover .tab-ico,
-    .tabbar button:focus-visible .tab-ico,
-    .tabbar button:active .tab-ico,
-    .tabbar button.glass-press .tab-ico {
-      transform: scale(1.18);
+    .tabbar button.glass-press .tab-ico,
+    .tabbar button:active .tab-ico {
       background:
         linear-gradient(160deg, rgba(255,255,255,0.42), rgba(216,180,254,0.18) 50%, rgba(168,85,247,0.22)),
         rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.45);
       box-shadow:
-        0 0 22px rgba(192, 132, 252, 0.45),
+        0 0 18px rgba(192, 132, 252, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.7),
         inset 0 -6px 12px rgba(126, 34, 206, 0.15);
     }
@@ -479,8 +465,9 @@
       color: #c4b5fd;
     }
     .tabbar button.tab-account .tab-account-ico {
-      width: 1.85rem;
-      height: 1.85rem;
+      width: 1.55rem;
+      height: 1.55rem;
+      flex: 0 0 1.55rem;
       border-radius: 999px;
       padding: 0;
       overflow: hidden;
@@ -490,10 +477,11 @@
       border: 1.5px solid rgba(255, 255, 255, 0.42);
       box-shadow:
         0 0 0 1px rgba(168, 85, 247, 0.25),
-        0 4px 14px rgba(76, 29, 149, 0.35),
+        0 2px 10px rgba(76, 29, 149, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
         inset 0 -4px 10px rgba(126, 34, 206, 0.2);
       position: relative;
+      transform: none;
     }
     .tabbar button.tab-account .tab-account-img,
     .tabbar button.tab-account .tab-account-fallback {
@@ -521,22 +509,18 @@
     }
     .tabbar button.tab-account .tab-account-fallback[hidden] { display: none !important; }
     .tabbar button.tab-account.active,
-    .tabbar button.tab-account:hover,
-    .tabbar button.tab-account:focus-visible,
-    .tabbar button.tab-account:active,
-    .tabbar button.tab-account.glass-press {
+    .tabbar button.tab-account.glass-press,
+    .tabbar button.tab-account:active {
       color: #f3e8ff;
     }
     .tabbar button.tab-account.active .tab-account-ico,
-    .tabbar button.tab-account:hover .tab-account-ico,
-    .tabbar button.tab-account:focus-visible .tab-account-ico,
-    .tabbar button.tab-account:active .tab-account-ico,
-    .tabbar button.tab-account.glass-press .tab-account-ico {
-      transform: scale(1.12);
+    .tabbar button.tab-account.glass-press .tab-account-ico,
+    .tabbar button.tab-account:active .tab-account-ico {
+      transform: none;
       border-color: rgba(255, 255, 255, 0.7);
       box-shadow:
         0 0 0 2px rgba(233, 213, 255, 0.35),
-        0 0 22px rgba(192, 132, 252, 0.55),
+        0 0 18px rgba(192, 132, 252, 0.5),
         inset 0 1px 0 rgba(255, 255, 255, 0.75),
         inset 0 -6px 12px rgba(126, 34, 206, 0.22);
     }
@@ -545,7 +529,7 @@
       border-color: rgba(255, 255, 255, 0.9);
       box-shadow:
         0 0 0 1px rgba(109, 40, 217, 0.18),
-        0 4px 14px rgba(88, 28, 135, 0.16),
+        0 2px 10px rgba(88, 28, 135, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     body.light .tabbar button.tab-account .tab-account-fallback {
@@ -554,19 +538,83 @@
         radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45), transparent 42%),
         linear-gradient(160deg, #c084fc, #7e22ce 72%);
     }
-    /* Phones: glass press in place — no lift, so every tab stays on one level */
-    @media (hover: none) {
-      .tabbar {
-        align-items: end;
+    /* Desktop only: lift on real mouse hover */
+    @media (hover: hover) and (pointer: fine) {
+      .tabbar button:hover,
+      .tabbar button:focus-visible {
+        z-index: 5;
+        color: #f8fafc;
+        outline: none;
+        transform: translateY(-6px) scale(1.18);
+        background:
+          linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
+          rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.38);
+        box-shadow:
+          0 14px 30px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          inset 0 -8px 18px rgba(168, 85, 247, 0.12);
+        backdrop-filter: blur(18px) saturate(1.5);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.22s ease,
+          color 0.2s ease,
+          backdrop-filter 0.2s ease;
       }
-      .tabbar button {
+      .tabbar button:hover .tab-ico,
+      .tabbar button:focus-visible .tab-ico {
+        box-shadow:
+          0 0 22px rgba(192, 132, 252, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          inset 0 -6px 12px rgba(126, 34, 206, 0.15);
+      }
+      body.light .tabbar button:hover,
+      body.light .tabbar button:focus-visible {
+        background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(237, 228, 255, 0.55));
+        border-color: rgba(88, 28, 135, 0.22);
+        box-shadow:
+          0 10px 28px rgba(88, 28, 135, 0.16),
+          inset 0 1px 0 rgba(255,255,255,0.95),
+          inset 0 -1px 0 rgba(88, 28, 135, 0.08);
+        color: #5b21b6;
+      }
+    }
+    /* Phones / touch: lock every tab on one level — no lift, no sticky hover */
+    @media (hover: none), (pointer: coarse) {
+      .tabbar button,
+      .tabbar button:hover,
+      .tabbar button:focus,
+      .tabbar button:focus-visible,
+      .tabbar button:active,
+      .tabbar button.glass-press,
+      .tabbar button.active,
+      .tabbar button.tab-account,
+      .tabbar button.tab-account:hover,
+      .tabbar button.tab-account:focus-visible,
+      .tabbar button.tab-account:active,
+      .tabbar button.tab-account.glass-press,
+      .tabbar button.tab-account.active {
         transform: none !important;
-        transform-origin: center center;
-        min-height: 3.15rem;
-        justify-content: flex-end;
+      }
+      .tabbar .tab-ico,
+      .tabbar button:hover .tab-ico,
+      .tabbar button:focus-visible .tab-ico,
+      .tabbar button:active .tab-ico,
+      .tabbar button.glass-press .tab-ico,
+      .tabbar button.active .tab-ico,
+      .tabbar button.tab-account .tab-account-ico,
+      .tabbar button.tab-account:hover .tab-account-ico,
+      .tabbar button.tab-account:focus-visible .tab-account-ico,
+      .tabbar button.tab-account:active .tab-account-ico,
+      .tabbar button.tab-account.glass-press .tab-account-ico,
+      .tabbar button.tab-account.active .tab-account-ico {
+        transform: none !important;
       }
       .tabbar button:hover {
-        transform: none !important;
         background: transparent;
         border-color: transparent;
         box-shadow: none;
@@ -575,46 +623,19 @@
         -webkit-backdrop-filter: none;
       }
       .tabbar button.active:hover { color: #f3e8ff; }
-      .tabbar button:hover .tab-ico {
-        transform: none;
-      }
-      .tabbar button:active,
-      .tabbar button.glass-press,
-      .tabbar button:focus-visible {
-        z-index: 5;
-        color: #f8fafc;
-        transform: none !important;
-        background:
-          linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 45%, rgba(168,85,247,0.16)),
-          rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.38);
-        box-shadow:
-          0 8px 20px rgba(0, 0, 0, 0.28),
-          0 0 0 1px rgba(255, 255, 255, 0.08),
-          inset 0 1px 0 rgba(255, 255, 255, 0.55),
-          inset 0 -8px 18px rgba(168, 85, 247, 0.12);
-        backdrop-filter: blur(18px) saturate(1.5);
-        -webkit-backdrop-filter: blur(18px) saturate(1.5);
-      }
-      .tabbar button:active .tab-ico,
-      .tabbar button.glass-press .tab-ico,
-      .tabbar button:focus-visible .tab-ico {
-        transform: scale(1.12);
-        background:
-          linear-gradient(160deg, rgba(255,255,255,0.42), rgba(216,180,254,0.18) 50%, rgba(168,85,247,0.22)),
-          rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.45);
-        box-shadow:
-          0 0 18px rgba(192, 132, 252, 0.4),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7),
-          inset 0 -6px 12px rgba(126, 34, 206, 0.15);
-      }
-      .tabbar button.tab-account:active .tab-account-ico,
-      .tabbar button.tab-account.glass-press .tab-account-ico,
-      .tabbar button.tab-account:focus-visible .tab-account-ico,
-      .tabbar button.tab-account.active .tab-account-ico {
-        transform: scale(1.08);
-      }
+      .tabbar button.tab-account:hover { color: #c4b5fd; }
+      .tabbar button.tab-account.active:hover { color: #f3e8ff; }
+    }
+    body.touch-ui .tabbar button,
+    body.touch-ui .tabbar button:hover,
+    body.touch-ui .tabbar button:focus,
+    body.touch-ui .tabbar button:focus-visible,
+    body.touch-ui .tabbar button:active,
+    body.touch-ui .tabbar button.glass-press,
+    body.touch-ui .tabbar button.active,
+    body.touch-ui .tabbar .tab-ico,
+    body.touch-ui .tabbar .tab-account-ico {
+      transform: none !important;
     }
     .app-main { display: block; }
     .top-actions {
@@ -3053,20 +3074,43 @@
       }, 600);
     };
 
+    const clearTabPress = () => {
+      document.querySelectorAll(".tabbar button").forEach((btn) => {
+        btn.classList.remove("glass-press");
+        btn.blur();
+        btn.style.transform = "";
+      });
+    };
+
     const setTab = (name) => {
       if (name === "profile" && !viewingProfileKey) {
         viewingProfileKey = currentAuthor().key;
         profileSubTab = "posts";
       }
+      clearTabPress();
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("active", panel.dataset.panel === name);
       });
       document.querySelectorAll(".tabbar button").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === name);
+        btn.classList.remove("glass-press");
+        btn.blur();
       });
       if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    const syncTouchUiClass = () => {
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      const noHover = window.matchMedia("(hover: none)").matches;
+      const touch = coarse || noHover || ("ontouchstart" in window);
+      document.body.classList.toggle("touch-ui", touch);
+    };
+    syncTouchUiClass();
+    try {
+      window.matchMedia("(pointer: coarse)").addEventListener("change", syncTouchUiClass);
+      window.matchMedia("(hover: none)").addEventListener("change", syncTouchUiClass);
+    } catch (e) {}
 
     document.querySelectorAll(".tabbar button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3075,22 +3119,27 @@
           profileSubTab = "posts";
         }
         setTab(btn.dataset.tab);
+        clearTabPress();
       });
-      // Phone press/hold: same glass magnify as desktop hover
+      // Phone press/hold: glass glow in place (no lift)
       const pressOn = (e) => {
-        if (e.pointerType === "mouse") return;
+        if (e.pointerType === "mouse" && !document.body.classList.contains("touch-ui")) return;
+        clearTabPress();
         btn.classList.add("glass-press");
       };
-      const pressOff = () => btn.classList.remove("glass-press");
+      const pressOff = () => {
+        btn.classList.remove("glass-press");
+        btn.blur();
+      };
       btn.addEventListener("pointerdown", pressOn);
       btn.addEventListener("pointerup", pressOff);
       btn.addEventListener("pointercancel", pressOff);
       btn.addEventListener("pointerleave", pressOff);
       btn.addEventListener("lostpointercapture", pressOff);
     });
-    // If finger slides off a tab onto another, clear any stuck press
-    document.querySelector(".tabbar")?.addEventListener("pointerleave", () => {
-      document.querySelectorAll(".tabbar button.glass-press").forEach((b) => b.classList.remove("glass-press"));
+    document.querySelector(".tabbar")?.addEventListener("pointerleave", clearTabPress);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") clearTabPress();
     });
 
     const POSTS_KEY = "senzer_posts";
