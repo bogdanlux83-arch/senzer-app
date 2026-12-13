@@ -7325,7 +7325,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=5").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=23").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
