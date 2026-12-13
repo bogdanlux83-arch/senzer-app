@@ -6054,6 +6054,17 @@
       }
     };
 
+    // Screen lock is phone-only — never soft-rotate Mac/desktop (it gets stuck)
+    const isPhoneForOrient = () => {
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua)) return true;
+      if (/iPad/i.test(ua)) return true;
+      // iPadOS 13+ reports as Macintosh but has touch
+      if (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints || 0) > 1) return true;
+      if (/Android/i.test(ua)) return true;
+      return false;
+    };
+
     const deviceIsPortrait = () => {
       if (screen.orientation && typeof screen.orientation.type === "string") {
         return screen.orientation.type.startsWith("portrait");
@@ -6080,9 +6091,18 @@
       });
     };
 
-    // Keep the UI visually locked when the OS won’t lock orientation (common on iPhone)
+    // Unstick Mac/desktop immediately if a previous build left soft-lock styles on
+    clearSoftOrientLock();
+    if (!isPhoneForOrient()) {
+      try {
+        localStorage.setItem(ORIENT_KEY, "auto");
+      } catch (e) {}
+    }
+
+    // Keep the UI visually locked when the OS won’t lock orientation (phones only)
     const applySoftOrientLock = (mode) => {
       clearSoftOrientLock();
+      if (!isPhoneForOrient()) return;
       if (mode !== "portrait" && mode !== "landscape") return;
 
       const wantPortrait = mode === "portrait";
@@ -6129,6 +6149,7 @@
     };
 
     const tryNativeOrientLock = async (mode) => {
+      if (!isPhoneForOrient()) return { ok: false, err: "Desktop" };
       if (!screen.orientation || typeof screen.orientation.lock !== "function") {
         return { ok: false, err: "Orientation lock isn’t supported in this browser" };
       }
@@ -6157,8 +6178,14 @@
       const next = ["auto", "portrait", "landscape"].includes(mode) ? mode : "auto";
       localStorage.setItem(ORIENT_KEY, next);
 
+      // Mac / desktop: never apply lock UI — clear and bail
+      if (!isPhoneForOrient()) {
+        clearSoftOrientLock();
+        setOrientLockUi(next, "Screen lock is for phones only — disabled on Mac/desktop.");
+        return next;
+      }
+
       const result = await tryNativeOrientLock(next);
-      // Always keep UI locked in place (native if possible, soft lock otherwise)
       applySoftOrientLock(next);
 
       let note = "Auto follows your phone.";
@@ -6175,9 +6202,15 @@
       return next;
     };
 
+    // Hide Screen lock controls on Mac/desktop
+    const orientLockBlock = document.getElementById("orientLockRow")?.closest(".home-block");
+    if (orientLockBlock && !isPhoneForOrient()) {
+      orientLockBlock.hidden = true;
+    }
+
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
-    applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
+    applyOrientLock(isPhoneForOrient() ? (localStorage.getItem(ORIENT_KEY) || "auto") : "auto");
     renderSubscriptionUI();
     if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     handlePaymentReturn();
@@ -6185,16 +6218,22 @@
     window.addEventListener("pageshow", () => {
       handlePaymentReturn();
       renderSubscriptionUI();
-      applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
+      clearSoftOrientLock();
+      if (isPhoneForOrient()) applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         handlePaymentReturn();
         renderSubscriptionUI();
-        applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
+        if (isPhoneForOrient()) applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
+        else clearSoftOrientLock();
       }
     });
     const refreshOrientLock = () => {
+      if (!isPhoneForOrient()) {
+        clearSoftOrientLock();
+        return;
+      }
       const mode = localStorage.getItem(ORIENT_KEY) || "auto";
       if (mode === "auto") {
         clearSoftOrientLock();
@@ -6207,6 +6246,10 @@
       setTimeout(refreshOrientLock, 280);
     });
     window.addEventListener("resize", () => {
+      if (!isPhoneForOrient()) {
+        clearSoftOrientLock();
+        return;
+      }
       const mode = localStorage.getItem(ORIENT_KEY) || "auto";
       if (mode !== "auto") applySoftOrientLock(mode);
     });
@@ -6216,6 +6259,7 @@
     // Browsers often only allow orientation.lock during a tap
     let lastOrientGesture = 0;
     document.addEventListener("pointerdown", () => {
+      if (!isPhoneForOrient()) return;
       const mode = localStorage.getItem(ORIENT_KEY) || "auto";
       if (mode === "auto") return;
       const now = Date.now();
@@ -7408,7 +7452,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=27").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=28").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
