@@ -7285,38 +7285,68 @@
 
     // Show popup whenever a newer version.json is live
     const VERSION_KEY = "senzer_version";
-    const VERSION_URL = "https://bogdanlux83-arch.github.io/senzer-app/version.json";
+    const VERSION_URLS = [
+      "./version.json",
+      "https://bogdanlux83-arch.github.io/senzer-app/version.json",
+    ];
     const overlay = document.getElementById("updateOverlay");
     const noteEl = document.getElementById("updateNote");
     let pendingVersion = null;
 
+    const fetchLatestVersion = async () => {
+      for (const base of VERSION_URLS) {
+        try {
+          const res = await fetch(base + (base.includes("?") ? "&" : "?") + "t=" + Date.now(), {
+            cache: "no-store",
+            headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const latest = String(data.version || "");
+          if (!latest) continue;
+          return { latest, note: data.note || "" };
+        } catch (e) {}
+      }
+      return null;
+    };
+
+    const hardReloadApp = async (version) => {
+      if (version) localStorage.setItem(VERSION_KEY, version);
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        if (window.caches && caches.keys) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", version || String(Date.now()));
+      window.location.replace(url.toString());
+    };
+
     const checkForUpdate = async () => {
       try {
-        const res = await fetch(VERSION_URL + "?t=" + Date.now(), {
-          cache: "no-store",
-          headers: { "Cache-Control": "no-cache" },
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const latest = String(data.version || "");
-        if (!latest) return;
+        const info = await fetchLatestVersion();
+        if (!info) return;
+        const { latest, note } = info;
         const current = localStorage.getItem(VERSION_KEY);
         if (!current) {
-          // First open after this fix: still show popup once so phone users notice updates work
           localStorage.setItem(VERSION_KEY, "pending-sync");
         }
         if (localStorage.getItem(VERSION_KEY) === latest) return;
         pendingVersion = latest;
-        noteEl.textContent = (data.note ? data.note + " " : "") + "Tap Update to continue.";
+        noteEl.textContent = (note ? note + " " : "") + "Tap Update to continue.";
         overlay.classList.add("show");
         document.body.classList.add("update-locked");
       } catch (e) {}
     };
 
     document.getElementById("updateReload").addEventListener("click", () => {
-      if (pendingVersion) localStorage.setItem(VERSION_KEY, pendingVersion);
       document.body.classList.remove("update-locked");
-      location.reload(true);
+      hardReloadApp(pendingVersion);
     });
     // Block taps behind the frozen update popup
     overlay.addEventListener("click", (e) => {
@@ -7325,15 +7355,18 @@
 
     document.getElementById("brandRefresh").addEventListener("click", (e) => {
       e.preventDefault();
-      location.reload(true);
+      hardReloadApp(pendingVersion || localStorage.getItem(VERSION_KEY) || String(Date.now()));
     });
 
     checkForUpdate();
-    setTimeout(checkForUpdate, 1500);
-    setInterval(checkForUpdate, 30 * 1000);
+    setTimeout(checkForUpdate, 800);
+    setTimeout(checkForUpdate, 2500);
+    setTimeout(checkForUpdate, 6000);
+    setInterval(checkForUpdate, 12 * 1000);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") checkForUpdate();
     });
+    window.addEventListener("pageshow", () => checkForUpdate());
 
     // Loading screen — always clear, even after cached reloads
     const loader = document.getElementById("loader");
@@ -7356,7 +7389,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=25").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=26").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
