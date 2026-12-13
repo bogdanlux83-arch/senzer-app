@@ -2651,44 +2651,26 @@
     body.light .orient-lock-btn.active {
       color: #fff;
     }
-    /* If Vertical/Horizontal lock is on but the phone is turned the wrong way, block until upright */
-    .orient-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(126,34,206,.35), transparent 55%),
-        rgba(5, 5, 8, 0.96);
-      text-align: center;
-    }
-    .orient-gate.show { display: flex; }
-    .orient-gate-sheet {
-      width: min(340px, 100%);
-      padding: 1.4rem 1.2rem;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: linear-gradient(165deg, rgba(255,255,255,.08), rgba(168,85,247,.1));
-      box-shadow: 0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
-    }
-    .orient-gate-sheet strong {
-      display: block;
-      font-family: Syne, sans-serif;
-      font-size: 1.25rem;
-      color: #f8fafc;
-      margin: 0 0 0.45rem;
-    }
-    .orient-gate-sheet p {
-      margin: 0;
-      color: #c4b5d9;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    body.orient-gated {
+    /* Soft orientation lock: keep UI in Vertical/Horizontal when OS lock isn’t available */
+    html.sz-orient-soft {
       overflow: hidden !important;
+      width: 100%;
+      height: 100%;
+    }
+    html.sz-orient-soft body {
+      position: fixed !important;
+      overflow: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
+      width: var(--sz-lock-w, 100vw);
+      height: var(--sz-lock-h, 100vh);
+      left: var(--sz-lock-l, 0);
+      top: var(--sz-lock-t, 0);
+      right: auto;
+      bottom: auto;
+      margin: 0;
+      transform: rotate(var(--sz-lock-rot, 0deg));
+      transform-origin: var(--sz-lock-origin, center center);
     }
   </style>
 </head>
@@ -2713,13 +2695,6 @@
   </div>
 
   <div class="sz-strip top" aria-hidden="true"></div>
-
-  <div class="orient-gate" id="orientGate" role="alertdialog" aria-live="assertive" aria-labelledby="orientGateTitle" hidden>
-    <div class="orient-gate-sheet">
-      <strong id="orientGateTitle">Keep phone vertical</strong>
-      <p id="orientGateCopy">Vertical lock is on. Turn your phone back upright — Senzer won’t flip with it.</p>
-    </div>
-  </div>
 
   <div class="update-overlay" id="updateOverlay" role="dialog" aria-labelledby="updateTitle" aria-modal="true">
     <div class="update-sheet">
@@ -3161,13 +3136,13 @@
 
         <div class="home-block">
           <span class="label">Screen lock</span>
-          <p class="note-warn" style="margin:0 0 0.75rem">Vertical keeps Senzer upright — turning the phone won’t flip the screen.</p>
+          <p class="note-warn" style="margin:0 0 0.75rem">Locks the app orientation — it stays put when you turn the phone. No popup.</p>
           <div class="orient-lock-row" id="orientLockRow" role="group" aria-label="Screen orientation lock">
             <button type="button" class="orient-lock-btn active" data-orient="auto">Auto</button>
             <button type="button" class="orient-lock-btn" data-orient="portrait">Vertical</button>
             <button type="button" class="orient-lock-btn" data-orient="landscape">Horizontal</button>
           </div>
-          <p class="note-warn" id="orientLockNote" style="margin:0.65rem 0 0">Auto follows your phone. Pick Vertical to stop flipping.</p>
+          <p class="note-warn" id="orientLockNote" style="margin:0.65rem 0 0">Auto follows your phone. Vertical locks upright.</p>
         </div>
 
         <div class="home-block">
@@ -6089,25 +6064,60 @@
       return window.innerHeight >= window.innerWidth;
     };
 
-    const setOrientGate = (mode) => {
-      const gate = document.getElementById("orientGate");
-      const title = document.getElementById("orientGateTitle");
-      const copy = document.getElementById("orientGateCopy");
-      if (!gate) return;
-      const portraitNow = deviceIsPortrait();
-      let show = false;
-      if (mode === "portrait" && !portraitNow) {
-        show = true;
-        if (title) title.textContent = "Keep phone vertical";
-        if (copy) copy.textContent = "Vertical lock is on. Turn your phone back upright — Senzer won’t flip with it.";
-      } else if (mode === "landscape" && portraitNow) {
-        show = true;
-        if (title) title.textContent = "Keep phone horizontal";
-        if (copy) copy.textContent = "Horizontal lock is on. Turn your phone sideways to continue.";
+    const deviceAngle = () => {
+      if (screen.orientation && typeof screen.orientation.angle === "number") {
+        return screen.orientation.angle;
       }
-      gate.hidden = !show;
-      gate.classList.toggle("show", show);
-      document.body.classList.toggle("orient-gated", show);
+      if (typeof window.orientation === "number") return window.orientation;
+      return deviceIsPortrait() ? 0 : 90;
+    };
+
+    const clearSoftOrientLock = () => {
+      const root = document.documentElement;
+      root.classList.remove("sz-orient-soft");
+      ["--sz-lock-w", "--sz-lock-h", "--sz-lock-l", "--sz-lock-t", "--sz-lock-rot", "--sz-lock-origin"].forEach((k) => {
+        root.style.removeProperty(k);
+      });
+    };
+
+    // Keep the UI visually locked when the OS won’t lock orientation (common on iPhone)
+    const applySoftOrientLock = (mode) => {
+      clearSoftOrientLock();
+      if (mode !== "portrait" && mode !== "landscape") return;
+
+      const wantPortrait = mode === "portrait";
+      const isPortrait = deviceIsPortrait();
+      if (wantPortrait === isPortrait) return;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const angle = ((deviceAngle() % 360) + 360) % 360;
+      const root = document.documentElement;
+      root.classList.add("sz-orient-soft");
+
+      if (wantPortrait) {
+        // Phone is landscape — keep portrait UI locked on screen (90 → -90, 270 → +90)
+        const useRot = angle === 270 ? 90 : -90;
+        root.style.setProperty("--sz-lock-w", `${vh}px`);
+        root.style.setProperty("--sz-lock-h", `${vw}px`);
+        root.style.setProperty("--sz-lock-rot", `${useRot}deg`);
+        root.style.setProperty("--sz-lock-origin", "top left");
+        if (useRot === -90) {
+          root.style.setProperty("--sz-lock-l", "0px");
+          root.style.setProperty("--sz-lock-t", `${vw}px`);
+        } else {
+          root.style.setProperty("--sz-lock-l", `${vh}px`);
+          root.style.setProperty("--sz-lock-t", "0px");
+        }
+      } else {
+        // Phone is portrait — keep landscape UI locked on screen
+        root.style.setProperty("--sz-lock-w", `${vh}px`);
+        root.style.setProperty("--sz-lock-h", `${vw}px`);
+        root.style.setProperty("--sz-lock-rot", "-90deg");
+        root.style.setProperty("--sz-lock-origin", "top left");
+        root.style.setProperty("--sz-lock-l", "0px");
+        root.style.setProperty("--sz-lock-t", `${vw}px`);
+      }
     };
 
     const setOrientLockUi = (mode, note) => {
@@ -6143,23 +6153,23 @@
       return { ok: false, err: lastErr || "Couldn’t lock orientation" };
     };
 
-    const applyOrientLock = async (mode, { silent = false } = {}) => {
+    const applyOrientLock = async (mode) => {
       const next = ["auto", "portrait", "landscape"].includes(mode) ? mode : "auto";
       localStorage.setItem(ORIENT_KEY, next);
 
       const result = await tryNativeOrientLock(next);
-      // Always enforce upright/sideways with the gate so it never “flips” the UI
-      setOrientGate(next);
+      // Always keep UI locked in place (native if possible, soft lock otherwise)
+      applySoftOrientLock(next);
 
       let note = "Auto follows your phone.";
       if (next === "portrait") {
         note = result.ok
-          ? "Vertical lock on — the screen stays upright when you turn the phone."
-          : "Vertical lock on — if the phone turns, Senzer stays blocked until it’s upright again. Best from the home-screen app.";
+          ? "Vertical lock on — screen stays upright."
+          : "Vertical lock on — screen stays upright when you turn the phone.";
       } else if (next === "landscape") {
         note = result.ok
-          ? "Horizontal lock on — the screen stays sideways."
-          : "Horizontal lock on — turn the phone sideways to use Senzer.";
+          ? "Horizontal lock on — screen stays sideways."
+          : "Horizontal lock on — screen stays sideways when you turn the phone.";
       }
       setOrientLockUi(next, note);
       return next;
@@ -6167,7 +6177,7 @@
 
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
-    applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
+    applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
     renderSubscriptionUI();
     if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     handlePaymentReturn();
@@ -6175,35 +6185,44 @@
     window.addEventListener("pageshow", () => {
       handlePaymentReturn();
       renderSubscriptionUI();
-      applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
+      applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         handlePaymentReturn();
         renderSubscriptionUI();
-        applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
+        applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto");
       }
     });
-    const refreshOrientGate = () => {
+    const refreshOrientLock = () => {
       const mode = localStorage.getItem(ORIENT_KEY) || "auto";
       if (mode === "auto") {
-        setOrientGate("auto");
+        clearSoftOrientLock();
         return;
       }
-      // Re-assert native lock + gate whenever the phone rotates
-      tryNativeOrientLock(mode).finally(() => setOrientGate(mode));
+      tryNativeOrientLock(mode).finally(() => applySoftOrientLock(mode));
     };
     window.addEventListener("orientationchange", () => {
-      setTimeout(refreshOrientGate, 50);
-      setTimeout(refreshOrientGate, 300);
+      setTimeout(refreshOrientLock, 50);
+      setTimeout(refreshOrientLock, 280);
     });
     window.addEventListener("resize", () => {
       const mode = localStorage.getItem(ORIENT_KEY) || "auto";
-      if (mode !== "auto") setOrientGate(mode);
+      if (mode !== "auto") applySoftOrientLock(mode);
     });
     if (screen.orientation) {
-      screen.orientation.addEventListener("change", refreshOrientGate);
+      screen.orientation.addEventListener("change", refreshOrientLock);
     }
+    // Browsers often only allow orientation.lock during a tap
+    let lastOrientGesture = 0;
+    document.addEventListener("pointerdown", () => {
+      const mode = localStorage.getItem(ORIENT_KEY) || "auto";
+      if (mode === "auto") return;
+      const now = Date.now();
+      if (now - lastOrientGesture < 1200) return;
+      lastOrientGesture = now;
+      tryNativeOrientLock(mode);
+    }, { passive: true });
 
     toggleTheme.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("light") ? "dark" : "light");
@@ -7389,7 +7408,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=26").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=27").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
