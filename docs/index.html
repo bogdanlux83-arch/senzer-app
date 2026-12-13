@@ -2624,6 +2624,67 @@
     .tabbar {
       transition: background var(--motion) var(--ease-soft), box-shadow var(--motion) var(--ease-soft);
     }
+    .orient-lock-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .orient-lock-btn {
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.7rem 0.5rem;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      transition: background var(--motion-fast) var(--ease-soft), color var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft), box-shadow var(--motion-fast) var(--ease-soft);
+    }
+    .orient-lock-btn.active {
+      color: #fff;
+      border-color: rgba(216, 180, 254, 0.5);
+      background: linear-gradient(135deg, #c084fc, #9333ea 55%, #7e22ce);
+      box-shadow: 0 8px 18px rgba(147, 51, 234, 0.28);
+    }
+    body.light .orient-lock-btn.active {
+      color: #fff;
+    }
+    /* Soft orientation lock fallback when native Screen Orientation API is blocked */
+    html.soft-orient-lock {
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+    html.soft-portrait body {
+      position: fixed;
+      overflow: auto;
+      width: 100vh;
+      height: 100vw;
+      max-width: none;
+      transform: rotate(90deg);
+      transform-origin: top left;
+      top: 0;
+      left: 100%;
+      right: auto;
+      bottom: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    html.soft-landscape body {
+      position: fixed;
+      overflow: auto;
+      width: 100vh;
+      height: 100vw;
+      max-width: none;
+      transform: rotate(-90deg);
+      transform-origin: top left;
+      top: 100%;
+      left: 0;
+      right: auto;
+      bottom: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   </style>
 </head>
 <body class="site-locked">
@@ -3084,6 +3145,17 @@
             </div>
             <button type="button" class="toggle" id="toggleTheme" aria-pressed="false" aria-label="Toggle light mode"><i></i></button>
           </div>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Screen lock</span>
+          <p class="note-warn" style="margin:0 0 0.75rem">Lock Senzer upright or sideways so turning the phone doesn’t rotate the app.</p>
+          <div class="orient-lock-row" id="orientLockRow" role="group" aria-label="Screen orientation lock">
+            <button type="button" class="orient-lock-btn active" data-orient="auto">Auto</button>
+            <button type="button" class="orient-lock-btn" data-orient="portrait">Vertical</button>
+            <button type="button" class="orient-lock-btn" data-orient="landscape">Horizontal</button>
+          </div>
+          <p class="note-warn" id="orientLockNote" style="margin:0.65rem 0 0">Auto follows your phone. Vertical / Horizontal lock works best when Senzer is added to your home screen.</p>
         </div>
 
         <div class="home-block">
@@ -5283,6 +5355,7 @@
     }, 8000);
 
     const THEME_KEY = "senzer_theme";
+    const ORIENT_KEY = "senzer_orient_lock";
     const MOOD_KEY = "senzer_mood_sensing";
     const MOOD_LOG_KEY = "senzer_mood_log";
     const SUB_KEY = "senzer_subscription";
@@ -5994,8 +6067,86 @@
       }
     };
 
+    const clearSoftOrient = () => {
+      document.documentElement.classList.remove("soft-orient-lock", "soft-portrait", "soft-landscape");
+    };
+
+    const deviceIsPortrait = () => {
+      if (screen.orientation && typeof screen.orientation.type === "string") {
+        return screen.orientation.type.startsWith("portrait");
+      }
+      return window.matchMedia("(orientation: portrait)").matches;
+    };
+
+    const applySoftOrient = (mode) => {
+      clearSoftOrient();
+      if (mode === "auto") return;
+      const portraitNow = deviceIsPortrait();
+      // Only soft-rotate when the phone is in the opposite orientation
+      if (mode === "portrait" && !portraitNow) {
+        document.documentElement.classList.add("soft-orient-lock", "soft-portrait");
+      } else if (mode === "landscape" && portraitNow) {
+        document.documentElement.classList.add("soft-orient-lock", "soft-landscape");
+      }
+    };
+
+    const setOrientLockUi = (mode, note) => {
+      document.querySelectorAll(".orient-lock-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.orient === mode);
+      });
+      const noteEl = document.getElementById("orientLockNote");
+      if (noteEl && note) noteEl.textContent = note;
+    };
+
+    const applyOrientLock = async (mode, { silent = false } = {}) => {
+      const next = ["auto", "portrait", "landscape"].includes(mode) ? mode : "auto";
+      localStorage.setItem(ORIENT_KEY, next);
+      clearSoftOrient();
+
+      const canNative = !!(screen.orientation && typeof screen.orientation.lock === "function");
+      let nativeOk = false;
+      let nativeErr = "";
+
+      try {
+        if (next === "auto") {
+          if (screen.orientation && typeof screen.orientation.unlock === "function") {
+            screen.orientation.unlock();
+          }
+          nativeOk = true;
+        } else if (canNative) {
+          const target = next === "portrait" ? "portrait" : "landscape";
+          await screen.orientation.lock(target);
+          nativeOk = true;
+        }
+      } catch (err) {
+        nativeErr = (err && err.message) || "Lock not allowed here";
+        nativeOk = false;
+      }
+
+      if (next !== "auto" && !nativeOk) {
+        applySoftOrient(next);
+      }
+
+      let note = "Auto follows your phone.";
+      if (next === "portrait") {
+        note = nativeOk
+          ? "Vertical lock on — turning the phone won’t rotate Senzer."
+          : "Vertical soft-lock on. For a stronger lock, add Senzer to your home screen and open it from there.";
+      } else if (next === "landscape") {
+        note = nativeOk
+          ? "Horizontal lock on — turning the phone won’t rotate Senzer."
+          : "Horizontal soft-lock on. For a stronger lock, add Senzer to your home screen and open it from there.";
+      } else if (!silent && nativeErr) {
+        note = "Auto · " + nativeErr;
+      }
+      if (!silent || next !== "auto") setOrientLockUi(next, note);
+      else setOrientLockUi(next, note);
+      return next;
+    };
+
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
+    applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
     renderSubscriptionUI();
     if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     handlePaymentReturn();
@@ -6003,19 +6154,36 @@
     window.addEventListener("pageshow", () => {
       handlePaymentReturn();
       renderSubscriptionUI();
+      applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         handlePaymentReturn();
         renderSubscriptionUI();
+        applyOrientLock(localStorage.getItem(ORIENT_KEY) || "auto", { silent: true });
       }
     });
+    window.addEventListener("orientationchange", () => {
+      const mode = localStorage.getItem(ORIENT_KEY) || "auto";
+      if (mode !== "auto") applyOrientLock(mode, { silent: true });
+    });
+    if (screen.orientation) {
+      screen.orientation.addEventListener("change", () => {
+        const mode = localStorage.getItem(ORIENT_KEY) || "auto";
+        if (mode !== "auto") applySoftOrient(mode);
+      });
+    }
 
     toggleTheme.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("light") ? "dark" : "light");
     });
     toggleMood.addEventListener("click", () => {
       applyMoodSetting(!toggleMood.classList.contains("on"));
+    });
+    document.getElementById("orientLockRow")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".orient-lock-btn[data-orient]");
+      if (!btn) return;
+      applyOrientLock(btn.dataset.orient);
     });
 
     document.getElementById("planGrid").addEventListener("click", (e) => {
