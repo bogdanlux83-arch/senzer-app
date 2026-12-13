@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=32">
+  <link rel="manifest" href="./manifest.webmanifest?v=33">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2651,38 +2651,72 @@
     body.light .orient-lock-btn.active {
       color: #fff;
     }
-    /* App is vertical-only on phones */
+    /* App is vertical-only — JS also pins #szStage with inline styles */
     #szStage {
       min-height: 100%;
       min-height: 100dvh;
     }
-    @media (orientation: landscape) {
-      html.sz-app-vertical #szStage {
-        position: fixed;
-        z-index: 1;
-        box-sizing: border-box;
-        width: 100vh;
-        height: 100vw;
-        max-width: 100vh;
-        max-height: 100vw;
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: none;
-        transform-origin: top left;
-      }
-      html.sz-app-vertical[data-sz-angle="90"] #szStage,
-      html.sz-app-vertical:not([data-sz-angle]) #szStage {
-        top: 100%;
-        left: 0;
-        transform: rotate(-90deg);
-      }
-      html.sz-app-vertical[data-sz-angle="270"] #szStage {
-        top: 0;
-        left: 100%;
-        transform: rotate(90deg);
-      }
+    html.sz-app-vertical,
+    html.sz-app-vertical body {
+      overflow: hidden !important;
     }
   </style>
+  <script>
+    // Early phone vertical pin (before main app JS) — never move this script into #szStage
+    (function () {
+      var ua = navigator.userAgent || "";
+      var phone = /iPhone|iPod|iPad|Android|Windows Phone/i.test(ua)
+        || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+      if (!phone) return;
+      document.documentElement.classList.add("sz-app-vertical");
+      function pin() {
+        var stage = document.getElementById("szStage");
+        if (!stage) return;
+        var w = window.innerWidth || 0;
+        var h = window.innerHeight || 0;
+        if (!w || !h || h >= w) {
+          stage.style.cssText = "";
+          return;
+        }
+        var angle = 90;
+        try {
+          if (screen.orientation && typeof screen.orientation.angle === "number") angle = screen.orientation.angle;
+          else if (typeof window.orientation === "number") angle = window.orientation;
+        } catch (e) {}
+        angle = ((angle % 360) + 360) % 360;
+        var rot = (angle === 270 || angle === 180) ? 90 : -90;
+        stage.style.position = "fixed";
+        stage.style.zIndex = "1";
+        stage.style.boxSizing = "border-box";
+        stage.style.width = h + "px";
+        stage.style.height = w + "px";
+        stage.style.maxWidth = h + "px";
+        stage.style.maxHeight = w + "px";
+        stage.style.overflow = "auto";
+        stage.style.webkitOverflowScrolling = "touch";
+        stage.style.transformOrigin = "top left";
+        stage.style.right = "auto";
+        stage.style.bottom = "auto";
+        stage.style.margin = "0";
+        if (rot === -90) {
+          stage.style.top = w + "px";
+          stage.style.left = "0px";
+          stage.style.transform = "rotate(-90deg)";
+        } else {
+          stage.style.top = "0px";
+          stage.style.left = h + "px";
+          stage.style.transform = "rotate(90deg)";
+        }
+      }
+      window.__szPinVertical = pin;
+      window.addEventListener("orientationchange", function () {
+        setTimeout(pin, 0);
+        setTimeout(pin, 60);
+        setTimeout(pin, 300);
+      });
+      window.addEventListener("resize", pin);
+    })();
+  </script>
 </head>
 <body class="site-locked">
   <div class="site-gate" id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
@@ -6053,13 +6087,11 @@
       }
     };
 
-    // Senzer is a vertical app on phones — always portrait, no settings toggle
+    // Senzer is vertical-only on phones. Never move <script> nodes into #szStage.
     const isPhoneForOrient = () => {
       const ua = navigator.userAgent || "";
-      if (/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua)) return true;
-      if (/iPad/i.test(ua)) return true;
+      if (/iPhone|iPod|iPad|Android|Windows Phone/i.test(ua)) return true;
       if (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints || 0) > 1) return true;
-      if (/Android/i.test(ua)) return true;
       return false;
     };
 
@@ -6068,44 +6100,34 @@
       if (stage) return stage;
       stage = document.createElement("div");
       stage.id = "szStage";
-      Array.from(document.body.childNodes).forEach((n) => stage.appendChild(n));
-      document.body.appendChild(stage);
+      const move = [];
+      Array.from(document.body.children).forEach((el) => {
+        if (el.tagName === "SCRIPT") return;
+        move.push(el);
+      });
+      move.forEach((el) => stage.appendChild(el));
+      document.body.insertBefore(stage, document.body.firstChild);
       return stage;
     };
 
-    const clearVerticalApp = () => {
-      const root = document.documentElement;
-      root.classList.remove(
-        "sz-app-vertical",
-        "sz-freeze-portrait",
-        "sz-freeze-landscape",
-        "sz-lock-portrait",
-        "sz-lock-landscape",
-        "sz-orient-soft"
-      );
-      root.removeAttribute("data-sz-angle");
-      const b = document.body;
-      if (b) {
-        ["position", "overflow", "width", "height", "max-width", "max-height", "left", "top", "right", "bottom", "margin", "transform", "transform-origin"].forEach((p) => {
-          b.style.removeProperty(p);
-        });
+    const resetStageStyles = () => {
+      const stage = document.getElementById("szStage");
+      if (stage) stage.style.cssText = "";
+      document.body.style.removeProperty("overflow");
+      document.body.style.removeProperty("position");
+      document.body.style.removeProperty("width");
+      document.body.style.removeProperty("height");
+    };
+
+    const pinVerticalStage = () => {
+      if (!isPhoneForOrient()) {
+        document.documentElement.classList.remove("sz-app-vertical");
+        resetStageStyles();
+        return;
       }
-    };
-
-    const syncOrientAngle = () => {
-      let angle = 90;
-      if (screen.orientation && typeof screen.orientation.angle === "number") angle = screen.orientation.angle;
-      else if (typeof window.orientation === "number") angle = window.orientation;
-      angle = ((angle % 360) + 360) % 360;
-      document.documentElement.setAttribute("data-sz-angle", angle === 270 || angle === 180 ? "270" : "90");
-    };
-
-    const applyVerticalApp = () => {
-      clearVerticalApp();
-      if (!isPhoneForOrient()) return;
-      ensureOrientStage();
-      syncOrientAngle();
       document.documentElement.classList.add("sz-app-vertical");
+      ensureOrientStage();
+      if (typeof window.__szPinVertical === "function") window.__szPinVertical();
       try { localStorage.setItem(ORIENT_KEY, "portrait"); } catch (e) {}
     };
 
@@ -6120,8 +6142,7 @@
       }
     };
 
-    clearVerticalApp();
-    applyVerticalApp();
+    pinVerticalStage();
     tryNativePortraitLock();
 
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
@@ -6133,19 +6154,19 @@
     window.addEventListener("pageshow", () => {
       handlePaymentReturn();
       renderSubscriptionUI();
-      applyVerticalApp();
+      pinVerticalStage();
       tryNativePortraitLock();
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         handlePaymentReturn();
         renderSubscriptionUI();
-        applyVerticalApp();
+        pinVerticalStage();
         tryNativePortraitLock();
       }
     });
     const refreshVerticalApp = () => {
-      applyVerticalApp();
+      pinVerticalStage();
       tryNativePortraitLock();
     };
     window.addEventListener("orientationchange", () => {
@@ -6153,14 +6174,16 @@
       setTimeout(refreshVerticalApp, 50);
       setTimeout(refreshVerticalApp, 300);
     });
-    window.addEventListener("resize", () => {
-      if (!isPhoneForOrient()) return;
-      syncOrientAngle();
-      document.documentElement.classList.add("sz-app-vertical");
-    });
+    window.addEventListener("resize", refreshVerticalApp);
     if (screen.orientation) {
       screen.orientation.addEventListener("change", refreshVerticalApp);
     }
+    try {
+      const mq = window.matchMedia("(orientation: landscape)");
+      const onMq = () => refreshVerticalApp();
+      if (mq.addEventListener) mq.addEventListener("change", onMq);
+      else if (mq.addListener) mq.addListener(onMq);
+    } catch (e) {}
     let lastOrientGesture = 0;
     document.addEventListener("pointerdown", () => {
       if (!isPhoneForOrient()) return;
@@ -6168,6 +6191,7 @@
       if (now - lastOrientGesture < 1000) return;
       lastOrientGesture = now;
       tryNativePortraitLock();
+      pinVerticalStage();
     }, { passive: true });
 
     toggleTheme.addEventListener("click", () => {
@@ -7349,7 +7373,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=32").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=33").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
