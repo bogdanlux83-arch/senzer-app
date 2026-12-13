@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=31">
+  <link rel="manifest" href="./manifest.webmanifest?v=32">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2651,13 +2651,13 @@
     body.light .orient-lock-btn.active {
       color: #fff;
     }
-    /* Vertical freeze stage — keeps portrait UI when the phone turns (phones only) */
+    /* App is vertical-only on phones */
     #szStage {
       min-height: 100%;
       min-height: 100dvh;
     }
     @media (orientation: landscape) {
-      html.sz-freeze-portrait #szStage {
+      html.sz-app-vertical #szStage {
         position: fixed;
         z-index: 1;
         box-sizing: border-box;
@@ -2670,34 +2670,16 @@
         overscroll-behavior: none;
         transform-origin: top left;
       }
-      html.sz-freeze-portrait[data-sz-angle="90"] #szStage,
-      html.sz-freeze-portrait:not([data-sz-angle]) #szStage {
+      html.sz-app-vertical[data-sz-angle="90"] #szStage,
+      html.sz-app-vertical:not([data-sz-angle]) #szStage {
         top: 100%;
         left: 0;
         transform: rotate(-90deg);
       }
-      html.sz-freeze-portrait[data-sz-angle="270"] #szStage {
+      html.sz-app-vertical[data-sz-angle="270"] #szStage {
         top: 0;
         left: 100%;
         transform: rotate(90deg);
-      }
-    }
-    @media (orientation: portrait) {
-      html.sz-freeze-landscape #szStage {
-        position: fixed;
-        z-index: 1;
-        box-sizing: border-box;
-        width: 100vh;
-        height: 100vw;
-        max-width: 100vh;
-        max-height: 100vw;
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: none;
-        top: 100%;
-        left: 0;
-        transform: rotate(-90deg);
-        transform-origin: top left;
       }
     }
   </style>
@@ -3160,17 +3142,6 @@
             </div>
             <button type="button" class="toggle" id="toggleTheme" aria-pressed="false" aria-label="Toggle light mode"><i></i></button>
           </div>
-        </div>
-
-        <div class="home-block">
-          <span class="label">Screen lock</span>
-          <p class="note-warn" style="margin:0 0 0.75rem">Vertical keeps Senzer upright when you turn the phone.</p>
-          <div class="orient-lock-row" id="orientLockRow" role="group" aria-label="Screen orientation lock">
-            <button type="button" class="orient-lock-btn" data-orient="auto">Auto</button>
-            <button type="button" class="orient-lock-btn active" data-orient="portrait">Vertical</button>
-            <button type="button" class="orient-lock-btn" data-orient="landscape">Horizontal</button>
-          </div>
-          <p class="note-warn" id="orientLockNote" style="margin:0.65rem 0 0">Vertical on — stays upright.</p>
         </div>
 
         <div class="home-block">
@@ -6082,7 +6053,7 @@
       }
     };
 
-    // Phone screen lock: native when possible, #szStage freeze so it never goes horizontal
+    // Senzer is a vertical app on phones — always portrait, no settings toggle
     const isPhoneForOrient = () => {
       const ua = navigator.userAgent || "";
       if (/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua)) return true;
@@ -6097,19 +6068,22 @@
       if (stage) return stage;
       stage = document.createElement("div");
       stage.id = "szStage";
-      const nodes = Array.from(document.body.childNodes);
-      nodes.forEach((n) => stage.appendChild(n));
+      Array.from(document.body.childNodes).forEach((n) => stage.appendChild(n));
       document.body.appendChild(stage);
       return stage;
     };
 
-    const clearOrientFreeze = () => {
+    const clearVerticalApp = () => {
       const root = document.documentElement;
-      root.classList.remove("sz-freeze-portrait", "sz-freeze-landscape", "sz-lock-portrait", "sz-lock-landscape", "sz-orient-soft");
+      root.classList.remove(
+        "sz-app-vertical",
+        "sz-freeze-portrait",
+        "sz-freeze-landscape",
+        "sz-lock-portrait",
+        "sz-lock-landscape",
+        "sz-orient-soft"
+      );
       root.removeAttribute("data-sz-angle");
-      ["--sz-lock-w", "--sz-lock-h", "--sz-lock-l", "--sz-lock-t", "--sz-lock-rot", "--sz-lock-origin"].forEach((k) => {
-        root.style.removeProperty(k);
-      });
       const b = document.body;
       if (b) {
         ["position", "overflow", "width", "height", "max-width", "max-height", "left", "top", "right", "bottom", "margin", "transform", "transform-origin"].forEach((p) => {
@@ -6123,97 +6097,35 @@
       if (screen.orientation && typeof screen.orientation.angle === "number") angle = screen.orientation.angle;
       else if (typeof window.orientation === "number") angle = window.orientation;
       angle = ((angle % 360) + 360) % 360;
-      const tilt = angle === 270 || angle === 180 ? "270" : "90";
-      document.documentElement.setAttribute("data-sz-angle", tilt);
+      document.documentElement.setAttribute("data-sz-angle", angle === 270 || angle === 180 ? "270" : "90");
     };
 
-    const applyOrientFreeze = (mode) => {
-      clearOrientFreeze();
+    const applyVerticalApp = () => {
+      clearVerticalApp();
       if (!isPhoneForOrient()) return;
-      if (mode !== "portrait" && mode !== "landscape") return;
       ensureOrientStage();
       syncOrientAngle();
-      document.documentElement.classList.add(mode === "portrait" ? "sz-freeze-portrait" : "sz-freeze-landscape");
+      document.documentElement.classList.add("sz-app-vertical");
+      try { localStorage.setItem(ORIENT_KEY, "portrait"); } catch (e) {}
     };
 
-    clearOrientFreeze();
-    if (!isPhoneForOrient()) {
-      try { localStorage.setItem(ORIENT_KEY, "auto"); } catch (e) {}
-    } else {
-      ensureOrientStage();
-    }
-
-    const setOrientLockUi = (mode, note) => {
-      document.querySelectorAll(".orient-lock-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.orient === mode);
-      });
-      const noteEl = document.getElementById("orientLockNote");
-      if (noteEl && note) noteEl.textContent = note;
-    };
-
-    const tryNativeOrientLock = async (mode) => {
-      if (!isPhoneForOrient()) return { ok: false, err: "Desktop" };
-      if (!screen.orientation || typeof screen.orientation.lock !== "function") {
-        return { ok: false, err: "no-api" };
-      }
-      if (mode === "auto") {
-        try {
-          if (typeof screen.orientation.unlock === "function") screen.orientation.unlock();
-        } catch (e) {}
-        return { ok: true, err: "" };
-      }
-      const targets = mode === "portrait"
-        ? ["portrait-primary", "portrait", "portrait-secondary"]
-        : ["landscape-primary", "landscape", "landscape-secondary"];
-      let lastErr = "";
-      for (const target of targets) {
+    const tryNativePortraitLock = async () => {
+      if (!isPhoneForOrient()) return;
+      if (!screen.orientation || typeof screen.orientation.lock !== "function") return;
+      for (const target of ["portrait-primary", "portrait", "portrait-secondary"]) {
         try {
           await screen.orientation.lock(target);
-          return { ok: true, err: "" };
-        } catch (err) {
-          lastErr = (err && err.message) || String(err);
-        }
+          return;
+        } catch (e) {}
       }
-      return { ok: false, err: lastErr || "lock-failed" };
     };
 
-    const applyOrientLock = async (mode) => {
-      const next = ["auto", "portrait", "landscape"].includes(mode) ? mode : "portrait";
-      localStorage.setItem(ORIENT_KEY, next);
-
-      if (!isPhoneForOrient()) {
-        clearOrientFreeze();
-        setOrientLockUi(next, "Screen lock is for phones only.");
-        return next;
-      }
-
-      // Freeze first so the UI can’t snap horizontal while native lock is attempted
-      applyOrientFreeze(next);
-      const result = await tryNativeOrientLock(next);
-      applyOrientFreeze(next);
-
-      let note = "Auto — screen follows your phone.";
-      if (next === "portrait") {
-        note = result.ok
-          ? "Vertical on — frozen upright."
-          : "Vertical on — stays upright when you turn the phone.";
-      } else if (next === "landscape") {
-        note = result.ok
-          ? "Horizontal on — frozen sideways."
-          : "Horizontal on — stays sideways when you turn the phone.";
-      }
-      setOrientLockUi(next, note);
-      return next;
-    };
-
-    const orientLockBlock = document.getElementById("orientLockRow")?.closest(".home-block");
-    if (orientLockBlock && !isPhoneForOrient()) {
-      orientLockBlock.hidden = true;
-    }
+    clearVerticalApp();
+    applyVerticalApp();
+    tryNativePortraitLock();
 
     applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
     applyMoodSetting(localStorage.getItem(MOOD_KEY) === "1");
-    applyOrientLock(isPhoneForOrient() ? (localStorage.getItem(ORIENT_KEY) || "portrait") : "auto");
     renderSubscriptionUI();
     if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     handlePaymentReturn();
@@ -6221,51 +6133,41 @@
     window.addEventListener("pageshow", () => {
       handlePaymentReturn();
       renderSubscriptionUI();
-      if (isPhoneForOrient()) applyOrientLock(localStorage.getItem(ORIENT_KEY) || "portrait");
-      else clearOrientFreeze();
+      applyVerticalApp();
+      tryNativePortraitLock();
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         handlePaymentReturn();
         renderSubscriptionUI();
-        if (isPhoneForOrient()) applyOrientLock(localStorage.getItem(ORIENT_KEY) || "portrait");
-        else clearOrientFreeze();
+        applyVerticalApp();
+        tryNativePortraitLock();
       }
     });
-    const refreshOrientLock = () => {
-      if (!isPhoneForOrient()) {
-        clearOrientFreeze();
-        return;
-      }
-      const mode = localStorage.getItem(ORIENT_KEY) || "portrait";
-      syncOrientAngle();
-      applyOrientFreeze(mode);
-      if (mode !== "auto") tryNativeOrientLock(mode);
+    const refreshVerticalApp = () => {
+      applyVerticalApp();
+      tryNativePortraitLock();
     };
     window.addEventListener("orientationchange", () => {
-      refreshOrientLock();
-      setTimeout(refreshOrientLock, 50);
-      setTimeout(refreshOrientLock, 300);
+      refreshVerticalApp();
+      setTimeout(refreshVerticalApp, 50);
+      setTimeout(refreshVerticalApp, 300);
     });
     window.addEventListener("resize", () => {
       if (!isPhoneForOrient()) return;
-      const mode = localStorage.getItem(ORIENT_KEY) || "portrait";
-      if (mode === "auto") return;
       syncOrientAngle();
-      applyOrientFreeze(mode);
+      document.documentElement.classList.add("sz-app-vertical");
     });
     if (screen.orientation) {
-      screen.orientation.addEventListener("change", refreshOrientLock);
+      screen.orientation.addEventListener("change", refreshVerticalApp);
     }
     let lastOrientGesture = 0;
     document.addEventListener("pointerdown", () => {
       if (!isPhoneForOrient()) return;
-      const mode = localStorage.getItem(ORIENT_KEY) || "portrait";
-      if (mode === "auto") return;
       const now = Date.now();
       if (now - lastOrientGesture < 1000) return;
       lastOrientGesture = now;
-      tryNativeOrientLock(mode);
+      tryNativePortraitLock();
     }, { passive: true });
 
     toggleTheme.addEventListener("click", () => {
@@ -6273,11 +6175,6 @@
     });
     toggleMood.addEventListener("click", () => {
       applyMoodSetting(!toggleMood.classList.contains("on"));
-    });
-    document.getElementById("orientLockRow")?.addEventListener("click", (e) => {
-      const btn = e.target.closest(".orient-lock-btn[data-orient]");
-      if (!btn) return;
-      applyOrientLock(btn.dataset.orient);
     });
 
     document.getElementById("planGrid").addEventListener("click", (e) => {
@@ -7452,7 +7349,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=31").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=32").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
