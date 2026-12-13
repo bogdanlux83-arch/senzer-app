@@ -2651,26 +2651,66 @@
     body.light .orient-lock-btn.active {
       color: #fff;
     }
-    /* Soft orientation lock: keep UI in Vertical/Horizontal when OS lock isn’t available */
-    html.sz-orient-soft {
+    /*
+      Phone orientation lock (CSS-first so it doesn’t wait on JS).
+      Vertical: keep a portrait layout even if the phone is sideways.
+      Mac/desktop never gets these html classes.
+    */
+    html.sz-lock-portrait,
+    html.sz-lock-landscape {
       overflow: hidden !important;
       width: 100%;
       height: 100%;
     }
-    html.sz-orient-soft body {
-      position: fixed !important;
-      overflow: auto !important;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: none;
-      width: var(--sz-lock-w, 100vw);
-      height: var(--sz-lock-h, 100vh);
-      left: var(--sz-lock-l, 0);
-      top: var(--sz-lock-t, 0);
-      right: auto;
-      bottom: auto;
-      margin: 0;
-      transform: rotate(var(--sz-lock-rot, 0deg));
-      transform-origin: var(--sz-lock-origin, center center);
+    @media (orientation: landscape) {
+      html.sz-lock-portrait body {
+        position: fixed !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: none;
+        box-sizing: border-box !important;
+        width: 100vh !important;
+        height: 100vw !important;
+        max-width: 100vh !important;
+        max-height: 100vw !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        transform-origin: top left !important;
+      }
+      /* phone tilted so angle ≈ 90 */
+      html.sz-lock-portrait body,
+      html.sz-lock-portrait[data-sz-angle="90"] body {
+        top: 100% !important;
+        left: 0 !important;
+        transform: rotate(-90deg) !important;
+      }
+      /* phone tilted the other way ≈ 270 / -90 */
+      html.sz-lock-portrait[data-sz-angle="270"] body {
+        top: 0 !important;
+        left: 100% !important;
+        transform: rotate(90deg) !important;
+      }
+    }
+    @media (orientation: portrait) {
+      html.sz-lock-landscape body {
+        position: fixed !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: none;
+        box-sizing: border-box !important;
+        width: 100vh !important;
+        height: 100vw !important;
+        max-width: 100vh !important;
+        max-height: 100vw !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        transform: rotate(-90deg) !important;
+        transform-origin: top left !important;
+      }
     }
   </style>
 </head>
@@ -6065,30 +6105,28 @@
       return false;
     };
 
-    const deviceIsPortrait = () => {
-      if (screen.orientation && typeof screen.orientation.type === "string") {
-        return screen.orientation.type.startsWith("portrait");
-      }
-      if (typeof window.orientation === "number") {
-        return window.orientation === 0 || window.orientation === 180;
-      }
-      return window.innerHeight >= window.innerWidth;
-    };
-
     const deviceAngle = () => {
       if (screen.orientation && typeof screen.orientation.angle === "number") {
         return screen.orientation.angle;
       }
       if (typeof window.orientation === "number") return window.orientation;
-      return deviceIsPortrait() ? 0 : 90;
+      return window.matchMedia("(orientation: landscape)").matches ? 90 : 0;
     };
 
     const clearSoftOrientLock = () => {
       const root = document.documentElement;
-      root.classList.remove("sz-orient-soft");
+      root.classList.remove("sz-lock-portrait", "sz-lock-landscape", "sz-orient-soft");
+      root.removeAttribute("data-sz-angle");
       ["--sz-lock-w", "--sz-lock-h", "--sz-lock-l", "--sz-lock-t", "--sz-lock-rot", "--sz-lock-origin"].forEach((k) => {
         root.style.removeProperty(k);
       });
+      // Strip leftover inline styles from older soft-lock builds
+      const b = document.body;
+      if (b) {
+        ["position", "overflow", "width", "height", "max-width", "max-height", "left", "top", "right", "bottom", "margin", "transform", "transform-origin"].forEach((p) => {
+          b.style.removeProperty(p);
+        });
+      }
     };
 
     // Unstick Mac/desktop immediately if a previous build left soft-lock styles on
@@ -6099,45 +6137,19 @@
       } catch (e) {}
     }
 
-    // Keep the UI visually locked when the OS won’t lock orientation (phones only)
+    // Keep portrait/landscape layout locked on phones (CSS media queries do the counter-rotate)
     const applySoftOrientLock = (mode) => {
       clearSoftOrientLock();
       if (!isPhoneForOrient()) return;
       if (mode !== "portrait" && mode !== "landscape") return;
 
-      const wantPortrait = mode === "portrait";
-      const isPortrait = deviceIsPortrait();
-      if (wantPortrait === isPortrait) return;
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const angle = ((deviceAngle() % 360) + 360) % 360;
       const root = document.documentElement;
-      root.classList.add("sz-orient-soft");
-
-      if (wantPortrait) {
-        // Phone is landscape — keep portrait UI locked on screen (90 → -90, 270 → +90)
-        const useRot = angle === 270 ? 90 : -90;
-        root.style.setProperty("--sz-lock-w", `${vh}px`);
-        root.style.setProperty("--sz-lock-h", `${vw}px`);
-        root.style.setProperty("--sz-lock-rot", `${useRot}deg`);
-        root.style.setProperty("--sz-lock-origin", "top left");
-        if (useRot === -90) {
-          root.style.setProperty("--sz-lock-l", "0px");
-          root.style.setProperty("--sz-lock-t", `${vw}px`);
-        } else {
-          root.style.setProperty("--sz-lock-l", `${vh}px`);
-          root.style.setProperty("--sz-lock-t", "0px");
-        }
-      } else {
-        // Phone is portrait — keep landscape UI locked on screen
-        root.style.setProperty("--sz-lock-w", `${vh}px`);
-        root.style.setProperty("--sz-lock-h", `${vw}px`);
-        root.style.setProperty("--sz-lock-rot", "-90deg");
-        root.style.setProperty("--sz-lock-origin", "top left");
-        root.style.setProperty("--sz-lock-l", "0px");
-        root.style.setProperty("--sz-lock-t", `${vw}px`);
-      }
+      const angle = ((deviceAngle() % 360) + 360) % 360;
+      // 90 vs 270 picks which way to counter-rotate in landscape
+      const tilt = angle === 270 || angle === 180 ? "270" : "90";
+      root.setAttribute("data-sz-angle", tilt);
+      if (mode === "portrait") root.classList.add("sz-lock-portrait");
+      if (mode === "landscape") root.classList.add("sz-lock-landscape");
     };
 
     const setOrientLockUi = (mode, note) => {
@@ -7452,7 +7464,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=28").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=29").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
