@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=37">
+  <link rel="manifest" href="./manifest.webmanifest?v=38">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -5612,9 +5612,10 @@
         sensesAtCap: quota.atCap,
         optionCount: (planId === "free" ? 6 : 8) + plan.optionBonus + Math.floor((level - 1) / 2),
         deepOptionCount: 20 + plan.optionBonus + level,
-        speedBoost: clampNum(plan.speedBoost + (level - 1) * 0.04, 0, 0.55),
-        wobbleScale: clampNum(1 - (level - 1) * 0.07 - (planId === "free" ? 0 : 0.12), 0.35, 1),
-        confidenceBoost: Math.round((level - 1) * 1.4 + (planId === "free" ? 0 : 3)),
+        // +1% per level, max level 10 (9% from levels alone)
+        speedBoost: clampNum(plan.speedBoost + (level - 1) * 0.01, 0, 0.4),
+        wobbleScale: clampNum(1 - (level - 1) * 0.01 - (planId === "free" ? 0 : 0.05), 0.5, 1),
+        confidenceBoost: Math.round((level - 1) * 1 + (planId === "free" ? 0 : 2)),
       };
     };
 
