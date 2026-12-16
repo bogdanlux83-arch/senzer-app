@@ -5330,9 +5330,9 @@
 
     const PLAN_DEFS = {
       free: { id: "free", label: "Free", days: 0, price: "£0", growthRate: 1, optionBonus: 0, speedBoost: 0, dailySenses: 3 },
-      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£1.49", growthRate: 1.25, optionBonus: 1, speedBoost: 0.25, dailySenses: 8 },
-      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£4.89", growthRate: 1.3, optionBonus: 2, speedBoost: 0.3, dailySenses: 15 },
-      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.4, dailySenses: 30 },
+      weekly: { id: "weekly", label: "Weekly", days: 7, price: "£1.49", growthRate: 1.25, optionBonus: 1, speedBoost: 0.20, dailySenses: 8 },
+      monthly: { id: "monthly", label: "Monthly", days: 30, price: "£4.89", growthRate: 1.3, optionBonus: 2, speedBoost: 0.24, dailySenses: 15 },
+      yearly: { id: "yearly", label: "Yearly", days: 365, price: "£89.99", growthRate: 1.4, optionBonus: 3, speedBoost: 0.24, dailySenses: 30 },
     };
 
     // Test Payment Links (fake checkout). Replace with live links when ready for real money.
@@ -7038,14 +7038,15 @@
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
 
-      // Regular pace ≈ 50%; subscription growth slowly speeds this up a little
+      // Free loads a bit slower; Weekly ~20% faster, Monthly ~24% faster (+1%/level)
       const growthBefore = getGrowthState();
       const logPeek = getMoodLog();
       const preview = analyzeMood(text, logPeek);
       const slowRegular = !preview.deepMode;
-      const speed = 1 - growthBefore.speedBoost;
-      // Snappier stages — still soft, less waiting
-      const stageDelay = Math.round((slowRegular ? 720 : 480) * speed);
+      const speed = Math.max(0.5, 1 - growthBefore.speedBoost);
+      // Free baseline is intentionally a touch slower
+      const baseStage = slowRegular ? 900 : 600;
+      const stageDelay = Math.round(baseStage * speed);
       const stages = slowRegular
         ? [
             "Reading your words…",
@@ -7072,7 +7073,7 @@
       renderSubscriptionUI();
 
       moodLoading.classList.remove("show");
-      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 160 : 90) * speed)));
+      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 200 : 110) * speed)));
 
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
