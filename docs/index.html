@@ -10,10 +10,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=39">
+  <link rel="manifest" href="./manifest.webmanifest?v=40">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -2651,20 +2651,957 @@
     body.light .orient-lock-btn.active {
       color: #fff;
     }
+    /* ============================================================
+       2026-12 refresh: calmer surfaces, one button style, floating
+       five-tab dock, Movies. Sits last so it wins over older rules.
+       ============================================================ */
+    :root {
+      --bg: #0b0a10;
+      --ink: #ecebf2;
+      --muted: #a5a3b5;
+      --soft: #a09eb1;
+      --card: #15131c;
+      --line: rgba(255, 255, 255, 0.12);
+      --panel: #17151f;
+      --pill: rgba(255, 255, 255, 0.05);
+      --tabbar: rgba(24, 22, 33, 0.82);
+      --heading: #f7f6fb;
+      --accent-text: #cbbcff;
+      --kicker: #a78bfa;
+      --glow: rgba(139, 92, 246, 0.35);
+      --surface: #15131c;
+      --surface-border: rgba(255, 255, 255, 0.09);
+      --accent: #8b5cf6;
+      --accent-strong: #7c3aed;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --field: rgba(255, 255, 255, 0.06);
+      --btn-grad: linear-gradient(135deg, #8453f2, #6d28d9);
+    }
+    body.light {
+      --bg: #f6f5f9;
+      --ink: #1a1724;
+      --muted: #5d586e;
+      --soft: #5d586e;
+      --card: #ffffff;
+      --line: rgba(26, 23, 36, 0.14);
+      --panel: #ffffff;
+      --pill: #f0edf7;
+      --tabbar: rgba(255, 255, 255, 0.86);
+      --heading: #120f1b;
+      --accent-text: #6d28d9;
+      --kicker: #6d28d9;
+      --glow: rgba(124, 58, 237, 0.2);
+      --surface: #ffffff;
+      --surface-border: rgba(26, 23, 36, 0.1);
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --field: rgba(26, 23, 36, 0.05);
+    }
+    body {
+      background:
+        radial-gradient(ellipse 90% 38% at 50% -12%, rgba(124, 58, 237, 0.26), transparent 62%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    body.light {
+      background:
+        radial-gradient(ellipse 90% 38% at 50% -12%, rgba(167, 139, 250, 0.3), transparent 62%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    body::before,
+    .sz-strip { display: none; }
+    body.sheet-open { overflow: hidden; }
+    /* The hidden attribute always wins, whatever display a class sets */
+    [hidden] { display: none !important; }
+
+    /* ---- Top bar ---- */
+    .topbar { gap: 0.5rem; padding-bottom: 0.7rem; max-width: 54rem; margin: 0 auto; }
+    .brand { margin-right: auto; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(145deg, #a78bfa, #7c3aed);
+      border: 0;
+      box-shadow: none;
+    }
+    .logo span { font-size: 1.15rem; }
+    .brand-name { font-size: 1.12rem; color: var(--heading); }
+    .top-actions { margin-left: 0; gap: 0.4rem; }
+    .top-actions button {
+      border-radius: 12px;
+      min-height: 40px;
+      padding: 0.45rem 0.8rem;
+    }
+    .btn-start {
+      background: var(--btn-grad);
+      box-shadow: none;
+    }
+    .btn-signin {
+      background: var(--field);
+      color: var(--heading);
+      border: 1px solid var(--surface-border) !important;
+      backdrop-filter: none;
+    }
+    /* Greeting lives on Home and Log out lives in Settings now */
+    .top-user { display: none !important; }
+    .top-icons { display: flex; align-items: center; gap: 0.4rem; }
+    .icon-btn {
+      appearance: none;
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      border: 1px solid var(--surface-border);
+      background: var(--field);
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      transition: color var(--motion-fast) var(--ease-soft), background var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft), transform var(--motion-fast) var(--ease-soft);
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+    .icon-btn svg,
+    .quick-ico svg,
+    .tabbar .tab-ico svg {
+      width: 20px; height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (max-width: 520px) {
+      .top-actions .btn-signin { display: none; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover { color: var(--heading); border-color: var(--line); }
+    }
+
+    /* ---- Type ---- */
+    .kicker { font-size: 0.74rem; letter-spacing: 0.1em; margin: 0 0 0.6rem; }
+    .heading {
+      font-family: Outfit, Manrope, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+      margin: 0 0 0.6rem;
+    }
+    .copy { font-size: 1rem; line-height: 1.6; margin: 0 0 1.35rem; }
+    .home-block > .label {
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.7rem;
+    }
+    .note-warn { color: var(--soft); }
+
+    /* ---- Buttons ---- */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--motion-fast) var(--ease-soft), background var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft), color var(--motion-fast) var(--ease-soft);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .quick:focus-visible,
+    .chip:focus-visible,
+    .movie-card:focus-visible,
+    .link-row:focus-visible,
+    .home-movie:focus-visible,
+    .movie-pick-card:focus-visible,
+    .watch-open:focus-visible,
+    .watch-tick:focus-visible,
+    .sheet-close:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--btn-grad);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+    }
+    .btn-ghost {
+      background: var(--field);
+      color: var(--heading);
+      border-color: var(--surface-border);
+    }
+    .btn.is-on {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: none;
+    }
+    .btn-wide { width: 100%; }
+    .btn[hidden] { display: none; }
+    /* Older buttons pulled into the same shape */
+    .btn-sense,
+    .btn-shuffle,
+    .welcome-cta .cta-row button,
+    .post-actions .btn-post,
+    .btn-photo,
+    .btn-shorts,
+    .auth-sheet .auth-primary,
+    .auth-actions button,
+    .update-actions button,
+    .orient-lock-btn,
+    .invite-row button {
+      border-radius: 14px;
+      min-height: 44px;
+    }
+    .btn-sense,
+    .post-actions .btn-post,
+    .welcome-cta .cta-start {
+      background: var(--btn-grad);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+    }
+    .btn-shuffle,
+    .welcome-cta .cta-signin {
+      background: var(--field);
+      color: var(--heading);
+      border: 1px solid var(--surface-border);
+      box-shadow: none;
+    }
+    #btnCancelPremium { border-radius: 14px; }
+
+    /* ---- Fields ---- */
+    .mood-box textarea,
+    .post-composer textarea,
+    .pay-input,
+    .auth-sheet input,
+    .profile-edit-box input,
+    .profile-edit-box textarea,
+    select {
+      font-size: 16px;
+      border-radius: 14px;
+    }
+
+    /* ---- Cards: flat, no glow ---- */
+    .card,
+    .feature,
+    .spot,
+    .setting-row,
+    .mood-box,
+    .welcome-cta,
+    .mood-opt,
+    .mood-summary,
+    .post-composer,
+    .post-card,
+    .plan-card,
+    .growth-card,
+    .pay-setup,
+    .profile-card {
+      box-shadow: none;
+      border-radius: 20px;
+    }
+    .card::after { display: none; }
+    .card h3 {
+      font-family: Outfit, Manrope, sans-serif;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .feature strong,
+    .spot h4 { color: var(--heading); }
+    .feature span,
+    .spot p { color: var(--soft); }
+    .spot em {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+    .welcome-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1rem 1.1rem;
+      margin: 0 0 1.75rem;
+    }
+    .welcome-cta h2 {
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 1.05rem;
+      margin: 0 0 0.2rem;
+      color: var(--heading);
+    }
+    .welcome-cta p { margin: 0; font-size: 0.88rem; color: var(--soft); line-height: 1.45; }
+    .more h3 { font-family: Outfit, Manrope, sans-serif; margin: 1.5rem 0 0.5rem; }
+    .more h3:first-child { margin-top: 0.4rem; }
+
+    /* ---- Home ---- */
+    .home-hero {
+      border-radius: 24px;
+      padding: 1.4rem 1.25rem 1.3rem;
+      margin: 0 0 1.1rem;
+      background:
+        linear-gradient(150deg, rgba(139, 92, 246, 0.3), rgba(139, 92, 246, 0.05) 58%),
+        var(--surface);
+      box-shadow: none;
+    }
+    body.light .home-hero {
+      background:
+        linear-gradient(150deg, rgba(167, 139, 250, 0.32), rgba(167, 139, 250, 0.04) 58%),
+        var(--surface);
+      box-shadow: none;
+    }
+    .home-hero-orb { display: none; }
+    .home-hero .heading { font-size: clamp(1.9rem, 6.4vw, 2.6rem); margin-bottom: 0.45rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+    .hero-actions .btn { flex: 1 1 9.5rem; max-width: 16rem; }
+    .live {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .pill,
+    body.light .pill {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 16px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: normal;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .pill em,
+    body.light .pill em {
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--heading);
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    @media (min-width: 760px) {
+      .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .quick {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      min-width: 0;
+      padding: 0.95rem;
+      border-radius: 20px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft);
+    }
+    .quick:active { transform: scale(0.98); }
+    .quick-ico {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      margin-bottom: 0.4rem;
+    }
+    .quick strong {
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .quick > span:last-child { font-size: 0.82rem; line-height: 1.35; color: var(--soft); }
+    @media (hover: hover) and (pointer: fine) {
+      .quick:hover,
+      .link-row:hover,
+      .home-movie:hover { border-color: rgba(139, 92, 246, 0.5); }
+    }
+
+    /* ---- Rows that go somewhere ---- */
+    .link-list,
+    .cinema-list,
+    .watch-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+    .link-row {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color var(--motion-fast) var(--ease-soft), transform var(--motion-fast) var(--ease-soft);
+    }
+    .link-row:active { transform: scale(0.99); }
+    .link-row > span { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .link-row strong { font-size: 0.95rem; color: var(--heading); }
+    .link-row > span > span { font-size: 0.8rem; line-height: 1.35; color: var(--soft); }
+    .link-row em {
+      flex: none;
+      font-style: normal;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+    }
+    .link-row i,
+    .home-movie i { flex: none; font-style: normal; font-size: 1.35rem; line-height: 1; color: var(--muted); }
+    .mood-off {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin: 0 0 1.75rem;
+      padding: 1rem 1.1rem;
+      border-radius: 20px;
+      border: 1px solid var(--surface-border);
+      background:
+        linear-gradient(150deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.03) 60%),
+        var(--surface);
+    }
+    .mood-off[hidden] { display: none; }
+    .mood-off > div { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 14rem; min-width: 0; }
+    .mood-off strong { font-family: Outfit, Manrope, sans-serif; font-size: 1.05rem; color: var(--heading); }
+    .mood-off span { font-size: 0.88rem; line-height: 1.45; color: var(--soft); }
+    .empty-note {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px dashed var(--line);
+      color: var(--soft);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* ---- Movies ---- */
+    .poster {
+      --h: 262;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 12%, rgba(255, 255, 255, 0.3), transparent 46%),
+        linear-gradient(165deg, hsl(var(--h) 62% 48%), hsl(calc(var(--h) + 38) 58% 20%));
+    }
+    .poster-emoji { font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)); }
+    .poster-md { width: 92px; flex: none; }
+    .poster-sm { width: 62px; flex: none; border-radius: 12px; }
+    .poster-sm .poster-emoji { font-size: 1.7rem; }
+    .poster-xs { width: 40px; flex: none; border-radius: 9px; }
+    .poster-xs .poster-emoji { font-size: 1.15rem; }
+    .poster-badge {
+      position: absolute;
+      top: 6px; left: 6px;
+      padding: 0.18rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(8, 6, 14, 0.66);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .movie-pick {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      margin: 0 0 1.75rem;
+      padding: 0.95rem;
+      border-radius: 22px;
+      border: 1px solid var(--surface-border);
+      background:
+        linear-gradient(150deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.03) 60%),
+        var(--surface);
+    }
+    .movie-pick-main.pop { animation: softPop 0.32s var(--ease-out) both; }
+    .movie-pick-card,
+    .home-movie,
+    .watch-open {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .home-movie {
+      padding: 0.8rem;
+      border-radius: 20px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      transition: border-color var(--motion-fast) var(--ease-soft);
+    }
+    .movie-pick-text,
+    .home-movie-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1; }
+    .movie-pick-kicker {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--kicker);
+    }
+    .movie-pick-text strong,
+    .home-movie-text strong {
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--heading);
+    }
+    .home-movie-text strong { font-size: 1rem; }
+    .movie-pick-text > span:not(.movie-pick-kicker),
+    .home-movie-text > span { font-size: 0.78rem; color: var(--muted); }
+    .movie-pick-text em,
+    .home-movie-text em {
+      font-style: normal;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--soft);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+    .home-movie-text em { -webkit-line-clamp: 2; }
+    .chip-row {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      margin: 0 -1rem 0.55rem;
+      padding: 0.15rem 1rem 0.35rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    @media (min-width: 760px) {
+      .chip-row { flex-wrap: wrap; overflow: visible; margin: 0 0 0.55rem; padding: 0; }
+    }
+    .chip {
+      appearance: none;
+      flex: none;
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast) var(--ease-soft), color var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft);
+    }
+    .chip.active {
+      background: var(--accent-strong);
+      border-color: transparent;
+      color: #fff;
+    }
+    #movieCount { margin: 0 0 0.8rem; }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem 0.7rem;
+      margin: 0 0 1rem;
+    }
+    @media (min-width: 620px) {
+      .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 0.9rem; }
+    }
+    @media (min-width: 900px) {
+      .movie-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .movie-card {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .movie-card .poster { transition: transform var(--motion-fast) var(--ease-soft); margin-bottom: 0.35rem; }
+    .movie-card:active .poster { transform: scale(0.97); }
+    .movie-card strong {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--heading);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .movie-card > span:last-child { font-size: 0.72rem; color: var(--muted); }
+    @media (hover: hover) and (pointer: fine) {
+      .movie-card:hover .poster { transform: translateY(-3px); }
+    }
+    .watch-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.55rem;
+      border-radius: 16px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+    }
+    .watch-open { gap: 0.7rem; flex: 1; }
+    .watch-open > span:last-child { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+    .watch-open strong {
+      font-size: 0.92rem;
+      color: var(--heading);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .watch-open span span { font-size: 0.76rem; color: var(--muted); }
+    .watch-tick {
+      appearance: none;
+      flex: none;
+      width: 44px; height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--surface-border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .watch-row.seen .watch-tick {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+    body.light .watch-row.seen .watch-tick { color: #15803d; }
+    .watch-row.seen .watch-open strong { text-decoration: line-through; opacity: 0.7; }
+
+    .movie-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(5, 4, 9, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .movie-overlay.show { display: flex; animation: fadeRise 0.2s var(--ease-soft) both; }
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+    .movie-sheet {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+      width: 100%;
+      max-width: 30rem;
+      max-height: 92vh;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 1.25rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      border-radius: 26px 26px 0 0;
+      border: 1px solid var(--surface-border);
+      background: var(--panel);
+      color: var(--ink);
+      animation: sheetUp 0.32s var(--ease-out) both;
+    }
+    @media (min-width: 640px) {
+      .movie-overlay { align-items: center; padding: 1.5rem; }
+      .movie-sheet { border-radius: 26px; }
+    }
+    .sheet-close {
+      appearance: none;
+      position: absolute;
+      top: 0.8rem; right: 0.8rem;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--field);
+      color: var(--heading);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .movie-sheet-top { display: flex; align-items: flex-end; gap: 1rem; padding-right: 2.6rem; }
+    .movie-sheet-top .poster { width: 104px; flex: none; }
+    .movie-sheet-info { min-width: 0; }
+    .movie-sheet-info h3 {
+      margin: 0 0 0.3rem;
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--heading);
+    }
+    .movie-meta { margin: 0 0 0.55rem; font-size: 0.82rem; color: var(--muted); }
+    .movie-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .movie-tags span {
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .movie-blurb { margin: 0; font-size: 0.98rem; line-height: 1.55; color: var(--ink); }
+    .movie-local {
+      margin: 0;
+      padding: 0.65rem 0.8rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .movie-local[hidden] { display: none; }
+    .movie-local::before { content: "Round here: "; font-weight: 800; }
+    .movie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+
+    /* ---- Floating tab dock ---- */
+    .page { padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px)); }
+    html { scroll-padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px)); }
+    .tabbar,
+    body.light .tabbar {
+      left: 0;
+      right: 0;
+      bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      width: min(calc(100% - 1.5rem), 29rem);
+      margin: 0 auto;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.15rem;
+      padding: 0.35rem;
+      border-radius: 24px;
+      border: 1px solid var(--surface-border);
+      background: var(--tabbar);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    }
+    body.light .tabbar { box-shadow: 0 12px 30px rgba(60, 40, 110, 0.16); }
+    .tabbar button {
+      font-size: 0.66rem;
+      min-height: 3.3rem;
+      gap: 0.2rem;
+      padding: 0.4rem 0.1rem 0.3rem;
+      border-radius: 18px;
+      color: var(--muted);
+    }
+    .tabbar .tab-ico:not(.tab-account-ico) {
+      width: 1.6rem;
+      height: 1.5rem;
+      flex-basis: 1.5rem;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+    .tabbar .tab-ico svg { width: 22px; height: 22px; }
+    .tabbar button.active:not(.glass-press):not(:active) {
+      background: var(--accent-soft);
+      color: var(--heading);
+    }
+    .tabbar button.active .tab-ico:not(.tab-account-ico),
+    body.light .tabbar button.active .tab-ico:not(.tab-account-ico) {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      color: var(--accent-text);
+    }
+    body.light .tabbar button { color: var(--muted); }
+    body.light .tabbar button.active { color: var(--heading); }
+    body.light .tabbar button.tab-account { color: var(--muted); }
+    body.light .tabbar button.tab-account.active { color: var(--heading); }
+    .tabbar button.tab-account { color: var(--muted); }
+    .tabbar button.tab-account.active { color: var(--heading); }
+    .tabbar button.tab-account .tab-account-ico {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-basis: 1.5rem;
+      border-width: 1px;
+      box-shadow: none;
+    }
+    .tabbar button.tab-account.active .tab-account-ico {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    @media (hover: none), (pointer: coarse) {
+      .tabbar button:hover,
+      .tabbar button:focus,
+      .tabbar button:focus-visible { color: var(--muted); }
+      .tabbar button.active:hover,
+      .tabbar button.active:focus-visible,
+      .tabbar button.tab-account.active:hover { color: var(--heading); }
+      .tabbar button.tab-account:hover { color: var(--muted); }
+      body.light .tabbar button:hover { color: var(--muted); }
+      body.light .tabbar button.active:hover { color: var(--heading); }
+    }
+
+    /* ---- Explore ---- */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .home-picks { display: grid; gap: 0.65rem; }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.25rem;
+      margin: 0 0 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+    }
+    .seg button {
+      appearance: none;
+      min-height: 42px;
+      padding: 0.45rem 0.5rem;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast) var(--ease-soft), color var(--motion-fast) var(--ease-soft);
+    }
+    .seg button.active {
+      background: var(--accent-strong);
+      color: #fff;
+    }
+    .ex-search {
+      width: 100%;
+      margin: 0 0 0.75rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--heading);
+    }
+    .chip-row-sub { margin-top: -0.15rem; }
+    .chip-sub { min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.78rem; }
+    .chip-sub.active {
+      background: var(--accent-soft);
+      border-color: rgba(139, 92, 246, 0.5);
+      color: var(--accent-text);
+    }
+    #exCount { margin: 0.2rem 0 0.85rem; }
+    .thing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0 0 1rem;
+    }
+    @media (min-width: 720px) {
+      .thing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    }
+    .thing-card {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft);
+    }
+    .thing-card:active { transform: scale(0.98); }
+    .thing-art {
+      --h: 262;
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 5.4rem;
+      background:
+        radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.28), transparent 48%),
+        linear-gradient(155deg, hsl(var(--h) 58% 46%), hsl(calc(var(--h) + 34) 55% 22%));
+    }
+    .thing-art .poster-emoji { font-size: 2rem; }
+    .thing-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding: 0.7rem 0.75rem 0.8rem;
+      min-width: 0;
+    }
+    .thing-body strong {
+      font-family: Outfit, Manrope, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--heading);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .thing-body span { font-size: 0.74rem; color: var(--muted); }
+    @media (hover: hover) and (pointer: fine) {
+      .thing-card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    }
   </style>
 </head>
-<body class="site-locked">
-  <div class="site-gate" id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
-    <div class="site-gate-sheet">
-      <h3 id="siteGateTitle">Invite only</h3>
-      <p>Only people you allow can use Senzer. Enter your personal invite code.</p>
-      <label for="sitePassInput">Invite code</label>
-      <input id="sitePassInput" type="password" autocomplete="current-password" placeholder="Your invite code">
-      <p class="auth-error" id="sitePassErr"></p>
-      <button type="button" class="auth-primary" id="btnSiteUnlock">Enter Senzer</button>
-    </div>
-  </div>
-
+<body>
   <div class="loader" id="loader" aria-live="polite" aria-label="Loading Senzer">
     <div class="loader-inner">
       <div class="loader-logo"><span>S</span></div>
@@ -2754,33 +3691,82 @@
       <span id="topUserName"></span>
       <button type="button" id="btnLogout">Log out</button>
     </div>
+    <div class="top-icons">
+      <button type="button" class="icon-btn" data-goto-tab="premium" aria-label="Premium" title="Premium">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="m9 3-2 6 5 12 5-12-2-6"/></svg>
+      </button>
+      <button type="button" class="icon-btn" data-goto-tab="account" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8.6M17.4 6H20M4 12h2.6M11.4 12H20M4 18h10.6M19.4 18h.6"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg>
+      </button>
+    </div>
   </div>
 
   <div class="page app-main" id="appMain">
     <div class="info">
       <section class="tab-panel active" id="panelHome" data-panel="home">
+        <div class="home-hero">
+          <div class="home-hero-orb" aria-hidden="true"></div>
+          <div class="kicker" id="homeGreeting">Bath &amp; Bristol</div>
+          <h2 class="heading">Nothing planned?</h2>
+          <p class="copy">Quick ideas around Bath and Bristol for when you’re bored.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-goto-tab="explore">Browse everything</button>
+            <button type="button" class="btn btn-ghost" data-goto-tab="sensorize">Mood sense</button>
+          </div>
+        </div>
+
         <div class="welcome-cta guest-only" id="welcomeCta">
-          <h2>Get started</h2>
-          <p>Browse below, then make a free login when you’re ready.</p>
+          <div>
+            <h2>Make it yours</h2>
+            <p>Browse freely. A free login lets you post and keep a profile.</p>
+          </div>
           <div class="cta-row">
             <button type="button" class="cta-start" id="btnGetStarted">Get started</button>
             <button type="button" class="cta-signin" id="btnSignIn">Sign in</button>
           </div>
         </div>
 
-        <div class="home-hero">
-          <div class="home-hero-orb" aria-hidden="true"></div>
-          <div class="kicker">Bath &amp; Bristol</div>
-          <h2 class="heading brand-heading">Senzer</h2>
-          <p class="copy">Cure boredom nearby — quick ideas when you’ve got nothing planned.</p>
-        </div>
-
         <div class="home-block">
           <span class="label">Live now</span>
           <div class="live" style="margin-bottom:0">
-            <div class="pill">TIME <em id="sz-time">--:--</em></div>
-            <div class="pill">BATH <em id="sz-bath">--°C</em></div>
-            <div class="pill">BRISTOL <em id="sz-bristol">--°C</em></div>
+            <div class="pill">Time <em id="sz-time">--:--</em></div>
+            <div class="pill">Bath <em id="sz-bath">--°C</em></div>
+            <div class="pill">Bristol <em id="sz-bristol">--°C</em></div>
+          </div>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Jump in</span>
+          <div class="quick-grid">
+            <button type="button" class="quick" data-goto-tab="sensorize">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></span>
+              <strong>Sensorize</strong>
+              <span>Ideas that fit your mood</span>
+            </button>
+            <button type="button" class="quick" data-open-explore="home:all">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.5V20h13V9.5"/></svg></span>
+              <strong>At home</strong>
+              <span>Movies, games, cooking &amp; more</span>
+            </button>
+            <button type="button" class="quick" data-open-explore="out:all">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg></span>
+              <strong>Out in town</strong>
+              <span>Walks, food, cinema &amp; trips</span>
+            </button>
+            <button type="button" class="quick" data-goto-tab="board">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+              <strong>Board</strong>
+              <span>See who’s free</span>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Tonight’s picks</span>
+          <div class="home-picks">
+            <button type="button" class="home-movie" id="homeOutPick" aria-label="Out in town pick"></button>
+            <button type="button" class="home-movie" id="homeMovie" aria-label="Tonight’s movie pick"></button>
           </div>
         </div>
 
@@ -2820,7 +3806,13 @@
             <ul id="moodHistoryList"></ul>
           </div>
         </div>
-        <p class="note-warn" id="moodOffNote">Mood sensing is off. Turn it on in Settings to use continuous in-app sensing.</p>
+        <div class="mood-off" id="moodOffNote">
+          <div>
+            <strong>Mood sensing is off</strong>
+            <span>Type how you feel and Senzer suggests things that fit. It only uses what you type here.</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnMoodOn">Turn it on</button>
+        </div>
 
         <div class="home-block">
           <span class="label">Quick picks</span>
@@ -2849,6 +3841,40 @@
           <div class="spot-list" id="spotList"></div>
           <button type="button" class="btn-shuffle" id="btnShuffleSpots">Shuffle ideas</button>
         </div>
+      </section>
+
+      <section class="tab-panel" id="panelExplore" data-panel="explore">
+        <div class="kicker">Explore</div>
+        <h2 class="heading">Everything to do</h2>
+        <p class="copy" id="exCopy">Movies, games, cooking, walks, food, day trips — at home or out around Bath and Bristol.</p>
+
+        <div class="seg" id="exWhere" role="group" aria-label="At home or out in town">
+          <button type="button" class="active" data-ex-where="all" aria-pressed="true">Everything</button>
+          <button type="button" data-ex-where="home" aria-pressed="false">At home</button>
+          <button type="button" data-ex-where="out" aria-pressed="false">Out in town</button>
+        </div>
+
+        <div class="movie-pick">
+          <div class="movie-pick-main" id="exPickMain"></div>
+          <button type="button" class="btn btn-primary" id="btnSurprise">Surprise me</button>
+        </div>
+
+        <div class="home-block">
+          <label class="sr-only" for="exSearch">Search ideas</label>
+          <input class="pay-input ex-search" id="exSearch" type="search" autocomplete="off" placeholder="Search anything — movie, bake, walk, cinema, free…">
+          <div class="chip-row" id="exGroups" role="group" aria-label="Categories" data-no-tab-swipe></div>
+          <div class="chip-row chip-row-sub" id="exMovieMoods" role="group" aria-label="Movie moods" data-no-tab-swipe hidden></div>
+          <div class="chip-row chip-row-sub" id="exQuick" role="group" aria-label="Quick filters" data-no-tab-swipe></div>
+          <p class="post-hint" id="exCount" aria-live="polite"></p>
+          <div class="thing-grid" id="exGrid"></div>
+          <button type="button" class="btn btn-ghost btn-wide" id="btnMoreThings" hidden>Show more</button>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Saved for later</span>
+          <div class="watch-list" id="savedThings"></div>
+        </div>
+        <p class="note-warn" style="margin:0">Ideas and local places are suggestions — check opening times, prices and age ratings before you go.</p>
       </section>
 
       <section class="tab-panel" id="panelBoard" data-panel="board">
@@ -2916,21 +3942,22 @@
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
             <li>Shared Board — post once and others see it, with likes, views, and followers</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
-            <li>Premium tab — weekly / monthly plans via Stripe to grow Sensorize sharper over time</li>
+            <li>Explore — hundreds of things to do at home (movies, games, cooking, making, chilling) or out in Bath and Bristol (walks, food, shows, day trips)</li>
+            <li>Premium — weekly / monthly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
-          <h3 id="privacy-gate">Invite only</h3>
-          <p>Senzer is allowlist-only. The owner creates a personal invite code for each person. Without an active invite, the app stays locked.</p>
+          <h3 id="privacy-gate">Who can use it</h3>
+          <p>No invite code is needed — anyone with the link can open Senzer. It’s private for now, so only share the link with people you want in.</p>
           <h3 id="payments">Premium (Stripe)</h3>
-          <p>Open the <strong>Premium</strong> tab to pick Weekly / Monthly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
+          <p>Open <strong>Premium</strong> (the diamond at the top) to pick Weekly / Monthly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
           <h3 id="download">How to download Senzer</h3>
           <p>Install to your home screen (no App Store needed).</p>
-          <p><strong style="color:#e9d5ff;">iPhone (Safari)</strong></p>
+          <p><strong>iPhone (Safari)</strong></p>
           <ul>
             <li>Open Senzer in <strong>Safari</strong></li>
             <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong></li>
           </ul>
-          <p><strong style="color:#e9d5ff;">Android (Chrome)</strong></p>
+          <p><strong>Android (Chrome)</strong></p>
           <ul>
             <li>Open Senzer in <strong>Chrome</strong></li>
             <li>Tap <strong>⋮</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>
@@ -2996,15 +4023,15 @@
           </div>
           <p class="note-warn" id="payNote">Premium uses Stripe test checkout for now (fake card 4242…). After “pay”, that period unlocks on this device.</p>
           <div class="cta-row" id="payConfirmRow" hidden style="margin-top:0.75rem">
-            <button type="button" class="cta-start" id="btnConfirmPaid" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">I paid — unlock Premium</button>
+            <button type="button" class="btn btn-primary" id="btnConfirmPaid">I paid — unlock Premium</button>
           </div>
           <div class="cta-row" id="payCancelRow" hidden style="margin-top:0.75rem">
-            <button type="button" class="cta-start" id="btnCancelPremium" style="border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:0.7rem 1rem;background:transparent;color:var(--heading);font-weight:700">Cancel Premium</button>
+            <button type="button" class="btn btn-ghost" id="btnCancelPremium">Cancel Premium</button>
           </div>
           <p class="sub-status" id="payFlash" hidden></p>
         </div>
 
-        <details class="pay-setup" id="paySetup" open>
+        <details class="pay-setup" id="paySetup" hidden>
           <summary>Owner: connect Stripe Payment Links</summary>
           <p class="note-warn">Test Payment Links are built in for now (fake card <code>4242…</code>). When you’re ready for real money, switch Stripe to Live and paste live <code>buy.stripe.com/…</code> links here. Success URL e.g. <code>…/senzer-app/?paid=weekly</code>.</p>
           <label class="pay-label" for="stripeLinkWeekly">Weekly Payment Link</label>
@@ -3012,7 +4039,7 @@
           <label class="pay-label" for="stripeLinkMonthly">Monthly Payment Link</label>
           <input class="pay-input" id="stripeLinkMonthly" type="url" placeholder="https://buy.stripe.com/...">
           <div class="cta-row" style="margin-top:0.75rem">
-            <button type="button" class="cta-start" id="btnSaveStripeLinks" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save payment links</button>
+            <button type="button" class="btn btn-primary" id="btnSaveStripeLinks">Save payment links</button>
           </div>
           <p class="note-warn" id="stripeSaveMsg" style="margin-top:0.65rem"></p>
         </details>
@@ -3074,7 +4101,7 @@
             <span class="label">Description</span>
             <textarea id="profileBioInput" maxlength="180" placeholder="A short description about you"></textarea>
             <div class="cta-row" style="gap:0.55rem;flex-wrap:wrap">
-              <button type="button" class="btn-post" id="btnSaveProfile" style="border:0;border-radius:999px;padding:0.7rem 1rem;background:#a855f7;color:#fff;font-weight:700">Save profile</button>
+              <button type="button" class="btn btn-primary" id="btnSaveProfile">Save profile</button>
             </div>
             <p class="note-warn" id="profileSaveMsg" style="margin-top:0.35rem"></p>
           </div>
@@ -3089,11 +4116,23 @@
         <h2 class="heading">Settings</h2>
         <p class="copy" id="accountCopy">Sign in to save your Senzer login on this device.</p>
         <div class="cta-row guest-only" id="accountGuestActions" style="flex-wrap:wrap;gap:0.55rem;margin:0 0 1.25rem">
-          <button type="button" class="cta-start" id="btnAccountStart" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:#a855f7;color:#fff;font-weight:700">Get started</button>
-          <button type="button" class="cta-signin" id="btnAccountSignIn" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(148,163,184,.12);color:#e2e8f0;font-weight:700">Sign in</button>
+          <button type="button" class="btn btn-primary" id="btnAccountStart">Get started</button>
+          <button type="button" class="btn btn-ghost" id="btnAccountSignIn">Sign in</button>
         </div>
         <div id="accountUserActions" hidden style="margin:0 0 1.25rem">
-          <button type="button" id="btnAccountLogout" style="border:0;border-radius:999px;padding:0.75rem 1.1rem;background:rgba(168,85,247,.18);color:#e9d5ff;font-weight:700">Log out</button>
+          <button type="button" class="btn btn-ghost" id="btnAccountLogout">Log out</button>
+        </div>
+
+        <div class="home-block">
+          <span class="label">More</span>
+          <div class="link-list">
+            <button type="button" class="link-row" data-goto-tab="premium">
+              <span><strong>Premium</strong><span>Plans, growth level and daily senses.</span></span><i aria-hidden="true">›</i>
+            </button>
+            <button type="button" class="link-row" data-goto-tab="instructions">
+              <span><strong>Help &amp; install</strong><span>How Senzer works and how to add it to your phone.</span></span><i aria-hidden="true">›</i>
+            </button>
+          </div>
         </div>
 
         <div class="home-block">
@@ -3121,11 +4160,24 @@
 
         <div class="home-block">
           <span class="label">Who can use Senzer</span>
-          <p class="note-warn">Invite-only. Each person gets their own code. Only active invites on the allowlist can enter.</p>
-          <p class="sub-status" id="accessWhoami">Unlock with your invite to see access tools.</p>
-          <div class="cta-row" style="margin:0 0 0.85rem;gap:0.55rem;flex-wrap:wrap">
-            <button type="button" id="btnLockSite" style="border-radius:999px;padding:0.7rem 1rem;background:transparent;color:#94a3b8;font-weight:700;border:1px solid var(--line)">Lock this device</button>
-          </div>
+          <p class="note-warn">No invite code needed — anyone with the link can open Senzer. It’s private for now, so only share the link with people you want in.</p>
+          <details class="pay-setup" id="ownerLogin">
+            <summary>Owner tools</summary>
+            <p class="sub-status" id="accessWhoami" style="margin-top:0.75rem">Enter the owner code to manage Premium payment links.</p>
+            <div id="ownerCodeRow">
+              <label class="pay-label" for="sitePassInput">Owner code</label>
+              <input class="pay-input" id="sitePassInput" type="password" autocomplete="off" placeholder="Owner code">
+              <p class="note-warn" id="sitePassErr" style="margin:0.5rem 0 0"></p>
+              <div class="cta-row" style="margin-top:0.55rem">
+                <button type="button" class="btn btn-primary" id="btnSiteUnlock">Unlock owner tools</button>
+              </div>
+            </div>
+            <div class="cta-row" id="ownerSignOutRow" hidden style="margin-top:0.55rem">
+              <button type="button" class="btn btn-ghost" id="btnLockSite">Sign out of owner tools</button>
+            </div>
+          </details>
+          <!-- Invite management is retired now the app is open; kept hidden so older code keeps working -->
+          <div hidden>
           <div id="ownerAccessPanel" hidden>
             <label class="pay-label" for="inviteNameInput">Add someone</label>
             <input class="pay-input" id="inviteNameInput" type="text" placeholder="Friend’s name">
@@ -3148,6 +4200,7 @@
               <p class="note-warn" id="publishMsg" style="margin-top:0.65rem"></p>
             </details>
           </div>
+          </div>
           <p class="note-warn" id="sitePassMsg" style="margin-top:0.65rem"></p>
         </div>
       </section>
@@ -3167,11 +4220,44 @@
     <div class="shorts-scroller" id="shortsScroller" tabindex="0"></div>
   </div>
 
+  <div class="movie-overlay" id="movieOverlay" role="dialog" aria-modal="true" aria-labelledby="movieSheetTitle">
+    <div class="movie-sheet">
+      <button type="button" class="sheet-close" id="btnCloseMovie" aria-label="Close">✕</button>
+      <div class="movie-sheet-top">
+        <div class="poster" id="movieSheetPoster" aria-hidden="true"></div>
+        <div class="movie-sheet-info">
+          <h3 id="movieSheetTitle"></h3>
+          <p class="movie-meta" id="movieSheetMeta"></p>
+          <div class="movie-tags" id="movieSheetTags"></div>
+        </div>
+      </div>
+      <p class="movie-blurb" id="movieSheetBlurb"></p>
+      <p class="movie-local" id="movieSheetLocal" hidden></p>
+      <div class="movie-actions">
+        <button type="button" class="btn btn-primary" id="btnMovieSave">Add to watchlist</button>
+        <button type="button" class="btn btn-ghost" id="btnMovieSeen">Seen it</button>
+      </div>
+      <div class="movie-actions" id="movieLinksRow">
+        <a class="btn btn-ghost" id="movieTrailerLink" target="_blank" rel="noopener noreferrer">Trailer</a>
+        <a class="btn btn-ghost" id="movieWatchLink" target="_blank" rel="noopener noreferrer">Where to watch</a>
+      </div>
+      <button type="button" class="btn btn-ghost btn-wide" id="btnMovieAsk">Ask who’s in on the Board</button>
+    </div>
+  </div>
+
   <nav class="tabbar" aria-label="Senzer navigation">
-    <button type="button" class="active" data-tab="home"><span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
-    <button type="button" data-tab="sensorize"><span class="tab-ico" aria-hidden="true">✦</span>Sensorize</button>
-    <button type="button" data-tab="board"><span class="tab-ico" aria-hidden="true">✎</span>Board</button>
-    <button type="button" data-tab="premium"><span class="tab-ico" aria-hidden="true">◆</span>Premium</button>
+    <button type="button" class="active" data-tab="home">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>Home
+    </button>
+    <button type="button" data-tab="sensorize">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></span>Sensorize
+    </button>
+    <button type="button" data-tab="explore">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg></span>Explore
+    </button>
+    <button type="button" data-tab="board">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Board
+    </button>
     <button type="button" class="tab-account" data-tab="profile" aria-label="Account">
       <span class="tab-ico tab-account-ico" aria-hidden="true">
         <img class="tab-account-img" id="tabAccountAvatar" alt="" hidden>
@@ -3179,8 +4265,6 @@
       </span>
       Account
     </button>
-    <button type="button" data-tab="instructions"><span class="tab-ico" aria-hidden="true">☰</span>Help</button>
-    <button type="button" data-tab="account"><span class="tab-ico" aria-hidden="true">⚙</span>Settings</button>
   </nav>
 
   <script>
@@ -3279,29 +4363,25 @@
       return allowlistCache;
     };
 
-    const isSiteUnlocked = () => !!localStorage.getItem(SITE_UNLOCK_KEY);
+    // Senzer is open to anyone with the link. The code box in Settings only unlocks owner tools.
+    const isSiteUnlocked = () => true;
     const isOwnerSession = () => localStorage.getItem(SITE_INVITE_ROLE_KEY) === "owner";
 
     const unlockSite = (invite) => {
       localStorage.setItem(SITE_UNLOCK_KEY, "1");
       localStorage.setItem(SITE_INVITE_ID_KEY, invite.id || "");
       localStorage.setItem(SITE_INVITE_ROLE_KEY, invite.role || "member");
-      document.body.classList.remove("site-locked");
       renderAccessPanel();
+      if (typeof renderSubscriptionUI === "function") renderSubscriptionUI();
     };
 
     const lockSite = () => {
-      localStorage.removeItem(SITE_UNLOCK_KEY);
       localStorage.removeItem(SITE_INVITE_ID_KEY);
       localStorage.removeItem(SITE_INVITE_ROLE_KEY);
-      document.body.classList.add("site-locked");
-      const panel = document.getElementById("ownerAccessPanel");
-      if (panel) panel.hidden = true;
       const input = document.getElementById("sitePassInput");
-      if (input) {
-        input.value = "";
-        input.focus();
-      }
+      if (input) input.value = "";
+      renderAccessPanel();
+      if (typeof renderSubscriptionUI === "function") renderSubscriptionUI();
     };
 
     const tryUnlockSite = async () => {
@@ -3309,18 +4389,23 @@
       const err = document.getElementById("sitePassErr");
       const code = ((input && input.value) || "").trim();
       if (!code) {
-        if (err) err.textContent = "Enter your invite code.";
+        if (err) err.textContent = "Enter the owner code.";
         return;
       }
-      if (err) err.textContent = "Checking invite…";
+      if (err) err.textContent = "Checking…";
       const list = await loadAllowlist(true);
       const hash = await hashInviteCode(code);
       const match = (list.invites || []).find((inv) => inv.active !== false && inv.hash === hash);
       if (!match) {
-        if (err) err.textContent = "Invite not recognised or revoked.";
+        if (err) err.textContent = "That code isn’t recognised.";
+        return;
+      }
+      if (match.role !== "owner") {
+        if (err) err.textContent = "That’s an old invite code. You don’t need one any more — Senzer is open.";
         return;
       }
       if (err) err.textContent = "";
+      if (input) input.value = "";
       unlockSite(match);
     };
 
@@ -3331,42 +4416,16 @@
 
     const renderAccessPanel = async () => {
       const who = document.getElementById("accessWhoami");
-      const panel = document.getElementById("ownerAccessPanel");
-      if (!isSiteUnlocked()) {
-        if (who) who.textContent = "Unlock with your invite to see access tools.";
-        if (panel) panel.hidden = true;
-        return;
-      }
-      const list = await loadAllowlist(true);
-      const myId = localStorage.getItem(SITE_INVITE_ID_KEY);
-      const me = (list.invites || []).find((i) => i.id === myId);
+      const codeRow = document.getElementById("ownerCodeRow");
+      const outRow = document.getElementById("ownerSignOutRow");
+      const owner = isOwnerSession();
       if (who) {
-        who.textContent = me
-          ? `Signed in as ${me.name}${me.role === "owner" ? " (owner)" : ""}.`
-          : "Invite active on this device.";
+        who.textContent = owner
+          ? "Owner tools are on for this device. Payment link setup is on the Premium page."
+          : "Enter the owner code to manage Premium payment links.";
       }
-      if (!panel) return;
-      if (!isOwnerSession()) {
-        panel.hidden = true;
-        return;
-      }
-      panel.hidden = false;
-      const wrap = document.getElementById("inviteList");
-      if (!wrap) return;
-      const invites = (list.invites || []).slice().sort((a, b) => {
-        if (a.role === "owner") return -1;
-        if (b.role === "owner") return 1;
-        return String(a.name || "").localeCompare(String(b.name || ""));
-      });
-      wrap.innerHTML = invites.map((inv) => `
-        <div class="invite-row ${inv.active === false ? "off" : ""}" data-invite-id="${inv.id}">
-          <div>
-            <strong>${inv.name || inv.id}</strong>
-            <span>${inv.role === "owner" ? "Owner" : "Invited"}${inv.active === false ? " · revoked" : " · active"}</span>
-          </div>
-          ${inv.role === "owner" || inv.id === "owner" ? "" : `<button type="button" data-revoke="${inv.id}">${inv.active === false ? "Restore" : "Revoke"}</button>`}
-        </div>
-      `).join("");
+      if (codeRow) codeRow.hidden = owner;
+      if (outRow) outRow.hidden = !owner;
     };
 
     const publishAllowlistToGithub = async (data) => {
@@ -3407,14 +4466,12 @@
       saveDraftAllowlist(data);
     };
 
-    if (isSiteUnlocked()) {
-      document.body.classList.remove("site-locked");
-    }
+    document.body.classList.remove("site-locked");
     document.getElementById("btnSiteUnlock").addEventListener("click", () => { tryUnlockSite(); });
     document.getElementById("sitePassInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") tryUnlockSite();
     });
-    loadAllowlist(true).then(() => renderAccessPanel());
+    renderAccessPanel();
 
     const showStep = (id) => {
       document.querySelectorAll(".auth-step").forEach((el) => el.classList.remove("show"));
@@ -3454,6 +4511,7 @@
       guestActions.hidden = false;
       welcomeCta.hidden = false;
       syncAccountPanel(null);
+      updateGreeting();
       if (typeof renderPosts === "function") renderPosts();
       if (typeof syncTabAccountButton === "function") syncTabAccountButton();
     };
@@ -3467,6 +4525,7 @@
       welcomeCta.hidden = true;
       topUserName.textContent = "Hi, " + (user.name || user.username);
       syncAccountPanel(user);
+      updateGreeting();
       if (typeof renderPosts === "function") renderPosts();
       if (typeof syncTabAccountButton === "function") syncTabAccountButton();
       setTimeout(() => {
@@ -3482,15 +4541,16 @@
       });
     };
 
-    const TAB_ORDER = ["home", "sensorize", "board", "premium", "profile", "instructions", "account"];
+    // Tabs in the bottom bar (also the swipe order). The rest open from buttons.
+    const TAB_ORDER = ["home", "sensorize", "explore", "board", "profile"];
+    const ALL_TABS = TAB_ORDER.concat(["premium", "instructions", "account"]);
+    let activeTab = "home";
 
-    const currentTabName = () => {
-      const activeBtn = document.querySelector(".tabbar button.active");
-      return (activeBtn && activeBtn.dataset.tab) || "home";
-    };
+    const currentTabName = () => activeTab;
 
     const setTab = (name, opts = {}) => {
-      if (!TAB_ORDER.includes(name)) return;
+      if (!ALL_TABS.includes(name)) return;
+      activeTab = name;
       if (name === "profile" && !viewingProfileKey) {
         viewingProfileKey = currentAuthor().key;
         profileSubTab = "posts";
@@ -3507,7 +4567,11 @@
         btn.classList.remove("glass-press");
         btn.blur();
       });
+      document.querySelectorAll(".icon-btn[data-goto-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.gotoTab === name);
+      });
       if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
+      if (name === "explore" && typeof renderExplore === "function") renderExplore();
       const smoothScroll = !document.body.classList.contains("touch-ui")
         && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: smoothScroll ? "smooth" : "auto" });
@@ -3519,7 +4583,11 @@
 
     const shiftTab = (delta) => {
       const idx = TAB_ORDER.indexOf(currentTabName());
-      if (idx < 0) return;
+      if (idx < 0) {
+        // Premium, Settings and Help sit outside the bar: swiping right goes back home.
+        if (delta < 0) setTab("home", { dir: "prev" });
+        return;
+      }
       const next = TAB_ORDER[idx + delta];
       if (!next) return;
       if (next === "profile") {
@@ -3567,6 +4635,16 @@
       btn.addEventListener("lostpointercapture", pressOff);
     });
     document.querySelector(".tabbar")?.addEventListener("pointerleave", clearTabPress);
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest && e.target.closest("[data-goto-tab]");
+      if (!el) return;
+      const name = el.dataset.gotoTab;
+      if (name === "profile") {
+        viewingProfileKey = currentAuthor().key;
+        profileSubTab = "posts";
+      }
+      setTab(name);
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") clearTabPress();
     });
@@ -3583,12 +4661,11 @@
 
       const overlayOpen = () =>
         document.body.classList.contains("shorts-open")
-        || document.body.classList.contains("site-locked")
-        || !!document.querySelector(".auth-overlay.show, .update-overlay.show, .install-overlay.show, .post-lightbox.show, .shorts-overlay.show");
+        || !!document.querySelector(".auth-overlay.show, .update-overlay.show, .install-overlay.show, .post-lightbox.show, .shorts-overlay.show, .movie-overlay.show");
 
       const shouldIgnoreTarget = (target) => {
         if (!target || !target.closest) return true;
-        if (target.closest(".tabbar, .shorts-overlay, .auth-overlay, .update-overlay, .install-overlay, .post-lightbox, .site-gate")) return true;
+        if (target.closest(".tabbar, .shorts-overlay, .auth-overlay, .update-overlay, .install-overlay, .post-lightbox, .movie-overlay")) return true;
         if (target.closest("input, textarea, select, [contenteditable='true']")) return true;
         const scrollParent = target.closest("[data-no-tab-swipe], .shorts-scroller");
         if (scrollParent) return true;
@@ -5758,7 +6835,9 @@
         const readyCount = ["weekly", "monthly"].filter((id) => isStripeUrl(links[id])).length;
         payNote.textContent = readyCount === 2
           ? "Buy a plan once, then switch Free ↔ any plan you’ve paid for while it still lasts."
-          : `Stripe links connected: ${readyCount}/2. Owner: open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`;
+          : (typeof isOwnerSession === "function" && isOwnerSession())
+            ? `Stripe links connected: ${readyCount}/2. Open “connect Stripe Payment Links” below and paste buy.stripe.com URLs.`
+            : "Paid plans aren’t switched on yet. Free works in the meantime.";
       }
       const pending = getPendingPlan();
       const confirmRow = document.getElementById("payConfirmRow");
@@ -6085,6 +7164,13 @@
     toggleMood.addEventListener("click", () => {
       applyMoodSetting(!toggleMood.classList.contains("on"));
     });
+    document.getElementById("btnMoodOn").addEventListener("click", () => {
+      applyMoodSetting(true);
+      const input = document.getElementById("moodInput");
+      if (input) {
+        try { input.focus({ preventScroll: true }); } catch (e) {}
+      }
+    });
 
     document.getElementById("planGrid").addEventListener("click", (e) => {
       const card = e.target.closest(".plan-card[data-plan]");
@@ -6132,7 +7218,7 @@
     document.getElementById("btnLockSite").addEventListener("click", () => {
       const msg = document.getElementById("sitePassMsg");
       lockSite();
-      if (msg) msg.textContent = "Locked. Enter a valid invite code to open Senzer again.";
+      if (msg) msg.textContent = "Owner tools are off on this device.";
     });
 
     document.getElementById("btnCreateInvite").addEventListener("click", async () => {
@@ -7139,7 +8225,10 @@
         const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Europe%2FLondon`);
         const data = await res.json();
         const t = data.current && data.current.temperature_2m;
-        if (typeof t === "number") document.getElementById(id).textContent = t.toFixed(1) + "°C";
+        if (typeof t === "number") {
+          document.getElementById(id).textContent = t.toFixed(1) + "°C";
+          if (id === "sz-bath" && typeof renderExploreCopy === "function") renderExploreCopy();
+        }
       } catch (e) {}
     };
     loadTemp("sz-bath", 51.3811, -2.3590);
@@ -7148,6 +8237,1316 @@
       loadTemp("sz-bath", 51.3811, -2.3590);
       loadTemp("sz-bristol", 51.4545, -2.5879);
     }, 600000);
+
+    // ---------- Movies ----------
+    // Each film: [title, year, tags, one-line pitch, poster emoji, poster hue, optional local note]
+    const MOVIE_ROWS = [
+      ["Wallace & Gromit: The Curse of the Were-Rabbit", 2005, "local animated funny short", "A giant veg competition, a humane pest-control business and something very large eating the marrows.", "🐰", 38, "Made by Aardman, right here in Bristol."],
+      ["Chicken Run", 2000, "local animated funny adventure short", "A prison-break film, except the prisoners are chickens and the deadline is a pie machine.", "🐔", 24, "Made by Aardman in Bristol."],
+      ["Shaun the Sheep Movie", 2015, "local animated funny short", "The flock heads to the big city to rescue the farmer. No dialogue, and it doesn’t need any.", "🐑", 140, "Made by Aardman in Bristol."],
+      ["A Shaun the Sheep Movie: Farmageddon", 2019, "local animated funny scifi short", "An alien crash-lands near Mossy Bottom Farm and Shaun has to get her home.", "🛸", 265, "Made by Aardman in Bristol."],
+      ["Wallace & Gromit: Vengeance Most Fowl", 2024, "local animated funny mystery short", "Wallace invents a smart gnome. A certain penguin has been waiting a long time for this.", "🐧", 205, "Made by Aardman in Bristol."],
+      ["Chicken Run: Dawn of the Nugget", 2023, "local animated adventure funny", "This time the chickens are breaking in.", "🥚", 18, "Made by Aardman in Bristol."],
+      ["Early Man", 2018, "local animated funny short", "A Stone Age tribe has to beat the Bronze Age at football to keep their valley.", "🦴", 30, "Made by Aardman in Bristol."],
+      ["Arthur Christmas", 2011, "local festive animated funny short", "Santa’s clumsy younger son has one night to deliver the single present that got missed.", "🎁", 355, "An Aardman film from Bristol."],
+      ["The Pirates! In an Adventure with Scientists!", 2012, "local animated funny adventure short", "A hopeless pirate captain chases the Pirate of the Year award and runs into Charles Darwin.", "🏴‍☠️", 215, "Made by Aardman in Bristol."],
+      ["Wonka", 2023, "local musical feelgood festive", "A young Willy Wonka arrives in the city with a hatful of dreams and no money at all.", "🍫", 285, "Some street scenes were filmed in the centre of Bath."],
+      ["Les Misérables", 2012, "local musical", "The big sung-through epic: a man on the run, the inspector who won’t let go, and a barricade.", "🎭", 225, "Pulteney Weir in Bath appears in one of Javert’s big scenes."],
+      ["Harry Potter and the Philosopher’s Stone", 2001, "local adventure feelgood festive", "A boy in a cupboard under the stairs gets a letter. You know the rest, and it still works.", "⚡", 42, "Some Hogwarts corridors were filmed at Lacock Abbey, a short drive from Bath."],
+      ["Stardust", 2007, "local adventure funny feelgood", "A lad crosses a wall to fetch a fallen star, who turns out to have opinions about it.", "🌠", 250, "The village of Wall is Castle Combe, a short drive from Bath."],
+      ["Paddington", 2014, "feelgood funny adventure short", "A very polite bear arrives in London with a suitcase and a lot of marmalade.", "🧸", 210],
+      ["Paddington 2", 2018, "feelgood funny adventure", "Paddington is framed for stealing a pop-up book. One of the kindest films ever made.", "🍊", 28],
+      ["Paddington in Peru", 2024, "feelgood adventure funny", "Back to the jungle to find Aunt Lucy, with the whole Brown family in tow.", "🌴", 150],
+      ["Spider-Man: Into the Spider-Verse", 2018, "animated adventure scifi", "Miles Morales gets bitten, then meets five other Spider-People. Looks like nothing else.", "🕷️", 335],
+      ["Spider-Man: Across the Spider-Verse", 2023, "animated adventure scifi", "Miles crosses the multiverse and finds out not every Spider-Person is on his side.", "🕸️", 275],
+      ["The Lego Movie", 2014, "animated funny adventure", "An extremely ordinary minifigure is mistaken for the chosen one. Everything is awesome.", "🧱", 48],
+      ["The Mitchells vs. the Machines", 2021, "animated funny scifi", "A chaotic family road trip gets interrupted by a robot uprising.", "🤖", 175],
+      ["Puss in Boots: The Last Wish", 2022, "animated adventure funny", "Puss is down to his last life and something is hunting him.", "🐱", 8],
+      ["How to Train Your Dragon", 2010, "animated adventure feelgood short", "A Viking who can’t kill dragons makes friends with the most dangerous one.", "🐉", 195],
+      ["Inside Out", 2015, "animated feelgood funny short", "The five emotions running an 11-year-old’s head lose control of the desk.", "💭", 260],
+      ["Inside Out 2", 2024, "animated feelgood funny short", "Riley turns 13 and Anxiety moves in with a lot of luggage.", "🧠", 25],
+      ["Coco", 2017, "animated musical feelgood", "A boy who’s banned from music ends up in the Land of the Dead looking for his hero.", "🎸", 20],
+      ["Up", 2009, "animated adventure feelgood short", "An old man ties thousands of balloons to his house. A boy scout is on the porch.", "🎈", 200],
+      ["WALL·E", 2008, "animated scifi feelgood short", "The last robot on Earth tidies up alone for 700 years, then falls in love.", "🌱", 32],
+      ["The Incredibles", 2004, "animated adventure funny", "A family of retired superheroes tries, and fails, to live a normal life.", "🦸", 5],
+      ["Ratatouille", 2007, "animated feelgood funny", "A rat with a gift for cooking teams up with a kitchen boy in Paris.", "🧀", 45],
+      ["Toy Story", 1995, "animated funny adventure short", "A cowboy doll’s world is ruined by a shiny new space ranger.", "🤠", 212],
+      ["Finding Nemo", 2003, "animated adventure feelgood", "A nervous clownfish crosses the ocean to get his son back.", "🐠", 190],
+      ["Moana", 2016, "animated adventure musical", "A chief’s daughter sails past the reef to find a demigod and fix her island.", "🌊", 185],
+      ["Encanto", 2021, "animated musical feelgood", "Everyone in the Madrigal family has a magical gift. Except Mirabel.", "🦋", 300],
+      ["Zootropolis", 2016, "animated mystery funny", "A rabbit police officer and a fox con artist have 48 hours to crack a case.", "🚓", 22],
+      ["Big Hero 6", 2014, "animated scifi adventure", "A robotics kid and an inflatable healthcare robot form a superhero team.", "🦾", 0],
+      ["Kung Fu Panda", 2008, "animated funny adventure short", "A noodle-shop panda is accidentally named the Dragon Warrior.", "🐼", 35],
+      ["Shrek", 2001, "animated funny adventure short", "An ogre just wants his swamp back. He gets a donkey and a quest instead.", "🧅", 95],
+      ["Sing", 2016, "animated musical funny", "A koala tries to save his theatre with a singing competition.", "🎤", 320],
+      ["The Wild Robot", 2024, "animated scifi feelgood", "A robot washes up on a wild island and ends up raising a gosling.", "🪿", 160],
+      ["Spirited Away", 2001, "animated adventure", "A girl wanders into a bathhouse for spirits and has to work her way out.", "🏮", 350],
+      ["My Neighbour Totoro", 1988, "animated feelgood short", "Two sisters move to the countryside and meet the forest spirit next door.", "🌳", 130],
+      ["Kiki’s Delivery Service", 1989, "animated feelgood", "A young witch moves to a seaside town and starts a flying courier business.", "🧹", 240],
+      ["Fantastic Mr. Fox", 2009, "animated funny short", "A fox promises to give up stealing chickens. He lasts about two years.", "🦊", 33],
+      ["Back to the Future", 1985, "scifi funny adventure", "A teenager is sent back to 1955 and accidentally stops his parents meeting.", "⏰", 15],
+      ["E.T. the Extra-Terrestrial", 1982, "scifi feelgood", "A lonely boy hides a stranded alien in his bedroom.", "🌕", 228],
+      ["Jurassic Park", 1993, "adventure scifi", "A theme park with real dinosaurs. The fences were a mistake.", "🦖", 110],
+      ["Star Wars: A New Hope", 1977, "scifi adventure", "A farm boy, a princess, a smuggler and a space station that needs blowing up.", "🌌", 232],
+      ["The Martian", 2015, "scifi adventure", "An astronaut left behind on Mars has to grow potatoes and do a lot of maths.", "🥔", 14],
+      ["Guardians of the Galaxy", 2014, "scifi funny adventure", "Five misfits, one mixtape and a very dangerous orb.", "🎧", 280],
+      ["Interstellar", 2014, "scifi adventure", "Earth is running out of food, so a crew flies through a wormhole to look for somewhere else.", "🪐", 218],
+      ["Dune", 2021, "scifi adventure", "A desert planet, the most valuable substance in the universe, and enormous worms.", "🏜️", 30],
+      ["The Truman Show", 1998, "feelgood scifi", "A cheerful man slowly realises his whole life is a television programme.", "📺", 198],
+      ["Raiders of the Lost Ark", 1981, "adventure", "An archaeology professor with a whip races to find the Ark first.", "🗿", 36],
+      ["Pirates of the Caribbean: The Curse of the Black Pearl", 2003, "adventure funny spooky", "A blacksmith, a governor’s daughter and the worst pirate anyone’s heard of.", "⚓", 200],
+      ["The Princess Bride", 1987, "adventure funny feelgood short", "Fencing, giants, revenge, true love. Endlessly quotable.", "🗡️", 345],
+      ["Jumanji: Welcome to the Jungle", 2017, "adventure funny", "Four teenagers get sucked into a video game as the wrong avatars.", "🎮", 145],
+      ["The Goonies", 1985, "adventure funny", "A gang of kids follows a pirate map to save their homes.", "🗺️", 40],
+      ["The Lord of the Rings: The Fellowship of the Ring", 2001, "adventure", "A hobbit inherits a ring. It is a long walk to get rid of it.", "💍", 120],
+      ["Top Gun: Maverick", 2022, "adventure", "The fastest pilot in the navy is sent back to teach the next lot.", "✈️", 215],
+      ["Night at the Museum", 2006, "funny adventure", "A night guard discovers everything in the museum comes alive after dark.", "🦕", 222],
+      ["Hunt for the Wilderpeople", 2016, "funny adventure feelgood", "A city kid and his grumpy foster uncle go on the run in the New Zealand bush.", "🌲", 135],
+      ["Knives Out", 2019, "mystery funny", "A rich novelist dies after his birthday party. Everyone in the family has a reason.", "🔪", 12],
+      ["Enola Holmes", 2020, "mystery adventure", "Sherlock’s younger sister goes looking for their missing mother.", "🔎", 330],
+      ["Sherlock Holmes", 2009, "mystery adventure", "Holmes and Watson chase a man who was hanged and doesn’t seem to have stayed dead.", "🎩", 220],
+      ["Murder on the Orient Express", 2017, "mystery", "A snowbound train, one body and a carriage full of suspects.", "🚂", 208],
+      ["Scooby-Doo", 2002, "mystery funny spooky short", "Mystery Inc. reunites to investigate a haunted theme-park island.", "🐕", 170],
+      ["Coraline", 2009, "spooky animated", "A girl finds a door to a better version of her life. The buttons are the catch.", "🧵", 255],
+      ["The Nightmare Before Christmas", 1993, "spooky festive animated musical short", "The king of Halloween discovers Christmas and decides to run it himself.", "🎃", 270],
+      ["Corpse Bride", 2005, "spooky animated musical short", "A nervous groom practises his vows in the woods and marries the wrong person.", "💀", 235],
+      ["Ghostbusters", 1984, "spooky funny", "Three out-of-work scientists start a ghost-removal business in New York.", "👻", 100],
+      ["Hocus Pocus", 1993, "spooky funny short", "Three witches are brought back on Halloween night and have until sunrise.", "🧙", 290],
+      ["The Addams Family", 1991, "spooky funny short", "The happiest, creepiest family on the street gets a suspicious visitor.", "🕯️", 262],
+      ["Home Alone", 1990, "festive funny", "An eight-year-old is left behind at Christmas and defends the house with paint tins.", "🏠", 2],
+      ["Elf", 2003, "festive funny feelgood short", "A human raised by elves goes to New York to find his dad.", "🧝", 125],
+      ["The Muppet Christmas Carol", 1992, "festive musical feelgood short", "Dickens, told properly, with Michael Caine and a lot of felt.", "🐸", 115],
+      ["Klaus", 2019, "festive animated feelgood short", "The worst postman in the academy is sent to a frozen island and meets a toymaker.", "✉️", 210],
+      ["How the Grinch Stole Christmas", 2000, "festive funny", "A green grump with a dog plans to cancel Christmas for an entire town.", "🎄", 105],
+      ["The Polar Express", 2004, "festive animated adventure", "A train to the North Pole pulls up outside a boy’s house on Christmas Eve.", "🚆", 226],
+      ["School of Rock", 2003, "funny feelgood musical", "A fake supply teacher turns a class of ten-year-olds into a rock band.", "🤘", 352],
+      ["The Greatest Showman", 2017, "musical feelgood", "A showman builds a circus from nothing. The songs will be stuck in your head for a week.", "🎪", 348],
+      ["Cool Runnings", 1993, "feelgood funny short", "Four Jamaicans who’ve never seen snow enter the Winter Olympics in a bobsleigh.", "🛷", 50],
+      ["Eddie the Eagle", 2016, "feelgood funny", "A plasterer from Cheltenham decides he’s going to be an Olympic ski jumper.", "⛷️", 202],
+      ["Matilda", 1996, "funny feelgood", "A brilliant girl with awful parents discovers she can move things with her mind.", "📚", 310],
+      ["Johnny English", 2003, "funny adventure short", "Britain’s only remaining spy is also its worst.", "🕵️", 216],
+      ["Nanny McPhee", 2005, "feelgood funny", "Seven impossible children meet a nanny who only stays as long as she’s needed.", "☂️", 278],
+    ];
+
+    const MOVIE_TAGS = [
+      ["all", "All"],
+      ["feelgood", "Feel-good"],
+      ["funny", "Funny"],
+      ["adventure", "Adventure"],
+      ["animated", "Animated"],
+      ["scifi", "Sci-fi"],
+      ["mystery", "Mystery"],
+      ["spooky", "Spooky"],
+      ["festive", "Festive"],
+      ["musical", "Musical"],
+      ["local", "Made round here"],
+      ["short", "Quick watch"],
+    ];
+    const MOVIE_TAG_LABEL = Object.fromEntries(MOVIE_TAGS);
+
+    const MOVIES = MOVIE_ROWS.map(([title, year, tags, blurb, emoji, hue, local]) => ({
+      id: (title + "-" + year).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      title, year, tags: tags.split(" "), blurb, emoji, hue, local: local || "",
+    }));
+    const MOVIE_BY_ID = new Map(MOVIES.map((m) => [m.id, m]));
+
+    const CINEMAS = [
+      ["Little Theatre Cinema", "Bath", "Small independent near the Abbey."],
+      ["Odeon Bath", "Bath", "The big multiplex in Kingsmead."],
+      ["Tivoli Cinema", "Bath", "Sofa seats in SouthGate."],
+      ["Watershed", "Bristol", "Indie films on the Harbourside."],
+      ["Everyman Bristol", "Bristol", "Whiteladies Road, sofas and food."],
+      ["Showcase Cinema de Lux", "Bristol", "Top floor of Cabot Circus."],
+      ["Vue Cribbs Causeway", "Bristol", "Big screens next to the Mall."],
+      ["Cineworld Hengrove", "Bristol", "South Bristol multiplex."],
+    ];
+
+    const WATCH_KEY = "senzer_watchlist";
+    const MOVIE_PAGE = 12;
+    let movieFilter = "all";
+    let movieShown = MOVIE_PAGE;
+    let moviePickId = "";
+    let movieSheetId = "";
+    let movieSheetOpener = null;
+    let moviesReady = false;
+
+    function getWatchlist() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(WATCH_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveWatchlist(list) {
+      try { localStorage.setItem(WATCH_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function posterStyle(m) {
+      return `--h:${m.hue}`;
+    }
+    function posterHtml(m, extraClass) {
+      return `<span class="poster ${extraClass || ""}" style="${posterStyle(m)}" aria-hidden="true"><span class="poster-emoji">${m.emoji}</span></span>`;
+    }
+    function movieTagText(m, max) {
+      return m.tags.filter((t) => t !== "short").slice(0, max || 2).map((t) => MOVIE_TAG_LABEL[t]).join(" · ");
+    }
+
+    // Same order all day, a new mix tomorrow, so the grid doesn't always open on the same films.
+    function movieDayRank(m) {
+      let h = dayNumber() % 9973;
+      for (let i = 0; i < m.id.length; i++) h = (h * 31 + m.id.charCodeAt(i)) % 1000003;
+      return h;
+    }
+    function filteredMovies() {
+      const list = movieFilter === "all" ? MOVIES.slice() : MOVIES.filter((m) => m.tags.includes(movieFilter));
+      return list.sort((a, b) => movieDayRank(a) - movieDayRank(b));
+    }
+
+    function dayNumber() {
+      const now = new Date();
+      return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    }
+    function tonightsMovie() {
+      const december = new Date().getMonth() === 11;
+      const pool = december ? MOVIES.filter((m) => m.tags.includes("festive")) : MOVIES;
+      return pool[(dayNumber() * 7) % pool.length];
+    }
+
+    // Activity rows: [title, tags, pitch, emoji, search query (optional, "-" = no links)]
+    // Tags: free (costs nothing extra) · solo / friends (neither = works both ways) · quick (under about 45 min)
+    //       rain (fine in bad weather) · eve (works in the evening) · bath / bristol (neither = either city) · trip
+    const THING_GROUPS = [
+      { id: "movies", where: "home", label: "Movies", hue: 262, rows: [] },
+
+      { id: "watch", where: "home", label: "Watch & listen", hue: 245, rows: [
+        ["Start the series everyone keeps going on about", "", "Two episodes, then decide. At least you’ll finally get the references.", "📺", "best tv series to start"],
+        ["Rewatch a comfort show", "free solo", "The one you know word for word. No effort, guaranteed mood lift.", "🛋️", "-"],
+        ["Documentary night", "", "Pick a subject you know nothing about: deep sea, heists, space, football scandals.", "🌍", "best documentaries to watch"],
+        ["Watch a film from before you were born", "", "Ask someone older for their favourite and actually give it a go.", "🎞️", "classic films everyone should watch"],
+        ["Marathon a whole trilogy", "friends", "Snacks, blankets, phones in another room. Vote on which one first.", "🍿", "best film trilogies"],
+        ["YouTube rabbit hole, on purpose", "free solo quick", "One topic — abandoned places, how things are made, strange history — and a 30-minute timer.", "🕳️", "-"],
+        ["Listen to a whole album, start to finish", "free solo", "No shuffle, no skipping. Lie on the floor if it helps.", "🎧", "best albums of all time"],
+        ["Try a new podcast", "free solo", "True crime, comedy, football, science. First episode while you do something else.", "🎙️", "best podcasts to start"],
+        ["Audiobook with your eyes shut", "solo", "Library apps lend audiobooks free with a library card.", "📖", "borrow audiobooks free library app UK"],
+        ["Make a playlist for one exact mood", "free solo quick", "“Rainy bus home”. “Main character walk”. Name it properly.", "🎶", "-"],
+        ["Stand-up comedy special", "", "An hour of someone else doing the talking.", "🎤", "best stand up comedy specials"],
+        ["Watch a concert film", "", "Turn it up and pretend you had tickets.", "🎸", "best concert films"],
+        ["Try an anime film", "", "Never tried it? Start with a film, not a 900-episode series.", "🏯", "best anime films for beginners"],
+        ["Watch a foreign film with subtitles", "", "Ten minutes in you forget you’re reading.", "🌐", "best foreign language films for beginners"],
+        ["Nature documentary, lights off", "", "Biggest screen you’ve got. Weirdly calming.", "🐋", "best nature documentaries"],
+        ["YouTube karaoke", "free friends quick", "Search any song plus “karaoke”. No one is allowed to be good at it.", "🎵", "karaoke songs with lyrics"],
+        ["Watch the highlights of a match you missed", "free quick", "Or go properly old-school and find a classic final.", "⚽", "classic football matches highlights"],
+        ["Watch a video essay", "free solo quick", "Someone has made forty minutes about the exact thing you half-wondered about.", "🧐", "best video essays"],
+        ["Learn how something is made", "free solo quick", "Crayons, trainers, aeroplanes. Oddly satisfying.", "🏭", "how it's made videos"],
+        ["Listen to the radio", "free solo quick", "A real station, picked at random. Someone else chooses the songs for once.", "📻", "-"],
+      ] },
+
+      { id: "games", where: "home", label: "Games", hue: 215, rows: [
+        ["Finish a game you gave up on", "free solo", "You know the one. Pick up the save and get past the bit that beat you.", "🎮", "-"],
+        ["Try a free game", "free", "Every console and PC store has a free-to-play section. Download something you’ve never heard of.", "🆓", "best free to play games"],
+        ["Co-op with a friend online", "friends", "Same game, voice chat on. Doesn’t matter if you lose.", "🕹️", "best co-op games to play with friends"],
+        ["Build something huge in a sandbox game", "solo", "A castle, your school, the Clifton Suspension Bridge. Screenshot it.", "🧱", "minecraft build ideas"],
+        ["Board game night", "friends", "Dig out whatever’s in the cupboard. House rules are allowed but must be agreed first.", "🎲", "best board games for groups"],
+        ["Learn a new card game", "free friends quick", "Rummy, Cheat, Spit, Spoons. One pack of cards, endless arguments.", "🃏", "easy card games for two or more players"],
+        ["Patience with real cards", "free solo quick", "The game your computer taught you, but on the carpet.", "♠️", "how to play patience solitaire with cards"],
+        ["Do a jigsaw", "solo", "Edges first. It’s the law.", "🧩", "-"],
+        ["Play chess", "free", "Online against a stranger, or a real board against whoever’s in.", "♟️", "play chess online free beginner"],
+        ["Daily puzzle round", "free solo quick", "Wordle, a mini crossword, a sudoku. Send your scores to someone.", "🔤", "daily word puzzle games free"],
+        ["Guess-the-place game", "free quick", "Dropped on a random street somewhere in the world. Work out where you are.", "🗺️", "free geography guessing game street view"],
+        ["Sardines", "free friends quick", "Hide and seek backwards: one hides, everyone who finds them squeezes in too.", "🙈", "how to play sardines game"],
+        ["Set a treasure hunt for someone", "free friends", "Five clues round the house, something good at the end.", "🗝️", "treasure hunt clue ideas at home"],
+        ["Charades or drawing games", "free friends quick", "Paper, pens, a timer. Teams if there are enough of you.", "✏️", "charades ideas list"],
+        ["Write-your-own quiz night", "free friends", "Everyone writes one round on their specialist subject.", "❓", "quiz round ideas"],
+        ["Pen and paper games", "free friends quick", "Battleships, dots and boxes, hangman. No charger needed.", "📝", "pen and paper games for two players"],
+        ["Kitchen-table table tennis", "free friends quick", "A row of books for a net. Chopping boards for bats if you have to.", "🏓", "-"],
+        ["Learn to solve a Rubik’s cube", "solo", "It’s an algorithm, not genius. About an afternoon.", "🟥", "how to solve a rubik's cube beginner"],
+        ["Dig out an old console", "free", "The one in the loft. The games are still good.", "👾", "-"],
+        ["Run a tabletop adventure", "friends", "One person tells the story, everyone else makes bad decisions. Dice optional.", "🐲", "how to run a one shot tabletop rpg for beginners"],
+        ["Build with Lego, no instructions", "solo", "Tip the box out. Build a vehicle in ten minutes, then swap and improve each other’s.", "🧱", "lego build challenge ideas"],
+        ["Paper aeroplane contest", "free friends quick", "Longest flight down the hallway wins. Three attempts each.", "✈️", "best paper aeroplane designs"],
+        ["Domino or marble run", "free", "Books, tubes, anything. Film the one run that works.", "🁢", "homemade marble run ideas"],
+        ["The floor is lava", "free friends quick", "Cushions out. Across the living room without touching carpet.", "🌋", "-"],
+        ["Active video game session", "friends", "Dance, sport or rhythm games. It counts as exercise.", "💃", "-"],
+      ] },
+
+      { id: "food", where: "home", label: "Cook & bake", hue: 25, rows: [
+        ["Make pancakes", "free quick", "Flour, eggs, milk. First one is always a practice one.", "🥞", "easy pancake recipe"],
+        ["Build the ultimate toastie", "free solo quick", "Cheese plus one thing that shouldn’t work. Report back.", "🥪", "best toastie fillings"],
+        ["Homemade pizza", "friends", "Wraps or pittas work as a base if you’ve got no dough.", "🍕", "easy homemade pizza recipe"],
+        ["Bake cookies", "", "Take them out while they still look slightly underdone.", "🍪", "easy chocolate chip cookie recipe"],
+        ["Microwave mug cake", "free solo quick", "Five minutes from bored to cake.", "☕", "microwave mug cake recipe"],
+        ["Banana bread", "", "The browner the bananas the better.", "🍌", "easy banana bread recipe"],
+        ["Brownies", "", "One bowl, one tin. Very hard to get wrong.", "🍫", "easy brownie recipe"],
+        ["Fakeaway night", "friends", "Make your usual takeaway order yourself. Score it honestly.", "🥡", "fakeaway recipes"],
+        ["Cook dinner for the whole house", "", "Pick something simple, do it properly. Nobody complains when it’s free.", "🍝", "easy dinner recipes for beginners"],
+        ["Leftover fried rice", "free solo quick", "Cold rice, an egg, whatever’s in the fridge, soy sauce.", "🍚", "egg fried rice recipe leftovers"],
+        ["Eggs three ways", "free solo quick", "Scrambled, fried, poached. Learn it once, use it forever.", "🍳", "how to cook eggs three ways"],
+        ["Bake a loaf of bread", "", "Mostly waiting. The smell is worth it.", "🍞", "easy bread recipe for beginners"],
+        ["Blind taste test", "friends quick", "Own-brand against the real thing. Crisps, cola, chocolate. Blindfolds on.", "🙈", "-"],
+        ["Build-your-own nachos or wraps", "friends", "Everything in bowls in the middle, everyone makes their own.", "🌮", "loaded nachos recipe"],
+        ["Five-ingredient challenge", "friends", "Everyone gets the same five ingredients and twenty minutes.", "⏲️", "-"],
+        ["Smoothie or milkshake", "free solo quick", "Frozen fruit, milk or yoghurt, blender. Done.", "🥤", "easy smoothie recipes"],
+        ["Proper hot chocolate", "free solo quick", "Real chocolate melted into warm milk. Not the powder.", "🍵", "real hot chocolate recipe"],
+        ["Flavoured popcorn", "free quick", "Kernels in a lidded pan. Then cinnamon sugar, or salt and paprika.", "🍿", "popcorn seasoning ideas"],
+        ["Cook something from another country", "", "Pick a country, find its most famous easy dish.", "🌏", "easy recipes from around the world"],
+        ["Living-room picnic", "free friends quick", "Blanket on the floor, everything in little bowls. Tastes better, no one knows why.", "🧺", "-"],
+        ["Decorate biscuits", "friends", "Plain biscuits, icing, anything sprinkly. Make them look like people you know.", "🧁", "easy biscuit icing recipe"],
+        ["Full cooked breakfast", "", "At whatever time of day you like.", "🍳", "how to cook a full english breakfast timing"],
+        ["Invent a mocktail", "free friends quick", "Juice, something fizzy, ice, fruit on the rim. Give it a ridiculous name.", "🍹", "easy mocktail recipes"],
+        ["Make ice lollies", "free quick", "Squash or blended fruit in any mould. A yoghurt pot and a spoon works.", "🧊", "homemade ice lolly recipes"],
+        ["Learn one signature dish", "", "One thing you can cook without a recipe, for life.", "👨‍🍳", "easy impressive dish to learn"],
+      ] },
+
+      { id: "make", where: "home", label: "Make & create", hue: 320, rows: [
+        ["Draw whatever’s in front of you", "free solo quick", "Your shoe. The kettle. Your hand. Ten minutes, no rubbing out.", "✏️", "drawing exercises for beginners"],
+        ["Follow a drawing tutorial", "free solo", "Pick one thing — eyes, trainers, dragons — and get good at just that.", "🖍️", "step by step drawing tutorial"],
+        ["Paint something", "solo", "Watercolours, acrylics, or a free painting app.", "🎨", "easy painting ideas for beginners"],
+        ["Origami", "free solo quick", "Start with a crane. Any square of paper will do.", "🦢", "origami crane step by step"],
+        ["Write a very short story", "free solo", "One page. Start with “The last bus had already gone.”", "📓", "short story prompts"],
+        ["Start a journal", "free solo quick", "Three lines a day is enough. Future you will want to read it.", "📔", "journal prompts"],
+        ["Write song lyrics or a poem", "free solo", "It’s allowed to be bad. Nobody has to see it.", "🖋️", "how to write song lyrics beginner"],
+        ["Draw a comic strip", "free solo", "Four panels about something that actually happened this week.", "💬", "how to make a comic strip"],
+        ["Photo challenge indoors", "free solo quick", "Ten photos, one colour. Or everything from floor level.", "📷", "indoor photography challenge ideas"],
+        ["Make a short film on your phone", "free friends", "One minute, three shots, a twist at the end.", "🎬", "how to make a short film on your phone"],
+        ["Stop-motion animation", "free", "Toys or clay, a free app, and a lot of patience.", "🎥", "stop motion animation beginner phone"],
+        ["Make a beat or a song", "free solo", "Free music apps have loops and drum kits built in.", "🎹", "free music making app beginners"],
+        ["Learn a song on an instrument", "solo", "Whatever’s in the house. One song, start to finish.", "🎸", "easy songs to learn for beginners"],
+        ["Collage or vision board", "free", "Old magazines, scissors, glue. Things you want this year.", "✂️", "vision board ideas"],
+        ["Print photos and make an album", "", "Real ones you can hold. Write on the back.", "🖼️", "-"],
+        ["Knit or crochet", "solo", "A wonky scarf is still a scarf.", "🧶", "how to crochet for absolute beginners"],
+        ["Upcycle some clothes", "solo", "Crop it, patch it, dye it, sew on something daft.", "🪡", "upcycle clothes ideas easy"],
+        ["Friendship bracelets", "friends", "Thread, tape, a pattern. Make one for somebody.", "📿", "friendship bracelet patterns easy"],
+        ["Model something in clay", "", "Air-dry clay needs no oven. Make a tiny version of your pet.", "🏺", "air dry clay ideas for beginners"],
+        ["Design a poster or logo", "free solo", "For a band that doesn’t exist yet.", "🖥️", "free graphic design tool beginners"],
+        ["Code a tiny game", "free solo", "Free block-coding sites will get something moving in an hour.", "💻", "make your first game free beginner coding"],
+        ["Make a zine", "free", "One sheet of paper folded into an eight-page mini magazine about anything.", "📰", "how to fold a one page zine"],
+        ["Hand lettering", "free solo quick", "Write your name ten ways. Surprisingly absorbing.", "🔠", "hand lettering for beginners"],
+        ["Pixel art", "free solo", "Squared paper or a free app. Start 16 by 16.", "🟪", "pixel art for beginners"],
+        ["Build something out of cardboard", "free", "A marble maze, a helmet, a small town for the cat.", "📦", "cardboard build ideas"],
+        ["Make a birthday card", "free solo quick", "Someone’s birthday is always coming up.", "🎂", "handmade birthday card ideas"],
+        ["Redesign your room on paper", "free solo", "Measure it, draw it, move the furniture with a pencil first.", "📐", "how to draw a room layout plan"],
+        ["Letter to future you", "free solo quick", "Seal it, date it for a year from now, hide it.", "✉️", "-"],
+        ["Record a podcast episode", "free friends", "Ten minutes, a phone, one topic you could argue about for hours.", "🎙️", "how to record a podcast on your phone"],
+        ["Tie-dye a T-shirt", "friends", "Old white top, elastic bands, dye. Do it outside.", "🌈", "how to tie dye a t shirt"],
+      ] },
+
+      { id: "move", where: "home", label: "Move", hue: 150, rows: [
+        ["Ten-minute workout video", "free solo quick", "No kit, no gym. Just press play and copy.", "🏋️", "10 minute no equipment workout"],
+        ["Follow a yoga video", "free solo quick", "Beginner, twenty minutes. A towel works as a mat.", "🧘", "20 minute beginner yoga"],
+        ["Full-body stretch", "free solo quick", "Neck to ankles. Especially if you’ve been on a screen all day.", "🤸", "full body stretch routine"],
+        ["Three-song dance break", "free quick", "Loud, door shut. Nobody’s watching.", "🪩", "-"],
+        ["Learn a dance routine", "free", "Pick one from a video and drill it until it’s clean.", "🕺", "easy dance routine tutorial"],
+        ["Skipping", "free solo quick", "Harder than you remember. Try for a hundred without stopping.", "➰", "skipping rope workout beginner"],
+        ["Plank or press-up challenge", "free quick", "Set today’s number. Beat it by one tomorrow.", "💪", "30 day plank challenge"],
+        ["Keepy-uppies", "free solo quick", "Count out loud. Beat your record, text someone the number.", "⚽", "how to do more keepy uppies"],
+        ["Shadow boxing", "free solo quick", "Three rounds of two minutes. Good for a bad day.", "🥊", "shadow boxing workout beginner"],
+        ["Stairs workout", "free solo quick", "Up and down for five minutes. That’s it. It’s brutal.", "🪜", "-"],
+        ["Learn to juggle", "free solo", "Three rolled-up socks. About an hour to get the basic pattern.", "🤹", "how to juggle 3 balls beginner"],
+        ["Handstand practice", "free quick", "Against a wall first. Clear some space.", "🙃", "how to do a handstand for beginners"],
+        ["Wall-sit contest", "free friends quick", "Backs to the wall, knees at ninety. Last one standing… sitting.", "🧱", "-"],
+        ["Living-room obstacle course", "free friends quick", "Under the table, over the cushions, round the chair. Time it.", "🏁", "-"],
+        ["Balloon keepy-uppy", "free friends quick", "Don’t let it touch the floor. Add a second balloon when it gets easy.", "🎈", "-"],
+        ["Start Couch to 5K", "free solo", "A free nine-week plan that gets anyone running 5K.", "🏃", "couch to 5k plan"],
+        ["Hula hoop", "solo quick", "Find one, try to beat one minute.", "⭕", "-"],
+        ["Learn a skateboard or football trick", "solo", "One trick, in the garden or on the drive, until it lands.", "🛹", "beginner skateboard tricks"],
+      ] },
+
+      { id: "chill", where: "home", label: "Chill & reset", hue: 190, rows: [
+        ["Long bath or shower", "free solo quick", "Music on, phone well out of reach.", "🛁", "-"],
+        ["Read a book", "free solo", "The one you were given and never started. Twenty pages before you judge it.", "📚", "-"],
+        ["Re-read a childhood favourite", "free solo", "Quicker than you remember and still good.", "📕", "-"],
+        ["Twenty-minute nap", "free solo quick", "Set an alarm. Any longer and you’ll feel worse.", "😴", "-"],
+        ["Tea by the window", "free solo quick", "No phone. Just watch the street for a bit.", "🍵", "-"],
+        ["Face mask and pamper", "solo", "Or do it with friends and take one terrible photo.", "🧖", "-"],
+        ["Five minutes of breathing", "free solo quick", "In for four, hold for four, out for four. It’s annoying how well it works.", "🌬️", "5 minute guided breathing"],
+        ["Phone-free hour", "free solo", "Put it in another room and see what you end up doing.", "📵", "-"],
+        ["Build a blanket fort", "free", "Chairs, pegs, every cushion in the house. Then watch something in it.", "⛺", "how to build a blanket fort"],
+        ["Rain sounds and nothing else", "free solo quick", "Headphones in, eyes shut, ten minutes.", "🌧️", "rain sounds"],
+        ["Colouring in", "free solo", "Print a pattern or dig out a colouring book. Properly calming.", "🖍️", "printable colouring pages patterns"],
+        ["Write down three good things", "free solo quick", "Small ones count. Today’s lunch counts.", "📝", "-"],
+        ["Do absolutely nothing for ten minutes", "free solo quick", "Lie on the floor. It’s harder than it sounds.", "🫠", "-"],
+        ["Get an early night", "free solo", "Clean sheets if you can be bothered. Tomorrow-you will be grateful.", "🌙", "-"],
+        ["Look through old photos", "free", "Scroll right back to the start of your camera roll.", "🖼️", "-"],
+        ["Plan a dream trip", "free", "Anywhere, any budget. Route, where you’d stay, what you’d eat.", "🧳", "-"],
+        ["Spend time with the pet", "free quick", "Teach it a trick, or just sit with it. Either is fine.", "🐾", "easy tricks to teach your dog or cat"],
+        ["Read comics or a magazine", "solo quick", "Something with pictures and no plot to keep track of.", "🗞️", "-"],
+        ["Candle, music, lights off", "free solo quick", "Change the room without leaving it.", "🕯️", "-"],
+      ] },
+
+      { id: "learn", where: "home", label: "Learn something", hue: 45, rows: [
+        ["Ten phrases in a new language", "free solo quick", "Hello, thanks, sorry, and how to order food. A free app will do it.", "🗣️", "learn a language free app"],
+        ["Learn to touch type", "free solo", "Free typing trainers turn it into a game. It pays off for life.", "⌨️", "learn touch typing free"],
+        ["Learn a card trick", "free solo quick", "One good one. Then do it on everyone you know.", "🪄", "easy card trick tutorial"],
+        ["Fingerspell in British Sign Language", "free quick", "The whole alphabet takes about twenty minutes.", "🤟", "BSL fingerspelling alphabet"],
+        ["Learn to whistle or beatbox", "free solo quick", "Annoy the whole house for an afternoon.", "🎵", "how to beatbox for beginners"],
+        ["Every flag or capital in the world", "free solo", "Quiz sites will test you. It’s oddly addictive.", "🏳️", "flags of the world quiz"],
+        ["Basic first aid", "free", "The recovery position and what to do if someone’s choking. Genuinely useful.", "⛑️", "basic first aid recovery position"],
+        ["Five useful knots", "free solo quick", "A shoelace and a chair leg is all you need.", "🪢", "5 essential knots tutorial"],
+        ["Morse code", "free solo", "Learn your name first, then tap it on the table.", "📡", "learn morse code"],
+        ["Wikipedia rabbit hole", "free solo quick", "Hit random article. Follow links for twenty minutes. See where you end up.", "🐇", "-"],
+        ["Take a free online course", "free solo", "Coding, astronomy, psychology. Universities give loads away.", "🎓", "free online courses for beginners"],
+        ["Learn a poem by heart", "free solo", "A short one. It’s a good party trick.", "📜", "short famous poems to memorise"],
+        ["Read music", "free solo", "The basics take one evening.", "🎼", "how to read music for beginners"],
+        ["Learn the night sky", "free quick", "Free star apps name everything when you point your phone up.", "🔭", "free stargazing app"],
+        ["Local history deep dive", "free solo", "Why Bath has hot springs. Who Brunel was. What’s under Bristol’s harbour.", "🏛️", "history of Bath and Bristol"],
+        ["The moonwalk", "free quick", "Socks, smooth floor, ten minutes of looking silly.", "🕴️", "how to moonwalk tutorial"],
+        ["Fix a bike puncture", "solo", "Learn it at home, not at the side of the road.", "🚲", "how to fix a bike puncture"],
+        ["Money basics", "free solo", "How interest, savings and budgets actually work.", "💷", "money basics for beginners UK"],
+        ["Read a map properly", "free solo", "Contour lines, grid references, which way is north.", "🧭", "how to read an OS map"],
+        ["Get better at phone photography", "free solo", "Light, framing, and why you should never use the zoom.", "📸", "phone photography tips beginners"],
+        ["Watch a talk by an expert", "free solo quick", "Fifteen minutes on something you’ve never thought about.", "💡", "best short talks to watch"],
+        ["Chess openings", "free solo", "Learn one as white and one as black. You’ll start winning.", "♞", "chess openings for beginners"],
+        ["Draw a face", "free solo", "Proportions first: eyes are halfway down the head. Really.", "🙂", "how to draw a face proportions"],
+        ["Solve a coding puzzle", "free solo", "Free sites set you a small problem and mark your answer.", "🧮", "free coding challenges for beginners"],
+      ] },
+
+      { id: "sort", where: "home", label: "Sort your life", hue: 95, rows: [
+        ["Fifteen-minute room blitz", "free solo quick", "Timer on, music up. Stop when it goes off.", "🧹", "-"],
+        ["Clear your desk completely", "free solo quick", "Everything off, wipe it, put back only what you use.", "🗂️", "-"],
+        ["Wardrobe clear-out", "free solo", "Three piles: keep, donate, sell.", "👕", "-"],
+        ["Sell things you don’t use", "solo", "Clothes, games, old tech. Photograph them in daylight.", "💸", "best apps to sell second hand clothes UK"],
+        ["Sort your camera roll", "free solo", "Delete the screenshots. Make an album of the good ones.", "📱", "-"],
+        ["Delete apps and clear your inbox", "free solo quick", "Unsubscribe from five things while you’re there.", "🗑️", "-"],
+        ["Rearrange your room", "free", "Bed somewhere new. Feels like moving house for nothing.", "🛏️", "small bedroom layout ideas"],
+        ["Do the worst bit of homework first", "free solo", "Twenty-five minutes on it, then a break. Everything after is easier.", "📚", "pomodoro timer"],
+        ["Make revision flashcards", "free solo", "Question on one side, answer on the other. Test yourself tomorrow.", "🗃️", "how to make good flashcards"],
+        ["Plan your week", "free solo quick", "What’s on, what’s due, one thing to look forward to.", "🗓️", "-"],
+        ["Write a bucket list", "free quick", "Twenty things. Then pick one you could start this month.", "🪣", "bucket list ideas"],
+        ["Set a savings goal", "free solo quick", "What it costs, how much a week, and the date you’ll have it.", "🐷", "-"],
+        ["Fix one broken thing", "solo", "The drawer, the zip, the wobbly shelf.", "🔧", "-"],
+        ["Clean your trainers", "free solo quick", "Old toothbrush, washing-up liquid, warm water.", "👟", "how to clean white trainers"],
+        ["Clean and oil your bike", "solo", "Wipe the chain, pump the tyres, check the brakes.", "🚲", "how to clean a bike chain"],
+        ["Change your bedsheets", "free solo quick", "Ten minutes of effort, best sleep of the week.", "🛌", "-"],
+        ["Do a chore nobody asked for", "free solo quick", "Dishwasher, bins, hoovering. Say nothing. Enjoy the confusion.", "🧽", "-"],
+        ["Pack tomorrow’s bag tonight", "free solo quick", "And charge everything. Ten extra minutes in bed.", "🎒", "-"],
+        ["Write a first CV", "free solo", "Even a short one. Handy for a weekend job.", "📄", "how to write a CV with no experience"],
+        ["Back up your phone", "free solo quick", "Before you lose it, not after.", "☁️", "how to back up your phone"],
+        ["Sort your bookshelf", "free solo quick", "By colour, by author, or by how much you liked them.", "📚", "-"],
+      ] },
+
+      { id: "people", where: "home", label: "With people", hue: 350, rows: [
+        ["Ring a friend", "free quick", "An actual call, not a message. Five minutes is fine.", "📞", "-"],
+        ["Video call a relative", "free quick", "The one who always asks how you are. It’ll make their week.", "👵", "-"],
+        ["Message someone you’ve lost touch with", "free solo quick", "“Saw this and thought of you” is all it takes.", "💬", "-"],
+        ["Family game night", "free friends", "Let the youngest pick. Lose gracefully.", "🎲", "-"],
+        ["Film night with a proper vote", "friends", "Everyone nominates one, everyone gets one veto.", "🗳️", "-"],
+        ["Cook something together", "friends", "One person chops, one stirs, one is in charge of music.", "🧑‍🍳", "easy recipes to cook with friends"],
+        ["Plan a sleepover", "friends", "Films, snacks, a duvet pile. Sort the guest list first.", "🛌", "sleepover ideas"],
+        ["Online watch party", "friends", "Same film, same second, group chat open.", "💻", "how to watch a film together online"],
+        ["Teach someone something", "free friends quick", "A game, a trick, a recipe. Explaining it makes you better at it too.", "🧑‍🏫", "-"],
+        ["Ask a grandparent for a story", "free", "What school was like, their first job. Record it if they don’t mind.", "🎙️", "questions to ask grandparents"],
+        ["Let a younger sibling choose", "free friends quick", "Whatever they want to play, for half an hour, no complaining.", "🧒", "-"],
+        ["Bake for a neighbour", "", "Leave it on the doorstep with a note.", "🧁", "-"],
+        ["Write a thank-you note", "free solo quick", "To a teacher, a coach, a mate. On paper.", "💌", "-"],
+        ["Plan a surprise", "friends", "A birthday, a welcome home, or no reason at all.", "🎉", "-"],
+        ["Start a tiny film or book club", "friends", "Three people, one film a week, ten minutes of arguing afterwards.", "📚", "-"],
+        ["Host a video-call quiz", "free friends", "Five rounds, screen-share the picture round.", "🧠", "-"],
+        ["Make a time capsule", "free friends", "Photos, a receipt, predictions. Open it in five years.", "📦", "time capsule ideas"],
+        ["Swap playlists", "free friends quick", "Ten songs each. You have to listen to all of them.", "🔁", "-"],
+        ["Two truths and a lie", "free friends quick", "Works in a room or a group chat.", "🤥", "-"],
+      ] },
+
+      { id: "doorstep", where: "home", label: "Garden & doorstep", hue: 120, rows: [
+        ["Stargazing", "free quick", "Lights off, ten minutes for your eyes to adjust. Look for the Plough first.", "✨", "what can I see in the night sky tonight UK"],
+        ["Kick a ball about", "free quick", "Garden, drive or the nearest bit of grass. Jumpers for goalposts.", "⚽", "-"],
+        ["Camp in the garden", "friends", "Tent, torch, snacks. The house is right there if it goes wrong.", "⛺", "-"],
+        ["Plant something", "solo quick", "Herbs on a windowsill count. Cress is up in under a week.", "🌱", "easy things to grow on a windowsill"],
+        ["Watch the birds", "free solo quick", "Count how many kinds turn up in fifteen minutes.", "🐦", "common garden birds UK identification"],
+        ["Pavement chalk", "free friends quick", "Hopscotch, a racetrack, a giant portrait of the dog.", "🖍️", "-"],
+        ["Water fight", "free friends", "Warm days only. Agree the no-phones rule before it starts.", "💦", "-"],
+        ["Picnic in the garden", "free friends quick", "Lunch, but on a blanket.", "🧺", "-"],
+        ["Bug hunt", "free quick", "Lift a log or a plant pot. Put it back how you found it.", "🐞", "-"],
+        ["Watch the sunset", "free quick", "Look up the time, be outside ten minutes before.", "🌇", "sunset time today"],
+        ["Build a den", "free friends", "Sticks, a sheet, some pegs.", "🏕️", "-"],
+        ["Garden games", "friends", "Badminton, boules, swingball, French cricket.", "🏸", "garden games ideas"],
+        ["Walk round the block, no headphones", "free solo quick", "Ten minutes. Notice three things you’ve never clocked before.", "🚶", "-"],
+        ["Litter-pick your street", "free quick", "Gloves and a bag. Fifteen minutes makes a visible difference.", "🧤", "-"],
+        ["Wash the car or the bikes", "free quick", "Bucket, sponge, hose. You might even get paid.", "🚿", "-"],
+        ["Toast marshmallows", "friends", "Over a fire pit or barbecue, with an adult about.", "🔥", "-"],
+        ["Cloud spotting", "free solo quick", "Lie on the grass and argue about what they look like.", "☁️", "types of clouds"],
+        ["Build a snowman", "free friends", "On the one day a year it actually settles.", "⛄", "-"],
+      ] },
+
+      // Out in town: the last field is a map search. Left out = the title plus the city; "-" = no map.
+      { id: "walks", where: "out", label: "Walks & views", hue: 140, rows: [
+        ["Bath Skyline walk", "free bath", "A six-mile loop through the woods and meadows above the city. Do all of it or just the first viewpoint.", "🥾", "Bath Skyline Walk"],
+        ["Alexandra Park viewpoint", "free bath", "Up the steps at Beechen Cliff for the best free view of Bath.", "🏞️", "Alexandra Park Bath"],
+        ["Canal towpath to Bathampton", "free bath", "Flat, quiet, about two miles along the Kennet & Avon from Sydney Gardens.", "🛶", "Kennet and Avon Canal Bathampton"],
+        ["Royal Crescent and the Circus", "free bath quick eve", "The famous curve, then round the corner to the full circle. Fifteen minutes, start to finish.", "🏛️", "Royal Crescent Bath"],
+        ["Pulteney Bridge and the weir", "free bath quick eve", "Lean on the rail and watch the water. Best just before dark.", "🌉", "Pulteney Weir Bath"],
+        ["Two Tunnels Greenway", "free bath rain", "Walk or cycle through old railway tunnels. The long one runs over a mile underground, lit, with music.", "🚇", "Two Tunnels Greenway Bath"],
+        ["Sham Castle", "free bath", "A castle front with nothing behind it, on the hill above the university road. Good view back.", "🏰", "Sham Castle Bath"],
+        ["Little Solsbury Hill", "free bath", "A flat-topped hill fort with a view over the whole valley.", "⛰️", "Little Solsbury Hill"],
+        ["Prior Park Landscape Garden", "bath", "A steep garden running down to a Palladian bridge over a lake. National Trust, paid entry.", "🌳", "Prior Park Landscape Garden"],
+        ["Bristol & Bath Railway Path", "free", "Thirteen traffic-free miles between the two cities. Do a section, or all of it on a bike.", "🚲", "Bristol and Bath Railway Path"],
+        ["Harbourside loop", "free bristol eve", "A flat lap of the Floating Harbour past the boats and cranes. Get the ferry back if your legs go.", "⚓", "Bristol Harbourside"],
+        ["Walk across the Clifton Suspension Bridge", "free bristol eve", "Free on foot. Look down if you dare. It’s lit up after dark.", "🌉", "Clifton Suspension Bridge"],
+        ["Brandon Hill and Cabot Tower", "free bristol quick", "A park just off Park Street with a tower you can climb for nothing.", "🗼", "Cabot Tower Bristol"],
+        ["The Downs and Sea Walls", "free bristol", "Huge open grass on the edge of Clifton, ending at a viewpoint over the gorge.", "🌬️", "Sea Walls Bristol"],
+        ["Leigh Woods", "free bristol", "Proper woodland just over the bridge, with marked trails and gorge views.", "🌲", "Leigh Woods Bristol"],
+        ["Ashton Court Estate", "free bristol", "Deer park, big hills and a view back across the whole city.", "🦌", "Ashton Court Estate"],
+        ["Blaise Castle Estate", "free bristol", "Woods, a gorge and a little folly castle on top of the hill.", "🏰", "Blaise Castle Estate"],
+        ["Snuff Mills to Oldbury Court", "free bristol", "A shady riverside path along the Frome. Feels miles from the city.", "🍃", "Snuff Mills Bristol"],
+        ["Troopers Hill", "free bristol quick", "A rough little hill with an old chimney on top and views down the Avon.", "🏭", "Troopers Hill Bristol"],
+        ["Arnos Vale Cemetery", "free bristol", "A Victorian cemetery half reclaimed by woodland. Peaceful rather than creepy.", "🪦", "Arnos Vale Cemetery"],
+        ["Stoke Park Estate", "free bristol", "The big yellow house on the hill you see from the M32. You can walk right up.", "🟡", "Stoke Park Estate Bristol"],
+        ["Christmas Steps and the Old City", "free bristol quick eve", "A steep lane of tiny shops, then the old streets around Corn Street.", "🪜", "Christmas Steps Bristol"],
+        ["Sunset walk", "free quick eve", "Look up the sunset time and be somewhere high ten minutes before.", "🌇", "-"],
+        ["Walk home a way you’ve never been", "free solo quick", "Turn down the street you always pass.", "🧭", "-"],
+        ["Coin-flip walk", "free friends quick", "Heads left, tails right, at every junction. See where you end up in half an hour.", "🪙", "-"],
+        ["Colour photo walk", "free quick", "Pick one colour. Photograph ten things that are it.", "📷", "-"],
+        ["Geocaching", "free", "A free app shows hidden containers near you. There are hundreds in both cities.", "📍", "-"],
+        ["Get off the bus a stop early", "free solo quick", "The cheapest walk there is.", "🚌", "-"],
+      ] },
+
+      { id: "parks", where: "out", label: "Parks & nature", hue: 110, rows: [
+        ["Royal Victoria Park", "free bath", "Bath’s big one: botanical gardens, a huge play area, a skate park and loads of grass.", "🌳", "Royal Victoria Park Bath"],
+        ["Sydney Gardens", "free bath quick", "A small park where the railway and the canal both cut straight through.", "🚂", "Sydney Gardens Bath"],
+        ["Parade Gardens", "bath quick", "Deckchairs by the river in the middle of town. Small charge for visitors in summer.", "🌷", "Parade Gardens Bath"],
+        ["Henrietta Park", "free bath quick", "A quiet square of trees five minutes from Pulteney Bridge.", "🍂", "Henrietta Park Bath"],
+        ["Bath City Farm", "free bath", "Goats, pigs and chickens on a hillside with a view over the city. Free, donations welcome.", "🐐", "Bath City Farm"],
+        ["Castle Park", "free bristol quick", "Grass by the river behind the shops, with a bombed-out church in the middle.", "⛪", "Castle Park Bristol"],
+        ["Queen Square", "free bristol quick", "A big Georgian square near the harbour. Good for lunch on the grass.", "🟩", "Queen Square Bristol"],
+        ["College Green", "free bristol quick eve", "The lawn in front of the cathedral where everyone ends up sitting.", "🌿", "College Green Bristol"],
+        ["St Andrews Park", "free bristol", "A neighbourhood park off Gloucester Road, packed on a sunny day.", "☀️", "St Andrews Park Bristol"],
+        ["Eastville Park", "free bristol", "A lake, herons, and a long flat lap for walking or running.", "🦆", "Eastville Park Bristol"],
+        ["Victoria Park", "free bristol", "South Bristol’s hill park, with a skyline view from the top.", "🌄", "Victoria Park Bedminster Bristol"],
+        ["Windmill Hill City Farm", "free bristol", "Farm animals and a café in Bedminster. Free to walk round.", "🐖", "Windmill Hill City Farm"],
+        ["St Werburghs City Farm", "free bristol", "A small farm tucked behind the allotments. Free.", "🐑", "St Werburghs City Farm"],
+        ["Bristol Zoo Project", "bristol", "Big outdoor zoo near Cribbs: bears, wolves, giraffes. Paid, allow half a day.", "🐻", "Bristol Zoo Project"],
+        ["Noah’s Ark Zoo Farm", "bristol", "Elephants, big cats and a giant maze, a few miles west of Bristol. Paid.", "🐘", "Noah's Ark Zoo Farm"],
+        ["Avon Valley Adventure & Wildlife Park", "", "Animals, play areas and a river, at Keynsham between the two cities. Paid.", "🦙", "Avon Valley Adventure and Wildlife Park"],
+        ["University of Bristol Botanic Garden", "bristol", "Glasshouses and odd plants in Stoke Bishop. Paid, check opening days.", "🌺", "University of Bristol Botanic Garden"],
+        ["Conham River Park", "free bristol", "A wooded bend of the Avon in east Bristol with a little ferry across.", "🌊", "Conham River Park"],
+        ["Picnic in the park", "friends", "Supermarket meal deals and a blanket. That’s a plan.", "🧺", "parks near me"],
+        ["Frisbee or a kickabout", "free friends quick", "Any patch of grass. Bring one thing to throw or kick.", "🥏", "-"],
+        ["Read under a tree", "free solo", "Book, drink, no rush.", "📖", "-"],
+        ["Feed the ducks", "free quick", "Oats or peas, not bread.", "🦆", "-"],
+        ["Outdoor gym", "free solo quick", "Lots of parks have free exercise kit. Nobody’s using it.", "💪", "outdoor gym near me"],
+        ["Blackberry or conker hunt", "free quick", "Late summer for blackberries, autumn for conkers. Any hedge or big park.", "🌰", "-"],
+        ["Birdwatching", "free solo", "Herons and kingfishers on the river, peregrines in the Avon Gorge.", "🐦", "-"],
+      ] },
+
+      { id: "sights", where: "out", label: "Sights & museums", hue: 265, rows: [
+        ["The Roman Baths", "bath rain", "The reason the city exists. Two thousand years old and still steaming. Paid; no, you can’t get in.", "🏛️", "Roman Baths Bath"],
+        ["Bath Abbey", "bath rain quick", "The fan-vaulted ceiling is worth five minutes. Tower tours take you up 212 steps.", "⛪", "Bath Abbey"],
+        ["Bath World Heritage Centre", "free bath rain quick", "A free, quick explanation of why the whole city is protected.", "🌍", "Bath World Heritage Centre"],
+        ["No. 1 Royal Crescent", "bath rain", "A Crescent house set up exactly as it was in the 1700s. Paid.", "🕯️", "No 1 Royal Crescent Bath"],
+        ["The Holburne Museum", "bath rain", "Art at the end of Great Pulteney Street, with a garden café at the back.", "🖼️", "Holburne Museum Bath"],
+        ["Victoria Art Gallery", "bath rain quick", "Paintings next to Pulteney Bridge. Check what the current show is.", "🎨", "Victoria Art Gallery Bath"],
+        ["Herschel Museum of Astronomy", "bath rain", "The house whose back garden Uranus was discovered from.", "🔭", "Herschel Museum of Astronomy"],
+        ["Museum of Bath at Work", "bath rain", "A whole Victorian engineering works and fizzy-drinks factory, kept as it was.", "⚙️", "Museum of Bath at Work"],
+        ["American Museum & Gardens", "bath", "A manor above the valley at Claverton with big gardens and a bigger view.", "🗽", "American Museum and Gardens Bath"],
+        ["Mary Shelley’s House of Frankenstein", "bath rain eve", "Four floors of gothic horror on Gay Street. Properly creepy. Check the age guidance.", "🧟", "Mary Shelley's House of Frankenstein Bath"],
+        ["Jane Austen Centre", "bath rain", "Costumed guides and a lot of bonnets, on the street where she lived.", "🪶", "Jane Austen Centre Bath"],
+        ["Museum of East Asian Art", "bath rain quick", "A small, calm museum of jade, ceramics and bronzes near the Circus.", "🏮", "Museum of East Asian Art Bath"],
+        ["Brunel’s SS Great Britain", "bristol rain", "Walk under the hull of the first great ocean liner, then all over the decks. Paid.", "🚢", "SS Great Britain Bristol"],
+        ["M Shed", "free bristol rain", "Bristol’s own story on the dockside, with working cranes outside. Free.", "🏗️", "M Shed Bristol"],
+        ["Bristol Museum & Art Gallery", "free bristol rain", "Dinosaurs, mummies, a Banksy and a biplane hanging from the ceiling. Free.", "🦕", "Bristol Museum and Art Gallery"],
+        ["We The Curious", "bristol rain", "Hands-on science centre with a planetarium, on the Harbourside. Paid.", "🧪", "We The Curious Bristol"],
+        ["Arnolfini", "free bristol rain quick", "Modern art in an old tea warehouse on the harbour. Free, and there’s a good bookshop.", "🧊", "Arnolfini Bristol"],
+        ["Aerospace Bristol", "bristol rain", "Walk on board the last Concorde ever to fly, at Filton. Paid.", "✈️", "Aerospace Bristol"],
+        ["Bristol Aquarium", "bristol rain", "Sharks, rays and a walk-through tunnel on the Harbourside. Paid.", "🦈", "Bristol Aquarium"],
+        ["Clifton Observatory and the Giant’s Cave", "bristol", "A camera obscura, and a tunnel that opens halfway down the cliff face. Small charge.", "🕳️", "Clifton Observatory"],
+        ["Clifton Suspension Bridge Visitor Centre", "free bristol rain quick", "How Brunel’s bridge was built, on the Leigh Woods side. Free.", "🌉", "Clifton Suspension Bridge Visitor Centre"],
+        ["Bristol Cathedral", "free bristol rain quick", "Free to wander. Quiet, huge, right on College Green.", "⛪", "Bristol Cathedral"],
+        ["St Mary Redcliffe", "free bristol rain quick", "An enormous Gothic church with one of the tallest spires in the country.", "🕍", "St Mary Redcliffe Bristol"],
+        ["The Red Lodge Museum", "free bristol rain quick", "A Tudor house hidden behind Park Row, with a panelled oak room. Free; check open days.", "🚪", "Red Lodge Museum Bristol"],
+        ["The Georgian House Museum", "free bristol rain quick", "An 18th-century townhouse from attic to kitchen. Free; check open days.", "🏠", "Georgian House Museum Bristol"],
+        ["Underfall Yard", "free bristol quick", "A working boatyard with a free visitor centre on how the harbour stays full.", "🛠️", "Underfall Yard Bristol"],
+        ["The Matthew", "free bristol quick", "A full-size replica of the ship that sailed to Newfoundland in 1497. Usually free to step aboard.", "⛵", "The Matthew Bristol"],
+        ["Banksy hunt", "free bristol", "Well Hung Lover off Park Street, the Girl with the Pierced Eardrum by the docks, Mild Mild West in Stokes Croft.", "🎨", "Banksy Well Hung Lover Bristol"],
+        ["Street art in Stokes Croft and Nelson Street", "free bristol quick", "Whole buildings painted top to bottom. It changes every few months.", "🖌️", "Nelson Street Bristol street art"],
+        ["North Street murals", "free bristol", "Bedminster’s main street is an open-air gallery left behind by Upfest.", "🌈", "North Street Bedminster Bristol"],
+        ["Spike Island", "free bristol rain quick", "Artists’ studios and free exhibitions in an old tea-packing factory.", "🏭", "Spike Island Bristol"],
+        ["Blaise Museum", "free bristol rain quick", "A big house full of old toys and everyday things, in the middle of the estate. Free; check open days.", "🧸", "Blaise Museum Bristol"],
+        ["Blue plaque hunt", "free quick", "Both cities are covered in them. Find five and look up who they were.", "🔵", "-"],
+        ["Be a tourist in your own city", "free", "Do the thing visitors queue for that you’ve somehow never done.", "🧳", "-"],
+        ["Go inside a building you always walk past", "free quick rain", "A church, a gallery, the library, the market hall.", "🚪", "-"],
+      ] },
+
+      { id: "eat", where: "out", label: "Eat & drink", hue: 25, rows: [
+        ["Sally Lunn’s", "bath rain", "The famous giant bun, in one of the oldest houses in Bath.", "🥯", "Sally Lunn's Bath"],
+        ["Watch fudge being made", "free bath rain quick", "The fudge shop by the Abbey makes it on a marble slab in front of you. There are usually samples.", "🍬", "Fudge Kitchen Bath"],
+        ["Kingsmead Square", "bath quick", "A little square of cafés and a gelato shop under a huge plane tree.", "🍦", "Kingsmead Square Bath"],
+        ["Green Park Station market", "bath rain", "Food stalls and a Saturday farmers’ market under an old railway station roof.", "🥖", "Green Park Station Bath"],
+        ["Bath Guildhall Market", "bath rain quick", "A covered market with a café, sweets and cheap bits and bobs.", "🧀", "Bath Guildhall Market"],
+        ["St Nicholas Market lunch", "bristol rain", "A covered arcade of food stalls: pies, falafel, curries, noodles. Busy at lunchtime.", "🥙", "St Nicholas Market Bristol"],
+        ["Wapping Wharf and Cargo", "bristol eve", "Tiny restaurants and takeaway hatches built into shipping containers by the harbour.", "📦", "Wapping Wharf Bristol"],
+        ["Harbourside street food market", "bristol", "Stalls along the waterfront at weekends.", "🌯", "Harbourside Market Bristol"],
+        ["Tobacco Factory Sunday market", "bristol", "Food, bakes and makers in Bedminster every Sunday morning.", "🧺", "Tobacco Factory Market Bristol"],
+        ["St Mark’s Road", "bristol", "Easton’s food street: a famous spice supermarket, sweet shops and very good cheap eats.", "🍛", "St Marks Road Easton Bristol"],
+        ["Gloucester Road cafés", "bristol rain", "Miles of independent cafés and bakeries. Pick the one with the best window.", "☕", "Gloucester Road Bristol cafes"],
+        ["Clifton Village", "bristol", "Cafés, ice cream and an arcade of small shops, two minutes from the bridge.", "🧁", "Clifton Village Bristol"],
+        ["Bubble tea", "quick rain eve", "Pick the strangest flavour on the board.", "🧋", "bubble tea near me"],
+        ["Hot chocolate crawl", "friends rain", "Three cafés, one hot chocolate in each, marks out of ten.", "☕", "best hot chocolate near me"],
+        ["Ice cream walk", "quick", "One scoop, then walk until it’s gone.", "🍨", "ice cream near me"],
+        ["Chips by the water", "quick eve", "A cone of chips on the harbour wall or beside the weir.", "🍟", "fish and chips near me"],
+        ["Try a cuisine you’ve never had", "friends eve", "Ethiopian, Korean, Sri Lankan, Lebanese. Both cities have most things.", "🍢", "restaurants near me"],
+        ["Best lunch for under a fiver", "friends quick", "Split up, ten minutes, meet back and compare.", "💷", "-"],
+        ["Bakery run", "quick", "Something still warm, eaten on the nearest bench.", "🥐", "bakery near me"],
+        ["Dessert place", "friends eve rain", "Waffles, cookie dough, sundaes. Share one; they’re huge.", "🧇", "dessert near me"],
+        ["Milkshake", "quick", "The thick kind you can barely get up the straw.", "🥤", "milkshake near me"],
+        ["Breakfast out", "", "A proper café fry-up or pancakes on a weekend morning.", "🍳", "breakfast cafe near me"],
+        ["Pizza by the slice", "quick eve", "Cheap, fast, eaten standing up.", "🍕", "pizza slice near me"],
+        ["Ramen or noodles", "rain eve", "A big bowl on a cold day.", "🍜", "ramen near me"],
+        ["Afternoon tea", "friends rain", "Bath is famous for it. Sandwiches, scones, too much cake.", "🫖", "afternoon tea near me"],
+        ["Burger taste-off", "friends eve", "Two places, same order, one verdict.", "🍔", "burgers near me"],
+        ["Meal deal picnic", "quick", "Supermarket lunch, best bench you can find.", "🥪", "-"],
+        ["Sushi", "rain", "Start with the cucumber rolls and work up.", "🍣", "sushi near me"],
+        ["Doughnuts", "quick", "The fancy filled kind. Get a box and split it.", "🍩", "doughnuts near me"],
+      ] },
+
+      { id: "play", where: "out", label: "Fun & games", hue: 300, rows: [
+        ["Bowling", "friends rain eve", "Bristol has lanes at Avonmeads and Cribbs Causeway. Bumpers are nothing to be ashamed of.", "🎳", "bowling near me"],
+        ["Adventure golf in Royal Victoria Park", "bath friends", "Eighteen holes of waterfalls and obstacles, outdoors.", "⛳", "Victoria Falls Adventure Golf Bath"],
+        ["Indoor adventure golf at Cabot Circus", "bristol friends rain eve", "Jungle-themed mini golf inside the shopping centre.", "🌴", "Jungle Rumble Adventure Golf Bristol"],
+        ["Arcade", "friends rain eve", "Air hockey, basketball hoops, claw machines. Set a spending limit first.", "🕹️", "arcade near me"],
+        ["Escape room", "friends rain eve", "Locked in for an hour with puzzles. Both cities have several; check the age rules.", "🔐", "escape room near me"],
+        ["Trampoline park", "friends rain", "An hour of bouncing is far more tiring than it sounds.", "🤸", "trampoline park near me"],
+        ["Ice skating", "bristol friends rain eve", "There’s a full-size rink at Cribbs Causeway, open all year.", "⛸️", "Planet Ice Bristol"],
+        ["Bouldering", "rain eve", "Low walls, thick mats, no ropes. Bristol has several centres with beginner sessions.", "🧗", "bouldering near me"],
+        ["Go-karting", "friends rain", "Indoor tracks take teenagers; check the height and age limits.", "🏎️", "go karting near me"],
+        ["Laser tag", "friends rain", "Dark room, flashing vest, no mercy.", "🔫", "laser tag near me"],
+        ["Pool or snooker", "friends rain eve", "Cheap by the hour. Check the hall lets under-18s in.", "🎱", "pool hall near me"],
+        ["Outdoor table tennis", "free friends quick", "Lots of parks have concrete tables. Bring bats and a ball.", "🏓", "outdoor table tennis near me"],
+        ["Board game café", "friends rain eve", "Pay a few pounds, pick from hundreds of games, stay for hours.", "🎲", "board game cafe near me"],
+        ["Pitch and putt or footgolf", "friends", "Ashton Court in Bristol and the Approach course in Bath both do short, cheap rounds.", "🏌️", "pitch and putt near me"],
+        ["Paint a pot", "friends rain", "Pottery cafés let you decorate a mug, then fire it for you to collect.", "🏺", "pottery painting near me"],
+        ["Roller skating", "friends", "A roller disco session, or hire skates and find a smooth path.", "🛼", "roller skating near me"],
+        ["Photo booth", "friends quick rain", "Four frames, four faces. Keep the strip.", "📸", "photo booth near me"],
+        ["VR arcade", "friends rain", "Book a booth and fight zombies in a headset.", "🥽", "virtual reality arcade near me"],
+        ["Karaoke booth", "friends rain eve", "A private room, so only your friends hear it.", "🎤", "karaoke booth near me"],
+        ["High ropes or zip wires", "friends", "Harness on, up in the trees. Book ahead and check the height limits.", "🌲", "high ropes near me"],
+        ["Paintball or airsoft", "friends", "A muddy morning in the woods. Age limits apply.", "🎯", "paintball near me"],
+        ["City treasure trail", "friends", "Follow clues round the streets. Buy a printed trail or write one for each other.", "🗺️", "-"],
+        ["The rock slide by the Observatory", "free bristol quick", "A strip of rock polished smooth by two hundred years of people sliding down it.", "🪨", "Clifton Rock Slide"],
+        ["Crazy golf at the seaside", "trip friends", "Weston and Clevedon both have courses by the front.", "⛳", "crazy golf Weston-super-Mare"],
+      ] },
+
+      { id: "sport", where: "out", label: "Sport & active", hue: 170, rows: [
+        ["Go for a swim", "rain", "Both cities have public pools with cheap casual sessions. Check the timetable first.", "🏊", "swimming pool near me"],
+        ["Surf at The Wave", "bristol", "An inland surfing lake just north of Bristol, with lessons for total beginners. Paid, book ahead.", "🏄", "The Wave Bristol"],
+        ["Paddleboard or kayak on the harbour", "bristol", "Hire a board or join a session on Bristol’s Floating Harbour.", "🛶", "paddleboarding Bristol Harbour"],
+        ["Row or punt on the Avon", "bath friends", "The Victorian boating station hires out wooden boats in spring and summer.", "🚣", "Bath Boating Station"],
+        ["parkrun", "free", "A free timed 5K every Saturday at 9am. Ashton Court, Eastville and the Bath Skyline all have one. Walking it is fine.", "🏃", "parkrun near me"],
+        ["junior parkrun", "free quick", "Two kilometres on Sunday mornings for ages 4 to 14. Free.", "🏅", "junior parkrun near me"],
+        ["Cycle the Railway Path", "free", "Flat and traffic-free all the way between Bath and Bristol.", "🚴", "Bristol and Bath Railway Path"],
+        ["Mountain bike trails", "free bristol", "Marked trails through Ashton Court and Leigh Woods, from gentle to rocky.", "🚵", "Ashton Court mountain bike trails"],
+        ["Dean Lane skatepark", "free bristol", "Bedminster’s legendary concrete park. Go early if you’re learning.", "🛹", "Dean Lane Skatepark Bristol"],
+        ["Skate park in Royal Victoria Park", "free bath", "Bath’s main outdoor park for boards, scooters and BMX.", "🛹", "Royal Victoria Park skatepark Bath"],
+        ["Five-a-side", "friends eve", "Book a pitch for an hour and split it ten ways.", "⚽", "5 a side football pitch hire near me"],
+        ["Shoot some hoops", "free quick", "Find an outdoor court. One ball is all you need.", "🏀", "outdoor basketball court near me"],
+        ["Tennis in the park", "friends", "Park courts are cheap to book online, sometimes free.", "🎾", "public tennis courts near me"],
+        ["Badminton or squash", "friends rain eve", "Leisure centres hire courts by the hour and often lend rackets.", "🏸", "badminton court hire near me"],
+        ["Try a gym or a class", "rain eve", "Most gyms do a day pass or a free taster. Check the minimum age.", "🏋️", "gym day pass near me"],
+        ["Run by the water", "free solo quick", "A harbour lap in Bristol, the river or canal path in Bath.", "👟", "-"],
+        ["Driving range", "friends eve", "A bucket of balls and a mat. No golf skills required.", "🏌️", "golf driving range near me"],
+        ["Watch Bath Rugby", "bath friends", "Top-flight rugby at the Rec, right in the middle of the city.", "🏉", "The Recreation Ground Bath"],
+        ["Watch Bath City", "bath friends", "Non-league football at Twerton Park. Cheap, loud and close to the pitch.", "⚽", "Twerton Park Bath"],
+        ["Watch Bristol City or Bristol Bears", "bristol friends", "Football and rugby share Ashton Gate.", "🏟️", "Ashton Gate Stadium"],
+        ["Watch Bristol Rovers", "bristol friends", "The Gas, at the Memorial Stadium in Horfield.", "⚽", "Memorial Stadium Bristol"],
+        ["Watch Bristol Flyers", "bristol friends rain eve", "Professional basketball. Fast and noisy.", "🏀", "Bristol Flyers basketball"],
+        ["Watch county cricket", "bristol friends", "Gloucestershire play in Bishopston. A T20 evening is the fun one.", "🏏", "Seat Unique Stadium Bristol cricket"],
+        ["Join a club taster", "", "Climbing, rowing, martial arts, athletics. Most clubs let you try a session free.", "🥋", "sports clubs near me"],
+      ] },
+
+      { id: "shows", where: "out", label: "Cinema, shows & gigs", hue: 255, rows: [
+        ["Little Theatre Cinema", "bath rain eve", "A small independent cinema a few steps from the Abbey.", "🎬", "Little Theatre Cinema Bath"],
+        ["Odeon Bath", "bath rain eve", "The big multiplex in Kingsmead for the blockbusters.", "🍿", "Odeon Bath"],
+        ["Tivoli Cinema", "bath rain eve", "Sofas instead of seats, by SouthGate.", "🛋️", "Tivoli Cinema Bath"],
+        ["Watershed", "bristol rain eve", "Independent and foreign films on the Harbourside, with a café overlooking the water.", "🎞️", "Watershed Bristol"],
+        ["Everyman Bristol", "bristol rain eve", "Sofas and food brought to your seat, on Whiteladies Road.", "🛋️", "Everyman Bristol"],
+        ["Showcase Cinema de Lux", "bristol rain eve", "The multiplex on top of Cabot Circus.", "🍿", "Showcase Cinema de Lux Bristol"],
+        ["Vue Cribbs Causeway", "bristol rain eve", "Big screens next to the Mall.", "🎥", "Vue Cribbs Causeway"],
+        ["Cineworld Hengrove", "bristol rain eve", "South Bristol’s multiplex, next to the leisure park.", "🎥", "Cineworld Hengrove Bristol"],
+        ["Theatre Royal Bath", "bath rain eve", "One of the oldest theatres in the country. Look for cheap seats up in the gods.", "🎭", "Theatre Royal Bath"],
+        ["the egg", "bath rain", "A theatre built for young audiences, tucked behind the Theatre Royal.", "🥚", "the egg theatre Bath"],
+        ["Komedia Bath", "bath rain eve", "Comedy, gigs and film nights in a grand old cinema. Check the age limit for each show.", "😂", "Komedia Bath"],
+        ["The Forum", "bath rain eve", "Bath’s big art deco hall for touring bands and comedians.", "🎤", "The Forum Bath"],
+        ["Bristol Old Vic", "bristol rain eve", "The oldest continuously working theatre in the English-speaking world.", "🎭", "Bristol Old Vic"],
+        ["Bristol Hippodrome", "bristol rain eve", "Where the big touring musicals and the Christmas panto land.", "🎶", "Bristol Hippodrome"],
+        ["Bristol Beacon", "bristol rain eve", "The city’s concert hall: orchestras, bands and everything between.", "🎻", "Bristol Beacon"],
+        ["Tobacco Factory Theatres", "bristol rain eve", "A small stage in Bedminster where you sit right round the action.", "🎟️", "Tobacco Factory Theatres Bristol"],
+        ["See a gig", "friends rain eve", "Bristol’s venues host touring bands most nights. Lots are 14+, so check before you buy.", "🎸", "live music venues near me"],
+        ["Watch the buskers", "free quick", "Outside Bath Abbey or along Bristol’s Harbourside. Some are seriously good.", "🎷", "-"],
+        ["Free lunchtime concert", "free rain quick", "Churches and cathedrals in both cities put on free recitals. Look for a poster.", "🎹", "free lunchtime concerts near me"],
+        ["Open mic night", "free eve rain", "Watch people being brave. Or be one of them.", "🎙️", "open mic night near me"],
+        ["School, college or am-dram show", "rain eve", "Cheap tickets, and you probably know someone in it.", "🎬", "-"],
+        ["Planetarium show", "bristol rain", "Lie back under a dome of stars at the science centre on the Harbourside.", "🌌", "We The Curious Planetarium"],
+        ["Off-peak cinema", "rain", "Weekday daytime tickets are far cheaper. Most chains do a teen price.", "🎫", "cinema near me"],
+      ] },
+
+      { id: "shops", where: "out", label: "Shops & markets", hue: 330, rows: [
+        ["SouthGate", "bath rain", "Bath’s open-air shopping streets by the station, with all the big names.", "🛍️", "SouthGate Bath"],
+        ["Milsom Street", "bath", "The smart end of town. Good for window shopping.", "👜", "Milsom Street Bath"],
+        ["Walcot Street", "bath", "Bath’s artisan quarter: vintage, vinyl, salvage and odd little workshops.", "🧵", "Walcot Street Bath"],
+        ["Topping & Company Booksellers", "bath rain", "A huge bookshop in a grand old meeting house, with rolling ladders.", "📚", "Topping and Company Booksellers Bath"],
+        ["Mr B’s Emporium", "bath rain", "A warren of a bookshop where the staff will pick a book for you.", "📖", "Mr B's Emporium Bath"],
+        ["Cabot Circus", "bristol rain eve", "Bristol’s main shopping centre, under a giant glass roof.", "🛍️", "Cabot Circus Bristol"],
+        ["Park Street", "bristol", "A steep hill of independents: records, vintage, trainers, comics.", "🎧", "Park Street Bristol"],
+        ["Gloucester Road", "bristol", "Said to be one of the longest runs of independent shops in the country.", "🏪", "Gloucester Road Bristol"],
+        ["St Nicholas Market", "bristol rain", "Covered stalls of jewellery, records, hats, sweets and strange gifts.", "🧿", "St Nicholas Market Bristol"],
+        ["Clifton Arcade", "bristol rain quick", "A tiny Victorian arcade of vintage and antique shops.", "💎", "Clifton Arcade Bristol"],
+        ["The Mall at Cribbs Causeway", "bristol rain eve", "The big out-of-town one. Everything under one roof.", "🏬", "The Mall Cribbs Causeway"],
+        ["North Street", "bristol", "Bedminster’s high street: bakeries, plant shops, vintage and murals.", "🌵", "North Street Bedminster Bristol"],
+        ["Record shop dig", "rain", "Flip through the crates. Bristol has a big one on Nelson Street with a café inside.", "💿", "record shop near me"],
+        ["Charity shop challenge", "friends rain", "Five pounds each, half an hour, best outfit wins.", "🧥", "charity shops near me"],
+        ["An hour in a bookshop", "free solo rain", "Read the first page of ten books. Nobody minds.", "📚", "bookshop near me"],
+        ["Comic or game shop", "rain", "Manga, graphic novels, trading cards, dice.", "🦸", "comic shop near me"],
+        ["Vintage or kilo sale", "friends rain", "Pay by weight. Dig for the good stuff.", "👖", "vintage clothes shop near me"],
+        ["Car boot sale", "friends", "Weekend mornings. Take coins and haggle politely.", "🚗", "car boot sale near me"],
+        ["Three-pound sweet shop mission", "quick", "Spend exactly three pounds. To the penny.", "🍭", "sweet shop near me"],
+        ["Buy a plant", "quick rain", "Something hard to kill. Give it a name.", "🪴", "plant shop near me"],
+        ["Birthday present hunt", "rain", "Someone’s is coming up. Get it done early for once.", "🎁", "-"],
+        ["Window-shop for the thing you’re saving for", "free quick", "Go and look at it. Work out how many weeks away it is.", "🪟", "-"],
+        ["Art shop wander", "rain quick", "Pens, paint, sketchbooks. You’ll leave wanting to draw.", "🖌️", "art supplies shop near me"],
+        ["Try on trainers", "free rain quick", "No buying. Just research.", "👟", "-"],
+      ] },
+
+      { id: "hang", where: "out", label: "Hang out", hue: 200, rows: [
+        ["People-watch from a bench", "free quick", "One drink, one bench, a busy street. Invent their backstories.", "👀", "-"],
+        ["Meet a friend halfway", "friends", "Pick the midpoint between your houses and see what’s there.", "🤝", "-"],
+        ["Sit by the water", "free quick eve", "The weir in Bath, or the harbour steps in Bristol.", "🌊", "-"],
+        ["Spend an hour in the library", "free rain solo", "Warm, quiet, free wifi, and nobody asks what you’re doing. Both cities have a big central one.", "📚", "central library near me"],
+        ["Swap cities for the afternoon", "", "Bath to Bristol is about fifteen minutes by train. Go and be a visitor in the other one.", "🚆", "-"],
+        ["Ride a bus to the end of the line", "rain solo", "Top deck, front seat, headphones in. Then come back.", "🚌", "-"],
+        ["Cross the harbour by ferry", "bristol quick", "A few minutes on the water for small change.", "⛴️", "Bristol Ferry Boats"],
+        ["Watch the canal locks", "free bath quick", "Widcombe’s locks drop the canal into the river. One of them is among the deepest in the country.", "🚪", "Bath Deep Lock"],
+        ["Sketch a building", "free solo", "Both cities are full of show-offs. Pick one and draw it.", "✏️", "-"],
+        ["Golden-hour photos", "free quick eve", "The hour before sunset makes everything look expensive. Bath stone goes properly gold.", "📷", "-"],
+        ["Spot hot-air balloons", "free quick eve", "On calm summer evenings they drift over both cities. Get up somewhere high.", "🎈", "-"],
+        ["See the bridge lit up", "free bristol quick eve", "The Suspension Bridge is lit after dark. Best seen from the Observatory hill.", "🌉", "Clifton Observatory"],
+        ["Homework in a café", "solo rain", "One drink buys you an hour at a table. It feels less like work.", "💻", "quiet cafe near me"],
+        ["Sit somewhere quiet", "free solo quick rain", "A church or cathedral on a weekday is the calmest place in town.", "🕊️", "-"],
+        ["Volunteer for an hour", "free", "Litter picks, park groups, charity shops. Look for what’s on this weekend.", "🙌", "volunteering near me"],
+        ["Youth club or drop-in", "free friends eve rain", "Free pool tables, music rooms and someone to talk to. Search for your nearest.", "🏠", "youth club near me"],
+        ["Alphabet photo hunt", "free friends", "Something beginning with every letter, in order. X is the hard one.", "🔤", "-"],
+        ["Take a disposable camera out", "friends", "Twenty-seven shots, no deleting, and a week’s wait to see them.", "📸", "-"],
+        ["Garden centre or pet shop wander", "free rain quick", "Fish tanks, rabbits and a café. Oddly cheering.", "🐠", "garden centre near me"],
+        ["Take the train one stop", "solo", "Oldfield Park, Keynsham, Clifton Down. Get off, look about, come back.", "🚉", "-"],
+        ["Walk and talk", "free friends eve", "No plan, just a loop of lit streets and a catch-up.", "💬", "-"],
+      ] },
+
+      { id: "trips", where: "out", label: "Day trips", hue: 35, rows: [
+        ["Cheddar Gorge", "trip", "England’s biggest gorge. The clifftop walk is free; the caves are paid.", "⛰️", "Cheddar Gorge"],
+        ["Wookey Hole", "trip rain", "Show caves with an underground river and a witch legend. Paid.", "🦇", "Wookey Hole Caves"],
+        ["Wells", "trip", "England’s smallest city: a huge cathedral, a moated palace and a perfect medieval street.", "⛪", "Wells Cathedral"],
+        ["Glastonbury Tor", "trip free", "A steep climb to a ruined tower with a view over half of Somerset.", "🗼", "Glastonbury Tor"],
+        ["Weston-super-Mare", "trip", "Beach, donkeys, the Grand Pier and arcades. About half an hour by train from Bristol.", "🏖️", "Weston-super-Mare Grand Pier"],
+        ["Clevedon", "trip", "A delicate Victorian pier and a seawater lake you can swim or paddle in.", "🌊", "Clevedon Pier"],
+        ["Portishead", "trip", "A marina, a boating lake and an open-air pool in summer.", "⛵", "Portishead Lake Grounds"],
+        ["Bradford-on-Avon", "trip", "A small stone town on the river, about fifteen minutes by train from Bath.", "🌉", "Bradford-on-Avon"],
+        ["Lacock", "trip", "A village that looks unchanged in centuries, with an abbey used for filming.", "🏘️", "Lacock Abbey"],
+        ["Castle Combe", "trip free", "Often called the prettiest village in England. Small, so go early.", "🏡", "Castle Combe"],
+        ["Longleat", "trip", "A drive-through safari park with lions, giraffes and monkeys that steal wipers. Paid, all day.", "🦁", "Longleat Safari Park"],
+        ["Stonehenge", "trip", "About an hour’s drive from Bath. Bigger than you expect, or smaller; nobody agrees.", "🗿", "Stonehenge"],
+        ["Westonbirt Arboretum", "trip", "Thousands of trees from all over the world. Best in autumn. Paid.", "🍁", "Westonbirt Arboretum"],
+        ["Dyrham Park", "trip", "A deer park and a grand house in a fold of the hills between Bath and Bristol. National Trust.", "🦌", "Dyrham Park"],
+        ["Tyntesfield", "trip", "A Victorian Gothic mansion with gardens and woods, just outside Bristol. National Trust.", "🏰", "Tyntesfield"],
+        ["Chew Valley Lake", "trip free", "A huge reservoir south of Bristol with a lakeside path and birdwatching.", "🦢", "Chew Valley Lake"],
+        ["Avon Valley Railway", "trip", "Steam trains from Bitton station, right on the Railway Path.", "🚂", "Avon Valley Railway"],
+        ["Cardiff", "trip", "Under an hour by train from Bristol: a castle, arcades and the bay.", "🏴󠁧󠁢󠁷󠁬󠁳󠁿", "Cardiff Castle"],
+        ["Brean Down", "trip free", "A headland sticking out into the Bristol Channel, with a fort on the end.", "🌬️", "Brean Down"],
+        ["Slimbridge Wetland Centre", "trip", "Flamingos, otters and thousands of wild birds on the Severn. Paid.", "🦩", "WWT Slimbridge"],
+        ["Frome", "trip", "A hilly market town full of independent shops, a short train ride from Bath.", "🧺", "Frome town centre"],
+        ["Salisbury", "trip", "About an hour by train from Bath. The cathedral has Britain’s tallest spire.", "⛪", "Salisbury Cathedral"],
+        ["The Severn Beach line", "trip", "A cheap little train from Temple Meads along the gorge to the estuary and the big bridges.", "🚆", "Severn Beach"],
+        ["London for the day", "trip", "Around an hour and a half by train from either city. The big museums are free.", "🎡", "London"],
+      ] },
+
+      { id: "season", where: "out", label: "When it’s on", hue: 5, rows: [
+        ["Bath Christmas Market", "free bath eve", "Wooden chalets all round the Abbey from late November to mid-December.", "🎄", "Bath Christmas Market"],
+        ["Bristol Christmas Market", "free bristol eve", "Stalls and food through Broadmead in November and December.", "🎅", "Bristol Christmas Market"],
+        ["Bath on Ice", "bath friends eve", "An outdoor rink in Royal Victoria Park over the winter.", "⛸️", "Bath on Ice"],
+        ["Christmas lights walk", "free quick eve", "Town centre first, then the streets that really go for it.", "✨", "-"],
+        ["See a panto", "friends rain eve", "Both cities have a big one every December. Booing is compulsory.", "🎭", "pantomime near me"],
+        ["Bristol International Balloon Fiesta", "free bristol", "Over a hundred balloons take off from Ashton Court at dawn and dusk in August. Free to get in.", "🎈", "Bristol International Balloon Fiesta"],
+        ["Bristol Harbour Festival", "free bristol", "A July weekend of boats, music, dance and food all round the docks.", "⚓", "Bristol Harbour Festival"],
+        ["St Pauls Carnival", "free bristol", "Sound systems, costumes and jerk chicken in early July, in the years it runs.", "🥁", "St Pauls Carnival Bristol"],
+        ["Upfest", "free bristol", "Europe’s biggest street art festival takes over Bedminster, in the years it runs.", "🎨", "Upfest Bristol"],
+        ["Bristol Light Festival", "free bristol eve", "Giant light installations across the centre on winter evenings.", "💡", "Bristol Light Festival"],
+        ["Bath Carnival", "free bath", "A summer procession of drums, dancers and costumes through the city.", "🎉", "Bath Carnival"],
+        ["Bristol Open Doors", "free bristol", "One September weekend when buildings you can’t normally enter let everyone in.", "🚪", "Bristol Open Doors"],
+        ["Heritage Open Days", "free", "Each September, historic places across the country open free for a few days.", "🏛️", "Heritage Open Days"],
+        ["Bonfire Night fireworks", "friends eve", "Early November. Find an organised display, or a hill with a view of several.", "🎆", "fireworks display near me"],
+        ["Pumpkin picking", "friends", "Farms around both cities open their fields in October.", "🎃", "pumpkin picking near me"],
+        ["Ghost walk", "friends eve", "Guided after-dark tours of haunted streets. Bath has plenty of material.", "👻", "ghost walk near me"],
+        ["Outdoor cinema", "friends eve", "Summer screenings in parks and gardens. Take a blanket.", "📽️", "outdoor cinema near me"],
+        ["Outdoor pool or lido", "friends", "Open-air swimming on the few days a year it makes sense.", "🩱", "outdoor swimming pool near me"],
+        ["Easter trail", "friends", "National Trust places and parks run egg hunts over the Easter holidays.", "🐣", "Easter egg trail near me"],
+        ["Sledging", "free friends", "The moment it settles, every hill in Bath and Bristol fills up. A tray will do.", "🛷", "-"],
+        ["Cheer on a big run", "free", "The Bath Half in spring and Bristol’s races in May and September pass right through town.", "📣", "-"],
+      ] },
+    ];
+
+    // ---------- Everything to do (Explore) ----------
+    // Built from THING_GROUPS (home + out in town) plus MOVIES.
+    const THING_GROUP_BY_ID = new Map(THING_GROUPS.map((g) => [g.id, g]));
+    const THINGS = [];
+    THING_GROUPS.forEach((g) => {
+      g.rows.forEach(([title, tagStr, blurb, emoji, query], idx) => {
+        const tags = tagStr ? tagStr.split(" ").filter(Boolean) : [];
+        THINGS.push({
+          id: `${g.id}-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28)}`,
+          group: g.id,
+          groupLabel: g.label,
+          where: g.where,
+          hue: g.hue,
+          title,
+          tags,
+          blurb,
+          emoji,
+          query: query || "",
+        });
+      });
+    });
+    MOVIES.forEach((m) => {
+      const tags = ["movies"];
+      if (m.tags.includes("short")) tags.push("quick");
+      THINGS.push({
+        id: "m-" + m.id,
+        group: "movies",
+        groupLabel: "Movies",
+        where: "home",
+        hue: m.hue,
+        title: m.title,
+        year: m.year,
+        tags,
+        movieTags: m.tags,
+        blurb: m.blurb,
+        local: m.local,
+        emoji: m.emoji,
+        movie: m,
+      });
+    });
+    const THING_BY_ID = new Map(THINGS.map((x) => [x.id, x]));
+
+    const SAVED_THINGS_KEY = "senzer_saved_things";
+    const EXPLORE_PAGE = 12;
+    let exWhere = "all"; // all | home | out
+    let exGroup = "all";
+    let exMood = "all"; // movie mood chip when exGroup === "movies"
+    let exQuick = "";   // "", "free", "quick", "friends", "solo", "rain", "eve", "bath", "bristol"
+    let exQuery = "";
+    let exShown = EXPLORE_PAGE;
+    let exPickId = "";
+    let exSheetId = "";
+    let exSheetOpener = null;
+    let exploreReady = false;
+
+    const EX_QUICK_FILTERS = [
+      ["free", "Free"],
+      ["quick", "Quick"],
+      ["friends", "With friends"],
+      ["solo", "Solo"],
+      ["rain", "Rainy day"],
+      ["eve", "Evening"],
+      ["bath", "Bath"],
+      ["bristol", "Bristol"],
+    ];
+
+    function getSavedThings() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SAVED_THINGS_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveSavedThings(obj) {
+      try { localStorage.setItem(SAVED_THINGS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    // Carry over any watchlist entries saved earlier
+    (() => {
+      const old = getWatchlist();
+      const keys = Object.keys(old);
+      if (!keys.length) return;
+      const cur = getSavedThings();
+      let changed = false;
+      keys.forEach((mid) => {
+        const tid = "m-" + mid;
+        if (THING_BY_ID.has(tid) && !cur[tid]) {
+          cur[tid] = { at: old[mid].at || Date.now(), done: !!old[mid].seen };
+          changed = true;
+        }
+      });
+      if (changed) saveSavedThings(cur);
+    })();
+
+    function thingMatches(t) {
+      if (exWhere !== "all" && t.where !== exWhere) return false;
+      if (exGroup !== "all" && t.group !== exGroup) return false;
+      if (exGroup === "movies" && exMood !== "all") {
+        if (!t.movieTags || !t.movieTags.includes(exMood)) return false;
+      }
+      if (exQuick) {
+        if (exQuick === "free") {
+          if (t.movie) return false;
+          if (!t.tags.includes("free")) return false;
+        } else if (exQuick === "quick") {
+          if (!t.tags.includes("quick")) return false;
+        } else if (exQuick === "friends") {
+          if (t.tags.includes("solo") && !t.tags.includes("friends")) return false;
+        } else if (exQuick === "solo") {
+          if (t.tags.includes("friends") && !t.tags.includes("solo")) return false;
+        } else if (exQuick === "rain") {
+          if (t.where === "out" && !t.tags.includes("rain")) return false;
+        } else if (exQuick === "eve") {
+          if (t.where === "out" && !t.tags.includes("eve")) return false;
+        } else if (exQuick === "bath") {
+          if (t.where !== "out" || t.tags.includes("bristol") || t.tags.includes("trip")) return false;
+        } else if (exQuick === "bristol") {
+          if (t.where !== "out" || t.tags.includes("bath") || t.tags.includes("trip")) return false;
+        }
+      }
+      if (exQuery) {
+        const q = exQuery.toLowerCase();
+        const hay = (t.title + " " + t.blurb + " " + t.groupLabel + " " + (t.local || "") + " " + (t.tags || []).join(" ")).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function thingDayRank(t) {
+      let h = dayNumber() % 9973;
+      for (let i = 0; i < t.id.length; i++) h = (h * 31 + t.id.charCodeAt(i)) % 1000003;
+      return h;
+    }
+
+    function filteredThings() {
+      return THINGS.filter(thingMatches).sort((a, b) => thingDayRank(a) - thingDayRank(b));
+    }
+
+    function thingMetaText(t) {
+      if (t.movie) return `${t.year} · ${movieTagText(t.movie, 1)}`;
+      const bits = [];
+      if (t.tags.includes("bath")) bits.push("Bath");
+      else if (t.tags.includes("bristol")) bits.push("Bristol");
+      else if (t.tags.includes("trip")) bits.push("Day trip");
+      else bits.push(t.where === "home" ? "At home" : "Bath & Bristol");
+      if (t.tags.includes("free")) bits.push("Free");
+      else if (t.tags.includes("quick")) bits.push("Quick");
+      return bits.join(" · ");
+    }
+
+    function thingBadges(t) {
+      if (t.movie) return t.movieTags.filter((x) => x !== "short").map((x) => MOVIE_TAG_LABEL[x]);
+      const out = [t.groupLabel];
+      if (t.tags.includes("bath")) out.push("Bath");
+      else if (t.tags.includes("bristol")) out.push("Bristol");
+      else if (t.tags.includes("trip")) out.push("Day trip");
+      else out.push(t.where === "home" ? "At home" : "Bath & Bristol");
+      if (t.tags.includes("free")) out.push("Free");
+      if (t.tags.includes("quick")) out.push("Quick");
+      if (t.tags.includes("friends")) out.push("Good with friends");
+      if (t.tags.includes("rain")) out.push("Rain-proof");
+      if (t.tags.includes("eve")) out.push("Evening");
+      return out;
+    }
+
+    function renderExploreWhere() {
+      document.querySelectorAll("#exWhere button").forEach((b) => {
+        const on = b.dataset.exWhere === exWhere;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    function renderExploreGroups() {
+      const wrap = document.getElementById("exGroups");
+      if (!wrap) return;
+      const groups = THING_GROUPS.filter((g) => exWhere === "all" || g.where === exWhere);
+      if (exGroup !== "all" && !groups.some((g) => g.id === exGroup)) exGroup = "all";
+      const allBtn = `<button type="button" class="chip${exGroup === "all" ? " active" : ""}" data-ex-group="all" aria-pressed="${exGroup === "all"}">Everything</button>`;
+      wrap.innerHTML = allBtn + groups.map((g) =>
+        `<button type="button" class="chip${exGroup === g.id ? " active" : ""}" data-ex-group="${g.id}" aria-pressed="${exGroup === g.id}">${g.label}</button>`
+      ).join("");
+      const moodRow = document.getElementById("exMovieMoods");
+      if (moodRow) {
+        moodRow.hidden = exGroup !== "movies";
+        if (!moodRow.hidden) {
+          moodRow.innerHTML = MOVIE_TAGS.map(([id, label]) =>
+            `<button type="button" class="chip chip-sub${exMood === id ? " active" : ""}" data-ex-mood="${id}" aria-pressed="${exMood === id}">${label}</button>`
+          ).join("");
+        }
+      }
+    }
+
+    function renderExploreQuick() {
+      const wrap = document.getElementById("exQuick");
+      if (!wrap) return;
+      wrap.innerHTML = EX_QUICK_FILTERS.map(([id, label]) =>
+        `<button type="button" class="chip chip-sub${exQuick === id ? " active" : ""}" data-ex-quick="${id}" aria-pressed="${exQuick === id}">${label}</button>`
+      ).join("");
+    }
+
+    function renderExplorePick() {
+      const el = document.getElementById("exPickMain");
+      if (!el) return;
+      let t = THING_BY_ID.get(exPickId);
+      if (!t || !thingMatches(t)) {
+        const list = filteredThings();
+        t = list[0] || THINGS[0];
+        exPickId = t.id;
+      }
+      el.innerHTML = `<button type="button" class="movie-pick-card" data-thing-id="${t.id}">
+          <span class="poster poster-md" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span></span>
+          <span class="movie-pick-text">
+            <span class="movie-pick-kicker">${escapeHtml(t.groupLabel)} · ${t.where === "home" ? "At home" : "Out in town"}</span>
+            <strong>${escapeHtml(t.title)}</strong>
+            <span>${escapeHtml(thingMetaText(t))}</span>
+            <em>${escapeHtml(t.blurb)}</em>
+          </span>
+        </button>`;
+    }
+
+    function renderExploreGrid() {
+      const grid = document.getElementById("exGrid");
+      if (!grid) return;
+      const list = filteredThings();
+      const saved = getSavedThings();
+      const shown = list.slice(0, exShown);
+      if (!shown.length) {
+        grid.innerHTML = `<p class="empty-note" style="grid-column:1/-1">Nothing matches those filters. Clear a filter or try another search.</p>`;
+      } else {
+        grid.innerHTML = shown.map((t) => {
+          const s = saved[t.id];
+          const badge = s ? `<span class="poster-badge">${s.done ? "Done" : "Saved"}</span>` : "";
+          return `<button type="button" class="thing-card" data-thing-id="${t.id}">
+              <span class="thing-art" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span>${badge}</span>
+              <span class="thing-body">
+                <strong>${escapeHtml(t.title)}</strong>
+                <span>${escapeHtml(thingMetaText(t))}</span>
+              </span>
+            </button>`;
+        }).join("");
+      }
+      const count = document.getElementById("exCount");
+      if (count) {
+        const gLabel = exGroup === "all"
+          ? (exWhere === "home" ? "At home" : exWhere === "out" ? "Out in town" : "Everything")
+          : THING_GROUP_BY_ID.get(exGroup).label;
+        count.textContent = `${gLabel} · showing ${shown.length} of ${list.length}`;
+      }
+      const more = document.getElementById("btnMoreThings");
+      if (more) {
+        const left = list.length - shown.length;
+        more.hidden = left <= 0;
+        more.textContent = `Show ${Math.min(left, EXPLORE_PAGE)} more`;
+      }
+    }
+
+    function renderSavedThings() {
+      const wrap = document.getElementById("savedThings");
+      if (!wrap) return;
+      const saved = getSavedThings();
+      const items = Object.keys(saved)
+        .map((id) => ({ t: THING_BY_ID.get(id), s: saved[id] }))
+        .filter((x) => x.t)
+        .sort((a, b) => (a.s.done ? 1 : 0) - (b.s.done ? 1 : 0) || (b.s.at || 0) - (a.s.at || 0));
+      if (!items.length) {
+        wrap.innerHTML = `<p class="empty-note">Nothing saved yet. Tap any idea or film, then “Save for later”.</p>`;
+        return;
+      }
+      wrap.innerHTML = items.map(({ t, s }) =>
+        `<div class="watch-row${s.done ? " seen" : ""}">
+          <button type="button" class="watch-open" data-thing-id="${t.id}">
+            <span class="poster poster-xs" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span></span>
+            <span><strong>${escapeHtml(t.title)}</strong><span>${s.done ? "Done" : "To do"} · ${escapeHtml(t.groupLabel)}</span></span>
+          </button>
+          <button type="button" class="watch-tick" data-thing-done="${t.id}" aria-pressed="${!!s.done}" aria-label="${s.done ? "Mark as not done" : "Mark as done"}: ${escapeHtml(t.title)}">✓</button>
+        </div>`
+      ).join("");
+    }
+
+    function renderExploreCopy() {
+      const el = document.getElementById("exCopy");
+      if (!el) return;
+      const temp = parseFloat((document.getElementById("sz-bath").textContent || "").replace("°C", ""));
+      let line = `${THINGS.length} ideas — movies, games, cooking, walks, food, day trips and everything between.`;
+      if (!Number.isNaN(temp) && temp <= 7) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C out, so try At home or Rainy day.`;
+      else if (!Number.isNaN(temp) && temp >= 20) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C — good weather for Out in town.`;
+      el.textContent = line;
+    }
+
+    function renderExplore() {
+      if (!exploreReady) {
+        exploreReady = true;
+        renderExploreQuick();
+      }
+      renderExploreWhere();
+      renderExploreGroups();
+      renderExploreCopy();
+      renderExplorePick();
+      renderExploreGrid();
+      renderSavedThings();
+    }
+
+    function openExplore(opts) {
+      if (opts) {
+        if (opts.where) exWhere = opts.where;
+        if (opts.group) exGroup = opts.group;
+        if ("quick" in opts) exQuick = opts.quick;
+        exMood = "all";
+        exShown = EXPLORE_PAGE;
+      }
+      setTab("explore");
+    }
+
+    function syncThingSheetButtons() {
+      const t = THING_BY_ID.get(exSheetId);
+      const s = getSavedThings()[exSheetId];
+      const save = document.getElementById("btnMovieSave");
+      const seen = document.getElementById("btnMovieSeen");
+      save.textContent = s ? "✓ Saved" : (t && t.movie ? "Add to watchlist" : "Save for later");
+      save.classList.toggle("is-on", !!s);
+      save.setAttribute("aria-pressed", String(!!s));
+      const doneLabel = t && t.movie ? "Seen it" : "Done it";
+      seen.textContent = s && s.done ? "✓ " + doneLabel : doneLabel;
+      seen.classList.toggle("is-on", !!(s && s.done));
+      seen.setAttribute("aria-pressed", String(!!(s && s.done)));
+    }
+
+    function openThing(id, opener) {
+      const t = THING_BY_ID.get(id);
+      if (!t) return;
+      exSheetId = id;
+      exSheetOpener = opener || document.activeElement;
+      const poster = document.getElementById("movieSheetPoster");
+      poster.style.setProperty("--h", t.hue);
+      poster.innerHTML = `<span class="poster-emoji">${t.emoji}</span>`;
+      document.getElementById("movieSheetTitle").textContent = t.title;
+      document.getElementById("movieSheetMeta").textContent = t.movie
+        ? String(t.year) + (t.movieTags.includes("short") ? " · Under 1h 40m" : "")
+        : `${t.groupLabel} · ${thingMetaText(t)}`;
+      document.getElementById("movieSheetTags").innerHTML = thingBadges(t)
+        .map((label) => `<span>${escapeHtml(label)}</span>`).join("");
+      document.getElementById("movieSheetBlurb").textContent = t.blurb;
+      const local = document.getElementById("movieSheetLocal");
+      local.hidden = !t.local;
+      local.textContent = t.local || "";
+
+      const linksRow = document.getElementById("movieLinksRow");
+      const a1 = document.getElementById("movieTrailerLink");
+      const a2 = document.getElementById("movieWatchLink");
+      if (t.movie) {
+        linksRow.hidden = false;
+        a1.hidden = false;
+        a2.hidden = false;
+        a1.textContent = "Trailer";
+        a1.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(t.title + " " + t.year + " trailer");
+        a2.textContent = "Where to watch";
+        a2.href = "https://www.justwatch.com/uk/search?q=" + encodeURIComponent(t.title);
+      } else if (t.query === "-") {
+        linksRow.hidden = true;
+      } else if (t.where === "out") {
+        const mq = t.query || (t.title + " " + (t.tags.includes("bath") ? "Bath" : t.tags.includes("bristol") ? "Bristol" : "Bath Bristol"));
+        linksRow.hidden = false;
+        a1.hidden = false;
+        a2.hidden = false;
+        a1.textContent = "Open in Maps";
+        a1.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mq);
+        a2.textContent = "Look it up";
+        a2.href = "https://www.google.com/search?q=" + encodeURIComponent(mq);
+      } else {
+        const sq = t.query || t.title;
+        linksRow.hidden = false;
+        a1.hidden = false;
+        a2.hidden = false;
+        a1.textContent = "YouTube";
+        a1.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(sq);
+        a2.textContent = "Look it up";
+        a2.href = "https://www.google.com/search?q=" + encodeURIComponent(sq);
+      }
+
+      syncThingSheetButtons();
+      document.getElementById("movieOverlay").classList.add("show");
+      document.body.classList.add("sheet-open");
+      document.getElementById("btnCloseMovie").focus({ preventScroll: true });
+    }
+
+    function closeThing() {
+      const overlay = document.getElementById("movieOverlay");
+      if (!overlay.classList.contains("show")) return;
+      overlay.classList.remove("show");
+      document.body.classList.remove("sheet-open");
+      if (exSheetOpener && document.body.contains(exSheetOpener)) {
+        try { exSheetOpener.focus({ preventScroll: true }); } catch (e) {}
+      }
+      exSheetOpener = null;
+    }
+
+    function toggleSavedThing(id, field) {
+      const list = getSavedThings();
+      const cur = list[id];
+      if (field === "done") {
+        if (cur && cur.done) cur.done = false;
+        else list[id] = { at: (cur && cur.at) || Date.now(), done: true };
+      } else if (cur) {
+        delete list[id];
+      } else {
+        list[id] = { at: Date.now(), done: false };
+      }
+      saveSavedThings(list);
+      renderExploreGrid();
+      renderSavedThings();
+      if (exSheetId === id) syncThingSheetButtons();
+    }
+
+    function renderHomePicks() {
+      const el = document.getElementById("homeMovie");
+      if (el) {
+        const m = tonightsMovie();
+        el.dataset.thingId = "m-" + m.id;
+        el.setAttribute("aria-label", "Tonight’s movie: " + m.title);
+        el.innerHTML = `${posterHtml(m, "poster-sm")}
+          <span class="home-movie-text">
+            <strong>${escapeHtml(m.title)}</strong>
+            <span>${m.year} · ${escapeHtml(movieTagText(m, 2))}</span>
+            <em>${escapeHtml(m.blurb)}</em>
+          </span>
+          <i aria-hidden="true">›</i>`;
+      }
+      const outEl = document.getElementById("homeOutPick");
+      if (outEl) {
+        const outList = THINGS.filter((t) => t.where === "out");
+        const pick = outList[(dayNumber() * 13) % outList.length];
+        outEl.dataset.thingId = pick.id;
+        outEl.setAttribute("aria-label", "Out in town pick: " + pick.title);
+        outEl.innerHTML = `<span class="poster poster-sm" style="--h:${pick.hue}" aria-hidden="true"><span class="poster-emoji">${pick.emoji}</span></span>
+          <span class="home-movie-text">
+            <strong>${escapeHtml(pick.title)}</strong>
+            <span>${escapeHtml(pick.groupLabel)} · ${escapeHtml(thingMetaText(pick))}</span>
+            <em>${escapeHtml(pick.blurb)}</em>
+          </span>
+          <i aria-hidden="true">›</i>`;
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest ? e.target : null;
+      if (!t) return;
+      const card = t.closest("[data-thing-id]");
+      if (card) {
+        openThing(card.dataset.thingId, card);
+        return;
+      }
+      const goEx = t.closest("[data-open-explore]");
+      if (goEx) {
+        const [where, group] = goEx.dataset.openExplore.split(":");
+        openExplore({ where: where || "all", group: group || "all", quick: "" });
+        return;
+      }
+      const wb = t.closest("[data-ex-where]");
+      if (wb) {
+        exWhere = wb.dataset.exWhere;
+        exGroup = "all";
+        exMood = "all";
+        exShown = EXPLORE_PAGE;
+        renderExploreWhere();
+        renderExploreGroups();
+        renderExplorePick();
+        renderExploreGrid();
+        return;
+      }
+      const gb = t.closest("[data-ex-group]");
+      if (gb) {
+        exGroup = gb.dataset.exGroup;
+        exMood = "all";
+        exShown = EXPLORE_PAGE;
+        renderExploreGroups();
+        renderExplorePick();
+        renderExploreGrid();
+        return;
+      }
+      const mb = t.closest("[data-ex-mood]");
+      if (mb) {
+        exMood = mb.dataset.exMood;
+        exShown = EXPLORE_PAGE;
+        renderExploreGroups();
+        renderExplorePick();
+        renderExploreGrid();
+        return;
+      }
+      const qb = t.closest("[data-ex-quick]");
+      if (qb) {
+        exQuick = exQuick === qb.dataset.exQuick ? "" : qb.dataset.exQuick;
+        exShown = EXPLORE_PAGE;
+        renderExploreQuick();
+        renderExplorePick();
+        renderExploreGrid();
+        return;
+      }
+      const tick = t.closest("[data-thing-done]");
+      if (tick) toggleSavedThing(tick.dataset.thingDone, "done");
+    });
+
+    document.getElementById("exSearch").addEventListener("input", (e) => {
+      exQuery = (e.target.value || "").trim();
+      exShown = EXPLORE_PAGE;
+      renderExploreGrid();
+    });
+
+    document.getElementById("btnSurprise").addEventListener("click", () => {
+      const saved = getSavedThings();
+      let pool = filteredThings().filter((t) => !(saved[t.id] && saved[t.id].done) && t.id !== exPickId);
+      if (!pool.length) pool = filteredThings().filter((t) => t.id !== exPickId);
+      if (!pool.length) pool = THINGS;
+      exPickId = pool[Math.floor(Math.random() * pool.length)].id;
+      renderExplorePick();
+      const main = document.getElementById("exPickMain");
+      main.classList.remove("pop");
+      void main.offsetWidth;
+      main.classList.add("pop");
+    });
+
+    document.getElementById("btnMoreThings").addEventListener("click", () => {
+      exShown += EXPLORE_PAGE;
+      renderExploreGrid();
+    });
+
+    document.getElementById("btnCloseMovie").addEventListener("click", closeThing);
+    document.getElementById("movieOverlay").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeThing();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeThing();
+    });
+    document.getElementById("btnMovieSave").addEventListener("click", () => toggleSavedThing(exSheetId));
+    document.getElementById("btnMovieSeen").addEventListener("click", () => toggleSavedThing(exSheetId, "done"));
+    document.getElementById("btnMovieAsk").addEventListener("click", () => {
+      const t = THING_BY_ID.get(exSheetId);
+      if (!t) return;
+      closeThing();
+      setTab("board");
+      const input = document.getElementById("postInput");
+      if (input) {
+        const line = t.movie
+          ? `Movie night: anyone up for ${t.title} (${t.year})?`
+          : `Anyone up for ${t.title}?`;
+        input.value = line.slice(0, 280);
+        syncPostCharHint();
+        try { input.focus({ preventScroll: true }); } catch (err) {}
+        input.scrollIntoView({ block: "center" });
+      }
+    });
+
+    renderHomePicks();
+
+    function updateGreeting() {
+      const el = document.getElementById("homeGreeting");
+      if (!el) return;
+      const hour = new Date().getHours();
+      const part = hour < 5 ? "Still up" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+      const session = typeof getSession === "function" ? getSession() : null;
+      const name = session && (session.name || session.username);
+      el.textContent = name ? `${part}, ${name}` : `${part} · Bath & Bristol`;
+    }
+    updateGreeting();
+    setInterval(updateGreeting, 10 * 60 * 1000);
 
     // Show popup whenever a newer version.json is live
     const VERSION_KEY = "senzer_version";
@@ -7255,7 +9654,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=39").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=40").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
