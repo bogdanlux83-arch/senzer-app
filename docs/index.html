@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=40">
+  <link rel="manifest" href="./manifest.webmanifest?v=41">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3599,6 +3599,146 @@
     @media (hover: hover) and (pointer: fine) {
       .thing-card:hover { border-color: rgba(139, 92, 246, 0.5); }
     }
+
+    /* ---- Purple palette (2026-12-21-02): a full range of violets, used across the app ---- */
+    :root {
+      --lavender: #c4b5fd;
+      --lilac: #d8b4fe;
+      --orchid: #e0b3ff;
+      --amethyst: #9b5de5;
+      --royal: #7c3aed;
+      --grape: #5b21b6;
+      --plum: #3b0764;
+      --eggplant: #2a0f45;
+      --bg: #0c0914;
+      --card: #15111f;
+      --panel: #171223;
+      --surface: linear-gradient(160deg, rgba(155, 93, 229, 0.17), rgba(124, 58, 237, 0.05) 55%, rgba(255, 255, 255, 0.02));
+      --surface-border: rgba(185, 131, 255, 0.2);
+      --accent: #9b5de5;
+      --accent-strong: #7c3aed;
+      --accent-soft: rgba(155, 93, 229, 0.2);
+      --accent-text: #dcc2ff;
+      --kicker: #c9a6ff;
+      --btn-grad: linear-gradient(135deg, #8453f2 0%, #7c3aed 52%, #5b21b6 100%);
+      --field: rgba(185, 131, 255, 0.08);
+      --glow: rgba(155, 93, 229, 0.4);
+    }
+    body.light {
+      --bg: #f6f3fc;
+      --card: #ffffff;
+      --panel: #ffffff;
+      --surface: linear-gradient(160deg, #ffffff, #f2ecfd);
+      --surface-border: rgba(109, 40, 217, 0.16);
+      --accent: #8b5cf6;
+      --accent-strong: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.11);
+      --accent-text: #6d28d9;
+      --kicker: #7c3aed;
+      --btn-grad: linear-gradient(135deg, #7c3aed 0%, #6d28d9 55%, #4c1d95 100%);
+      --field: rgba(109, 40, 217, 0.07);
+      --glow: rgba(124, 58, 237, 0.22);
+    }
+
+    /* Backdrop: layered violets, not one purple spot */
+    body {
+      background:
+        radial-gradient(ellipse 95% 42% at 50% -14%, rgba(155, 93, 229, 0.34), transparent 62%),
+        radial-gradient(ellipse 55% 32% at 105% 38%, rgba(192, 132, 252, 0.15), transparent 60%),
+        radial-gradient(ellipse 60% 36% at -5% 88%, rgba(91, 33, 182, 0.26), transparent 62%),
+        radial-gradient(ellipse 40% 26% at 60% 62%, rgba(59, 7, 100, 0.22), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    body.light {
+      background:
+        radial-gradient(ellipse 95% 42% at 50% -14%, rgba(167, 139, 250, 0.42), transparent 62%),
+        radial-gradient(ellipse 55% 32% at 105% 40%, rgba(216, 180, 254, 0.3), transparent 60%),
+        radial-gradient(ellipse 60% 36% at -5% 90%, rgba(196, 181, 253, 0.32), transparent 62%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    /* Hero: plum into violet into lilac */
+    .home-hero {
+      background:
+        linear-gradient(150deg, rgba(155, 93, 229, 0.46) 0%, rgba(124, 58, 237, 0.2) 42%, rgba(59, 7, 100, 0.22) 100%),
+        var(--surface);
+      border-color: rgba(200, 160, 255, 0.24);
+    }
+    body.light .home-hero {
+      background:
+        linear-gradient(150deg, rgba(196, 167, 255, 0.55) 0%, rgba(237, 228, 255, 0.7) 52%, #ffffff 100%),
+        var(--surface);
+      border-color: rgba(109, 40, 217, 0.16);
+    }
+
+    /* Jump-in tiles: each one a different purple */
+    .quick-grid .quick:nth-child(1) { border-color: rgba(196, 181, 253, 0.26); background: linear-gradient(160deg, rgba(196, 181, 253, 0.14), rgba(196, 181, 253, 0.02)), var(--surface); }
+    .quick-grid .quick:nth-child(2) { border-color: rgba(224, 179, 255, 0.26); background: linear-gradient(160deg, rgba(224, 179, 255, 0.14), rgba(224, 179, 255, 0.02)), var(--surface); }
+    .quick-grid .quick:nth-child(3) { border-color: rgba(155, 93, 229, 0.34); background: linear-gradient(160deg, rgba(155, 93, 229, 0.2), rgba(155, 93, 229, 0.03)), var(--surface); }
+    .quick-grid .quick:nth-child(4) { border-color: rgba(91, 33, 182, 0.5); background: linear-gradient(160deg, rgba(91, 33, 182, 0.34), rgba(59, 7, 100, 0.1)), var(--surface); }
+    .quick-grid .quick:nth-child(1) .quick-ico { background: rgba(196, 181, 253, 0.2); color: #e4dbff; }
+    .quick-grid .quick:nth-child(2) .quick-ico { background: rgba(224, 179, 255, 0.2); color: #f0ddff; }
+    .quick-grid .quick:nth-child(3) .quick-ico { background: rgba(155, 93, 229, 0.3); color: #e2cbff; }
+    .quick-grid .quick:nth-child(4) .quick-ico { background: rgba(91, 33, 182, 0.55); color: #f3eaff; }
+    body.light .quick-grid .quick:nth-child(1) .quick-ico { background: rgba(167, 139, 250, 0.2); color: #5b21b6; }
+    body.light .quick-grid .quick:nth-child(2) .quick-ico { background: rgba(192, 132, 252, 0.2); color: #7e22ce; }
+    body.light .quick-grid .quick:nth-child(3) .quick-ico { background: rgba(139, 92, 246, 0.18); color: #6d28d9; }
+    body.light .quick-grid .quick:nth-child(4) .quick-ico { background: rgba(76, 29, 149, 0.14); color: #4c1d95; }
+
+    /* Panels that used flat tints now carry a gentle violet wash */
+    .movie-pick,
+    .mood-off,
+    .home-movie {
+      background:
+        linear-gradient(150deg, rgba(155, 93, 229, 0.22), rgba(91, 33, 182, 0.04) 62%),
+        var(--surface);
+    }
+    body.light .movie-pick,
+    body.light .mood-off,
+    body.light .home-movie {
+      background:
+        linear-gradient(150deg, rgba(196, 167, 255, 0.36), rgba(255, 255, 255, 0) 70%),
+        var(--surface);
+    }
+    .home-movie { border-color: rgba(185, 131, 255, 0.22); }
+
+    /* Buttons, chips and segments share the richer gradient */
+    .chip.active,
+    .seg button.active {
+      background: var(--btn-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+    .chip-sub.active {
+      background: linear-gradient(135deg, rgba(155, 93, 229, 0.3), rgba(91, 33, 182, 0.3));
+      border-color: rgba(200, 160, 255, 0.55);
+      color: var(--heading);
+    }
+    body.light .chip-sub.active { color: #4c1d95; }
+    .seg { border-color: rgba(185, 131, 255, 0.22); }
+    .thing-card,
+    .link-row,
+    .watch-row {
+      border-color: rgba(185, 131, 255, 0.18);
+    }
+    .tabbar button.active:not(.glass-press):not(:active) {
+      background: linear-gradient(160deg, rgba(155, 93, 229, 0.32), rgba(91, 33, 182, 0.18));
+    }
+    .icon-btn.active {
+      background: linear-gradient(160deg, rgba(155, 93, 229, 0.3), rgba(91, 33, 182, 0.2));
+      border-color: rgba(200, 160, 255, 0.5);
+    }
+    .spot em,
+    .link-row em {
+      background: linear-gradient(135deg, rgba(155, 93, 229, 0.26), rgba(91, 33, 182, 0.18));
+    }
+    .movie-tags span { background: linear-gradient(135deg, rgba(155, 93, 229, 0.26), rgba(91, 33, 182, 0.2)); }
+    .home-block > .label { color: #c9a6ff; }
+    body.light .home-block > .label { color: #6d28d9; }
+    .heading { color: var(--heading); }
+    .kicker { color: var(--kicker); }
   </style>
 </head>
 <body>
@@ -9654,7 +9794,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=40").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=41").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
