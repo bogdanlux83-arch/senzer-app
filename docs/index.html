@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=45">
+  <link rel="manifest" href="./manifest.webmanifest?v=46">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4106,9 +4106,9 @@
           <p>No invite code is needed — anyone with the link can open Senzer. It’s private for now, so only share the link with people you want in.</p>
           <h3 id="payments">Premium (Stripe)</h3>
           <p>Open <strong>Premium</strong> (the diamond at the top) to pick Weekly / Monthly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
-          <h3 id="download">Open Senzer</h3>
-          <p>Senzer works in any browser. Open <strong>https://bogdanlux83-arch.github.io/senzer-app/</strong> on a computer or a phone. You do not need to install it.</p>
-          <p>If you want it on your home screen as well (no App Store needed):</p>
+          <h3 id="download">Download Senzer</h3>
+          <p>Senzer can be downloaded onto your phone and stays there like a normal app. Open <strong>https://bogdanlux83-arch.github.io/senzer-app/</strong> and download it. No App Store needed.</p>
+          <p>How to download it:</p>
           <p><strong>iPhone (Safari)</strong></p>
           <ul>
             <li>Open Senzer in <strong>Safari</strong></li>
@@ -4287,9 +4287,17 @@
               <span><strong>Premium</strong><span>Plans, growth level and daily senses.</span></span><i aria-hidden="true">›</i>
             </button>
             <button type="button" class="link-row" data-goto-tab="instructions">
-              <span><strong>Help</strong><span>How Senzer works, and that it opens in any browser.</span></span><i aria-hidden="true">›</i>
+              <span><strong>Help</strong><span>How Senzer works, and how to download it.</span></span><i aria-hidden="true">›</i>
             </button>
           </div>
+        </div>
+
+        <div class="home-block" id="downloadBlock">
+          <span class="label">Download</span>
+          <p class="copy" id="downloadCopy" style="margin-top:0">Download Senzer onto this device so it stays on your home screen and opens like an app.</p>
+          <ol class="install-steps" id="downloadSteps" style="margin:0.7rem 0 0.9rem;padding-left:1.15rem;color:var(--soft);font-size:0.9rem;line-height:1.45"></ol>
+          <button type="button" class="btn btn-primary" id="btnDownloadApp">Download Senzer</button>
+          <p class="note-warn" id="downloadStatus" hidden style="margin:0.7rem 0 0"></p>
         </div>
 
         <div class="home-block">
@@ -9927,9 +9935,9 @@
       window.addEventListener("load", () => setTimeout(hideLoader, 850), { once: true });
     }
 
-    // Install / “download” to home screen when people open the shared link
+    // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=45").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=46").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
@@ -9941,56 +9949,89 @@
     const installSteps = document.getElementById("installSteps");
     const installCopy = document.getElementById("installCopy");
     const installAction = document.getElementById("installAction");
+    const downloadSteps = document.getElementById("downloadSteps");
+    const downloadCopy = document.getElementById("downloadCopy");
+    const downloadStatus = document.getElementById("downloadStatus");
+    const btnDownloadApp = document.getElementById("btnDownloadApp");
     const ua = navigator.userAgent || "";
     const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
     let deferredPrompt = null;
 
+    const downloadStepsHtml = () => {
+      if (isIOS) {
+        return "<li>Open Senzer in <strong>Safari</strong></li>" +
+          "<li>Tap the <strong>Share</strong> button</li>" +
+          "<li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>";
+      }
+      if (isAndroid) {
+        return "<li>Tap <strong>Download Senzer</strong></li>" +
+          "<li>Or open the Chrome menu → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>";
+      }
+      return "<li>iPhone: Safari → Share → <strong>Add to Home Screen</strong></li>" +
+        "<li>Android: Chrome → menu → <strong>Install app</strong></li>" +
+        "<li>Computer: use the browser install button, or this Download button when it appears</li>";
+    };
+
+    const syncDownloadUi = () => {
+      if (downloadSteps) downloadSteps.innerHTML = downloadStepsHtml();
+      if (isStandalone) {
+        if (downloadCopy) downloadCopy.textContent = "Senzer is downloaded on this device and opens from your home screen.";
+        if (btnDownloadApp) btnDownloadApp.hidden = true;
+        if (downloadStatus) {
+          downloadStatus.hidden = false;
+          downloadStatus.textContent = "Downloaded.";
+        }
+        return;
+      }
+      if (btnDownloadApp) {
+        btnDownloadApp.hidden = false;
+        btnDownloadApp.textContent = deferredPrompt ? "Download Senzer" : "How to download";
+      }
+    };
+
     const showInstall = () => {
       if (isStandalone) return;
-      if (!getSession()) return;
       if (localStorage.getItem("senzer_install_dismissed") === "1") return;
-      if (authOverlay.classList.contains("show")) return;
+      if (document.getElementById("updateOverlay") && document.getElementById("updateOverlay").classList.contains("show")) return;
+      if (authOverlay && authOverlay.classList.contains("show")) return;
       installOverlay.classList.add("show");
     };
 
-    if (isIOS) {
-      installCopy.textContent = "On iPhone, add Senzer to your Home Screen:";
-      installSteps.innerHTML =
-        "<li>Tap the <strong>Share</strong> button</li>" +
-        "<li>Tap <strong>Add to Home Screen</strong></li>" +
-        "<li>Tap <strong>Add</strong></li>";
+    const runDownload = async () => {
+      if (isStandalone) {
+        syncDownloadUi();
+        return;
+      }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (e) {}
+        deferredPrompt = null;
+        installOverlay.classList.remove("show");
+        localStorage.setItem("senzer_install_dismissed", "1");
+        syncDownloadUi();
+        return;
+      }
+      installCopy.textContent = isIOS
+        ? "Download Senzer onto your iPhone:"
+        : "Download Senzer onto this device:";
+      installSteps.innerHTML = downloadStepsHtml();
       installAction.textContent = "Got it";
-      installAction.addEventListener("click", () => {
+      installOverlay.classList.add("show");
+    };
+
+    installCopy.textContent = "Download Senzer so it stays on your phone and opens like an app.";
+    installSteps.innerHTML = downloadStepsHtml();
+    installAction.textContent = "Download";
+    installAction.addEventListener("click", () => {
+      if (installAction.textContent === "Got it") {
         installOverlay.classList.remove("show");
         localStorage.setItem("senzer_install_dismissed", "1");
-      });
-    } else if (isAndroid) {
-      installCopy.textContent = "Install Senzer on your phone so it opens like an app.";
-      installSteps.innerHTML =
-        "<li>Tap <strong>Install</strong> below</li>" +
-        "<li>Or use the browser menu → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>";
-      installAction.textContent = "Install";
-      installAction.addEventListener("click", async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-        }
-        installOverlay.classList.remove("show");
-        localStorage.setItem("senzer_install_dismissed", "1");
-      });
-    } else {
-      installCopy.textContent = "Open this link on your phone, then add Senzer to your Home Screen.";
-      installSteps.innerHTML =
-        "<li>Open the link in Safari (iPhone) or Chrome (Android)</li>" +
-        "<li>Use Share / menu → <strong>Add to Home Screen</strong> or <strong>Install app</strong></li>";
-      installAction.textContent = "Got it";
-      installAction.addEventListener("click", () => {
-        installOverlay.classList.remove("show");
-        localStorage.setItem("senzer_install_dismissed", "1");
-      });
-    }
+        return;
+      }
+      runDownload();
+    });
+    if (btnDownloadApp) btnDownloadApp.addEventListener("click", () => { runDownload(); });
 
     document.getElementById("installLater").addEventListener("click", () => {
       installOverlay.classList.remove("show");
@@ -10000,10 +10041,18 @@
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
+      syncDownloadUi();
       showInstall();
     });
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installOverlay.classList.remove("show");
+      localStorage.setItem("senzer_install_dismissed", "1");
+      syncDownloadUi();
+    });
 
-    // Install prompt waits until after login (see enterApp)
+    syncDownloadUi();
+    if (!isStandalone) setTimeout(showInstall, 1600);
   </script>
 </body>
 </html>

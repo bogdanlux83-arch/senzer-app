@@ -1,10 +1,22 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v45";
+const CACHE = "senzer-v46";
 const PIC_CACHE = "senzer-pictures-v1";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./pictures.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
+  "./favicon.png",
+];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE));
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).catch(() => caches.open(CACHE))
+  );
 });
 
 self.addEventListener("activate", (event) => {
