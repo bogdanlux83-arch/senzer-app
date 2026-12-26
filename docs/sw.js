@@ -1,5 +1,6 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v44";
+const CACHE = "senzer-v45";
+const PIC_CACHE = "senzer-pictures-v1";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -9,7 +10,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== PIC_CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -19,7 +20,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Movie posters come from Wikipedia; leave those requests to the browser.
+  // Pictures are downloaded into their own cache by the app and kept on the device.
   if (url.origin !== self.location.origin) return;
   const isVersion = url.pathname.endsWith("/version.json");
   const isHtml =
@@ -27,7 +28,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/") ||
     url.pathname.endsWith("/index.html") ||
     url.pathname.endsWith(".webmanifest") ||
-    url.pathname.endsWith("/sw.js");
+    url.pathname.endsWith("/sw.js") ||
+    url.pathname.endsWith("/pictures.json");
 
   // Always try network first for pages + version so update popup can work
   if (isVersion || isHtml) {
