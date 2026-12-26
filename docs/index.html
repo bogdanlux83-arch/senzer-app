@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=42">
+  <link rel="manifest" href="./manifest.webmanifest?v=43">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3127,12 +3127,12 @@
         radial-gradient(circle at 22% 12%, rgba(255, 255, 255, 0.3), transparent 46%),
         linear-gradient(165deg, hsl(var(--h) 62% 48%), hsl(calc(var(--h) + 38) 58% 20%));
     }
-    .poster-emoji { font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)); }
+    .poster-mark { font-family: Outfit, Manrope, sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; color: #fff; letter-spacing: -0.03em; }
     .poster-md { width: 92px; flex: none; }
     .poster-sm { width: 62px; flex: none; border-radius: 12px; }
-    .poster-sm .poster-emoji { font-size: 1.7rem; }
+    .poster-sm .poster-mark { font-size: 1.25rem; }
     .poster-xs { width: 40px; flex: none; border-radius: 9px; }
-    .poster-xs .poster-emoji { font-size: 1.15rem; }
+    .poster-xs .poster-mark { font-size: 0.9rem; }
     .poster-badge {
       position: absolute;
       top: 6px; left: 6px;
@@ -3576,7 +3576,7 @@
         radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.28), transparent 48%),
         linear-gradient(155deg, hsl(var(--h) 58% 46%), hsl(calc(var(--h) + 34) 55% 22%));
     }
-    .thing-art .poster-emoji { font-size: 2rem; }
+    .thing-art .poster-mark { font-size: 1.45rem; }
     .thing-body {
       display: flex;
       flex-direction: column;
@@ -8527,8 +8527,12 @@
     function posterStyle(m) {
       return `--h:${m.hue}`;
     }
+    function posterMark(title) {
+      const ch = String(title || "").replace(/^[^A-Za-z0-9]+/, "").charAt(0);
+      return (ch || "S").toUpperCase();
+    }
     function posterHtml(m, extraClass) {
-      return `<span class="poster ${extraClass || ""}" style="${posterStyle(m)}" aria-hidden="true"><span class="poster-emoji">${m.emoji}</span></span>`;
+      return `<span class="poster ${extraClass || ""}" style="${posterStyle(m)}" aria-hidden="true"><span class="poster-mark">${posterMark(m.title)}</span></span>`;
     }
     function movieTagText(m, max) {
       return m.tags.filter((t) => t !== "short").slice(0, max || 2).map((t) => MOVIE_TAG_LABEL[t]).join(" · ");
@@ -9335,7 +9339,7 @@
         exPickId = t.id;
       }
       el.innerHTML = `<button type="button" class="movie-pick-card" data-thing-id="${t.id}">
-          <span class="poster poster-md" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span></span>
+          <span class="poster poster-md" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
           <span class="movie-pick-text">
             <span class="movie-pick-kicker">${escapeHtml(t.groupLabel)} · ${t.where === "home" ? "At home" : "Out in town"}</span>
             <strong>${escapeHtml(t.title)}</strong>
@@ -9358,7 +9362,7 @@
           const s = saved[t.id];
           const badge = s ? `<span class="poster-badge">${s.done ? "Done" : "Saved"}</span>` : "";
           return `<button type="button" class="thing-card" data-thing-id="${t.id}">
-              <span class="thing-art" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span>${badge}</span>
+              <span class="thing-art" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span>${badge}</span>
               <span class="thing-body">
                 <strong>${escapeHtml(t.title)}</strong>
                 <span>${escapeHtml(thingMetaText(t))}</span>
@@ -9396,7 +9400,7 @@
       wrap.innerHTML = items.map(({ t, s }) =>
         `<div class="watch-row${s.done ? " seen" : ""}">
           <button type="button" class="watch-open" data-thing-id="${t.id}">
-            <span class="poster poster-xs" style="--h:${t.hue}" aria-hidden="true"><span class="poster-emoji">${t.emoji}</span></span>
+            <span class="poster poster-xs" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
             <span><strong>${escapeHtml(t.title)}</strong><span>${s.done ? "Done" : "To do"} · ${escapeHtml(t.groupLabel)}</span></span>
           </button>
           <button type="button" class="watch-tick" data-thing-done="${t.id}" aria-pressed="${!!s.done}" aria-label="${s.done ? "Mark as not done" : "Mark as done"}: ${escapeHtml(t.title)}">✓</button>
@@ -9459,7 +9463,7 @@
       exSheetOpener = opener || document.activeElement;
       const poster = document.getElementById("movieSheetPoster");
       poster.style.setProperty("--h", t.hue);
-      poster.innerHTML = `<span class="poster-emoji">${t.emoji}</span>`;
+      poster.innerHTML = `<span class="poster-mark">${posterMark(t.title)}</span>`;
       document.getElementById("movieSheetTitle").textContent = t.title;
       document.getElementById("movieSheetMeta").textContent = t.movie
         ? String(t.year) + (t.movieTags.includes("short") ? " · Under 1h 40m" : "")
@@ -9558,7 +9562,7 @@
         const pick = outList[(dayNumber() * 13) % outList.length];
         outEl.dataset.thingId = pick.id;
         outEl.setAttribute("aria-label", "Out in town pick: " + pick.title);
-        outEl.innerHTML = `<span class="poster poster-sm" style="--h:${pick.hue}" aria-hidden="true"><span class="poster-emoji">${pick.emoji}</span></span>
+        outEl.innerHTML = `<span class="poster poster-sm" style="--h:${pick.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(pick.title)}</span></span>
           <span class="home-movie-text">
             <strong>${escapeHtml(pick.title)}</strong>
             <span>${escapeHtml(pick.groupLabel)} · ${escapeHtml(thingMetaText(pick))}</span>
@@ -9805,7 +9809,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=42").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=43").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
