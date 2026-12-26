@@ -1,5 +1,5 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v43";
+const CACHE = "senzer-v44";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -19,6 +19,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  // Movie posters come from Wikipedia; leave those requests to the browser.
+  if (url.origin !== self.location.origin) return;
   const isVersion = url.pathname.endsWith("/version.json");
   const isHtml =
     req.mode === "navigate" ||

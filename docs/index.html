@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=43">
+  <link rel="manifest" href="./manifest.webmanifest?v=44">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3128,6 +3128,15 @@
         linear-gradient(165deg, hsl(var(--h) 62% 48%), hsl(calc(var(--h) + 38) 58% 20%));
     }
     .poster-mark { font-family: Outfit, Manrope, sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; color: #fff; letter-spacing: -0.03em; }
+    .poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .has-poster .poster-mark { opacity: 0; }
     .poster-md { width: 92px; flex: none; }
     .poster-sm { width: 62px; flex: none; border-radius: 12px; }
     .poster-sm .poster-mark { font-size: 1.25rem; }
@@ -3138,6 +3147,7 @@
       top: 6px; left: 6px;
       padding: 0.18rem 0.42rem;
       border-radius: 999px;
+      z-index: 1;
       background: rgba(8, 6, 14, 0.66);
       color: #fff;
       font-size: 0.6rem;
@@ -3571,12 +3581,17 @@
       position: relative;
       display: grid;
       place-items: center;
+      overflow: hidden;
       height: 5.4rem;
       background:
         radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.28), transparent 48%),
         linear-gradient(155deg, hsl(var(--h) 58% 46%), hsl(calc(var(--h) + 34) 55% 22%));
     }
     .thing-art .poster-mark { font-size: 1.45rem; }
+    .thing-art-poster {
+      height: auto;
+      aspect-ratio: 2 / 3;
+    }
     .thing-body {
       display: flex;
       flex-direction: column;
@@ -8532,7 +8547,120 @@
       return (ch || "S").toUpperCase();
     }
     function posterHtml(m, extraClass) {
-      return `<span class="poster ${extraClass || ""}" style="${posterStyle(m)}" aria-hidden="true"><span class="poster-mark">${posterMark(m.title)}</span></span>`;
+      return `<span class="poster ${extraClass || ""}" style="${posterStyle(m)}" data-movie-poster="${escapeHtml(m.title)}" data-movie-year="${m.year}" aria-hidden="true"><span class="poster-mark">${posterMark(m.title)}</span></span>`;
+    }
+
+    const POSTER_KEY = "senzer_movie_posters_v1";
+    let posterMap = {};
+    try { posterMap = JSON.parse(localStorage.getItem(POSTER_KEY) || "{}") || {}; } catch (e) { posterMap = {}; }
+    let posterFetch = null;
+
+    function movieWikiBase(title) {
+      let t = String(title || "").replace(/’/g, "'").replace(/·/g, "-");
+      if (t === "Zootropolis") t = "Zootopia";
+      if (t === "My Neighbour Totoro") t = "My Neighbor Totoro";
+      if (t === "Sing") t = "Sing (2016 American film)";
+      return t;
+    }
+    function posterCacheKey(title, year) {
+      return title + "|" + year;
+    }
+    function paintPoster(el, url) {
+      if (!el || !url || el.querySelector(".poster-img")) return;
+      const img = document.createElement("img");
+      img.className = "poster-img";
+      img.alt = "";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => el.classList.add("has-poster");
+      img.onerror = () => { img.remove(); el.classList.remove("has-poster"); };
+      el.insertBefore(img, el.firstChild);
+      img.src = url;
+    }
+    function wikiPageFor(pages, redirects, normalized, name) {
+      name = normalized[name] || name;
+      const seen = new Set();
+      while (redirects[name] && !seen.has(name)) {
+        seen.add(name);
+        name = redirects[name];
+      }
+      return pages[name] || null;
+    }
+    async function fetchMoviePosters(movies) {
+      const titles = [];
+      movies.forEach((m) => {
+        const base = movieWikiBase(m.title);
+        [`${base} (${m.year} film)`, `${base} (film)`, base].forEach((name) => {
+          if (!titles.includes(name)) titles.push(name);
+        });
+      });
+      const pages = {};
+      const redirects = {};
+      const normalized = {};
+      for (let i = 0; i < titles.length; i += 40) {
+        const params = new URLSearchParams({
+          action: "query",
+          format: "json",
+          prop: "pageimages",
+          piprop: "thumbnail|name",
+          pithumbsize: "360",
+          pilicense: "any",
+          redirects: "1",
+          origin: "*",
+          titles: titles.slice(i, i + 40).join("|"),
+        });
+        let res = null;
+        for (let attempt = 0; attempt < 4; attempt++) {
+          res = await fetch("https://en.wikipedia.org/w/api.php?" + params.toString());
+          if (res.status !== 429) break;
+          await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+        }
+        if (!res || !res.ok) throw new Error("poster lookup failed");
+        if (i + 40 < titles.length) await new Promise((resolve) => setTimeout(resolve, 250));
+        const data = await res.json();
+        const q = data.query || {};
+        Object.values(q.pages || {}).forEach((page) => { pages[page.title] = page; });
+        (q.redirects || []).forEach((r) => { redirects[r.from] = r.to; });
+        (q.normalized || []).forEach((n) => { normalized[n.from] = n.to; });
+      }
+      movies.forEach((m) => {
+        const base = movieWikiBase(m.title);
+        const wanted = base.toLowerCase().replace(/ \(.*\)$/, "");
+        let url = "";
+        for (const name of [`${base} (${m.year} film)`, `${base} (film)`, base]) {
+          const page = wikiPageFor(pages, redirects, normalized, name);
+          const thumb = page && page.thumbnail && page.thumbnail.source;
+          if (!thumb) continue;
+          const pt = String(page.title || "").toLowerCase();
+          const next = pt.charAt(wanted.length);
+          const filmish = pt.includes("film") || pt.includes(String(m.year)) || pt === wanted || (pt.startsWith(wanted) && next !== "" && !/[a-z0-9]/.test(next));
+          if (!filmish) continue;
+          url = thumb;
+          break;
+        }
+        posterMap[posterCacheKey(m.title, m.year)] = url;
+      });
+      try { localStorage.setItem(POSTER_KEY, JSON.stringify(posterMap)); } catch (e) {}
+    }
+    function hydrateMoviePosters(root) {
+      const scope = root || document;
+      const nodes = [...scope.querySelectorAll("[data-movie-poster]")];
+      if (!nodes.length) return;
+      const missing = [];
+      const seen = new Set();
+      nodes.forEach((el) => {
+        const title = el.dataset.moviePoster;
+        const year = el.dataset.movieYear;
+        const key = posterCacheKey(title, year);
+        if (posterMap[key]) paintPoster(el, posterMap[key]);
+        else if (!(key in posterMap) && !seen.has(key)) {
+          seen.add(key);
+          missing.push({ title, year });
+        }
+      });
+      if (!missing.length) return;
+      const run = () => fetchMoviePosters(missing).then(() => hydrateMoviePosters(document)).catch(() => {});
+      posterFetch = (posterFetch || Promise.resolve()).then(run, run);
     }
     function movieTagText(m, max) {
       return m.tags.filter((t) => t !== "short").slice(0, max || 2).map((t) => MOVIE_TAG_LABEL[t]).join(" · ");
@@ -9339,7 +9467,7 @@
         exPickId = t.id;
       }
       el.innerHTML = `<button type="button" class="movie-pick-card" data-thing-id="${t.id}">
-          <span class="poster poster-md" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
+          <span class="poster poster-md" style="--h:${t.hue}"${t.movie ? ` data-movie-poster="${escapeHtml(t.title)}" data-movie-year="${t.year}"` : ""} aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
           <span class="movie-pick-text">
             <span class="movie-pick-kicker">${escapeHtml(t.groupLabel)} · ${t.where === "home" ? "At home" : "Out in town"}</span>
             <strong>${escapeHtml(t.title)}</strong>
@@ -9347,6 +9475,7 @@
             <em>${escapeHtml(t.blurb)}</em>
           </span>
         </button>`;
+      hydrateMoviePosters(el);
     }
 
     function renderExploreGrid() {
@@ -9362,7 +9491,7 @@
           const s = saved[t.id];
           const badge = s ? `<span class="poster-badge">${s.done ? "Done" : "Saved"}</span>` : "";
           return `<button type="button" class="thing-card" data-thing-id="${t.id}">
-              <span class="thing-art" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span>${badge}</span>
+              <span class="thing-art${t.movie ? " thing-art-poster" : ""}" style="--h:${t.hue}"${t.movie ? ` data-movie-poster="${escapeHtml(t.title)}" data-movie-year="${t.year}"` : ""} aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span>${badge}</span>
               <span class="thing-body">
                 <strong>${escapeHtml(t.title)}</strong>
                 <span>${escapeHtml(thingMetaText(t))}</span>
@@ -9383,6 +9512,7 @@
         more.hidden = left <= 0;
         more.textContent = `Show ${Math.min(left, EXPLORE_PAGE)} more`;
       }
+      hydrateMoviePosters(grid);
     }
 
     function renderSavedThings() {
@@ -9400,12 +9530,13 @@
       wrap.innerHTML = items.map(({ t, s }) =>
         `<div class="watch-row${s.done ? " seen" : ""}">
           <button type="button" class="watch-open" data-thing-id="${t.id}">
-            <span class="poster poster-xs" style="--h:${t.hue}" aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
+            <span class="poster poster-xs" style="--h:${t.hue}"${t.movie ? ` data-movie-poster="${escapeHtml(t.title)}" data-movie-year="${t.year}"` : ""} aria-hidden="true"><span class="poster-mark">${posterMark(t.title)}</span></span>
             <span><strong>${escapeHtml(t.title)}</strong><span>${s.done ? "Done" : "To do"} · ${escapeHtml(t.groupLabel)}</span></span>
           </button>
           <button type="button" class="watch-tick" data-thing-done="${t.id}" aria-pressed="${!!s.done}" aria-label="${s.done ? "Mark as not done" : "Mark as done"}: ${escapeHtml(t.title)}">✓</button>
         </div>`
       ).join("");
+      hydrateMoviePosters(wrap);
     }
 
     function renderExploreCopy() {
@@ -9429,6 +9560,7 @@
       renderExplorePick();
       renderExploreGrid();
       renderSavedThings();
+      hydrateMoviePosters(document.getElementById("panelExplore"));
     }
 
     function openExplore(opts) {
@@ -9463,7 +9595,16 @@
       exSheetOpener = opener || document.activeElement;
       const poster = document.getElementById("movieSheetPoster");
       poster.style.setProperty("--h", t.hue);
+      poster.classList.remove("has-poster");
+      if (t.movie) {
+        poster.dataset.moviePoster = t.title;
+        poster.dataset.movieYear = String(t.year);
+      } else {
+        delete poster.dataset.moviePoster;
+        delete poster.dataset.movieYear;
+      }
       poster.innerHTML = `<span class="poster-mark">${posterMark(t.title)}</span>`;
+      hydrateMoviePosters(poster.parentElement);
       document.getElementById("movieSheetTitle").textContent = t.title;
       document.getElementById("movieSheetMeta").textContent = t.movie
         ? String(t.year) + (t.movieTags.includes("short") ? " · Under 1h 40m" : "")
@@ -9570,6 +9711,7 @@
           </span>
           <i aria-hidden="true">›</i>`;
       }
+      hydrateMoviePosters(document.getElementById("panelHome"));
     }
 
     document.addEventListener("click", (e) => {
@@ -9681,6 +9823,7 @@
     });
 
     renderHomePicks();
+    hydrateMoviePosters(document.getElementById("panelHome"));
 
     function updateGreeting() {
       const el = document.getElementById("homeGreeting");
@@ -9809,7 +9952,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=43").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=44").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
