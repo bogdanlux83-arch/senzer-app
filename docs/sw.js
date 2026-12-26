@@ -1,5 +1,5 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v41";
+const CACHE = "senzer-v42";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

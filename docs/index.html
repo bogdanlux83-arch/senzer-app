@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=41">
+  <link rel="manifest" href="./manifest.webmanifest?v=42">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3757,6 +3757,7 @@
       <h3 id="updateTitle">Update available</h3>
       <p id="updateNote">A newer version of Senzer is ready. Reload to get the latest.</p>
       <div class="update-actions">
+        <button type="button" class="later" id="updateLater">Not now</button>
         <button type="button" class="reload" id="updateReload" style="flex:1">Update</button>
       </div>
     </div>
@@ -4090,8 +4091,9 @@
           <p>No invite code is needed — anyone with the link can open Senzer. It’s private for now, so only share the link with people you want in.</p>
           <h3 id="payments">Premium (Stripe)</h3>
           <p>Open <strong>Premium</strong> (the diamond at the top) to pick Weekly / Monthly and pay by card. The owner connects Stripe Payment Links once (Success URL like <code>?paid=weekly</code>).</p>
-          <h3 id="download">How to download Senzer</h3>
-          <p>Install to your home screen (no App Store needed).</p>
+          <h3 id="download">Open Senzer</h3>
+          <p>Senzer works in any browser. Open <strong>https://bogdanlux83-arch.github.io/senzer-app/</strong> on a computer or a phone. You do not need to install it.</p>
+          <p>If you want it on your home screen as well (no App Store needed):</p>
           <p><strong>iPhone (Safari)</strong></p>
           <ul>
             <li>Open Senzer in <strong>Safari</strong></li>
@@ -4102,7 +4104,7 @@
             <li>Open Senzer in <strong>Chrome</strong></li>
             <li>Tap <strong>⋮</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong></li>
           </ul>
-          <p>Share the same link with friends so they can install it too.</p>
+          <p>Share the same link with friends. They can open it in the browser too.</p>
         </div>
         <div class="sz-footer">
           <div><strong>Bath &amp; Bristol for now</strong></div>
@@ -4270,7 +4272,7 @@
               <span><strong>Premium</strong><span>Plans, growth level and daily senses.</span></span><i aria-hidden="true">›</i>
             </button>
             <button type="button" class="link-row" data-goto-tab="instructions">
-              <span><strong>Help &amp; install</strong><span>How Senzer works and how to add it to your phone.</span></span><i aria-hidden="true">›</i>
+              <span><strong>Help</strong><span>How Senzer works, and that it opens in any browser.</span></span><i aria-hidden="true">›</i>
             </button>
           </div>
         </div>
@@ -9690,6 +9692,7 @@
 
     // Show popup whenever a newer version.json is live
     const VERSION_KEY = "senzer_version";
+    const UPDATE_SKIP_KEY = "senzer_update_skipped";
     const VERSION_URLS = [
       "./version.json",
       "https://bogdanlux83-arch.github.io/senzer-app/version.json",
@@ -9738,12 +9741,15 @@
         if (!info) return;
         const { latest, note } = info;
         const current = localStorage.getItem(VERSION_KEY);
-        if (!current) {
-          localStorage.setItem(VERSION_KEY, "pending-sync");
+        // First visit in this browser: just open. An update popup is only for a later release.
+        if (!current || current === "pending-sync") {
+          localStorage.setItem(VERSION_KEY, latest);
+          return;
         }
-        if (localStorage.getItem(VERSION_KEY) === latest) return;
+        if (current === latest) return;
+        if (localStorage.getItem(UPDATE_SKIP_KEY) === latest) return;
         pendingVersion = latest;
-        noteEl.textContent = (note ? note + " " : "") + "Tap Update to continue.";
+        noteEl.textContent = (note ? note + " " : "") + "You can update now, or keep using Senzer in the browser.";
         overlay.classList.add("show");
         document.body.classList.add("update-locked");
       } catch (e) {}
@@ -9752,6 +9758,11 @@
     document.getElementById("updateReload").addEventListener("click", () => {
       document.body.classList.remove("update-locked");
       hardReloadApp(pendingVersion);
+    });
+    document.getElementById("updateLater").addEventListener("click", () => {
+      if (pendingVersion) localStorage.setItem(UPDATE_SKIP_KEY, pendingVersion);
+      overlay.classList.remove("show");
+      document.body.classList.remove("update-locked");
     });
     // Block taps behind the frozen update popup
     overlay.addEventListener("click", (e) => {
@@ -9794,7 +9805,7 @@
 
     // Install / “download” to home screen when people open the shared link
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=41").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=42").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
