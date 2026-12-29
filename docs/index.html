@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=50">
+  <link rel="manifest" href="./manifest.webmanifest?v=51">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3634,16 +3634,17 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      height: 5.4rem;
+      /* Grows to fill the card, so a longer title next door never leaves a gap */
+      flex: 1 0 auto;
+      width: 100%;
+      aspect-ratio: 4 / 3;
       background:
         radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.28), transparent 48%),
         linear-gradient(155deg, hsl(var(--h) 58% 46%), hsl(calc(var(--h) + 34) 55% 22%));
     }
     .thing-art .poster-mark { font-size: 1.45rem; }
-    .thing-art-poster {
-      height: auto;
-      aspect-ratio: 2 / 3;
-    }
+    .thing-art-poster { aspect-ratio: 2 / 3; }
+    .thing-art-film .poster-img { object-position: center 25%; }
     .pic-wait::after {
       content: "";
       position: absolute;
@@ -3667,6 +3668,7 @@
       gap: 0.22rem;
       padding: 0.7rem 0.75rem 0.8rem;
       min-width: 0;
+      flex: none;
     }
     .thing-body strong {
       font-family: Outfit, Manrope, sans-serif;
@@ -9723,7 +9725,7 @@
           const s = saved[t.id];
           const badge = s ? `<span class="poster-badge">${s.done ? "Done" : "Saved"}</span>` : "";
           return `<button type="button" class="thing-card" data-thing-id="${t.id}">
-              <span class="thing-art${t.movie ? " thing-art-poster" : ""}" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true">${badge}</span>
+              <span class="thing-art${t.movie ? (exGroup === "movies" ? " thing-art-poster" : " thing-art-film") : ""}" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true">${badge}</span>
               <span class="thing-body">
                 <strong>${escapeHtml(t.title)}</strong>
                 <span>${escapeHtml(thingMetaText(t))}</span>
@@ -10614,7 +10616,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=50").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=51").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
