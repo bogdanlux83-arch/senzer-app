@@ -2800,5 +2800,1669 @@
   "pokemon-13-orienteering-course": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Tajfuto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "page": "Orienteering"
+  },
+  "landmarks-0-eiffel-tower": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/500px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Eiffel Tower"
+  },
+  "landmarks-1-mont-saint-michel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/500px-Mont-Saint-Michel_vu_du_ciel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mont-Saint-Michel"
+  },
+  "landmarks-2-colosseum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/500px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Colosseum"
+  },
+  "landmarks-3-leaning-tower-of-pisa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/500px-Italy_-_Pisa_-_Leaning_Tower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Leaning Tower of Pisa"
+  },
+  "landmarks-4-milan-cathedral": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/500px-Milan_Cathedral_from_Piazza_del_Duomo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Milan Cathedral"
+  },
+  "landmarks-5-sagrada-fam-lia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/500px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sagrada Família"
+  },
+  "landmarks-6-alhambra": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/500px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Alhambra"
+  },
+  "landmarks-7-acropolis-of-athens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg/500px-1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Acropolis of Athens"
+  },
+  "landmarks-8-meteora": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Meteora%27s_monastery_2.jpg/500px-Meteora%27s_monastery_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Meteora"
+  },
+  "landmarks-9-neuschwanstein-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Schloss_Neuschwanstein_%2845_mm%29.jpg/500px-Schloss_Neuschwanstein_%2845_mm%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Neuschwanstein Castle"
+  },
+  "landmarks-10-brandenburg-gate": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/500px-Brandenburger_Tor_abends.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Brandenburg Gate"
+  },
+  "landmarks-11-cologne-cathedral": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg/500px-K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cologne Cathedral"
+  },
+  "landmarks-12-charles-bridge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/500px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Charles Bridge"
+  },
+  "landmarks-13-hungarian-parliament-buildin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg/500px-Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hungarian Parliament Building"
+  },
+  "landmarks-14-sch-nbrunn-palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Wien_-_Schloss_Sch%C3%B6nbrunn.JPG/500px-Wien_-_Schloss_Sch%C3%B6nbrunn.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Schönbrunn Palace"
+  },
+  "landmarks-15-tower-bridge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tower_Bridge_at_Dawn.jpg/500px-Tower_Bridge_at_Dawn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tower Bridge"
+  },
+  "landmarks-16-edinburgh-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Edinburgh_Castle_-_aerial_-_2025-04-19_01_%28cropped%29.jpg/500px-Edinburgh_Castle_-_aerial_-_2025-04-19_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Edinburgh Castle"
+  },
+  "landmarks-17-conwy-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Conwy_Castle%2C_water_view1.jpg/500px-Conwy_Castle%2C_water_view1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Conwy Castle"
+  },
+  "landmarks-18-giant-s-causeway": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Causeway-code_poet-4.jpg/500px-Causeway-code_poet-4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Giant's Causeway"
+  },
+  "landmarks-19-rock-of-cashel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Rock_of_Cashel_%2849163525453%29.jpg/500px-Rock_of_Cashel_%2849163525453%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rock of Cashel"
+  },
+  "landmarks-20-bel-m-tower": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/500px-Torre_Bel%C3%A9m_April_2009-4a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Belém Tower"
+  },
+  "landmarks-21-pena-palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/500px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pena Palace"
+  },
+  "landmarks-22-atomium": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg/500px-The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Atomium"
+  },
+  "landmarks-23-kinderdijk": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/KinderdijkMolens02.jpg/500px-KinderdijkMolens02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kinderdijk"
+  },
+  "landmarks-24-bran-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Castelul_Bran2.jpg/500px-Castelul_Bran2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bran Castle"
+  },
+  "landmarks-25-pele-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/01_Chateau_Peles.jpg/500px-01_Chateau_Peles.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Peleș Castle"
+  },
+  "landmarks-26-rila-monastery": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/500px-Rila_Monastery%2C_August_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rila Monastery"
+  },
+  "landmarks-27-wawel-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Wawel_%284%29.jpg/500px-Wawel_%284%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Wawel Castle"
+  },
+  "landmarks-28-trakai-island-castle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Traku_pilis_by_Augustas_Didzgalvis.jpg/500px-Traku_pilis_by_Augustas_Didzgalvis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Trakai Island Castle"
+  },
+  "landmarks-29-hallgr-mskirkja": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Hallgrimskirkja_mai_2026.jpg/500px-Hallgrimskirkja_mai_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hallgrímskirkja"
+  },
+  "landmarks-30-stari-most": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mostar_Old_Town_Panorama_2007.jpg/500px-Mostar_Old_Town_Panorama_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Stari Most"
+  },
+  "mountains-0-troodos-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chionistra_winter_1.JPG/500px-Chionistra_winter_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Troodos Mountains"
+  },
+  "mountains-1-kirkjufell": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kirkjufell_in_Iceland.jpg/500px-Kirkjufell_in_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kirkjufell"
+  },
+  "mountains-2-landmannalaugar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Landmannalaugar_Campsite.jpg/500px-Landmannalaugar_Campsite.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Landmannalaugar"
+  },
+  "mountains-3-vestrahorn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vestrahorn_and_Stokksnes_beach_in_Iceland.jpg/500px-Vestrahorn_and_Stokksnes_beach_in_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Stokksnes"
+  },
+  "mountains-4-matterhorn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg/500px-Matterhorn_from_Domh%C3%BCtte_-_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Matterhorn"
+  },
+  "mountains-5-jungfrau": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Jungfrau03.jpg/500px-Jungfrau03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Jungfrau"
+  },
+  "mountains-6-mont-blanc": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mont_Blanc_Aiguille.jpg/500px-Mont_Blanc_Aiguille.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mont Blanc"
+  },
+  "mountains-7-aiguille-du-midi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Aiguille-du-Midi-sundown.JPG/500px-Aiguille-du-Midi-sundown.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Aiguille du Midi"
+  },
+  "mountains-8-tre-cime-di-lavaredo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/2019_Tre_Cime.jpg/500px-2019_Tre_Cime.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tre Cime di Lavaredo"
+  },
+  "mountains-9-seceda": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Val_Gardena.jpg/500px-Val_Gardena.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Val Gardena"
+  },
+  "mountains-10-marmolada": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Marmolata%2C_3343m.jpg/500px-Marmolata%2C_3343m.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Marmolada"
+  },
+  "mountains-11-zugspitze": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Zugspitze_2.JPG/500px-Zugspitze_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zugspitze"
+  },
+  "mountains-12-grossglockner": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Gro%C3%9Fglockner_from_behind_the_glass_panorama_tower.JPG/500px-Gro%C3%9Fglockner_from_behind_the_glass_panorama_tower.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Grossglockner"
+  },
+  "mountains-13-triglav": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Triglav.jpg/500px-Triglav.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Triglav"
+  },
+  "mountains-14-tatra-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Tatra_mountains_western_side_2.jpg/500px-Tatra_mountains_western_side_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tatra Mountains"
+  },
+  "mountains-15-high-tatras": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Tatry_Panorama01xxx.jpg/500px-Tatry_Panorama01xxx.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "High Tatras"
+  },
+  "mountains-16-mount-olympus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Olympus_National_Park_30.jpg/500px-Olympus_National_Park_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mount Olympus"
+  },
+  "mountains-17-picos-de-europa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Picu_Urriellu.jpg/500px-Picu_Urriellu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Picos de Europa"
+  },
+  "mountains-18-teide": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Roque_Cinchado_und_Teide.jpg/500px-Roque_Cinchado_und_Teide.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Teide"
+  },
+  "mountains-19-ben-nevis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/BenNevis2005.jpg/500px-BenNevis2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ben Nevis"
+  },
+  "mountains-20-glen-coe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Buachaille_Etive_Mor.jpg/500px-Buachaille_Etive_Mor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Buachaille Etive Mòr"
+  },
+  "mountains-21-snowdon-yr-wyddfa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Snowdon_massif.jpg/500px-Snowdon_massif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Snowdon"
+  },
+  "mountains-22-pen-y-fan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Pen_y_Fan_from_Cribyn.jpg/500px-Pen_y_Fan_from_Cribyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pen y Fan"
+  },
+  "mountains-23-scafell-pike": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Scafell_massif.jpg/500px-Scafell_massif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Scafell Pike"
+  },
+  "mountains-24-f-g-ra-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Moldoveanu_Peak_%28Romania%29.jpg/500px-Moldoveanu_Peak_%28Romania%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Moldoveanu Peak"
+  },
+  "mountains-25-durmitor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Durmitor.jpg/500px-Durmitor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Durmitor"
+  },
+  "mountains-26-accursed-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Jezerski_Vrh_%282694%29_sa_Karanfila_%282480%29.jpg/500px-Jezerski_Vrh_%282694%29_sa_Karanfila_%282480%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Accursed Mountains"
+  },
+  "mountains-27-pirin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Bansko_ski_2025_28.jpg/500px-Bansko_ski_2025_28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pirin Mountains"
+  },
+  "mountains-28-galdh-piggen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Galdh%C3%B8piggenFromFannar%C3%A5ki.jpg/500px-Galdh%C3%B8piggenFromFannar%C3%A5ki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Galdhøpiggen"
+  },
+  "hills-0-val-d-orcia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/I_cipressi_della_Val_D%27Orcia.jpg/500px-I_cipressi_della_Val_D%27Orcia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Val d'Orcia"
+  },
+  "hills-1-alpe-di-siusi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Saslonch_udu_da_Mont_de_Seuc.jpg/500px-Saslonch_udu_da_Mont_de_Seuc.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seiser Alm"
+  },
+  "hills-2-south-downs": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Seven_Sisters_cliffs_and_the_coastguard_cottages%2C_from_Seaford_Head_showing_Cuckmere_Haven_%28looking_east_-_2003-05-26%29.jpg/500px-Seven_Sisters_cliffs_and_the_coastguard_cottages%2C_from_Seaford_Head_showing_Cuckmere_Haven_%28looking_east_-_2003-05-26%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "South Downs"
+  },
+  "hills-3-cotswolds": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Castle_combe_cotswolds.jpg/500px-Castle_combe_cotswolds.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cotswolds"
+  },
+  "hills-4-mendip-hills": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Crook_Peak_towards_Compton_Hill.jpg/500px-Crook_Peak_towards_Compton_Hill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mendip Hills"
+  },
+  "hills-5-malvern-hills": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Malvern_Hills_-_England.jpg/500px-Malvern_Hills_-_England.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Malvern Hills"
+  },
+  "hills-6-exmoor-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Malmsmead_Hill%2C_Exmoor_-_geograph.org.uk_-_80944.jpg/500px-Malmsmead_Hill%2C_Exmoor_-_geograph.org.uk_-_80944.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Exmoor"
+  },
+  "hills-7-dartmoor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/View_to_Sharpitor_from_Meavy.JPG/500px-View_to_Sharpitor_from_Meavy.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dartmoor"
+  },
+  "hills-8-bannau-brycheiniog": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/View_from_Cribyn_to_Pen_Y_Fan_-_geograph.org.uk_-_3447271_%28cropped%29.jpg/500px-View_from_Cribyn_to_Pen_Y_Fan_-_geograph.org.uk_-_3447271_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Brecon Beacons"
+  },
+  "hills-9-quiraing": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/North_over_the_Quiraing%2C_Isle_of_Skye.jpg/500px-North_over_the_Quiraing%2C_Isle_of_Skye.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Quiraing"
+  },
+  "hills-10-wicklow-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Glendasan_River%2C_Wicklow_Mountains.jpg/500px-Glendasan_River%2C_Wicklow_Mountains.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Wicklow Mountains"
+  },
+  "hills-11-hortob-gy-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Hortobagy-ziehbrunnen.jpg/500px-Hortobagy-ziehbrunnen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hortobágy National Park"
+  },
+  "hills-12-zlatibor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pejzaz_ribnickog_jezera.jpg/500px-Pejzaz_ribnickog_jezera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zlatibor"
+  },
+  "hills-13-apuseni-mountains": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Trascaucasa.jpg/500px-Trascaucasa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Apuseni Mountains"
+  },
+  "hills-14-moravian-tuscany": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Masarykovo_namesti_Kyjov_01.jpg/500px-Masarykovo_namesti_Kyjov_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kyjov"
+  },
+  "hills-15-cha-ne-des-puys": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Come_pariou.jpg/500px-Come_pariou.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Chaîne des Puys"
+  },
+  "hills-16-causse-m-jean": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Causse_Mejean%2C_Cevennes_National_Park%2C_France.jpg/500px-Causse_Mejean%2C_Cevennes_National_Park%2C_France.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Causse Méjean"
+  },
+  "hills-17-l-neburg-heath": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/L%C3%BCneburger_Heide_-_038.jpg/500px-L%C3%BCneburger_Heide_-_038.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lüneburg Heath"
+  },
+  "hills-18-velika-planina": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Velika_Planina.jpg/500px-Velika_Planina.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Velika Planina"
+  },
+  "hills-19-faroe-islands-hills": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Saksun%2C_Faroe_Islands_%282%29.JPG/500px-Saksun%2C_Faroe_Islands_%282%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Saksun"
+  },
+  "hills-20-alentejo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Monsaraz_and_the_Alqueva_Reservoir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Monsaraz"
+  },
+  "waterfalls-0-sk-gafoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2008-05-24_35_Sk%C3%B3gafoss.jpg/500px-2008-05-24_35_Sk%C3%B3gafoss.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Skógafoss"
+  },
+  "waterfalls-1-seljalandsfoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg/500px-Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seljalandsfoss"
+  },
+  "waterfalls-2-gullfoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gullfoss_from_the_Air_%28cropped%29.jpg/500px-Gullfoss_from_the_Air_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gullfoss"
+  },
+  "waterfalls-3-go-afoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/1_Go%C3%B0afoss_aerial_pano_2017.jpg/500px-1_Go%C3%B0afoss_aerial_pano_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Goðafoss"
+  },
+  "waterfalls-4-dettifoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Dettifoss_TimBekaert.JPG/500px-Dettifoss_TimBekaert.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dettifoss"
+  },
+  "waterfalls-5-svartifoss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/SvartifossWinter.jpg/500px-SvartifossWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Svartifoss"
+  },
+  "waterfalls-6-rhine-falls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/SBB_RABe_514_DTZ_Rheinfall.jpg/500px-SBB_RABe_514_DTZ_Rheinfall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rhine Falls"
+  },
+  "waterfalls-7-staubbach-falls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Lauterbrunnen_Staubbach.jpg/500px-Lauterbrunnen_Staubbach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Staubbach Falls"
+  },
+  "waterfalls-8-krimml-waterfalls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Austrian.waterfall.at.krimml.arp.jpg/500px-Austrian.waterfall.at.krimml.arp.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Krimml Waterfalls"
+  },
+  "waterfalls-9-plitvice-lakes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/View_in_Plitvice_Lakes_National_Park.jpg/500px-View_in_Plitvice_Lakes_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Plitvice Lakes National Park"
+  },
+  "waterfalls-10-krka-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Krkawatervallen.jpg/500px-Krkawatervallen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Krka National Park"
+  },
+  "waterfalls-11-kravica": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Waterfalls_Kravica_5%2C_Bosnia_and_Herzegovina.jpg/500px-Waterfalls_Kravica_5%2C_Bosnia_and_Herzegovina.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kravica (waterfall)"
+  },
+  "waterfalls-12-v-ringsfossen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Voringsfossen_waterfall_at_Eidfjord%2C_Norway.jpg/500px-Voringsfossen_waterfall_at_Eidfjord%2C_Norway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vøringsfossen"
+  },
+  "waterfalls-13-seven-sisters": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Geirangerfjord_sieben_Schwestern.jpg/500px-Geirangerfjord_sieben_Schwestern.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seven Sisters Waterfall"
+  },
+  "waterfalls-14-l-tefossen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Laatefossen_Odde.jpg/500px-Laatefossen_Odde.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Låtefossen"
+  },
+  "waterfalls-15-marmore-falls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Aerial_image_of_Cascata_delle_Marmore_%28view_from_the_northwest%29.jpg/500px-Aerial_image_of_Cascata_delle_Marmore_%28view_from_the_northwest%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cascata delle Marmore"
+  },
+  "waterfalls-16-triberg-waterfalls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Triberg_waterfall.jpg/500px-Triberg_waterfall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Triberg Waterfalls"
+  },
+  "waterfalls-17-savica": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Ukanc_-_slap_Savica.jpg/500px-Ukanc_-_slap_Savica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Savica (waterfall)"
+  },
+  "waterfalls-18-big-r-waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cascada_bigar.jpg/500px-Cascada_bigar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Izvorul Bigăr"
+  },
+  "waterfalls-19-gavarnie-falls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cirque_de_Gavarnie-Photochrom-Restored.jpg/500px-Cirque_de_Gavarnie-Photochrom-Restored.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cirque de Gavarnie"
+  },
+  "waterfalls-20-henrhyd-falls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Henrhyd_Falls_2014-09-04_-_1.jpg/500px-Henrhyd_Falls_2014-09-04_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Henrhyd Falls"
+  },
+  "waterfalls-21-sgwd-yr-eira": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Sgwd_yr_Eira%2C_Afon_Hepste.jpg/500px-Sgwd_yr_Eira%2C_Afon_Hepste.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Afon Hepste"
+  },
+  "waterfalls-22-steall-waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Scotland_SteallWaterfall.jpg/500px-Scotland_SteallWaterfall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Steall Waterfall"
+  },
+  "waterfalls-23-high-force": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/High_Force_Waterfall_%28geograph_7027112%29.jpg/500px-High_Force_Waterfall_%28geograph_7027112%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "High Force"
+  },
+  "waterfalls-24-powerscourt-waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Powerscourt_Waterfall%2C_Wicklow_-_panoramio_%284%29.jpg/500px-Powerscourt_Waterfall%2C_Wicklow_-_panoramio_%284%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Powerscourt Waterfall"
+  },
+  "waterfalls-25-j-gala-waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/J%C3%A4gala_river.jpg/500px-J%C3%A4gala_river.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Jägala Waterfall"
+  },
+  "waterfalls-26-ventas-rumba": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ventas_rumba%2C_13.05.2012.jpg/500px-Ventas_rumba%2C_13.05.2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Venta Rapid"
+  },
+  "forests-0-mullerthal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Mullerthal.jpg/500px-Mullerthal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Little Switzerland (Luxembourg)"
+  },
+  "forests-1-black-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Blick_vom_Hohfelsen.jpg/500px-Blick_vom_Hohfelsen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Black Forest"
+  },
+  "forests-2-bavarian-forest-national-par": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bayerischer_wald_intakt.jpg/500px-Bayerischer_wald_intakt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bavarian Forest National Park"
+  },
+  "forests-3-bia-owie-a-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bialowieza_National_Park_in_Poland0029.JPG/500px-Bialowieza_National_Park_in_Poland0029.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Białowieża Forest"
+  },
+  "forests-4-crooked-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Crooked_Forest.jpg/500px-Crooked_Forest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Crooked Forest"
+  },
+  "forests-5-hallerbos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hallerbos20070421.jpg/500px-Hallerbos20070421.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hallerbos"
+  },
+  "forests-6-sonian-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Autumn_light_in_the_Sonian_Forest.jpg/500px-Autumn_light_in_the_Sonian_Forest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sonian Forest"
+  },
+  "forests-7-fontainebleau-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Larchant_Elephant_P01_JPM.jpg/500px-Larchant_Elephant_P01_JPM.jpg",
+    "page": "Barbizon"
+  },
+  "forests-8-forest-of-dean": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Symonds_Yat_Rock_View.JPG/500px-Symonds_Yat_Rock_View.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Forest of Dean"
+  },
+  "forests-9-sherwood-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sherwood_Forest%2C_May%2C_2017-5.jpg/500px-Sherwood_Forest%2C_May%2C_2017-5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sherwood Forest"
+  },
+  "forests-10-puzzlewood": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Puzzlewood.jpg/500px-Puzzlewood.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Puzzlewood"
+  },
+  "forests-11-wistman-s-wood": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Wistman%27s_Wood_-_one_of_Britain%27s_last_remaining_ancient_temperate_rainforests.jpg/500px-Wistman%27s_Wood_-_one_of_Britain%27s_last_remaining_ancient_temperate_rainforests.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Wistman's Wood"
+  },
+  "forests-12-coed-y-brenin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Coed-y-brenin-wood-01s.jpg/500px-Coed-y-brenin-wood-01s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Coed-y-Brenin"
+  },
+  "forests-13-galloway-forest-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Rhinns-of-Kells-from-Craignaw.jpg/500px-Rhinns-of-Kells-from-Craignaw.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Galloway Forest Park"
+  },
+  "forests-14-killarney-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ladies_view.jpg/500px-Ladies_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Killarney National Park"
+  },
+  "forests-15-thuringian-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Vom_Schneekopf_nach_Oberhof_-_panoramio.jpg/500px-Vom_Schneekopf_nach_Oberhof_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Thuringian Forest"
+  },
+  "forests-16-vienna-woods": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Wienerwald2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Vienna Woods"
+  },
+  "forests-17-irati-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Irati_vista.jpg/500px-Irati_vista.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Irati Forest"
+  },
+  "forests-18-laurisilva-of-madeira": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Laurissilva_da_Madeira_%2826847703726%29.jpg/500px-Laurissilva_da_Madeira_%2826847703726%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Madeira evergreen forests"
+  },
+  "forests-19-bohemian-switzerland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Pravcicka_brana_001.jpg/500px-Pravcicka_brana_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bohemian Switzerland"
+  },
+  "forests-20-hoia-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg/500px-Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hoia-Baciu Forest"
+  },
+  "forests-21-nuuksio-national-park": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mustalampi_Lake_in_Nuuksio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Nuuksio National Park"
+  },
+  "forests-22-lahemaa-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Viru_Bog_at_winter.jpg/500px-Viru_Bog_at_winter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lahemaa National Park"
+  },
+  "beaches-0-nissi-beach": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Nissi-Beach.jpg/500px-Nissi-Beach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Nissi Beach"
+  },
+  "beaches-1-reynisfjara": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Reynisfjara_Beach_Looking_West_Towards_Dyrh%C3%B3laey.jpg/500px-Reynisfjara_Beach_Looking_West_Towards_Dyrh%C3%B3laey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Reynisfjara"
+  },
+  "beaches-2-diamond-beach": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg/500px-J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Jökulsárlón"
+  },
+  "beaches-3-navagio": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Navagio%2C_Zante_01.jpg/500px-Navagio%2C_Zante_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Navagio Beach"
+  },
+  "beaches-4-elafonissi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%CE%95%CE%BB%CE%B1%CF%86%CE%BF%CE%BD%CE%AE%CF%83%CE%B9_1287.jpg/500px-%CE%95%CE%BB%CE%B1%CF%86%CE%BF%CE%BD%CE%AE%CF%83%CE%B9_1287.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Elafonisi"
+  },
+  "beaches-5-balos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Imeri_Gramvousa.jpg/500px-Imeri_Gramvousa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gramvousa"
+  },
+  "beaches-6-praia-da-marinha": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Praia_da_Marinha_%282012-09-27%29%2C_by_Klugschnacker_in_Wikipedia_%2886%29.JPG/500px-Praia_da_Marinha_%282012-09-27%29%2C_by_Klugschnacker_in_Wikipedia_%2886%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Praia da Marinha"
+  },
+  "beaches-7-benagil": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Praia_de_Benagil_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2853651979938%29.jpg/500px-Praia_de_Benagil_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2853651979938%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Benagil"
+  },
+  "beaches-8-nazar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/La_grande_plage_de_Nazar%C3%A9_-_panoramio_%2820%29.jpg/500px-La_grande_plage_de_Nazar%C3%A9_-_panoramio_%2820%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Nazaré, Portugal"
+  },
+  "beaches-9-la-concha": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kontxa_bay.jpg/500px-Kontxa_bay.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Beach of La Concha"
+  },
+  "beaches-10-las-catedrales": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Playa_de_las_catedrales_%28Lugo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "As Catedrais beach"
+  },
+  "beaches-11-cala-macarella": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Cala_Galdana_%2830097216346%29.jpg/500px-Cala_Galdana_%2830097216346%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cala Galdana"
+  },
+  "beaches-12-dune-of-pilat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/500px-DunePyla.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dune of Pilat"
+  },
+  "beaches-13-tretat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Vue_d%27%C3%89tretat.jpg/500px-Vue_d%27%C3%89tretat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Étretat"
+  },
+  "beaches-14-calanques": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/500px-En-Vau_calanque_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Calanques National Park"
+  },
+  "beaches-15-zlatni-rat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Golden_Cape.jpg/500px-Golden_Cape.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zlatni Rat"
+  },
+  "beaches-16-spiaggia-dei-conigli": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Isola_dei_Conigli.JPG/500px-Isola_dei_Conigli.JPG",
+    "page": "Lampedusa"
+  },
+  "beaches-17-cala-goloritz": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cala_Coloritze_vom_Land.JPG/500px-Cala_Coloritze_vom_Land.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cala Goloritzé"
+  },
+  "beaches-18-ksamil": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ksamill-1.jpg/500px-Ksamill-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ksamil"
+  },
+  "beaches-19-durdle-door": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Durdle_Door_Overview.jpg/500px-Durdle_Door_Overview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Durdle Door"
+  },
+  "beaches-20-woolacombe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Woolacombe_village%2C_North_Devon%2C_England_arp.jpg/500px-Woolacombe_village%2C_North_Devon%2C_England_arp.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Woolacombe"
+  },
+  "beaches-21-porthcurno": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Porthcurno_Aerial_photo_TomCorser2005.jpg/500px-Porthcurno_Aerial_photo_TomCorser2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Porthcurno"
+  },
+  "beaches-22-rhossili-bay": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Rhosilli_village_from_the_air.jpg/500px-Rhosilli_village_from_the_air.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rhossili"
+  },
+  "beaches-23-barafundle-bay": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/BarafundleBeach_StackpoleEstate_WalesUK.jpg/500px-BarafundleBeach_StackpoleEstate_WalesUK.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Barafundle Bay"
+  },
+  "beaches-24-luskentyre": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Luskentyre_Beach%2C_Lewis_and_Harris%2C_The_Outer_Hebrides%2C_Scotland_%282%29.jpg/500px-Luskentyre_Beach%2C_Lewis_and_Harris%2C_The_Outer_Hebrides%2C_Scotland_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Luskentyre"
+  },
+  "beaches-25-keem-bay": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/KeemBayAchillJune.JPG/500px-KeemBayAchillJune.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Keem Bay"
+  },
+  "beaches-26-haukland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Eggum_Vestv%C3%A5g%C3%B8y.jpg/500px-Eggum_Vestv%C3%A5g%C3%B8y.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vestvågøya"
+  },
+  "beaches-27-curonian-spit": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG/500px-Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Curonian Spit"
+  },
+  "beaches-28-skagen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Skagen_aka_the_skaw_northmost_point_of_denmark_6th_may_2006.jpg/500px-Skagen_aka_the_skaw_northmost_point_of_denmark_6th_may_2006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Grenen"
+  },
+  "beaches-29-golden-bay": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Tuffieha_Bay_Malta.jpg/500px-Tuffieha_Bay_Malta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Għajn Tuffieħa"
+  },
+  "beaches-30-vama-veche": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Vama_veche_aerial_2021.jpg/500px-Vama_veche_aerial_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vama Veche"
+  },
+  "lakes-0-madriu-perafita-claror-valle": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Refuge_perafita_andorra.jpg/500px-Refuge_perafita_andorra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Madriu-Perafita-Claror Valley"
+  },
+  "lakes-1-lake-bled": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Lake_Bled_from_the_Mountain.jpg/500px-Lake_Bled_from_the_Mountain.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Bled"
+  },
+  "lakes-2-lake-bohinj": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Aerial_image_of_Lake_Bohinj_%28view_from_the_south%29.jpg/500px-Aerial_image_of_Lake_Bohinj_%28view_from_the_south%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Bohinj"
+  },
+  "lakes-3-lake-como": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/500px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Como"
+  },
+  "lakes-4-lake-garda": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg/500px-La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Garda"
+  },
+  "lakes-5-lago-di-braies": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Pragser_Wildsee_Seekofel_von_Bucht.jpg/500px-Pragser_Wildsee_Seekofel_von_Bucht.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pragser Wildsee"
+  },
+  "lakes-6-k-nigssee": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/K%C3%B6nigsee_in_Bayern.jpg/500px-K%C3%B6nigsee_in_Bayern.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Königssee"
+  },
+  "lakes-7-hallst-tter-see": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hallst%C3%A4tter_See_20210918.jpg/500px-Hallst%C3%A4tter_See_20210918.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hallstätter See"
+  },
+  "lakes-8-lake-geneva": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg/500px-001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Chillon Castle"
+  },
+  "lakes-9-oeschinen-lake": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/20190725_Oeschinensee-Panorama%2C_Kandersteg_%2806540-42_stitch%29.jpg/500px-20190725_Oeschinensee-Panorama%2C_Kandersteg_%2806540-42_stitch%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Oeschinen Lake"
+  },
+  "lakes-10-lake-annecy": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Aerial_image_of_Lake_Annecy_%28view_from_the_south%29.jpg/500px-Aerial_image_of_Lake_Annecy_%28view_from_the_south%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Annecy"
+  },
+  "lakes-11-geirangerfjord": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/500px-Geirangerfjord_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Geirangerfjord"
+  },
+  "lakes-12-n-r-yfjord": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Naer%C3%B8yfjorden.jpg/500px-Naer%C3%B8yfjorden.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Nærøyfjord"
+  },
+  "lakes-13-lofoten": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg/500px-Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lofoten"
+  },
+  "lakes-14-lake-saimaa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Lake_Saimaa_aerial.jpg/500px-Lake_Saimaa_aerial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Saimaa"
+  },
+  "lakes-15-loch-ness": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/LochNessUrquhart.jpg/500px-LochNessUrquhart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Loch Ness"
+  },
+  "lakes-16-loch-lomond": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Loch_Lomond_2013_2.JPG/500px-Loch_Lomond_2013_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Loch Lomond"
+  },
+  "lakes-17-windermere": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Windermere_Lake_District_from_hill.JPG/500px-Windermere_Lake_District_from_hill.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Windermere"
+  },
+  "lakes-18-llyn-idwal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Idwal_Slabs_at_the_end_of_Llyn_Idwal.jpg/500px-Idwal_Slabs_at_the_end_of_Llyn_Idwal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Llyn Idwal"
+  },
+  "lakes-19-lake-ohrid": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Church_of_St._John_at_Kaneo_6.jpg/500px-Church_of_St._John_at_Kaneo_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Church of St. John at Kaneo"
+  },
+  "lakes-20-lake-skadar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Skadarsko_Jezero.jpg/500px-Skadarsko_Jezero.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Skadar"
+  },
+  "lakes-21-bay-of-kotor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Kotor_aerial_1.jpg/500px-Kotor_aerial_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bay of Kotor"
+  },
+  "lakes-22-b-lea-lake": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/ROM_Cartisoara_Balea_Lac_17.jpg/500px-ROM_Cartisoara_Balea_Lac_17.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bâlea Lake"
+  },
+  "lakes-23-seven-rila-lakes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Vr-ezeren-pan-sm.jpg/500px-Vr-ezeren-pan-sm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seven Rila Lakes"
+  },
+  "lakes-24-lake-balaton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Balaton_Hungary_Landscape.jpg/500px-Balaton_Hungary_Landscape.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake Balaton"
+  },
+  "lakes-25-trbsk-pleso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Strbske_pleso_2024.jpg/500px-Strbske_pleso_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Štrbské pleso"
+  },
+  "wild-0-gauja-valley": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Turaida_Castle.JPG/500px-Turaida_Castle.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Turaida Castle"
+  },
+  "wild-1-vatnaj-kull": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Hvannadalshnjukur-Vatnajokull_National_Park.JPG/500px-Hvannadalshnjukur-Vatnajokull_National_Park.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vatnajökull National Park"
+  },
+  "wild-2-j-kuls-rl-n-glacier-lagoon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg/500px-J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Jökulsárlón"
+  },
+  "wild-3-ingvellir": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%C3%9Eingvellir_from_the_information_centre.JPG/500px-%C3%9Eingvellir_from_the_information_centre.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Þingvellir"
+  },
+  "wild-4-geysir": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Strokkur_Geysir_%2814135319580%29_%28cropped%29.jpg/500px-Strokkur_Geysir_%2814135319580%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Strokkur"
+  },
+  "wild-5-mount-etna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mt_Etna_and_Catania1.jpg/500px-Mt_Etna_and_Catania1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mount Etna"
+  },
+  "wild-6-stromboli": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Aerial_image_of_Stromboli_%28view_from_the_northeast%29.jpg/500px-Aerial_image_of_Stromboli_%28view_from_the_northeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Stromboli"
+  },
+  "wild-7-santorini-caldera": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Santorini_Fira3_tango7174.jpg/500px-Santorini_Fira3_tango7174.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Fira"
+  },
+  "wild-8-timanfaya-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Timanfaya_National_Park_landscape.jpg/500px-Timanfaya_National_Park_landscape.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Timanfaya National Park"
+  },
+  "wild-9-bardenas-reales": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/LaPisquerra.jpg/500px-LaPisquerra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bardenas Reales"
+  },
+  "wild-10-tabernas-desert": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Amanecer_en_el_desierto.jpg/500px-Amanecer_en_el_desierto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tabernas Desert"
+  },
+  "wild-11-aletsch-glacier": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Switzerland%2C_Bettmeralp_%2819505442736%29.jpg/500px-Switzerland%2C_Bettmeralp_%2819505442736%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Aletsch Glacier"
+  },
+  "wild-12-postojna-cave": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Postojna_%2822206343750%29.jpg/500px-Postojna_%2822206343750%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Postojna Cave"
+  },
+  "wild-13-kocjan-caves": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/SkocjanskeJame_2013jpg.jpg/500px-SkocjanskeJame_2013jpg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Škocjan Caves"
+  },
+  "wild-14-danube-delta": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Letea0_cropped.jpg/500px-Letea0_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Letea Forest"
+  },
+  "wild-15-do-ana-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Wetlands_in_Donana.jpg/500px-Wetlands_in_Donana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Doñana National Park"
+  },
+  "wild-16-camargue": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Camargue_Horse_%2826645657776%2C_cropped%29.jpg/500px-Camargue_Horse_%2826645657776%2C_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Camargue horse"
+  },
+  "wild-17-wadden-sea": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/13-09-29-nordfriesisches-wattenmeer-RalfR-19.jpg/500px-13-09-29-nordfriesisches-wattenmeer-RalfR-19.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Wadden Sea"
+  },
+  "wild-18-abisko-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lapporten_2.jpg/500px-Lapporten_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Abisko National Park"
+  },
+  "wild-19-finnish-lapland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Arctic_circle_santa_village.jpg/500px-Arctic_circle_santa_village.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lapland (Finland)"
+  },
+  "wild-20-svalbard": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Ny-%C3%85lesund_2013_06_07_3603.jpg/500px-Ny-%C3%85lesund_2013_06_07_3603.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ny-Ålesund"
+  },
+  "wild-21-fingal-s-cave": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Scotland-Staffa-Fingals-Cave-1900.jpg/500px-Scotland-Staffa-Fingals-Cave-1900.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Fingal's Cave"
+  },
+  "wild-22-cliffs-of-moher": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/500px-Cliffs-Of-Moher-OBriens-From-South.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cliffs of Moher"
+  },
+  "wild-23-verdon-gorge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/500px-Verdon_Gorge_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Verdon Gorge"
+  },
+  "wild-24-tara-river-canyon": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Tara_River_Canyon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Tara River Canyon"
+  },
+  "wild-25-belogradchik-rocks": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%D0%9E%D0%B1%D0%BB%D0%B0%D1%81%D1%82_%D0%92%D0%B8%D0%B4%D0%B8%D0%BD_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D0%BA_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D1%88%D0%BA%D0%B8_%D1%81%D0%BA%D0%B0%D0%BB%D0%B8_-_%2812%29.jpg/500px-%D0%9E%D0%B1%D0%BB%D0%B0%D1%81%D1%82_%D0%92%D0%B8%D0%B4%D0%B8%D0%BD_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D0%BA_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D1%88%D0%BA%D0%B8_%D1%81%D0%BA%D0%B0%D0%BB%D0%B8_-_%2812%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Belogradchik Rocks"
+  },
+  "wild-26-berca-mud-volcanoes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Volcanes_de_lodo%2C_Buzau%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_33.jpg/500px-Volcanes_de_lodo%2C_Buzau%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_33.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Berca Mud Volcanoes"
+  },
+  "camping-0-camp-in-the-mendips": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Cheddar_Gorge%2C_Somerset%2C_UK_-_Diliff.jpg/500px-Cheddar_Gorge%2C_Somerset%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cheddar Gorge"
+  },
+  "camping-1-camp-in-the-forest-of-dean": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Symonds_Yat_Rock_View.JPG/500px-Symonds_Yat_Rock_View.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Forest of Dean"
+  },
+  "camping-2-camp-in-the-new-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Beech_trees_in_Mallard_Wood%2C_New_Forest_-_geograph.org.uk_-_779513.jpg/500px-Beech_trees_in_Mallard_Wood%2C_New_Forest_-_geograph.org.uk_-_779513.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "New Forest"
+  },
+  "camping-3-camp-in-the-lake-district": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Derwent_Water%2C_Lake_District%2C_Cumbria_-_June_2009.jpg/500px-Derwent_Water%2C_Lake_District%2C_Cumbria_-_June_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lake District"
+  },
+  "camping-4-camp-on-the-gower": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Rhossili.beach.arp.750pix.jpg/500px-Rhossili.beach.arp.750pix.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gower Peninsula"
+  },
+  "camping-5-camp-in-pembrokeshire": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Green_Bridge_of_Wales_1_-_Pembrokeshire_%282010%29.jpg/500px-Green_Bridge_of_Wales_1_-_Pembrokeshire_%282010%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pembrokeshire Coast National Park"
+  },
+  "camping-6-camp-in-snowdonia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Snowdon_Ranger_path_on_a_cold_February_day._%2816431627106%29.jpg/500px-Snowdon_Ranger_path_on_a_cold_February_day._%2816431627106%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Snowdonia"
+  },
+  "camping-7-camp-on-the-isle-of-skye": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Storr_by_Grinner.jpg/500px-The_Storr_by_Grinner.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "The Storr"
+  },
+  "camping-8-camp-by-loch-morlich": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Loch_Morlich.jpg/500px-Loch_Morlich.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Loch Morlich"
+  },
+  "camping-9-camp-in-connemara": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Boats_and_mountains%2C_Roundstone_%286047965086%29.jpg/500px-Boats_and_mountains%2C_Roundstone_%286047965086%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Twelve Bens"
+  },
+  "camping-10-camp-in-the-ardennes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Frahan_JPG01.jpg/500px-Frahan_JPG01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ardennes"
+  },
+  "camping-11-camp-in-the-ard-che": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pont_d%27Arc_arch.JPG/500px-Pont_d%27Arc_arch.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pont d'Arc"
+  },
+  "camping-12-camp-in-lauterbrunnen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/1_lauterbrunnen_valley_wengen_2022.jpg/500px-1_lauterbrunnen_valley_wengen_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lauterbrunnen"
+  },
+  "camping-13-camp-in-the-dolomites": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Faloria_Cortina_d%27Ampezzo_10.jpg/500px-Faloria_Cortina_d%27Ampezzo_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dolomites"
+  },
+  "camping-14-camp-by-the-so-a": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Soca_4.jpg/500px-Soca_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Soča"
+  },
+  "camping-15-camp-in-triglav-national-par": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Slovenia_-_Waterfall_Sum_-_Vintgar_Klamm_%2843686688490%29.jpg/500px-Slovenia_-_Waterfall_Sum_-_Vintgar_Klamm_%2843686688490%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vintgar Gorge"
+  },
+  "camping-16-camp-in-the-black-forest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Mummelsee01.jpg/500px-Mummelsee01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mummelsee"
+  },
+  "camping-17-camp-on-the-algarve": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Pal%C3%A1cio_de_Est%C3%B3i_-_Portugal_%288291585643%29_%28cropped%29.jpg/500px-Pal%C3%A1cio_de_Est%C3%B3i_-_Portugal_%288291585643%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Algarve"
+  },
+  "camping-18-camp-in-the-pyrenees": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/WLE_-_2020_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg/500px-WLE_-_2020_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ordesa y Monte Perdido National Park"
+  },
+  "camping-19-camp-in-iceland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/%C3%9E%C3%B3rsm%C3%B6rk_from_Valahn%C3%BAksb%C3%B3l_20090607.jpg/500px-%C3%9E%C3%B3rsm%C3%B6rk_from_Valahn%C3%BAksb%C3%B3l_20090607.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Thórsmörk"
+  },
+  "camping-20-camp-by-a-swedish-lake": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Junker_J%C3%A4gares_sten.jpg/500px-Junker_J%C3%A4gares_sten.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tiveden National Park"
+  },
+  "camping-21-camp-in-jotunheimen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Besseggen1.jpg/500px-Besseggen1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gjende"
+  },
+  "camping-22-camp-on-bornholm": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Wybrze%C5%BCe_Bornholmu.JPG/500px-Wybrze%C5%BCe_Bornholmu.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bornholm"
+  },
+  "camping-23-camp-in-the-masurian-lakes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Jezioro_Dadaj_by_RecDronepl.jpg/500px-Jezioro_Dadaj_by_RecDronepl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Masurian Lake District"
+  },
+  "cities-0-paphos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Paphos_Marine%2C_Cyprus_-_panoramio.jpg/500px-Paphos_Marine%2C_Cyprus_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Paphos"
+  },
+  "cities-1-vaduz": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/View_of_Vaduz.jpg/500px-View_of_Vaduz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vaduz"
+  },
+  "cities-2-andorra-la-vella": {
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/Casa_de_la_Vall_4.JPG/500px-Casa_de_la_Vall_4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Andorra la Vella"
+  },
+  "cities-3-city-of-san-marino": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/San_marino%2C_veduta_del_monte_titano_02.jpg/500px-San_marino%2C_veduta_del_monte_titano_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "City of San Marino"
+  },
+  "cities-4-paris": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/500px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Paris"
+  },
+  "cities-5-rome": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Rom_%28IT%29%2C_Kolosseum_--_2024_--_0610.jpg/500px-Rom_%28IT%29%2C_Kolosseum_--_2024_--_0610.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rome"
+  },
+  "cities-6-venice": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Venezia_aerial_view.jpg/500px-Venezia_aerial_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Venice"
+  },
+  "cities-7-florence": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ponte_Vecchio_from_Ponte_alle_Grazie.jpg/500px-Ponte_Vecchio_from_Ponte_alle_Grazie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ponte Vecchio"
+  },
+  "cities-8-barcelona": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/500px-Evening_light_over_Barcelona.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Barcelona"
+  },
+  "cities-9-seville": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/500px-Sevilla_Cathedral_-_Southeast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seville"
+  },
+  "cities-10-lisbon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/500px-Lisbon_%2836831596786%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lisbon"
+  },
+  "cities-11-porto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/500px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Porto"
+  },
+  "cities-12-amsterdam": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png/500px-Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Amsterdam"
+  },
+  "cities-13-bruges": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Br%C3%BCgge_Blick_vom_Belfried_4.jpg/500px-Br%C3%BCgge_Blick_vom_Belfried_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bruges"
+  },
+  "cities-14-berlin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/500px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Berlin"
+  },
+  "cities-15-hamburg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg/500px-Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hamburg"
+  },
+  "cities-16-vienna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/500px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vienna"
+  },
+  "cities-17-salzburg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/500px-Salzburg_%2848489551981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Salzburg"
+  },
+  "cities-18-z-rich": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Altstadt_Z%C3%BCrich_2015.jpg/500px-Altstadt_Z%C3%BCrich_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zurich"
+  },
+  "cities-19-lucerne": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/L%C3%B6wendenkmal_-_panoramio.jpg/500px-L%C3%B6wendenkmal_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lucerne"
+  },
+  "cities-20-prague": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prague_%286365119737%29.jpg/500px-Prague_%286365119737%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Prague"
+  },
+  "cities-21-budapest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg/500px-View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Budapest"
+  },
+  "cities-22-krak-w": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Krakow_Rynek_Glowny_panorama_2.jpg/500px-Krakow_Rynek_Glowny_panorama_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kraków"
+  },
+  "cities-23-gda-sk": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg/500px-Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gdańsk"
+  },
+  "cities-24-copenhagen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/500px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Copenhagen"
+  },
+  "cities-25-stockholm": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Munkbroleden_with_Kornhamstorg_at_Gamla_Stan%2C_Stockholm%2C_Sweden_01.jpg/500px-Munkbroleden_with_Kornhamstorg_at_Gamla_Stan%2C_Stockholm%2C_Sweden_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Stockholm"
+  },
+  "cities-26-gothenburg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/500px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gothenburg"
+  },
+  "cities-27-oslo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Nationaltheatret_evening.jpg/500px-Nationaltheatret_evening.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Oslo"
+  },
+  "cities-28-bergen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Bergen_panorama_at_night_-_panoramio_%281%29.jpg/500px-Bergen_panorama_at_night_-_panoramio_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bergen"
+  },
+  "cities-29-helsinki": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Suomenlinna_%28cropped%29.jpg/500px-Suomenlinna_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Helsinki"
+  },
+  "cities-30-reykjav-k": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg/500px-Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Reykjavík"
+  },
+  "cities-31-tallinn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Raekoja_plats_at_night.jpg/500px-Raekoja_plats_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tallinn"
+  },
+  "cities-32-riga": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Riga_%2833844464828%29.jpg/500px-Riga_%2833844464828%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Riga"
+  },
+  "cities-33-vilnius": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/500px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vilnius"
+  },
+  "cities-34-dublin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Dublin_-_aerial_-_2025-07-07_01.jpg/500px-Dublin_-_aerial_-_2025-07-07_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dublin"
+  },
+  "cities-35-edinburgh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Skyline_of_Edinburgh.jpg/500px-Skyline_of_Edinburgh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Edinburgh"
+  },
+  "cities-36-belfast": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Belfast_Skyline_City_Quays.png/500px-Belfast_Skyline_City_Quays.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Belfast"
+  },
+  "cities-37-york": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/York_Minster_%282797690%29.jpg/500px-York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "York"
+  },
+  "cities-38-athens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Athens_Acropolis_at_Daybreak.jpg/500px-Athens_Acropolis_at_Daybreak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Athens"
+  },
+  "cities-39-dubrovnik": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg/500px-The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dubrovnik"
+  },
+  "cities-40-split": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Split_080620-133710-IMG_0968x.jpg/500px-Split_080620-133710-IMG_0968x.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Split, Croatia"
+  },
+  "cities-41-ljubljana": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ljubljana_Old_Town%2C_Slovenia_%28Old_Camera%29_%2833286165680%29.jpg/500px-Ljubljana_Old_Town%2C_Slovenia_%28Old_Camera%29_%2833286165680%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ljubljana"
+  },
+  "cities-42-bratislava": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Slovakia_bratislava.jpg/500px-Slovakia_bratislava.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bratislava"
+  },
+  "cities-43-belgrade": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Panorama_Belgrad.jpg/500px-Panorama_Belgrad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Belgrade"
+  },
+  "cities-44-sarajevo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Sarajevo_City_Panorama.JPG/500px-Sarajevo_City_Panorama.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sarajevo"
+  },
+  "cities-45-skopje": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Skopje_view_from_Kale_3.jpg/500px-Skopje_view_from_Kale_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Skopje"
+  },
+  "cities-46-bra-ov": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Bra%C8%99ov%2C_Pia%C8%9Ba_Sfatului_-_Flickr_-_Jorge_Franganillo.jpg/500px-Bra%C8%99ov%2C_Pia%C8%9Ba_Sfatului_-_Flickr_-_Jorge_Franganillo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Brașov"
+  },
+  "cities-47-sibiu": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hermannstadt_Romania%2C_the_Small_Plaza.jpg/500px-Hermannstadt_Romania%2C_the_Small_Plaza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sibiu"
+  },
+  "cities-48-bucharest": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Bucharest_University_Square_%28cropped%29.jpg/500px-Bucharest_University_Square_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bucharest"
+  },
+  "cities-49-plovdiv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.jpg/500px-%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Plovdiv"
+  },
+  "cities-50-valletta": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/500px-St_Sebastian_Curtain_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Valletta"
+  },
+  "cities-51-luxembourg-city": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Luxembourg_City_Night_Wikimedia_Commons.jpg/500px-Luxembourg_City_Night_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Luxembourg City"
+  },
+  "cities-52-tirana": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Skanderbeg_square_tirana_2016.jpg/500px-Skanderbeg_square_tirana_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tirana"
+  },
+  "cities-53-prizren": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG/500px-37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Prizren"
+  },
+  "cities-54-chi-in-u": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Consiliul_Municipal_Chi%C8%99in%C4%83u_%28cropped%29.jpg/500px-Consiliul_Municipal_Chi%C8%99in%C4%83u_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Chișinău"
+  },
+  "villages-0-hallstatt": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Hallstatt_-_Zentrum_.JPG/500px-Hallstatt_-_Zentrum_.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hallstatt"
+  },
+  "villages-1-castle-combe-village": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Castle_combe_river.jpg/500px-Castle_combe_river.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Castle Combe"
+  },
+  "villages-2-bibury": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Arlington_Row_Bibury.jpg/500px-Arlington_Row_Bibury.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bibury"
+  },
+  "villages-3-clovelly": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Clovelly_04.jpg/500px-Clovelly_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Clovelly"
+  },
+  "villages-4-portmeirion": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Portmeirion%2C_Wales_%2848559387366%29.jpg/500px-Portmeirion%2C_Wales_%2848559387366%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Portmeirion"
+  },
+  "villages-5-plockton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Plockton_-_geograph.org.uk_-_7345545.jpg/500px-Plockton_-_geograph.org.uk_-_7345545.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Plockton"
+  },
+  "villages-6-adare": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Adare.jpg/500px-Adare.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Adare"
+  },
+  "villages-7-giethoorn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Giethoorn_Netherlands_flckr05.jpg/500px-Giethoorn_Netherlands_flckr05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Giethoorn"
+  },
+  "villages-8-colmar-s-little-venice": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/500px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Colmar"
+  },
+  "villages-9-gordes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/1_gordes_pano_2016.jpg/500px-1_gordes_pano_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gordes"
+  },
+  "villages-10-rocamadour": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg/500px-Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rocamadour"
+  },
+  "villages-11-riquewihr": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/0_Riquewihr_%281%29.jpg/500px-0_Riquewihr_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Riquewihr"
+  },
+  "villages-12-manarola": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg/500px-Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Manarola"
+  },
+  "villages-13-alberobello": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Alberobello_con_il_drone.jpg/500px-Alberobello_con_il_drone.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Alberobello"
+  },
+  "villages-14-civita-di-bagnoregio": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Civita_%28Bagnoregio%29_-_Panorama.jpg/500px-Civita_%28Bagnoregio%29_-_Panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Civita di Bagnoregio"
+  },
+  "villages-15-positano": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Positano_Sunset.JPG/500px-Positano_Sunset.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Positano"
+  },
+  "villages-16-oia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Oia_sunset_-_panoramio_%282%29.jpg/500px-Oia_sunset_-_panoramio_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Oia, Greece"
+  },
+  "villages-17-monsanto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Monsanto_April_2015-7.jpg/500px-Monsanto_April_2015-7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Monsanto (Idanha-a-Nova)"
+  },
+  "villages-18-bidos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%C3%93bidos_view592.jpg/500px-%C3%93bidos_view592.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Óbidos, Portugal"
+  },
+  "villages-19-ronda": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Ronda_aerial.jpg/500px-Ronda_aerial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ronda"
+  },
+  "villages-20-albarrac-n": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Albarrac%C3%ADn%2C_Teruel%2C_Espa%C3%B1a%2C_2014-01-10%2C_DD_120.JPG/500px-Albarrac%C3%ADn%2C_Teruel%2C_Espa%C3%B1a%2C_2014-01-10%2C_DD_120.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Albarracín"
+  },
+  "villages-21-rothenburg-ob-der-tauber": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rothenburg_BW_4.JPG/500px-Rothenburg_BW_4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rothenburg ob der Tauber"
+  },
+  "villages-22-monschau": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Burg_Monschau_2.jpg/500px-Burg_Monschau_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Monschau"
+  },
+  "villages-23-lauterbrunnen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/1_lauterbrunnen_valley_wengen_2022.jpg/500px-1_lauterbrunnen_valley_wengen_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lauterbrunnen"
+  },
+  "villages-24-gimmelwald": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/20/Gimmelwald.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Gimmelwald"
+  },
+  "villages-25-reine": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Reine_at_Reinefjorden%2C_2010_September.jpg/500px-Reine_at_Reinefjorden%2C_2010_September.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Reine, Norway"
+  },
+  "villages-26-v-k-m-rdal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/V%C3%ADk_%C3%AD_M%C3%BDrdal%2C_Iceland.jpg/500px-V%C3%ADk_%C3%AD_M%C3%BDrdal%2C_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vík í Mýrdal"
+  },
+  "villages-27-esk-krumlov": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Blick_auf_das_Stadtzentrum_von_Krumau_%282026%29.jpg/500px-Blick_auf_das_Stadtzentrum_von_Krumau_%282026%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Český Krumlov"
+  },
+  "villages-28-vlkol-nec": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Vlkolinecslovakia001.jpg/500px-Vlkolinecslovakia001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vlkolínec"
+  },
+  "villages-29-holl-k": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Holloko_Village_Center.jpg/500px-Holloko_Village_Center.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hollókő"
+  },
+  "villages-30-viscri": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Biserica_evanghelic%C4%83_din_Bune%C8%99ti.jpg/500px-Biserica_evanghelic%C4%83_din_Bune%C8%99ti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bunești, Brașov"
+  },
+  "villages-31-biertan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Biserica_fortificat%C4%83_din_Biertan_in_zorii_zilei_02.jpg/500px-Biserica_fortificat%C4%83_din_Biertan_in_zorii_zilei_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Biertan"
+  },
+  "villages-32-sighi-oara": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Casa_cu_cerbi.JPG/500px-Casa_cu_cerbi.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sighișoara"
+  },
+  "villages-33-berat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Berat_57.jpg/500px-Berat_57.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Berat"
+  },
+  "villages-34-perast": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Perast_100.jpg/500px-Perast_100.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Perast"
+  },
+  "villages-35-g-sadalur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/G%C3%A1sadalur_%2851256491640%29.jpg/500px-G%C3%A1sadalur_%2851256491640%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gásadalur"
+  },
+  "villages-36-kaysersberg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kaysersberg.jpg/500px-Kaysersberg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kaysersberg"
+  },
+  "villages-37-r-sk-bing": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/DNK_Aeroskobing_Gyden_01.jpg/500px-DNK_Aeroskobing_Gyden_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ærøskøbing"
+  },
+  "villages-38-zalipie": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Zalipie_-_painted_cottage_04.JPG/500px-Zalipie_-_painted_cottage_04.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zalipie, Lesser Poland Voivodeship"
+  },
+  "counties-0-somerset": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Puente_Pulteney%2C_Bath%2C_Inglaterra%2C_2014-08-12%2C_DD_51.JPG/500px-Puente_Pulteney%2C_Bath%2C_Inglaterra%2C_2014-08-12%2C_DD_51.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Somerset"
+  },
+  "counties-1-wiltshire": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Bullocks_on_a_hillock%2C_Marlborough_Downs%2C_Wiltshire_-_geograph.org.uk_-_4609166.jpg/500px-Bullocks_on_a_hillock%2C_Marlborough_Downs%2C_Wiltshire_-_geograph.org.uk_-_4609166.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Wiltshire"
+  },
+  "counties-2-gloucestershire": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Gloucester_Cathedral_-_geograph.org.uk_-_3219332_%28cropped%29.jpg/500px-Gloucester_Cathedral_-_geograph.org.uk_-_3219332_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gloucestershire"
+  },
+  "counties-3-devon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dartmoor_ponies_by_the_B3212_-_geograph.org.uk_-_4546147.jpg/500px-Dartmoor_ponies_by_the_B3212_-_geograph.org.uk_-_4546147.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Devon"
+  },
+  "counties-4-cornwall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/St_Michael%27s_Mount_View.jpg/500px-St_Michael%27s_Mount_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cornwall"
+  },
+  "counties-5-dorset": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Durdle_Door_Overview.jpg/500px-Durdle_Door_Overview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dorset"
+  },
+  "counties-6-cumbria": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Derwent_Water%2C_Lake_District%2C_Cumbria_-_June_2009.jpg/500px-Derwent_Water%2C_Lake_District%2C_Cumbria_-_June_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cumbria"
+  },
+  "counties-7-northumberland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bamburgh_MMB_55_Bamburgh_Castle_%28edited%2C_cropped%29.jpg/500px-Bamburgh_MMB_55_Bamburgh_Castle_%28edited%2C_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Northumberland"
+  },
+  "counties-8-north-yorkshire": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2015_Ribblehead_Viaduct_1.jpg/500px-2015_Ribblehead_Viaduct_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "North Yorkshire"
+  },
+  "counties-9-pembrokeshire": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Tenby_Harbour_-_geograph.org.uk_-_3983172.jpg/500px-Tenby_Harbour_-_geograph.org.uk_-_3983172.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pembrokeshire"
+  },
+  "counties-10-gwynedd": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Dyffryn_Ogwen_and_Nant_Ffrancon%2C_Snowdonia_National_Park_%2849731015171%29_%28cropped%29.jpg/500px-Dyffryn_Ogwen_and_Nant_Ffrancon%2C_Snowdonia_National_Park_%2849731015171%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gwynedd"
+  },
+  "counties-11-scottish-highlands": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Islands_-_panoramio_%282%29.jpg/500px-Islands_-_panoramio_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Glen Affric"
+  },
+  "counties-12-county-kerry": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Gap_of_Dunloe%2C_facing_South.jpg/500px-Gap_of_Dunloe%2C_facing_South.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gap of Dunloe"
+  },
+  "counties-13-county-donegal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Slieve_League%2C_Ireland_%2817219489569%29.jpg/500px-Slieve_League%2C_Ireland_%2817219489569%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Slieve League"
+  },
+  "counties-14-county-antrim": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Carrick_a_rede_rope.jpg/500px-Carrick_a_rede_rope.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Carrick-a-Rede Rope Bridge"
+  },
+  "counties-15-provence": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lavender_field_and_Mont_Ventoux.jpg/500px-Lavender_field_and_Mont_Ventoux.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Provence"
+  },
+  "counties-16-brittany": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bretagne_Finistere_PointeduRaz15119.jpg/500px-Bretagne_Finistere_PointeduRaz15119.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pointe du Raz"
+  },
+  "counties-17-alsace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Colmar_%2832350846618%29.jpg/500px-Colmar_%2832350846618%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Alsace"
+  },
+  "counties-18-tuscany": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/1_Aerial_pano_san_gimignano_%282%29a.jpg/500px-1_Aerial_pano_san_gimignano_%282%29a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "San Gimignano"
+  },
+  "counties-19-south-tyrol": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Val_Gardena.jpg/500px-Val_Gardena.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Val Gardena"
+  },
+  "counties-20-sicily": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cefalu_View_0832.jpg/500px-Cefalu_View_0832.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cefalù"
+  },
+  "counties-21-sardinia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/La_Maddalena_-_Il_porto_%2802%29.JPG/500px-La_Maddalena_-_Il_porto_%2802%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "La Maddalena"
+  },
+  "counties-22-andalusia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Setenil_de_las_Bodegas_-_Wallpaper.jpg/500px-Setenil_de_las_Bodegas_-_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Setenil de las Bodegas"
+  },
+  "counties-23-galicia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Illas_Cies_Praia.jpg/500px-Illas_Cies_Praia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cíes Islands"
+  },
+  "counties-24-bavaria": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Schloss_Hohenschwangau_2021.jpg/500px-Schloss_Hohenschwangau_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hohenschwangau Castle"
+  },
+  "counties-25-tyrol": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg/500px-B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Innsbruck"
+  },
+  "counties-26-transylvania": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Hunedoara_castle.jpg/500px-Hunedoara_castle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Corvin Castle"
+  },
+  "counties-27-maramure": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2023-APR_-_Memorialul_Sighet_%28Exterior%29_IMG_09.jpg/500px-2023-APR_-_Memorialul_Sighet_%28Exterior%29_IMG_09.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Maramureș"
+  },
+  "counties-28-bukovina": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Voronet_Intrare.JPG/500px-Voronet_Intrare.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Voroneț Monastery"
+  },
+  "counties-29-istria": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Rovinj%2C_Croatia.jpg/500px-Rovinj%2C_Croatia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rovinj"
+  },
+  "counties-30-dalmatia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Barone_izgradnja-43.jpg/500px-Barone_izgradnja-43.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Šibenik"
+  },
+  "counties-31-azores": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Seven_Cities_Lake_-_Azores_%28220320067%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Sete Cidades Massif"
+  },
+  "counties-32-madeira": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pico_do_Areeiro%2C_2025.jpg/500px-Pico_do_Areeiro%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pico do Areeiro"
+  },
+  "counties-33-crete": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Imeri_Gramvousa.jpg/500px-Imeri_Gramvousa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gramvousa"
+  },
+  "counties-34-dalarna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Dalarna_sommar_1986.jpg/500px-Dalarna_sommar_1986.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dalarna"
+  },
+  "counties-35-lesser-poland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Zamek_Kr%C3%B3lewski_na_Wawelu_%286%29.jpg/500px-Zamek_Kr%C3%B3lewski_na_Wawelu_%286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Lesser Poland"
+  },
+  "countries-0-iceland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Landmannalaugar_Campsite.jpg/500px-Landmannalaugar_Campsite.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Landmannalaugar"
+  },
+  "countries-1-norway": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Trolltunga_2017.jpg/500px-Trolltunga_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Trolltunga"
+  },
+  "countries-2-sweden": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Sm%C3%B6gen_8667_%2819161213886%29.jpg/500px-Sm%C3%B6gen_8667_%2819161213886%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Smögen"
+  },
+  "countries-3-finland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Koli_hill_view.jpg/500px-Koli_hill_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Koli National Park"
+  },
+  "countries-4-denmark": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Nyhavn_Canal_3.jpg/500px-The_Nyhavn_Canal_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Nyhavn"
+  },
+  "countries-5-faroe-islands": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/S%C3%B8rv%C3%A1gsvatn_4.jpg/500px-S%C3%B8rv%C3%A1gsvatn_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sørvágsvatn"
+  },
+  "countries-6-ireland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Atlantic_Ocean%2C_Ring_of_Kerry_%28506559%29_%2827964189752%29.jpg/500px-Atlantic_Ocean%2C_Ring_of_Kerry_%28506559%29_%2827964189752%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ring of Kerry"
+  },
+  "countries-7-scotland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Eilean_Donan_Castle%2C_Scotland_-_Jan_2011.jpg/500px-Eilean_Donan_Castle%2C_Scotland_-_Jan_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Eilean Donan"
+  },
+  "countries-8-wales": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Tryfan_-_geograph.org.uk_-_1454299.jpg/500px-Tryfan_-_geograph.org.uk_-_1454299.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tryfan"
+  },
+  "countries-9-england": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg/500px-Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Seven Sisters, East Sussex"
+  },
+  "countries-10-northern-ireland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Dark_Hedges_near_Armoy%2C_Co_Antrim_%28cropped%29.jpg/500px-Dark_Hedges_near_Armoy%2C_Co_Antrim_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dark Hedges"
+  },
+  "countries-11-france": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/500px-Lavender_fileds_in_Valensole.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Valensole"
+  },
+  "countries-12-belgium": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Dinant_reflected.jpg/500px-Dinant_reflected.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dinant"
+  },
+  "countries-13-netherlands": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/26Y_1599_2.jpg/500px-26Y_1599_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Keukenhof"
+  },
+  "countries-14-luxembourg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Burg_Vianden%2C_Luxemburg.jpg/500px-Burg_Vianden%2C_Luxemburg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vianden Castle"
+  },
+  "countries-15-germany": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Le_ch%C3%A2teau_d%27Eltz_%28Burg_Eltz%29_en_allemagne_%28cropped%29.jpg/500px-Le_ch%C3%A2teau_d%27Eltz_%28Burg_Eltz%29_en_allemagne_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Eltz Castle"
+  },
+  "countries-16-switzerland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Grindelwald_View_02.jpg/500px-Grindelwald_View_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Grindelwald"
+  },
+  "countries-17-austria": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Zell_am_See.Wiki.jpeg/500px-Zell_am_See.Wiki.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Zell am See"
+  },
+  "countries-18-liechtenstein": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Liechtenstein_asv2022-10_img22_Vaduz_Schloss.jpg/500px-Liechtenstein_asv2022-10_img22_Vaduz_Schloss.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vaduz Castle"
+  },
+  "countries-19-italy": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Amalfi_Coast_%28Italy%2C_October_2020%29_-_75_%2850558355441%29.jpg/500px-Amalfi_Coast_%28Italy%2C_October_2020%29_-_75_%2850558355441%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Amalfi Coast"
+  },
+  "countries-20-spain": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/500px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Plaza de España, Seville"
+  },
+  "countries-21-portugal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Coasts_of_Cabo_da_Roca_13.jpg/500px-Coasts_of_Cabo_da_Roca_13.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Cabo da Roca"
+  },
+  "countries-22-andorra": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/HPIM0307.JPG/500px-HPIM0307.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ordino"
+  },
+  "countries-23-monaco": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Panorama_von_Monaco-La_Turbie.jpg/500px-Panorama_von_Monaco-La_Turbie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Monte Carlo"
+  },
+  "countries-24-san-marino": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_%28details%29.jpg/500px-Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_%28details%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Guaita"
+  },
+  "countries-25-vatican-city": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/500px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "St. Peter's Basilica"
+  },
+  "countries-26-malta": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg/500px-Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mdina"
+  },
+  "countries-27-greece": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Myrtos2.JPG/500px-Myrtos2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Myrtos Beach"
+  },
+  "countries-28-cyprus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Roca_de_Afrodita%2C_Chipre%2C_2021-12-10%2C_DD_65.jpg/500px-Roca_de_Afrodita%2C_Chipre%2C_2021-12-10%2C_DD_65.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Petra tou Romiou"
+  },
+  "countries-29-croatia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/View_of_Hvar_02.jpg/500px-View_of_Hvar_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hvar"
+  },
+  "countries-30-slovenia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Vrsic2.JPG/500px-Vrsic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Vršič Pass"
+  },
+  "countries-31-bosnia-and-herzegovina": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Blagaj_Ceilings.jpg/500px-Blagaj_Ceilings.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Blagaj, Mostar"
+  },
+  "countries-32-montenegro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sveti_Stefan_%2806%29.jpg/500px-Sveti_Stefan_%2806%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sveti Stefan"
+  },
+  "countries-33-albania": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Albania_Blue_Eye.jpg/500px-Albania_Blue_Eye.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Blue Eye, Albania"
+  },
+  "countries-34-north-macedonia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Matka_Canyon_Skopje_3.jpg/500px-Matka_Canyon_Skopje_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Matka Canyon"
+  },
+  "countries-35-kosovo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Rugova_Canyon.jpg/500px-Rugova_Canyon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rugova Canyon"
+  },
+  "countries-36-serbia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Uvac_River_and_Eagle.jpg/500px-Uvac_River_and_Eagle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Uvac"
+  },
+  "countries-37-bulgaria": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Sozopol2.jpg/500px-Sozopol2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Sozopol"
+  },
+  "countries-38-romania": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/ROM_Cartisoara_Balea_Lac_17.jpg/500px-ROM_Cartisoara_Balea_Lac_17.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bâlea Lake"
+  },
+  "countries-39-moldova": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Stanca_deasupra_Rautului_Butuceni.jpg/500px-Stanca_deasupra_Rautului_Butuceni.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Old Orhei"
+  },
+  "countries-40-hungary": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Fellegv%C3%A1r_%287612._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k%29_6.jpg/500px-Fellegv%C3%A1r_%287612._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k%29_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Visegrád, Hungary"
+  },
+  "countries-41-slovakia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Spisske_Podhradie_1.jpg/500px-Spisske_Podhradie_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Spišské Podhradie"
+  },
+  "countries-42-czech-republic": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%C4%8Cesk%C3%BD_r%C3%A1j_%28Foto_Hilarmont%29.jpg/500px-%C4%8Cesk%C3%BD_r%C3%A1j_%28Foto_Hilarmont%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Bohemian Paradise"
+  },
+  "countries-43-poland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Morskie_Oko%2C_widok_na_Mi%C4%99guszowieckie_Szczyty.jpg/500px-Morskie_Oko%2C_widok_na_Mi%C4%99guszowieckie_Szczyty.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Morskie Oko"
+  },
+  "countries-44-lithuania": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Kry%C5%BEi%C5%B3_kalnas_%28G%C3%B3ra_Krzy%C5%BCy%29.JPG/500px-Kry%C5%BEi%C5%B3_kalnas_%28G%C3%B3ra_Krzy%C5%BCy%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hill of Crosses"
+  },
+  "countries-45-latvia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ergeljuklintis424aug037qg.jpg/500px-Ergeljuklintis424aug037qg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Gauja National Park"
+  },
+  "countries-46-estonia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Raudna_j%C3%B5gi-masterplaan-2008.jpg/500px-Raudna_j%C3%B5gi-masterplaan-2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Soomaa National Park"
   }
 }

@@ -1,11 +1,12 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v51";
+const CACHE = "senzer-v52";
 const PIC_CACHE = "senzer-pictures-v1";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./pictures.json",
+  "./lang.json",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",

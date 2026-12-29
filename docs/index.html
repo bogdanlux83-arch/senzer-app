@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=51">
+  <link rel="manifest" href="./manifest.webmanifest?v=52">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3586,6 +3586,31 @@
       background: var(--accent-strong);
       color: #fff;
     }
+    #exWhere { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 560px) { #exWhere { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .chip-row[hidden], .trip-box[hidden] { display: none; }
+    .trip-box {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0 0 1rem;
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+    }
+    .trip-box > strong { color: var(--heading); font-size: 1.05rem; }
+    .trip-box > span { color: var(--muted); font-size: 0.88rem; }
+    .trip-box .note-warn { margin: 0.2rem 0 0; }
+    .trip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+    .trip-row select, #langSelect { flex: 1 1 9rem; min-width: 0; min-height: 46px; font-size: 16px; }
+    .trip-row .btn { flex: 1 1 9rem; margin: 0; }
+    .trip-out { display: grid; gap: 0.45rem; }
+    .trip-out:not(:empty) { margin-top: 0.5rem; }
+    .trip-head { display: grid; gap: 0.15rem; margin: 0 0 0.2rem; }
+    .trip-head strong { color: var(--heading); }
+    .trip-head span { color: var(--muted); font-size: 0.88rem; }
+    #langSelect { flex: 0 1 10rem; width: auto; }
+    select.pay-input option { color: #1b1328; background: #fff; }
     .ex-search {
       width: 100%;
       margin: 0 0 0.75rem;
@@ -3981,6 +4006,11 @@
               <strong>Out in town</strong>
               <span>Walks, food, cinema &amp; trips</span>
             </button>
+            <button type="button" class="quick" data-open-explore="europe:all">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 19 6.5-11 4 6.5 2-3 6.5 7.5z"/><circle cx="17" cy="6" r="2"/></svg></span>
+              <strong>Europe</strong>
+              <span>Mountains, waterfalls &amp; city trips</span>
+            </button>
             <button type="button" class="quick" data-goto-tab="board">
               <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
               <strong>Board</strong>
@@ -4083,12 +4113,25 @@
       <section class="tab-panel" id="panelExplore" data-panel="explore">
         <div class="kicker">Explore</div>
         <h2 class="heading">Everything to do</h2>
-        <p class="copy" id="exCopy">Movies, board games, PC and PS5 games, cooking, walks, Pokémon, day trips — at home or out around Bath and Bristol.</p>
+        <p class="copy" id="exCopy">Things to do at home, out around Bath and Bristol, or on a trip somewhere in Europe.</p>
 
-        <div class="seg" id="exWhere" role="group" aria-label="At home or out in town">
+        <div class="seg" id="exWhere" role="group" aria-label="Where">
           <button type="button" class="active" data-ex-where="all" aria-pressed="true">Everything</button>
           <button type="button" data-ex-where="home" aria-pressed="false">At home</button>
           <button type="button" data-ex-where="out" aria-pressed="false">Out in town</button>
+          <button type="button" data-ex-where="europe" aria-pressed="false">Europe</button>
+        </div>
+
+        <div class="trip-box" id="tripBox" hidden>
+          <strong>Plan a trip</strong>
+          <span>Pick a country, or leave it open, and get three places to go.</span>
+          <div class="trip-row">
+            <label class="sr-only" for="exCountry">Country</label>
+            <select class="pay-input" id="exCountry"><option value="">Anywhere in Europe</option></select>
+            <button type="button" class="btn btn-primary" id="btnTrip">Suggest a trip</button>
+          </div>
+          <div class="trip-out" id="tripOut" aria-live="polite"></div>
+          <p class="note-warn">Stops can be far apart. Check the map, prices, weather and travel advice before you book.</p>
         </div>
 
         <div class="movie-pick">
@@ -4098,7 +4141,7 @@
 
         <div class="home-block">
           <label class="sr-only" for="exSearch">Search ideas</label>
-          <input class="pay-input ex-search" id="exSearch" type="search" autocomplete="off" placeholder="Search anything — movie, board game, PS5, Pokémon, free…">
+          <input class="pay-input ex-search" id="exSearch" type="search" autocomplete="off" placeholder="Search anything — movie, game, beach, Iceland…">
           <div class="chip-row" id="exGroups" role="group" aria-label="Categories" data-no-tab-swipe></div>
           <div class="chip-row chip-row-sub" id="exMovieMoods" role="group" aria-label="Movie moods" data-no-tab-swipe hidden></div>
           <div class="chip-row chip-row-sub" id="exQuick" role="group" aria-label="Quick filters" data-no-tab-swipe></div>
@@ -4182,7 +4225,7 @@
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
             <li>Shared Board — post once and others see it, with likes, views, and followers</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
-            <li>Explore — hundreds of things to do at home (movies, games, cooking, making, chilling) or out in Bath and Bristol (walks, food, shows, day trips)</li>
+            <li>Explore — hundreds of things to do at home (movies, games, cooking, making, chilling) out in Bath and Bristol (walks, food, shows, day trips), or around Europe (mountains, waterfalls, beaches, cities, villages)</li>
             <li>Premium — weekly / monthly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
@@ -4207,8 +4250,8 @@
             <p class="title">Terms &amp; Conditions</p>
             <p class="sz-foot-note">
               By using Senzer you agree that suggestions are for general inspiration only.
-              Always check opening times, travel, and safety yourself. Senzer is currently limited to
-              Bath and Bristol. We are not responsible for third-party venues, events, or services.
+              Always check opening times, travel, and safety yourself. Local ideas cover
+              Bath and Bristol, and trip ideas cover Europe. We are not responsible for third-party venues, events, or services.
             </p>
           </div>
           <div class="sz-legal" id="privacy">
@@ -4370,6 +4413,18 @@
           <p class="copy" id="downloadCopy" style="margin-top:0">Download Senzer onto this device. It stays there and opens like an app.</p>
           <button type="button" class="btn btn-primary" id="btnDownloadApp">Download</button>
           <p class="note-warn" id="downloadStatus" hidden style="margin:0.7rem 0 0"></p>
+        </div>
+
+        <div class="home-block">
+          <span class="label">Language</span>
+          <div class="setting-row">
+            <div>
+              <strong>App language</strong>
+              <span>Changes menus, buttons and categories. Idea descriptions and chat replies are in English for now.</span>
+            </div>
+            <label class="sr-only" for="langSelect">Language</label>
+            <select class="pay-input" id="langSelect" data-no-tr></select>
+          </div>
         </div>
 
         <div class="home-block">
@@ -9487,6 +9542,462 @@
         ["Sledging", "free friends", "The moment it settles, every hill in Bath and Bristol fills up. A tray will do.", "🛷", "-"],
         ["Cheer on a big run", "free", "The Bath Half in spring and Bristol’s races in May and September pass right through town.", "📣", "-"],
       ] },
+
+      // ---- Around Europe: [title, tags, blurb, "", maps search, country] ----
+      { id: "landmarks", where: "europe", label: "Landmarks", hue: 265, rows: [
+        ["Eiffel Tower", "", "Go at dusk and wait for it to sparkle after dark.", "", "Eiffel Tower, France", "France"],
+        ["Mont-Saint-Michel", "", "An abbey on a rock that the tide turns into an island.", "", "Mont-Saint-Michel, France", "France"],
+        ["Colosseum", "", "Nearly two thousand years old and still enormous when you stand under it.", "", "Colosseum, Italy", "Italy"],
+        ["Leaning Tower of Pisa", "", "Yes, everyone does the photo. Do the photo.", "", "Leaning Tower of Pisa, Italy", "Italy"],
+        ["Milan Cathedral", "", "Climb to the roof and walk among the marble spires.", "", "Milan Cathedral, Italy", "Italy"],
+        ["Sagrada Família", "", "Gaudí’s forest of stone. The coloured light inside is the best part.", "", "Sagrada Família, Spain", "Spain"],
+        ["Alhambra", "", "Palaces, patterned tiles and quiet courtyards above Granada. Book ahead.", "", "Alhambra, Spain", "Spain"],
+        ["Acropolis of Athens", "", "The Parthenon on its hill, with the whole city spread out below.", "", "Acropolis of Athens, Greece", "Greece"],
+        ["Meteora", "", "Monasteries balanced on top of giant stone pillars.", "", "Meteora, Greece", "Greece"],
+        ["Neuschwanstein Castle", "", "The fairy-tale castle, tucked into the Bavarian Alps.", "", "Neuschwanstein Castle, Germany", "Germany"],
+        ["Brandenburg Gate", "", "Berlin’s most famous gate. Quietest early in the morning.", "", "Brandenburg Gate, Germany", "Germany"],
+        ["Cologne Cathedral", "", "Twin Gothic towers right beside the Rhine and the station.", "", "Cologne Cathedral, Germany", "Germany"],
+        ["Charles Bridge", "", "Statues, river mist and Prague Castle behind. Go at sunrise.", "", "Charles Bridge, Czech Republic", "Czech Republic"],
+        ["Hungarian Parliament Building", "", "Lit up gold at night and reflected in the Danube.", "", "Hungarian Parliament Building, Hungary", "Hungary"],
+        ["Schönbrunn Palace", "", "A yellow palace with huge gardens you can wander for free.", "", "Schönbrunn Palace, Austria", "Austria"],
+        ["Tower Bridge", "", "London’s showpiece. Watch for the road lifting to let a ship through.", "", "Tower Bridge, England", "England"],
+        ["Edinburgh Castle", "", "A fortress on an old volcano in the middle of the city.", "", "Edinburgh Castle, Scotland", "Scotland"],
+        ["Conwy Castle", "", "Eight big towers, sea views and town walls you can walk along.", "", "Conwy Castle, Wales", "Wales"],
+        ["Giant’s Causeway", "", "About forty thousand stone columns stepping down into the sea.", "", "Giant’s Causeway, Northern Ireland", "Northern Ireland"],
+        ["Rock of Cashel", "", "Ruined towers on a green hill in the middle of Tipperary.", "", "Rock of Cashel, Ireland", "Ireland"],
+        ["Belém Tower", "", "A little stone fortress standing in the river at Lisbon.", "", "Belém Tower, Portugal", "Portugal"],
+        ["Pena Palace", "", "A red and yellow palace in the misty hills of Sintra.", "", "Pena Palace, Portugal", "Portugal"],
+        ["Atomium", "", "A giant iron crystal in Brussels that you can go inside.", "", "Atomium, Belgium", "Belgium"],
+        ["Kinderdijk", "", "Nineteen old windmills in a row beside the water.", "", "Kinderdijk, Netherlands", "Netherlands"],
+        ["Bran Castle", "", "The one linked with Dracula, on a rock near Brașov.", "", "Bran Castle, Romania", "Romania"],
+        ["Peleș Castle", "", "Carved wood, turrets and forest in the Carpathians.", "", "Peleș Castle, Romania", "Romania"],
+        ["Rila Monastery", "", "Striped arches and bright paintings deep in the mountains.", "", "Rila Monastery, Bulgaria", "Bulgaria"],
+        ["Wawel Castle", "", "Kraków’s royal castle, with a dragon’s den underneath.", "", "Wawel Castle, Poland", "Poland"],
+        ["Trakai Island Castle", "", "A red-brick castle in the middle of a lake.", "", "Trakai Island Castle, Lithuania", "Lithuania"],
+        ["Hallgrímskirkja", "", "A church shaped like basalt columns. Take the lift up the tower.", "", "Hallgrímskirkja, Iceland", "Iceland"],
+        ["Stari Most", "", "Mostar’s graceful stone bridge over a bright green river.", "", "Stari Most, Bosnia and Herzegovina", "Bosnia and Herzegovina"],
+      ] },
+
+      { id: "mountains", where: "europe", label: "Mountains", hue: 215, rows: [
+        ["Troodos Mountains", "", "Cool pine forest, painted churches and even snow in winter.", "", "Troodos Mountains, Cyprus", "Cyprus"],
+        ["Kirkjufell", "", "A lone cone-shaped mountain with small waterfalls in front. Very calm.", "", "Kirkjufell, Iceland", "Iceland"],
+        ["Landmannalaugar", "", "Soft striped hills in pink, green and gold, with a warm spring to sit in.", "", "Landmannalaugar, Iceland", "Iceland"],
+        ["Vestrahorn", "", "Jagged peaks rising straight behind a black sand beach.", "", "Vestrahorn, Iceland", "Iceland"],
+        ["Matterhorn", "", "The perfect pointy mountain. See it from the village of Zermatt.", "", "Matterhorn, Switzerland", "Switzerland"],
+        ["Jungfrau", "", "Snow and glaciers, with a railway climbing almost to the top.", "", "Jungfrau, Switzerland", "Switzerland"],
+        ["Mont Blanc", "", "The highest peak in the Alps. A cable car gets you close from Chamonix.", "", "Mont Blanc, France", "France"],
+        ["Aiguille du Midi", "", "A cable car to a needle of rock, with the Alps all round you.", "", "Aiguille du Midi, France", "France"],
+        ["Tre Cime di Lavaredo", "", "Three huge stone towers with a walking loop around them.", "", "Tre Cime di Lavaredo, Italy", "Italy"],
+        ["Seceda", "", "A green slope that ends in a sudden jagged edge. Unreal.", "", "Seceda, Italy", "Italy"],
+        ["Marmolada", "", "The highest mountain in the Dolomites.", "", "Marmolada, Italy", "Italy"],
+        ["Zugspitze", "", "Germany’s highest point. You can ride up instead of climbing.", "", "Zugspitze, Germany", "Germany"],
+        ["Grossglockner", "", "Austria’s highest mountain, with a famous twisting road nearby.", "", "Grossglockner, Austria", "Austria"],
+        ["Triglav", "", "The three-headed peak that’s on Slovenia’s flag.", "", "Triglav, Slovenia", "Slovenia"],
+        ["Tatra Mountains", "", "Sharp peaks and clear lakes right on the border with Slovakia.", "", "Tatra Mountains, Poland", "Poland"],
+        ["High Tatras", "", "Big mountains in a small space, with trails between mountain huts.", "", "High Tatras, Slovakia", "Slovakia"],
+        ["Mount Olympus", "", "Home of the Greek gods, and a serious two-day hike.", "", "Mount Olympus, Greece", "Greece"],
+        ["Picos de Europa", "", "Limestone peaks close to the sea, with deep gorges between.", "", "Picos de Europa, Spain", "Spain"],
+        ["Teide", "", "A volcano on Tenerife that rises above the clouds.", "", "Teide, Spain", "Spain"],
+        ["Ben Nevis", "", "The highest mountain in the UK. Go prepared, the weather turns fast.", "", "Ben Nevis, Scotland", "Scotland"],
+        ["Glen Coe", "", "Dark, steep and dramatic, even from the roadside.", "", "Glen Coe, Scotland", "Scotland"],
+        ["Snowdon (Yr Wyddfa)", "", "Wales’s highest mountain. Walk up, or take the little train when it’s running.", "", "Snowdon (Yr Wyddfa), Wales", "Wales"],
+        ["Pen y Fan", "", "The highest point in south Wales, and a doable day out from Bristol.", "", "Pen y Fan, Wales", "Wales"],
+        ["Scafell Pike", "", "England’s highest mountain, up in the Lake District.", "", "Scafell Pike, England", "England"],
+        ["Făgăraș Mountains", "", "Romania’s tallest range, crossed by the winding Transfăgărășan road.", "", "Făgăraș Mountains, Romania", "Romania"],
+        ["Durmitor", "", "Wild peaks around a dark, still lake.", "", "Durmitor, Montenegro", "Montenegro"],
+        ["Accursed Mountains", "", "A scary name for beautiful, quiet valleys.", "", "Accursed Mountains, Albania", "Albania"],
+        ["Pirin", "", "Granite peaks and dozens of small glacial lakes.", "", "Pirin, Bulgaria", "Bulgaria"],
+        ["Galdhøpiggen", "", "The highest mountain in Norway, and in all of northern Europe.", "", "Galdhøpiggen, Norway", "Norway"],
+      ] },
+
+      { id: "hills", where: "europe", label: "Hills & grasslands", hue: 95, rows: [
+        ["Val d’Orcia", "", "Rolling Tuscan hills, lines of cypress trees and golden light.", "", "Val d’Orcia, Italy", "Italy"],
+        ["Alpe di Siusi", "", "A huge high meadow in front of the Dolomites. Flowers in early summer.", "", "Alpe di Siusi, Italy", "Italy"],
+        ["South Downs", "", "Smooth green chalk hills running down to white cliffs.", "", "South Downs, England", "England"],
+        ["Cotswolds", "", "Gentle hills and honey-stone villages, just up the road from Bath.", "", "Cotswolds, England", "England"],
+        ["Mendip Hills", "", "Open grassland, gorges and caves close to Bristol.", "", "Mendip Hills, England", "England"],
+        ["Malvern Hills", "", "One long ridge with a view of about half the country.", "", "Malvern Hills, England", "England"],
+        ["Exmoor National Park", "", "Moorland, wild ponies and very dark skies.", "", "Exmoor National Park, England", "England"],
+        ["Dartmoor", "", "Open moor, granite tors and ponies.", "", "Dartmoor, England", "England"],
+        ["Bannau Brycheiniog", "", "Big, open grassy mountains, also called the Brecon Beacons.", "", "Bannau Brycheiniog, Wales", "Wales"],
+        ["Quiraing", "", "A landslip on Skye that looks like another planet covered in grass.", "", "Quiraing, Scotland", "Scotland"],
+        ["Wicklow Mountains", "", "Heather, dark lakes and quiet valleys south of Dublin.", "", "Wicklow Mountains, Ireland", "Ireland"],
+        ["Hortobágy National Park", "", "Europe’s big flat grassland, with grey cattle and huge skies.", "", "Hortobágy National Park, Hungary", "Hungary"],
+        ["Zlatibor", "", "Soft green highland meadows with cool, clean air.", "", "Zlatibor, Serbia", "Serbia"],
+        ["Apuseni Mountains", "", "Haystacks, rolling pasture and caves under the hills.", "", "Apuseni Mountains, Romania", "Romania"],
+        ["Moravian Tuscany", "", "Fields that roll like waves, near the town of Kyjov.", "", "Moravian Tuscany, Czech Republic", "Czech Republic"],
+        ["Chaîne des Puys", "", "Grassy old volcanoes you can walk along, in the middle of France.", "", "Chaîne des Puys, France", "France"],
+        ["Causse Méjean", "", "A high, empty limestone plain where wild-looking horses roam.", "", "Causse Méjean, France", "France"],
+        ["Lüneburg Heath", "", "A sea of purple heather in late summer.", "", "Lüneburg Heath, Germany", "Germany"],
+        ["Velika Planina", "", "A high pasture dotted with little wooden herders’ huts.", "", "Velika Planina, Slovenia", "Slovenia"],
+        ["Faroe Islands hills", "", "Bright green slopes that drop straight into the sea.", "", "Faroe Islands hills, Faroe Islands", "Faroe Islands"],
+        ["Alentejo", "", "Wide golden plains, cork trees and almost no one about.", "", "Alentejo, Portugal", "Portugal"],
+      ] },
+
+      { id: "waterfalls", where: "europe", label: "Waterfalls", hue: 195, rows: [
+        ["Skógafoss", "", "A wide, thundering curtain of water, often with a rainbow in it.", "", "Skógafoss, Iceland", "Iceland"],
+        ["Seljalandsfoss", "", "You can walk right behind this one. Bring a waterproof.", "", "Seljalandsfoss, Iceland", "Iceland"],
+        ["Gullfoss", "", "A huge two-step waterfall dropping into a canyon.", "", "Gullfoss, Iceland", "Iceland"],
+        ["Goðafoss", "", "The waterfall of the gods: a wide, pale blue horseshoe.", "", "Goðafoss, Iceland", "Iceland"],
+        ["Dettifoss", "", "Raw power. You feel it in the ground before you see it.", "", "Dettifoss, Iceland", "Iceland"],
+        ["Svartifoss", "", "Thin white water over dark hanging columns of rock.", "", "Svartifoss, Iceland", "Iceland"],
+        ["Rhine Falls", "", "Not tall, but massively wide. Boats go close.", "", "Rhine Falls, Switzerland", "Switzerland"],
+        ["Staubbach Falls", "", "A ribbon of water drifting down a cliff above Lauterbrunnen.", "", "Staubbach Falls, Switzerland", "Switzerland"],
+        ["Krimml Waterfalls", "", "Austria’s tallest falls, with a path all the way up beside them.", "", "Krimml Waterfalls, Austria", "Austria"],
+        ["Plitvice Lakes", "", "Turquoise pools joined by dozens of waterfalls and wooden walkways.", "", "Plitvice Lakes, Croatia", "Croatia"],
+        ["Krka National Park", "", "Wide, stepped waterfalls surrounded by green.", "", "Krka National Park, Croatia", "Croatia"],
+        ["Kravica", "", "A ring of waterfalls around a pool you can swim in.", "", "Kravica, Bosnia and Herzegovina", "Bosnia and Herzegovina"],
+        ["Vøringsfossen", "", "A dizzying drop into a deep Norwegian valley.", "", "Vøringsfossen, Norway", "Norway"],
+        ["Seven Sisters", "", "Seven thin falls side by side, seen from a boat on Geirangerfjord.", "", "Seven Sisters, Norway", "Norway"],
+        ["Låtefossen", "", "Twin falls that crash down right next to the road.", "", "Låtefossen, Norway", "Norway"],
+        ["Marmore Falls", "", "Built by the Romans and still one of Europe’s tallest.", "", "Marmore Falls, Italy", "Italy"],
+        ["Triberg Waterfalls", "", "A stepped waterfall in the middle of the Black Forest.", "", "Triberg Waterfalls, Germany", "Germany"],
+        ["Savica", "", "A split waterfall tucked into the cliffs near Lake Bohinj.", "", "Savica, Slovenia", "Slovenia"],
+        ["Bigăr Waterfall", "", "Water that slid over a mossy dome. Part of it collapsed in 2021, so check first.", "", "Bigăr Waterfall, Romania", "Romania"],
+        ["Gavarnie Falls", "", "A huge, thin waterfall at the back of a giant bowl of mountains.", "", "Gavarnie Falls, France", "France"],
+        ["Henrhyd Falls", "", "The tallest waterfall in south Wales, and you can go behind it.", "", "Henrhyd Falls, Wales", "Wales"],
+        ["Sgwd yr Eira", "", "Walk behind the curtain of water in Waterfall Country.", "", "Sgwd yr Eira, Wales", "Wales"],
+        ["Steall Waterfall", "", "A white streak at the end of a gorge walk near Fort William.", "", "Steall Waterfall, Scotland", "Scotland"],
+        ["High Force", "", "The whole River Tees dropping over one dark cliff.", "", "High Force, England", "England"],
+        ["Powerscourt Waterfall", "", "A tall, gentle fall with grass at the bottom for a picnic.", "", "Powerscourt Waterfall, Ireland", "Ireland"],
+        ["Jägala Waterfall", "", "A wide, low fall that can freeze solid in winter.", "", "Jägala Waterfall, Estonia", "Estonia"],
+        ["Ventas Rumba", "", "Very low, but it stretches right across the river.", "", "Ventas Rumba, Latvia", "Latvia"],
+      ] },
+
+      { id: "forests", where: "europe", label: "Forests", hue: 130, rows: [
+        ["Mullerthal", "", "Mossy rocks, narrow gorges and a little stone bridge.", "", "Mullerthal, Luxembourg", "Luxembourg"],
+        ["Black Forest", "", "Dark pines, cuckoo clocks and very good cake.", "", "Black Forest, Germany", "Germany"],
+        ["Bavarian Forest National Park", "", "Forest left to grow wild, with a treetop walkway.", "", "Bavarian Forest National Park, Germany", "Germany"],
+        ["Białowieża Forest", "", "One of Europe’s last ancient lowland forests, home to wild bison.", "", "Białowieża Forest, Poland", "Poland"],
+        ["Crooked Forest", "", "Pine trees that all bend the same way. Nobody’s fully sure why.", "", "Crooked Forest, Poland", "Poland"],
+        ["Hallerbos", "", "A forest floor that turns blue with bluebells in spring.", "", "Hallerbos, Belgium", "Belgium"],
+        ["Sonian Forest", "", "Tall, cathedral-like beech trees on the edge of Brussels.", "", "Sonian Forest, Belgium", "Belgium"],
+        ["Fontainebleau forest", "", "Giant boulders between the trees, great for scrambling.", "", "Fontainebleau forest, France", "France"],
+        ["Forest of Dean", "", "Ancient woodland, sculptures and wild boar, not far from Bristol.", "", "Forest of Dean, England", "England"],
+        ["Sherwood Forest", "", "Robin Hood’s woods, with a gigantic old oak.", "", "Sherwood Forest, England", "England"],
+        ["Puzzlewood", "", "Mossy rocks and twisted roots, like a film set.", "", "Puzzlewood, England", "England"],
+        ["Wistman’s Wood", "", "Tiny twisted oaks on Dartmoor. Look from the edge to protect the moss.", "", "Wistman’s Wood, England", "England"],
+        ["Coed y Brenin", "", "Forest trails, rivers and mountain biking in Snowdonia.", "", "Coed y Brenin, Wales", "Wales"],
+        ["Galloway Forest Park", "", "Huge, quiet, and one of the best places to see stars.", "", "Galloway Forest Park, Scotland", "Scotland"],
+        ["Killarney National Park", "", "Old oak woods, lakes and red deer.", "", "Killarney National Park, Ireland", "Ireland"],
+        ["Thuringian Forest", "", "A long forest ridge walk through the middle of the country.", "", "Thuringian Forest, Germany", "Germany"],
+        ["Vienna Woods", "", "Wooded hills right at the edge of the city.", "", "Vienna Woods, Austria", "Austria"],
+        ["Irati Forest", "", "Beech and fir in the Pyrenees that glow orange in autumn.", "", "Irati Forest, Spain", "Spain"],
+        ["Laurisilva of Madeira", "", "Foggy, ancient laurel forest with twisted trees.", "", "Laurisilva of Madeira, Portugal", "Portugal"],
+        ["Bohemian Switzerland", "", "Forest, sandstone arches and deep misty gorges.", "", "Bohemian Switzerland, Czech Republic", "Czech Republic"],
+        ["Hoia Forest", "", "Curvy trees and spooky stories, just outside Cluj.", "", "Hoia Forest, Romania", "Romania"],
+        ["Nuuksio National Park", "", "Lakes and quiet pine forest close to Helsinki.", "", "Nuuksio National Park, Finland", "Finland"],
+        ["Lahemaa National Park", "", "Forest, bogs and a boulder-covered coast.", "", "Lahemaa National Park, Estonia", "Estonia"],
+      ] },
+
+      { id: "beaches", where: "europe", label: "Beaches", hue: 200, rows: [
+        ["Nissi Beach", "", "Shallow turquoise water and pale sand.", "", "Nissi Beach, Cyprus", "Cyprus"],
+        ["Reynisfjara", "", "Black sand and basalt columns. Stay well back: the waves are dangerous.", "", "Reynisfjara, Iceland", "Iceland"],
+        ["Diamond Beach", "", "Lumps of clear ice washed up on black sand.", "", "Diamond Beach, Iceland", "Iceland"],
+        ["Navagio", "", "A shipwreck beach under white cliffs. Check access, as it’s often restricted.", "", "Navagio, Greece", "Greece"],
+        ["Elafonissi", "", "Pinkish sand and warm, shallow water in Crete.", "", "Elafonissi, Greece", "Greece"],
+        ["Balos", "", "A pale turquoise lagoon at the tip of Crete.", "", "Balos, Greece", "Greece"],
+        ["Praia da Marinha", "", "Golden arches of rock and clear green water.", "", "Praia da Marinha, Portugal", "Portugal"],
+        ["Benagil", "", "A sea cave with a hole in the roof and a beach inside.", "", "Benagil, Portugal", "Portugal"],
+        ["Nazaré", "", "Some of the biggest waves on Earth. Watch from the cliff in winter.", "", "Nazaré, Portugal", "Portugal"],
+        ["La Concha", "", "A perfect curve of sand in the middle of San Sebastián.", "", "La Concha, Spain", "Spain"],
+        ["Las Catedrales", "", "Stone arches you can walk under at low tide.", "", "Las Catedrales, Spain", "Spain"],
+        ["Cala Macarella", "", "A small bright-blue cove on Menorca.", "", "Cala Macarella, Spain", "Spain"],
+        ["Dune of Pilat", "", "Europe’s tallest sand dune, between a forest and the sea.", "", "Dune of Pilat, France", "France"],
+        ["Étretat", "", "White cliffs and a natural arch on the Normandy coast.", "", "Étretat, France", "France"],
+        ["Calanques", "", "Rocky inlets with blue water near Marseille.", "", "Calanques, France", "France"],
+        ["Zlatni Rat", "", "A pointed beach that changes shape with the wind.", "", "Zlatni Rat, Croatia", "Croatia"],
+        ["Spiaggia dei Conigli", "", "A clear, shallow bay on Lampedusa where turtles nest.", "", "Spiaggia dei Conigli, Italy", "Italy"],
+        ["Cala Goloritzé", "", "A white cove in Sardinia under a tall needle of rock.", "", "Cala Goloritzé, Italy", "Italy"],
+        ["Ksamil", "", "Little islands you can swim to over very blue water.", "", "Ksamil, Albania", "Albania"],
+        ["Durdle Door", "", "A stone arch in the sea on the Dorset coast.", "", "Durdle Door, England", "England"],
+        ["Woolacombe", "", "Three miles of sand in north Devon. Good for surfing.", "", "Woolacombe, England", "England"],
+        ["Porthcurno", "", "Pale sand and turquoise water under Cornish cliffs.", "", "Porthcurno, England", "England"],
+        ["Rhossili Bay", "", "A long sweep of sand below green hills, on the Gower.", "", "Rhossili Bay, Wales", "Wales"],
+        ["Barafundle Bay", "", "A half-mile walk from the car park keeps it peaceful.", "", "Barafundle Bay, Wales", "Wales"],
+        ["Luskentyre", "", "White sand and clear water. Cold, but it looks tropical.", "", "Luskentyre, Scotland", "Scotland"],
+        ["Keem Bay", "", "A quiet cove at the end of a cliff road on Achill Island.", "", "Keem Bay, Ireland", "Ireland"],
+        ["Haukland", "", "White sand with mountains behind it, in the Lofoten Islands.", "", "Haukland, Norway", "Norway"],
+        ["Curonian Spit", "", "A long, thin strip of dunes between a lagoon and the sea.", "", "Curonian Spit, Lithuania", "Lithuania"],
+        ["Skagen", "", "The tip of Denmark, where two seas meet.", "", "Skagen, Denmark", "Denmark"],
+        ["Golden Bay", "", "Warm sand and one of Malta’s best sunsets.", "", "Golden Bay, Malta", "Malta"],
+        ["Vama Veche", "", "A relaxed little beach village on the Black Sea.", "", "Vama Veche, Romania", "Romania"],
+      ] },
+
+      { id: "lakes", where: "europe", label: "Lakes & fjords", hue: 205, rows: [
+        ["Madriu-Perafita-Claror Valley", "", "A quiet high valley with streams, lakes and stone huts.", "", "Madriu-Perafita-Claror Valley, Andorra", "Andorra"],
+        ["Lake Bled", "", "A tiny island with a church, and a castle on the cliff.", "", "Lake Bled, Slovenia", "Slovenia"],
+        ["Lake Bohinj", "", "Bled’s quieter neighbour. Still, clear and calming.", "", "Lake Bohinj, Slovenia", "Slovenia"],
+        ["Lake Como", "", "Steep green mountains, old villas and slow ferries.", "", "Lake Como, Italy", "Italy"],
+        ["Lake Garda", "", "Italy’s biggest lake: beaches in the south, cliffs in the north.", "", "Lake Garda, Italy", "Italy"],
+        ["Lago di Braies", "", "Emerald water, wooden boats and a wall of mountain.", "", "Lago di Braies, Italy", "Italy"],
+        ["Königssee", "", "A deep, silent lake where the boat captain plays a trumpet to the echo.", "", "Königssee, Germany", "Germany"],
+        ["Hallstätter See", "", "Dark water with mountains and Hallstatt on the edge.", "", "Hallstätter See, Austria", "Austria"],
+        ["Lake Geneva", "", "Vineyards on one side, the Alps on the other.", "", "Lake Geneva, Switzerland", "Switzerland"],
+        ["Oeschinen Lake", "", "Bright blue water under snowy cliffs.", "", "Oeschinen Lake, Switzerland", "Switzerland"],
+        ["Lake Annecy", "", "One of the cleanest lakes in Europe. Lovely to cycle round.", "", "Lake Annecy, France", "France"],
+        ["Geirangerfjord", "", "Sheer cliffs, waterfalls and abandoned farms on ledges.", "", "Geirangerfjord, Norway", "Norway"],
+        ["Nærøyfjord", "", "So narrow the mountains nearly close over you.", "", "Nærøyfjord, Norway", "Norway"],
+        ["Lofoten", "", "Red cabins, sharp peaks and still sea.", "", "Lofoten, Norway", "Norway"],
+        ["Lake Saimaa", "", "Thousands of islands, and a very rare seal.", "", "Lake Saimaa, Finland", "Finland"],
+        ["Loch Ness", "", "Deep, dark and long. The monster is optional.", "", "Loch Ness, Scotland", "Scotland"],
+        ["Loch Lomond", "", "Wooded islands and hills, easy to reach from Glasgow.", "", "Loch Lomond, Scotland", "Scotland"],
+        ["Windermere", "", "Boats, hills and ice cream in the Lake District.", "", "Windermere, England", "England"],
+        ["Llyn Idwal", "", "A small lake in a bowl of dark cliffs.", "", "Llyn Idwal, Wales", "Wales"],
+        ["Lake Ohrid", "", "One of the oldest lakes in Europe, with a cliffside church.", "", "Lake Ohrid, North Macedonia", "North Macedonia"],
+        ["Lake Skadar", "", "Water lilies, pelicans and round green hills.", "", "Lake Skadar, Montenegro", "Montenegro"],
+        ["Bay of Kotor", "", "A winding bay with mountains on every side.", "", "Bay of Kotor, Montenegro", "Montenegro"],
+        ["Bâlea Lake", "", "A high glacial lake at the top of the Transfăgărășan.", "", "Bâlea Lake, Romania", "Romania"],
+        ["Seven Rila Lakes", "", "Seven lakes on steps up a mountain.", "", "Seven Rila Lakes, Bulgaria", "Bulgaria"],
+        ["Lake Balaton", "", "Huge, shallow and warm. Hungary’s seaside.", "", "Lake Balaton, Hungary", "Hungary"],
+        ["Štrbské pleso", "", "A mirror-still mountain lake with an easy path round it.", "", "Štrbské pleso, Slovakia", "Slovakia"],
+      ] },
+
+      { id: "wild", where: "europe", label: "Volcanoes, ice & wild places", hue: 15, rows: [
+        ["Gauja valley", "", "Sandstone cliffs and caves above a slow river.", "", "Gauja valley, Latvia", "Latvia"],
+        ["Vatnajökull", "", "An ice cap so big it covers volcanoes. Visit with a guide.", "", "Vatnajökull, Iceland", "Iceland"],
+        ["Jökulsárlón glacier lagoon", "", "Icebergs drifting slowly towards the sea.", "", "Jökulsárlón glacier lagoon, Iceland", "Iceland"],
+        ["Þingvellir", "", "Walk through the gap between two continents.", "", "Þingvellir, Iceland", "Iceland"],
+        ["Geysir", "", "Hot springs, steam, and Strokkur going off every few minutes.", "", "Geysir, Iceland", "Iceland"],
+        ["Mount Etna", "", "A very active volcano. Go with a guide and check it’s calm.", "", "Mount Etna, Italy", "Italy"],
+        ["Stromboli", "", "An island volcano that puffs away day and night.", "", "Stromboli, Italy", "Italy"],
+        ["Santorini caldera", "", "White villages on the rim of a flooded volcano.", "", "Santorini caldera, Greece", "Greece"],
+        ["Timanfaya National Park", "", "Red and black volcano fields that look like Mars.", "", "Timanfaya National Park, Spain", "Spain"],
+        ["Bardenas Reales", "", "A real semi-desert with odd clay towers.", "", "Bardenas Reales, Spain", "Spain"],
+        ["Tabernas Desert", "", "The dry hills where lots of westerns were filmed.", "", "Tabernas Desert, Spain", "Spain"],
+        ["Aletsch Glacier", "", "The longest glacier in the Alps, best seen from above.", "", "Aletsch Glacier, Switzerland", "Switzerland"],
+        ["Postojna Cave", "", "An underground train ride to huge stone halls.", "", "Postojna Cave, Slovenia", "Slovenia"],
+        ["Škocjan Caves", "", "A bridge high over an underground river canyon.", "", "Škocjan Caves, Slovenia", "Slovenia"],
+        ["Danube Delta", "", "Reeds, quiet channels and hundreds of kinds of bird.", "", "Danube Delta, Romania", "Romania"],
+        ["Doñana National Park", "", "Marsh, dunes, flamingos and the rare Iberian lynx.", "", "Doñana National Park, Spain", "Spain"],
+        ["Camargue", "", "White horses, pink flamingos and salt flats.", "", "Camargue, France", "France"],
+        ["Wadden Sea", "", "Walk on the seabed at low tide, with a guide.", "", "Wadden Sea, Netherlands", "Netherlands"],
+        ["Abisko National Park", "", "Arctic tundra and one of the best spots for northern lights.", "", "Abisko National Park, Sweden", "Sweden"],
+        ["Finnish Lapland", "", "Snow forests, reindeer, and in summer a sun that doesn’t set.", "", "Finnish Lapland, Finland", "Finland"],
+        ["Svalbard", "", "Ice, glaciers and polar bears. Only with a guide.", "", "Svalbard, Norway", "Norway"],
+        ["Fingal’s Cave", "", "A sea cave made of stone columns, reached by boat.", "", "Fingal’s Cave, Scotland", "Scotland"],
+        ["Cliffs of Moher", "", "Miles of tall sea cliffs. Stay behind the edge.", "", "Cliffs of Moher, Ireland", "Ireland"],
+        ["Verdon Gorge", "", "A deep canyon with bright green water you can paddle.", "", "Verdon Gorge, France", "France"],
+        ["Tara River Canyon", "", "Europe’s deepest canyon, popular for rafting.", "", "Tara River Canyon, Montenegro", "Montenegro"],
+        ["Belogradchik Rocks", "", "Red rock towers with a fortress built between them.", "", "Belogradchik Rocks, Bulgaria", "Bulgaria"],
+        ["Berca Mud Volcanoes", "", "Small grey cones that bubble cold mud.", "", "Berca Mud Volcanoes, Romania", "Romania"],
+      ] },
+
+      { id: "camping", where: "europe", label: "Camping spots", hue: 80, rows: [
+        ["Camp in the Mendips", "", "Campsites near Cheddar Gorge, under an hour from Bristol.", "", "campsites Mendips, England", "England"],
+        ["Camp in the Forest of Dean", "", "Wake up in the woods. Great with bikes.", "", "campsites Forest of Dean, England", "England"],
+        ["Camp in the New Forest", "", "Ponies may wander past your tent.", "", "campsites New Forest, England", "England"],
+        ["Camp in the Lake District", "", "Lakeside pitches with hills straight from the tent.", "", "campsites Lake District, England", "England"],
+        ["Camp on the Gower", "", "Clifftop sites above some of Wales’s best beaches.", "", "campsites Gower, Wales", "Wales"],
+        ["Camp in Pembrokeshire", "", "Sea views, coves and a coast path at the door.", "", "campsites Pembrokeshire, Wales", "Wales"],
+        ["Camp in Snowdonia", "", "Mountains all round, and dark skies when it’s clear.", "", "campsites Snowdonia, Wales", "Wales"],
+        ["Camp on the Isle of Skye", "", "Wild and windy. Bring strong pegs.", "", "campsites Isle of Skye, Scotland", "Scotland"],
+        ["Camp by Loch Morlich", "", "Pine forest, a sandy lake beach and mountains.", "", "campsites Loch Morlich, Scotland", "Scotland"],
+        ["Camp in Connemara", "", "Bogs, mountains and empty beaches in one place.", "", "campsites Connemara, Ireland", "Ireland"],
+        ["Camp in the Ardennes", "", "Forest, rivers and kayaking.", "", "campsites Ardennes, Belgium", "Belgium"],
+        ["Camp in the Ardèche", "", "Pitches by the river, with a famous stone arch to paddle under.", "", "campsites Ardèche, France", "France"],
+        ["Camp in Lauterbrunnen", "", "A valley campsite with waterfalls down both sides.", "", "campsites Lauterbrunnen, Switzerland", "Switzerland"],
+        ["Camp in the Dolomites", "", "Use proper sites, as wild camping is mostly not allowed.", "", "campsites Dolomites, Italy", "Italy"],
+        ["Camp by the Soča", "", "A river so bright it looks edited.", "", "campsites Soča, Slovenia", "Slovenia"],
+        ["Camp in Triglav National Park", "", "Stay on official sites around the lakes.", "", "campsites Triglav National Park, Slovenia", "Slovenia"],
+        ["Camp in the Black Forest", "", "Pine trees, streams and marked trails.", "", "campsites Black Forest, Germany", "Germany"],
+        ["Camp on the Algarve", "", "Warm nights near cliffs and coves.", "", "campsites Algarve, Portugal", "Portugal"],
+        ["Camp in the Pyrenees", "", "High valleys, waterfalls and clear nights.", "", "campsites Pyrenees, Spain", "Spain"],
+        ["Camp in Iceland", "", "Summer only for most sites. Bring very warm layers.", "", "campsites Iceland, Iceland", "Iceland"],
+        ["Camp by a Swedish lake", "", "Swedish law lets you camp in nature if you’re respectful.", "", "campsites Swedish lake, Sweden", "Sweden"],
+        ["Camp in Jotunheimen", "", "Big mountains and right-to-roam rules. For prepared campers.", "", "campsites Jotunheimen, Norway", "Norway"],
+        ["Camp on Bornholm", "", "A sunny island with cliffs, beaches and bike paths.", "", "campsites Bornholm, Denmark", "Denmark"],
+        ["Camp in the Masurian Lakes", "", "Lakes linked by canals, good for boats.", "", "campsites Masurian Lakes, Poland", "Poland"],
+      ] },
+
+      { id: "cities", where: "europe", label: "Cities", hue: 285, rows: [
+        ["Paphos", "", "Roman mosaics and a harbour with a small castle.", "", "Paphos, Cyprus", "Cyprus"],
+        ["Vaduz", "", "A tiny capital with a castle watching over it.", "", "Vaduz, Liechtenstein", "Liechtenstein"],
+        ["Andorra la Vella", "", "A small capital squeezed between high peaks.", "", "Andorra la Vella, Andorra", "Andorra"],
+        ["City of San Marino", "", "Walk the walls between three towers.", "", "City of San Marino, San Marino", "San Marino"],
+        ["Paris", "", "Walk everywhere, eat bread, sit by the river.", "", "Paris, France", "France"],
+        ["Rome", "", "Ancient ruins round every corner, and gelato in between.", "", "Rome, Italy", "Italy"],
+        ["Venice", "", "No cars, just canals. Get lost on purpose.", "", "Venice, Italy", "Italy"],
+        ["Florence", "", "Art, bridges and a great view from Piazzale Michelangelo.", "", "Florence, Italy", "Italy"],
+        ["Barcelona", "", "Beach, Gaudí and late dinners.", "", "Barcelona, Spain", "Spain"],
+        ["Seville", "", "Orange trees, tiles and flamenco. Skip high summer, it’s roasting.", "", "Seville, Spain", "Spain"],
+        ["Lisbon", "", "Hills, yellow trams and custard tarts.", "", "Lisbon, Portugal", "Portugal"],
+        ["Porto", "", "Colourful houses stacked above the river.", "", "Porto, Portugal", "Portugal"],
+        ["Amsterdam", "", "Canals, bikes and excellent museums.", "", "Amsterdam, Netherlands", "Netherlands"],
+        ["Bruges", "", "Small canals, tall towers, a lot of chocolate.", "", "Bruges, Belgium", "Belgium"],
+        ["Berlin", "", "History, street art and big parks.", "", "Berlin, Germany", "Germany"],
+        ["Hamburg", "", "Harbour boats and the world’s biggest model railway.", "", "Hamburg, Germany", "Germany"],
+        ["Vienna", "", "Grand palaces and cake in old cafés.", "", "Vienna, Austria", "Austria"],
+        ["Salzburg", "", "Baroque streets under a fortress, with mountains behind.", "", "Salzburg, Austria", "Austria"],
+        ["Zürich", "", "A clean lake to swim in, right in the city.", "", "Zürich, Switzerland", "Switzerland"],
+        ["Lucerne", "", "A wooden bridge, a lake and mountains close by.", "", "Lucerne, Switzerland", "Switzerland"],
+        ["Prague", "", "Towers, bridges and an astronomical clock.", "", "Prague, Czech Republic", "Czech Republic"],
+        ["Budapest", "", "Hot baths, river views and grand bridges.", "", "Budapest, Hungary", "Hungary"],
+        ["Kraków", "", "A huge old square and very good dumplings.", "", "Kraków, Poland", "Poland"],
+        ["Gdańsk", "", "Tall painted houses by the water, near the beach.", "", "Gdańsk, Poland", "Poland"],
+        ["Copenhagen", "", "Bright harbour houses, bikes and pastries.", "", "Copenhagen, Denmark", "Denmark"],
+        ["Stockholm", "", "A city spread across islands.", "", "Stockholm, Sweden", "Sweden"],
+        ["Gothenburg", "", "Relaxed, with an archipelago you can reach by tram and boat.", "", "Gothenburg, Sweden", "Sweden"],
+        ["Oslo", "", "Fjord swims, forests and an opera house you can walk on.", "", "Oslo, Norway", "Norway"],
+        ["Bergen", "", "Wooden houses, seven mountains and quite a lot of rain.", "", "Bergen, Norway", "Norway"],
+        ["Helsinki", "", "Saunas, design and sea fortresses.", "", "Helsinki, Finland", "Finland"],
+        ["Reykjavík", "", "Small, colourful and close to everything wild.", "", "Reykjavík, Iceland", "Iceland"],
+        ["Tallinn", "", "A walled medieval old town by the Baltic.", "", "Tallinn, Estonia", "Estonia"],
+        ["Riga", "", "Hundreds of Art Nouveau buildings and a giant market.", "", "Riga, Latvia", "Latvia"],
+        ["Vilnius", "", "Church towers, hills and a self-declared artists’ republic.", "", "Vilnius, Lithuania", "Lithuania"],
+        ["Dublin", "", "Music, stories and the sea a short train ride away.", "", "Dublin, Ireland", "Ireland"],
+        ["Edinburgh", "", "A castle, a volcano to climb and spooky old lanes.", "", "Edinburgh, Scotland", "Scotland"],
+        ["Belfast", "", "Street murals and the Titanic museum.", "", "Belfast, Northern Ireland", "Northern Ireland"],
+        ["York", "", "City walls, Vikings and crooked little streets.", "", "York, England", "England"],
+        ["Athens", "", "Ancient temples and rooftop views.", "", "Athens, Greece", "Greece"],
+        ["Dubrovnik", "", "Walk the walls above a bright blue sea.", "", "Dubrovnik, Croatia", "Croatia"],
+        ["Split", "", "A city living inside a Roman palace.", "", "Split, Croatia", "Croatia"],
+        ["Ljubljana", "", "A small, green capital with dragons on the bridge.", "", "Ljubljana, Slovenia", "Slovenia"],
+        ["Bratislava", "", "A compact old town on the Danube.", "", "Bratislava, Slovakia", "Slovakia"],
+        ["Belgrade", "", "A fortress where two big rivers meet.", "", "Belgrade, Serbia", "Serbia"],
+        ["Sarajevo", "", "East meets west on one street, with hills all round.", "", "Sarajevo, Bosnia and Herzegovina", "Bosnia and Herzegovina"],
+        ["Skopje", "", "An old bazaar on one side, giant statues on the other.", "", "Skopje, North Macedonia", "North Macedonia"],
+        ["Brașov", "", "A medieval square with forested mountains behind it.", "", "Brașov, Romania", "Romania"],
+        ["Sibiu", "", "Houses whose roof windows look like watching eyes.", "", "Sibiu, Romania", "Romania"],
+        ["Bucharest", "", "Grand avenues, hidden churches and big parks.", "", "Bucharest, Romania", "Romania"],
+        ["Plovdiv", "", "A Roman theatre and painted houses on hills.", "", "Plovdiv, Bulgaria", "Bulgaria"],
+        ["Valletta", "", "Golden stone streets that end at the sea.", "", "Valletta, Malta", "Malta"],
+        ["Luxembourg City", "", "Old walls above a deep green valley.", "", "Luxembourg City, Luxembourg", "Luxembourg"],
+        ["Tirana", "", "Painted buildings, cafés and a cable car up the mountain.", "", "Tirana, Albania", "Albania"],
+        ["Prizren", "", "A stone bridge, a fortress and cafés by the river.", "", "Prizren, Kosovo", "Kosovo"],
+        ["Chișinău", "", "Leafy parks, with famous wine cellars nearby.", "", "Chișinău, Moldova", "Moldova"],
+      ] },
+
+      { id: "villages", where: "europe", label: "Villages", hue: 30, rows: [
+        ["Hallstatt", "", "A lakeside village squeezed under a mountain. Go early.", "", "Hallstatt, Austria", "Austria"],
+        ["Castle Combe village", "", "Stone cottages and a stream, close to Bath.", "", "Castle Combe village, England", "England"],
+        ["Bibury", "", "A famous row of old weavers’ cottages in the Cotswolds.", "", "Bibury, England", "England"],
+        ["Clovelly", "", "A steep, car-free fishing village in Devon.", "", "Clovelly, England", "England"],
+        ["Portmeirion", "", "A colourful, slightly odd village that looks Italian.", "", "Portmeirion, Wales", "Wales"],
+        ["Plockton", "", "Palm trees by a sheltered Highland loch.", "", "Plockton, Scotland", "Scotland"],
+        ["Adare", "", "Thatched cottages and old abbeys.", "", "Adare, Ireland", "Ireland"],
+        ["Giethoorn", "", "A village with canals and boats where you’d expect roads.", "", "Giethoorn, Netherlands", "Netherlands"],
+        ["Colmar’s Little Venice", "", "Crooked, colourful houses along the water.", "", "Colmar’s Little Venice, France", "France"],
+        ["Gordes", "", "A pale stone village stacked on a hill in Provence.", "", "Gordes, France", "France"],
+        ["Rocamadour", "", "Houses and chapels clinging to a cliff.", "", "Rocamadour, France", "France"],
+        ["Riquewihr", "", "Timbered houses among vineyards.", "", "Riquewihr, France", "France"],
+        ["Manarola", "", "Bright houses tumbling down a cliff to the sea.", "", "Manarola, Italy", "Italy"],
+        ["Alberobello", "", "Hundreds of little white houses with cone roofs.", "", "Alberobello, Italy", "Italy"],
+        ["Civita di Bagnoregio", "", "A tiny hilltop village reached by a footbridge.", "", "Civita di Bagnoregio, Italy", "Italy"],
+        ["Positano", "", "Pastel houses piled above the beach.", "", "Positano, Italy", "Italy"],
+        ["Oia", "", "White walls, blue domes and a busy sunset.", "", "Oia, Greece", "Greece"],
+        ["Monsanto", "", "Houses built under and between giant boulders.", "", "Monsanto, Portugal", "Portugal"],
+        ["Óbidos", "", "A walled village you can walk right around.", "", "Óbidos, Portugal", "Portugal"],
+        ["Ronda", "", "A town split by a deep gorge with a bridge across it.", "", "Ronda, Spain", "Spain"],
+        ["Albarracín", "", "Pink walls on a curving hillside.", "", "Albarracín, Spain", "Spain"],
+        ["Rothenburg ob der Tauber", "", "Medieval walls, towers and timbered houses.", "", "Rothenburg ob der Tauber, Germany", "Germany"],
+        ["Monschau", "", "Slate and timber houses by a little river.", "", "Monschau, Germany", "Germany"],
+        ["Lauterbrunnen", "", "A village in a valley with dozens of waterfalls.", "", "Lauterbrunnen, Switzerland", "Switzerland"],
+        ["Gimmelwald", "", "No cars, just cows and huge mountains.", "", "Gimmelwald, Switzerland", "Switzerland"],
+        ["Reine", "", "Red cabins under sharp peaks in Lofoten.", "", "Reine, Norway", "Norway"],
+        ["Vík í Mýrdal", "", "A small village with a red-roofed church near black beaches.", "", "Vík í Mýrdal, Iceland", "Iceland"],
+        ["Český Krumlov", "", "A castle and old town in a bend of the river.", "", "Český Krumlov, Czech Republic", "Czech Republic"],
+        ["Vlkolínec", "", "Painted log houses in the mountains.", "", "Vlkolínec, Slovakia", "Slovakia"],
+        ["Hollókő", "", "A tiny traditional village under a castle.", "", "Hollókő, Hungary", "Hungary"],
+        ["Viscri", "", "Colourful Saxon houses and a white fortified church.", "", "Viscri, Romania", "Romania"],
+        ["Biertan", "", "A fortified church above a quiet Transylvanian village.", "", "Biertan, Romania", "Romania"],
+        ["Sighișoara", "", "A small citadel town with a clock tower and cobbles.", "", "Sighișoara, Romania", "Romania"],
+        ["Berat", "", "White houses with rows of windows up a hillside.", "", "Berat, Albania", "Albania"],
+        ["Perast", "", "A stone village facing two tiny islands.", "", "Perast, Montenegro", "Montenegro"],
+        ["Gásadalur", "", "A handful of houses beside a waterfall into the sea.", "", "Gásadalur, Faroe Islands", "Faroe Islands"],
+        ["Kaysersberg", "", "Vineyards, a ruined castle and storks.", "", "Kaysersberg, France", "France"],
+        ["Ærøskøbing", "", "Tiny colourful houses on a peaceful island.", "", "Ærøskøbing, Denmark", "Denmark"],
+        ["Zalipie", "", "A village where people paint flowers on everything.", "", "Zalipie, Poland", "Poland"],
+      ] },
+
+      { id: "counties", where: "europe", label: "Counties & regions", hue: 60, rows: [
+        ["Somerset", "", "Levels, hills, caves and cider country, right on your doorstep.", "", "Somerset, England", "England"],
+        ["Wiltshire", "", "Stone circles, white horses and open downs.", "", "Wiltshire, England", "England"],
+        ["Gloucestershire", "", "Cotswold villages, the Severn and the Forest of Dean.", "", "Gloucestershire, England", "England"],
+        ["Devon", "", "Two coasts and two moors in one county.", "", "Devon, England", "England"],
+        ["Cornwall", "", "Coves, cliffs, surf and pasties.", "", "Cornwall, England", "England"],
+        ["Dorset", "", "Fossils, arches and the Jurassic Coast.", "", "Dorset, England", "England"],
+        ["Cumbria", "", "Lakes and mountains, for proper fresh air.", "", "Cumbria, England", "England"],
+        ["Northumberland", "", "Castles, empty beaches and very dark skies.", "", "Northumberland, England", "England"],
+        ["North Yorkshire", "", "Moors, dales and seaside towns.", "", "North Yorkshire, England", "England"],
+        ["Pembrokeshire", "", "Islands, puffins in season and a famous coast path.", "", "Pembrokeshire, Wales", "Wales"],
+        ["Gwynedd", "", "Snowdonia, slate and castles.", "", "Gwynedd, Wales", "Wales"],
+        ["Scottish Highlands", "", "Lochs, glens and room to breathe.", "", "Scottish Highlands, Scotland", "Scotland"],
+        ["County Kerry", "", "Mountains, lakes and the Ring of Kerry drive.", "", "County Kerry, Ireland", "Ireland"],
+        ["County Donegal", "", "Wild cliffs and big, empty beaches.", "", "County Donegal, Ireland", "Ireland"],
+        ["County Antrim", "", "The Causeway coast and green glens.", "", "County Antrim, Northern Ireland", "Northern Ireland"],
+        ["Provence", "", "Lavender in early summer and slow village markets.", "", "Provence, France", "France"],
+        ["Brittany", "", "Pink rocks, lighthouses and pancakes.", "", "Brittany, France", "France"],
+        ["Alsace", "", "Half-timbered villages and vineyards.", "", "Alsace, France", "France"],
+        ["Tuscany", "", "Hills, art and long lunches.", "", "Tuscany, Italy", "Italy"],
+        ["South Tyrol", "", "Dolomites, apple orchards and mountain huts.", "", "South Tyrol, Italy", "Italy"],
+        ["Sicily", "", "Volcano, temples, beaches and great food.", "", "Sicily, Italy", "Italy"],
+        ["Sardinia", "", "Some of the clearest water in Europe.", "", "Sardinia, Italy", "Italy"],
+        ["Andalusia", "", "White villages, palaces and mountains.", "", "Andalusia, Spain", "Spain"],
+        ["Galicia", "", "Green, rainy, and full of seafood and cliffs.", "", "Galicia, Spain", "Spain"],
+        ["Bavaria", "", "Castles, lakes and the Alps.", "", "Bavaria, Germany", "Germany"],
+        ["Tyrol", "", "Mountain trails in summer, snow in winter.", "", "Tyrol, Austria", "Austria"],
+        ["Transylvania", "", "Castles, forests and old Saxon towns.", "", "Transylvania, Romania", "Romania"],
+        ["Maramureș", "", "Wooden churches, carved gates and haystacks.", "", "Maramureș, Romania", "Romania"],
+        ["Bukovina", "", "Monasteries painted on the outside, among green hills.", "", "Bukovina, Romania", "Romania"],
+        ["Istria", "", "Hill towns, truffles and a rocky coast.", "", "Istria, Croatia", "Croatia"],
+        ["Dalmatia", "", "Islands and old stone ports.", "", "Dalmatia, Croatia", "Croatia"],
+        ["Azores", "", "Green volcanic islands with crater lakes and whales.", "", "Azores, Portugal", "Portugal"],
+        ["Madeira", "", "Steep, flowery and full of cliff walks.", "", "Madeira, Portugal", "Portugal"],
+        ["Crete", "", "Gorges, beaches and ancient palaces.", "", "Crete, Greece", "Greece"],
+        ["Dalarna", "", "Red cottages, lakes and painted wooden horses.", "", "Dalarna, Sweden", "Sweden"],
+        ["Lesser Poland", "", "Kraków, mountains and wooden churches.", "", "Lesser Poland, Poland", "Poland"],
+      ] },
+
+      { id: "countries", where: "europe", label: "Countries", hue: 245, rows: [
+        ["Iceland", "", "Waterfalls, soft green mountains, glaciers and hot springs. As calm as it gets.", "", "Iceland", "Iceland"],
+        ["Norway", "", "Fjords, mountains and, up north, the northern lights.", "", "Norway", "Norway"],
+        ["Sweden", "", "Forests, lakes and thousands of islands.", "", "Sweden", "Sweden"],
+        ["Finland", "", "Lakes, saunas and snowy Lapland.", "", "Finland", "Finland"],
+        ["Denmark", "", "Flat, friendly and perfect by bike.", "", "Denmark", "Denmark"],
+        ["Faroe Islands", "", "Tiny green islands, cliffs and more sheep than people.", "", "Faroe Islands", "Faroe Islands"],
+        ["Ireland", "", "Green hills, wild coast and music in pubs.", "", "Ireland", "Ireland"],
+        ["Scotland", "", "Lochs, castles and big empty mountains.", "", "Scotland", "Scotland"],
+        ["Wales", "", "Mountains, castles and a coast path all the way round. Close to Bristol too.", "", "Wales", "Wales"],
+        ["England", "", "Villages, moors, white cliffs and old cities.", "", "England", "England"],
+        ["Northern Ireland", "", "A dramatic coast in a small, easy-to-tour place.", "", "Northern Ireland", "Northern Ireland"],
+        ["France", "", "Alps, lavender, beaches and great food.", "", "France", "France"],
+        ["Belgium", "", "Medieval cities, waffles and the Ardennes.", "", "Belgium", "Belgium"],
+        ["Netherlands", "", "Canals, windmills and tulips in spring.", "", "Netherlands", "Netherlands"],
+        ["Luxembourg", "", "Castles, forests and free public transport.", "", "Luxembourg", "Luxembourg"],
+        ["Germany", "", "Castles, forests and lively cities.", "", "Germany", "Germany"],
+        ["Switzerland", "", "Mountains, lakes and trains with ridiculous views. Pricey.", "", "Switzerland", "Switzerland"],
+        ["Austria", "", "Alpine meadows, lakes and grand cities.", "", "Austria", "Austria"],
+        ["Liechtenstein", "", "A whole country in one mountain valley.", "", "Liechtenstein", "Liechtenstein"],
+        ["Italy", "", "Ruins, coastlines, mountains and the food.", "", "Italy", "Italy"],
+        ["Spain", "", "Beaches, sierras and cities that wake up late.", "", "Spain", "Spain"],
+        ["Portugal", "", "Ocean cliffs, tiles and warm evenings.", "", "Portugal", "Portugal"],
+        ["Andorra", "", "A tiny country high in the Pyrenees.", "", "Andorra", "Andorra"],
+        ["Monaco", "", "Yachts, a palace and steep streets. Easy day trip from Nice.", "", "Monaco", "Monaco"],
+        ["San Marino", "", "Three towers on a mountain, surrounded by Italy.", "", "San Marino", "San Marino"],
+        ["Vatican City", "", "The smallest country in the world, inside Rome.", "", "Vatican City", "Vatican City"],
+        ["Malta", "", "Sunny islands with golden cities and old temples.", "", "Malta", "Malta"],
+        ["Greece", "", "Islands, ruins, mountains and warm sea.", "", "Greece", "Greece"],
+        ["Cyprus", "", "Long summers, Roman mosaics and pine-covered mountains.", "", "Cyprus", "Cyprus"],
+        ["Croatia", "", "Over a thousand islands and very clear water.", "", "Croatia", "Croatia"],
+        ["Slovenia", "", "Alps, lakes, caves and sea in one small country.", "", "Slovenia", "Slovenia"],
+        ["Bosnia and Herzegovina", "", "Rivers, bridges and mountains. Great value.", "", "Bosnia and Herzegovina", "Bosnia and Herzegovina"],
+        ["Montenegro", "", "Big mountains right beside the sea.", "", "Montenegro", "Montenegro"],
+        ["Albania", "", "Blue coast, mountain villages and friendly prices.", "", "Albania", "Albania"],
+        ["North Macedonia", "", "Lakes, monasteries and quiet mountains.", "", "North Macedonia", "North Macedonia"],
+        ["Kosovo", "", "Young, welcoming, with good hiking in the west.", "", "Kosovo", "Kosovo"],
+        ["Serbia", "", "River gorges, monasteries and lively cities.", "", "Serbia", "Serbia"],
+        ["Bulgaria", "", "Mountains, rose valleys and Black Sea beaches.", "", "Bulgaria", "Bulgaria"],
+        ["Romania", "", "Carpathian forests, castles, bears and the Danube Delta.", "", "Romania", "Romania"],
+        ["Moldova", "", "Rolling vineyards and cave monasteries. Avoid Transnistria.", "", "Moldova", "Moldova"],
+        ["Hungary", "", "Hot springs, plains and the Danube.", "", "Hungary", "Hungary"],
+        ["Slovakia", "", "Castles and mountains, with far fewer crowds.", "", "Slovakia", "Slovakia"],
+        ["Czech Republic", "", "Fairy-tale towns and sandstone rocks.", "", "Czech Republic", "Czech Republic"],
+        ["Poland", "", "Old cities, mountains, lakes and a long sandy coast.", "", "Poland", "Poland"],
+        ["Lithuania", "", "Dunes, forests and lakes.", "", "Lithuania", "Lithuania"],
+        ["Latvia", "", "Half forest, with long, empty beaches.", "", "Latvia", "Latvia"],
+        ["Estonia", "", "Bogs, islands and medieval streets.", "", "Estonia", "Estonia"],
+      ] },
     ];
 
     // ---------- Everything to do (Explore) ----------
@@ -9494,7 +10005,7 @@
     const THING_GROUP_BY_ID = new Map(THING_GROUPS.map((g) => [g.id, g]));
     const THINGS = [];
     THING_GROUPS.forEach((g) => {
-      g.rows.forEach(([title, tagStr, blurb, emoji, query], idx) => {
+      g.rows.forEach(([title, tagStr, blurb, emoji, query, country], idx) => {
         const tags = tagStr ? tagStr.split(" ").filter(Boolean) : [];
         THINGS.push({
           id: `${g.id}-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28)}`,
@@ -9507,6 +10018,7 @@
           blurb,
           emoji,
           query: query || "",
+          country: country || "",
         });
       });
     });
@@ -9530,6 +10042,49 @@
       });
     });
     const THING_BY_ID = new Map(THINGS.map((x) => [x.id, x]));
+    const EU_THINGS = THINGS.filter((t) => t.where === "europe");
+    const EU_GROUPS = THING_GROUPS.filter((g) => g.where === "europe").map((g) => g.id);
+    const EU_NATURE = ["mountains", "hills", "waterfalls", "forests", "beaches", "lakes", "wild"];
+    const EU_COUNTRIES = [...new Set(EU_THINGS.map((t) => t.country))].sort();
+    const WHERE_LABEL = { home: "At home", out: "Out in town", europe: "Europe" };
+
+    // Three stops in one country: somewhere to stay, then the places that fit what was asked for.
+    let lastTripKey = "";
+    function planTrip(country, wanted) {
+      const nature = wanted && wanted.length ? wanted.filter((g) => g !== "countries") : EU_NATURE;
+      const inCountry = (c) => EU_THINGS.filter((t) => t.country === c && t.group !== "countries");
+      const fits = (c) => inCountry(c).some((t) => nature.includes(t.group));
+      const choices = country ? [country] : EU_COUNTRIES.filter((c) => inCountry(c).length >= 3 && (!nature.length || fits(c)));
+      const build = () => {
+        const c = shuffle(choices.slice())[0];
+        if (!c) return null;
+        const pool = shuffle(inCountry(c));
+        const stops = [];
+        const take = (gs, max) => pool.forEach((t) => { if (stops.length < max && gs.includes(t.group) && !stops.includes(t)) stops.push(t); });
+        take(["cities", "villages"], 1);
+        const base = stops[0] || null;
+        take(nature, 3);
+        take(EU_NATURE.concat("landmarks"), 3);
+        take(EU_GROUPS.filter((g) => g !== "countries"), 3);
+        const about = EU_THINGS.find((t) => t.group === "countries" && t.country === c);
+        if (!stops.length && about) stops.push(about); // tiny countries are one stop on their own
+        return { country: c, base, stops, about };
+      };
+      let trip = null;
+      for (let i = 0; i < 6; i++) {
+        trip = build();
+        if (!trip) return null;
+        const key = trip.country + trip.stops.map((t) => t.id).join();
+        if (key !== lastTripKey) { lastTripKey = key; break; }
+      }
+      return trip;
+    }
+    function placeRow(t) {
+      return `<div class="watch-row"><button type="button" class="watch-open" data-thing-id="${escapeHtml(t.id)}">
+            <span class="poster poster-xs" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
+            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)} · ${escapeHtml(thingMetaText(t))}</span></span>
+          </button></div>`;
+    }
 
     const SAVED_THINGS_KEY = "senzer_saved_things";
     const EXPLORE_PAGE = 12;
@@ -9538,6 +10093,7 @@
     let exMood = "all"; // movie mood chip when exGroup === "movies"
     let exQuick = "";   // "", "free", "quick", "friends", "solo", "rain", "eve", "bath", "bristol"
     let exQuery = "";
+    let exCountry = ""; // Europe tab only
     let exShown = EXPLORE_PAGE;
     let exPickId = "";
     let exSheetId = "";
@@ -9586,6 +10142,7 @@
 
     function thingMatches(t) {
       if (exWhere !== "all" && t.where !== exWhere) return false;
+      if (exWhere === "europe" && exCountry && t.country !== exCountry) return false;
       if (exGroup !== "all" && t.group !== exGroup) return false;
       if (exGroup === "movies" && exMood !== "all") {
         if (!t.movieTags || !t.movieTags.includes(exMood)) return false;
@@ -9601,9 +10158,9 @@
         } else if (exQuick === "solo") {
           if (t.tags.includes("friends") && !t.tags.includes("solo")) return false;
         } else if (exQuick === "rain") {
-          if (t.where === "out" && !t.tags.includes("rain")) return false;
+          if (t.where !== "home" && !t.tags.includes("rain")) return false;
         } else if (exQuick === "eve") {
-          if (t.where === "out" && !t.tags.includes("eve")) return false;
+          if (t.where !== "home" && !t.tags.includes("eve")) return false;
         } else if (exQuick === "bath") {
           if (t.where !== "out" || t.tags.includes("bristol") || t.tags.includes("trip")) return false;
         } else if (exQuick === "bristol") {
@@ -9612,7 +10169,7 @@
       }
       if (exQuery) {
         const q = exQuery.toLowerCase();
-        const hay = (t.title + " " + t.blurb + " " + t.groupLabel + " " + (t.local || "") + " " + (t.tags || []).join(" ")).toLowerCase();
+        const hay = (t.title + " " + t.blurb + " " + t.groupLabel + " " + (t.local || "") + " " + (t.country || "") + " " + (t.tags || []).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -9630,6 +10187,7 @@
 
     function thingMetaText(t) {
       if (t.movie) return `${t.year} · ${movieTagText(t.movie, 1)}`;
+      if (t.where === "europe") return t.country;
       const bits = [];
       if (t.tags.includes("bath")) bits.push("Bath");
       else if (t.tags.includes("bristol")) bits.push("Bristol");
@@ -9643,6 +10201,7 @@
     function thingBadges(t) {
       if (t.movie) return t.movieTags.filter((x) => x !== "short").map((x) => MOVIE_TAG_LABEL[x]);
       const out = [t.groupLabel];
+      if (t.where === "europe") return out.concat(t.country);
       if (t.tags.includes("bath")) out.push("Bath");
       else if (t.tags.includes("bristol")) out.push("Bristol");
       else if (t.tags.includes("trip")) out.push("Day trip");
@@ -9661,6 +10220,38 @@
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", String(on));
       });
+      const europe = exWhere === "europe";
+      if (europe && exQuick) { exQuick = ""; renderExploreQuick(); }
+      document.getElementById("exQuick").hidden = europe;
+      const box = document.getElementById("tripBox");
+      box.hidden = !europe;
+      const pick = document.getElementById("exCountry");
+      if (europe && pick.options.length < 2) {
+        EU_COUNTRIES.forEach((c) => pick.add(new Option(c, c)));
+      }
+      pick.value = exCountry;
+    }
+
+    function renderTrip() {
+      const trip = planTrip(exCountry, exGroup !== "all" ? [exGroup] : null);
+      const out = document.getElementById("tripOut");
+      if (!trip) {
+        out.innerHTML = `<p class="empty-note">No trip fits that yet. Try another country or category.</p>`;
+        return;
+      }
+      const head = document.createElement("p");
+      head.className = "trip-head";
+      const name = document.createElement("strong");
+      name.textContent = trip.country;
+      head.appendChild(name);
+      if (trip.about) {
+        const about = document.createElement("span");
+        about.textContent = trip.about.blurb;
+        head.appendChild(about);
+      }
+      out.innerHTML = trip.stops.map(placeRow).join("");
+      out.prepend(head);
+      hydratePictures(out);
     }
 
     function renderExploreGroups() {
@@ -9703,7 +10294,7 @@
       el.innerHTML = `<button type="button" class="movie-pick-card" data-thing-id="${t.id}">
           <span class="poster poster-md" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
           <span class="movie-pick-text">
-            <span class="movie-pick-kicker">${escapeHtml(t.groupLabel)} · ${t.where === "home" ? "At home" : "Out in town"}</span>
+            <span class="movie-pick-kicker">${escapeHtml(t.groupLabel)} · ${WHERE_LABEL[t.where]}</span>
             <strong>${escapeHtml(t.title)}</strong>
             <span>${escapeHtml(thingMetaText(t))}</span>
             <em>${escapeHtml(t.blurb)}</em>
@@ -9736,7 +10327,7 @@
       const count = document.getElementById("exCount");
       if (count) {
         const gLabel = exGroup === "all"
-          ? (exWhere === "home" ? "At home" : exWhere === "out" ? "Out in town" : "Everything")
+          ? (WHERE_LABEL[exWhere] || "Everything")
           : THING_GROUP_BY_ID.get(exGroup).label;
         count.textContent = `${gLabel} · showing ${shown.length} of ${list.length}`;
       }
@@ -9780,7 +10371,7 @@
       const el = document.getElementById("exCopy");
       if (!el) return;
       const temp = parseFloat((document.getElementById("sz-bath").textContent || "").replace("°C", ""));
-      let line = `${THINGS.length} ideas — movies, board games, PC and PS5 games, Pokémon, cooking, walks, day trips and more.`;
+      let line = `${THINGS.length} ideas — games, movies, cooking, walks, and trips all over Europe.`;
       if (!Number.isNaN(temp) && temp <= 7) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C out, so try At home or Rainy day.`;
       else if (!Number.isNaN(temp) && temp >= 20) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C — good weather for Out in town.`;
       el.textContent = line;
@@ -9799,6 +10390,98 @@
       renderSavedThings();
       hydratePictures(document.getElementById("panelExplore"));
     }
+
+    // ---------- Languages ----------
+    // Swaps known English wording for the chosen language, including anything drawn later.
+    const LANG_KEY = "senzer_lang";
+    const LANGS = [["en", "English"], ["ro", "Română"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"], ["pl", "Polski"]];
+    const LANG_SKIP = "script, style, textarea, [data-no-tr], #askLog, #moodOptions, #moodHistoryList, #movieSheetBlurb, #profileDisplayName, #profileBioText, #profilePeopleList, .post-body, .post-author, .shorts-text, .shorts-author";
+    let lang = "en";
+    let langWords = null;
+    let langAll = null;
+    const langSeen = new WeakMap();
+
+    function trPart(s) {
+      if (langWords.has(s)) return langWords.get(s);
+      const nums = [];
+      const key = s.replace(/\d+/g, (n) => `{${nums.push(n) - 1}}`);
+      if (nums.length && langWords.has(key)) return langWords.get(key).replace(/\{(\d)\}/g, (m, i) => nums[i]);
+      const hello = s.match(/^(Good (?:morning|afternoon|evening)), (.+)$/);
+      if (hello && langWords.has(hello[1])) return `${langWords.get(hello[1])}, ${hello[2]}`;
+      return null;
+    }
+    function trText(raw) {
+      if (lang === "en" || !langWords) return raw;
+      const s = raw.replace(/\s+/g, " ").trim();
+      if (!s) return raw;
+      let out = trPart(s);
+      if (out === null && s.includes(" · ")) out = s.split(" · ").map((p) => trPart(p) || p).join(" · ");
+      return out === null ? raw : raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0];
+    }
+    function trNode(node) {
+      const now = node.nodeValue;
+      const was = langSeen.get(node);
+      if (!was && lang === "en") return;
+      const en = was && was.out === now ? was.en : now;
+      const out = trText(en);
+      langSeen.set(node, { en, out });
+      if (out !== now) node.nodeValue = out;
+    }
+    function trTree(root) {
+      if (root.nodeType === 3) {
+        if (root.parentElement && !root.parentElement.closest(LANG_SKIP)) trNode(root);
+        return;
+      }
+      if (root.nodeType !== 1 || root.closest(LANG_SKIP)) return;
+      const walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.nodeType === 1 && n.matches(LANG_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      for (let n = walk.currentNode; n; n = walk.nextNode()) if (n.nodeType === 3) trNode(n);
+      root.querySelectorAll("[placeholder]").forEach((el) => {
+        if (!el.dataset.enPh) el.dataset.enPh = el.placeholder;
+        const out = trText(el.dataset.enPh);
+        if (el.placeholder !== out) el.placeholder = out;
+      });
+    }
+    async function setLanguage(next, save) {
+      const code = LANGS.some((l) => l[0] === next) ? next : "en";
+      if (code !== "en" && !langAll) {
+        try { langAll = await (await fetch("./lang.json")).json(); } catch (e) {}
+        if (!langAll) {
+          document.getElementById("langSelect").value = lang;
+          return;
+        }
+      }
+      lang = code;
+      langWords = null;
+      if (code !== "en") {
+        const col = langAll.langs.indexOf(code);
+        langWords = new Map(langAll.words.map((row) => [row[0], row[col + 1]]));
+        try {
+          const names = new Intl.DisplayNames([code], { type: "region" });
+          Object.entries(langAll.countries).forEach(([name, iso]) => langWords.set(name, names.of(iso)));
+        } catch (e) {}
+      }
+      if (save) { try { localStorage.setItem(LANG_KEY, code); } catch (e) {} }
+      document.documentElement.lang = code;
+      document.getElementById("langSelect").value = code;
+      trTree(document.body);
+    }
+    (() => {
+      const pick = document.getElementById("langSelect");
+      LANGS.forEach(([code, name]) => pick.add(new Option(name, code)));
+      pick.addEventListener("change", () => setLanguage(pick.value, true));
+      new MutationObserver((list) => {
+        if (lang === "en") return;
+        list.forEach((m) => {
+          if (m.type === "characterData") trTree(m.target);
+          else m.addedNodes.forEach(trTree);
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      let saved = "en";
+      try { saved = localStorage.getItem(LANG_KEY) || "en"; } catch (e) {}
+      if (saved !== "en") setLanguage(saved, false);
+    })();
 
     // ---------- Sensorize replies ----------
     // Matches words in the browser and answers from THINGS. Nothing typed here leaves the device.
@@ -9829,6 +10512,31 @@
       ["Learning something", ["learn"], /\blearn/],
       ["Sorting things out", ["sort"], /\btidy|\bclean(ing)?\b|\borgani[sz]e/],
     ];
+    ASK_TOPICS.push(
+      ["Beaches", ["beaches"], /\bbeach(es)?\b|\bseaside\b/],
+      ["Mountains", ["mountains"], /\bmountains?\b/],
+      ["Hills and grasslands", ["hills"], /\bhills?\b|\bgrasslands?\b|\bmeadows?\b/],
+      ["Waterfalls", ["waterfalls"], /\bwaterfalls?\b/],
+      ["Forests", ["forests"], /\bforests?\b|\bwoods\b/],
+      ["Lakes and fjords", ["lakes"], /\blakes?\b|\bfjords?\b/],
+      ["Wild places", ["wild"], /\bvolcano|\bglaciers?\b|\bcaves?\b|\bdeserts?\b|\bnorthern lights\b|\bbiomes?\b/],
+      ["Camping", ["camping"], /\bcamp(ing|site|sites)?\b/],
+      ["Landmarks", ["landmarks"], /\blandmarks?\b|\bcastles?\b/],
+      ["Cities", ["cities"], /\bcity break|\bcities\b/],
+      ["Villages", ["villages"], /\bvillages?\b/],
+      ["Counties and regions", ["counties"], /\bcount(y|ies)\b|\bregions?\b/],
+      ["Beautiful scenery", ["mountains", "hills", "waterfalls", "forests", "lakes", "wild"], /\bscenery\b|\bbeautiful\b|\bviews\b/],
+      ["Trips in Europe", [...EU_NATURE, "landmarks", "cities", "villages"], /\beurope\b|\babroad\b|\bholidays?\b|\btravel|\bcountr(y|ies)\b/],
+    );
+    const isEuTopic = (topic) => !!topic && topic.groups.some((g) => EU_GROUPS.includes(g));
+    const ASK_COUNTRY = EU_COUNTRIES.map((c) => [c, askWords(c)]).concat([
+      ["Czech Republic", " czechia "], ["Netherlands", " holland "], ["Bosnia and Herzegovina", " bosnia "], ["Vatican City", " vatican "],
+    ]).sort((a, b) => b[1].length - a[1].length);
+    function askCountryIn(text) {
+      const hay = askWords(text);
+      const hit = ASK_COUNTRY.find((x) => hay.includes(x[1]));
+      return hit ? hit[0] : "";
+    }
     const ASK_VIDEO = /\bvideo ?games?|\bgaming\b|\bxbox\b/;
     const ASK_GAMES = /\bgames?\b|\bplay\b/;
 
@@ -9837,7 +10545,7 @@
 
     const ASK_STOP = new Set("what whats when where which about something anything some thing things stuff want wants wanted like would could should really very just maybe with without have having from that this there then them they your youre mine need needs feel feeling feels think know doing does dont cant wont today tonight tomorrow going good nice best more else idea ideas please play playing game games time bored boring boredom find give show tell make around near little long quick free friends friend alone home outside today after school work week weekend because been were into over much many mind bits brain world".split(" "));
 
-    const askFresh = () => ({ topic: null, where: "", who: "", time: "", free: false, place: "", rain: false, eve: false, avoid: new Set(), shown: new Set(), last: [], focus: "", asked: new Set() });
+    const askFresh = () => ({ topic: null, where: "", who: "", time: "", free: false, place: "", country: "", rain: false, eve: false, avoid: new Set(), shown: new Set(), last: [], focus: "", asked: new Set() });
     let askCtx = askFresh();
     let askBusy = 0;
 
@@ -9846,6 +10554,7 @@
       if (askTitleList) return askTitleList;
       askTitleList = [];
       THINGS.forEach((t) => {
+        if (t.group === "countries" || t.title === "Split") return;
         const names = new Set([t.title, t.title.split(/[:(,]/)[0], t.title.replace(/^Marvel[’']s /, "")]);
         names.forEach((n) => {
           const w = askWords(n).trim();
@@ -9866,7 +10575,11 @@
     }
 
     function askTopicsIn(text) {
-      const hits = ASK_TOPICS.filter((x) => x[2].test(text));
+      let hits = ASK_TOPICS.filter((x) => x[2].test(text));
+      // "Calm mountains" or "a trip to a waterfall" is about the place, not the other word
+      const places = hits.filter((h) => isEuTopic({ groups: h[1] }));
+      if (places.length) hits = places.length > 1 ? places.filter((h) => h[1].length < 6) : places;
+      if (places.length && !hits.length) hits = places.slice(0, 1);
       if (hits.length) return { label: hits.map((h) => h[0]).join(" + "), groups: [...new Set(hits.flatMap((h) => h[1]))] };
       if (ASK_VIDEO.test(text)) return { label: "Video games", groups: ["pcgames", "ps5"], ask: "video" };
       if (ASK_GAMES.test(text)) return { label: "Games", groups: ASK_GAME_GROUPS.slice(), ask: "game" };
@@ -9922,7 +10635,15 @@
       const where = askWhereIn(rest);
       if (where) { askSetWhere(c, where); changed = true; }
       const topic = askTopicsIn(rest);
-      if (topic) {
+      const country = askCountryIn(rest);
+      if (country) {
+        c.country = country;
+        c.where = "";
+        if (!isEuTopic(c.topic)) c.topic = null;
+        changed = true;
+      } else if (topic && !isEuTopic(topic)) c.country = "";
+      if (isEuTopic(topic)) c.where = "";
+      if (topic && !(country && !isEuTopic(topic))) {
         // "play something with my brother" shouldn't wipe out "PS5 games" from a moment ago
         const vague = topic.ask === "game" && c.topic && c.topic.groups.every((g) => ASK_GAME_GROUPS.includes(g));
         if (!vague) {
@@ -9962,16 +10683,21 @@
       ["place", "in that city", (t, c) => !c.place || t.where === "home" || !["bath", "bristol", "trip"].some((p) => p !== c.place && t.tags.includes(p)) || t.tags.includes(c.place)],
       ["who", "right for that many people", (t, c) => !c.who || (c.who === "solo" ? !t.tags.includes("friends") || t.tags.includes("solo") : !t.tags.includes("solo") || t.tags.includes("friends"))],
       ["rain", "rain-proof", (t, c) => !c.rain || (t.where === "home" && t.group !== "doorstep") || t.tags.includes("rain")],
-      ["where", "in the right place", (t, c) => !c.where || t.where === c.where],
+      ["where", "in the right place", (t, c) => !c.where || t.where === c.where || t.where === "europe"],
+      ["country", "in that country", (t, c) => !c.country || t.country === c.country],
     ];
+    // Evening, rain and who's coming only make sense for local ideas
+    const ASK_LOCAL_RULES = new Set(["time", "eve", "place", "who", "rain"]);
 
     function askPick(c, groups, n) {
-      const base = THINGS.filter((t) => !c.avoid.has(t.group) && (!groups || groups.includes(t.group)));
+      // Trips only come up when someone asks for one, so "I'm bored" doesn't suggest Iceland
+      const trips = !!c.country || !!(groups && groups.some((g) => EU_GROUPS.includes(g)));
+      const base = THINGS.filter((t) => !c.avoid.has(t.group) && (!groups || groups.includes(t.group)) && (t.where === "europe") === trips);
       const dropped = [];
       let pool = [];
       for (let skip = 0; skip <= ASK_RULES.length; skip++) {
         const rules = ASK_RULES.slice(skip);
-        pool = base.filter((t) => rules.every((r) => r[2](t, c)));
+        pool = base.filter((t) => rules.every((r) => (t.where === "europe" && ASK_LOCAL_RULES.has(r[0])) || r[2](t, c)));
         if (pool.length) break;
         const rule = ASK_RULES[skip];
         if (rule && c[rule[0]]) dropped.push(rule[1]);
@@ -10004,10 +10730,14 @@
           else if (blurb.includes(` ${stem} `) || blurb.includes(` ${w} `)) s += 1;
         });
         return { t, s };
-      }).filter((x) => x.s && !c.avoid.has(x.t.group)).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.t);
+      }).filter((x) => x.s && !c.avoid.has(x.t.group) && (x.s > 1 || x.t.where !== "europe")).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.t);
     }
 
     function askQuestion(c) {
+      if (isEuTopic(c.topic) || c.country) {
+        if (!c.country && !c.asked.has("country")) { c.asked.add("country"); return ["Any country in mind?", ["Iceland", "Italy", "Norway", "Romania", "Plan me a trip"]]; }
+        return ["", ["Plan me a trip"]];
+      }
       if (c.topic && c.topic.ask === "game" && !c.asked.has("game")) { c.asked.add("game"); return ["What kind of game?", [...(c.where === "out" ? [] : ["Board games", "PC games", "PS5 games"]), ...(c.where === "home" ? [] : ["Physical games", "Pokémon"])]]; }
       if (c.topic && c.topic.ask === "video" && !c.asked.has("video")) { c.asked.add("video"); return ["What are you playing on?", ["PC games", "PS5 games"]]; }
       if (!c.topic && !c.asked.has("topic")) { c.asked.add("topic"); return ["What are you in the mood for?", ["Games", "Films", "Something active", "Making something", "Going out"]]; }
@@ -10026,6 +10756,8 @@
       if (c.free) bits.push("free");
       if (c.place && c.where !== "home" && !(c.topic && !askTopicWheres(c.topic).has("out"))) bits.push(c.place === "bath" ? "in Bath" : "in Bristol");
       if (c.rain) bits.push("rain-proof");
+      if (c.country) return `${c.topic ? c.topic.label + " in " : ""}${c.country}`;
+      if (isEuTopic(c.topic)) return c.topic.label;
       const line = bits.join(", ");
       return line ? line[0].toUpperCase() + line.slice(1) : "";
     }
@@ -10041,6 +10773,23 @@
       if (looped) parts.push("That’s everything I’ve got for this, so some are repeats.");
       if (!parts.length || lead) parts.push(lead || (askDescribe(c) ? `${askDescribe(c)}. Try one of these:` : "Try one of these:"));
       return { text: parts.join(" "), things: picks, after: q, chips: chips.concat("Something else") };
+    }
+
+    function askTrip(c) {
+      if (c.topic && !isEuTopic(c.topic)) c.topic = null;
+      const trip = planTrip(c.country, isEuTopic(c.topic) && c.topic.groups.length < 6 ? c.topic.groups : null);
+      if (!trip || !trip.stops.length) return { text: "I haven’t got enough places there for a trip yet.", chips: ["Trip somewhere else", "Start again"] };
+      c.last = trip.stops.map((t) => t.id);
+      c.focus = "";
+      const names = trip.stops.filter((t) => t !== trip.base).map((t) => t.title);
+      const see = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+      const plan = trip.base ? `Stay around ${trip.base.title}${see ? `, then see ${see}` : ""}.` : trip.stops[0] === trip.about ? "It’s small enough to see in a day." : `See ${see}.`;
+      return {
+        text: `${trip.country}. ${trip.about ? trip.about.blurb + " " : ""}${plan}`,
+        things: trip.stops,
+        after: "They can be far apart, so check the map before you plan.",
+        chips: [c.country ? "Another trip here" : "Another trip", "Trip somewhere else", "Mountains", "Waterfalls", "Villages"],
+      };
     }
 
     function askAbout(t, c, lead) {
@@ -10077,11 +10826,16 @@
       }
       if (/^(hi|hey|hello|hiya|yo|sup|alright|whats up)( senzer)?$/.test(bare)) {
         c.asked.delete("topic");
-        return { text: "Hey. What are you in the mood for?", chips: ["Games", "Films", "Something active", "Going out", "Surprise me"] };
+        return { text: "Hey. What are you in the mood for?", chips: ["Games", "Films", "Something active", "Going out", "Plan me a trip", "Surprise me"] };
       }
       if (/^(thanks|thank you|thx|ta|cheers|nice one)\b/.test(bare)) return { text: "Any time. Have a good one.", chips: ["Something else"] };
       if (/\b(are you (an? )?(ai|real|human|robot|bot|person)|who are you|what are you|what can you do|how do you work)\b/.test(bare)) {
         return { text: `I’m Senzer’s idea finder, not a person or a proper AI. I look for words I know and match them to ${THINGS.length} ideas. Tell me what you like, who’s with you, how long you’ve got, or what you don’t want.`, chips: ["Games", "Going out", "Surprise me"] };
+      }
+
+      if (/^(another trip( here)?|plan me a trip|trip somewhere else|anywhere( in europe)?)$/.test(bare)) {
+        if (/else|anywhere/.test(bare)) c.country = "";
+        return askTrip(c);
       }
 
       const focus = THING_BY_ID.get(c.focus);
@@ -10113,7 +10867,7 @@
       if (focus) {
         if (/\b(how much|cost|price|is it free|expensive)\b/.test(bare)) return { text: focus.tags.includes("free") ? `${focus.title} is marked as free.` : `I haven’t got a price for ${focus.title}. It isn’t marked as free, so check before you go for it.`, chips: ["Something free", "Something else"] };
         if (/\b(how long|is it quick)\b/.test(bare)) return { text: focus.tags.includes("quick") ? `${focus.title} is a quick one.` : `I haven’t got an exact time for ${focus.title}, but it isn’t marked as quick.`, chips: ["Something quick", "Something else"] };
-        if (/^where\b|\bwhere (is|can|do)\b/.test(bare)) return { text: focus.where === "home" ? "You can do that one at home. Tap it for links." : "Tap it and use the Maps link to find somewhere close.", things: [focus], chips: ["More like this", "Something else"] };
+        if (/^where\b|\bwhere (is|can|do)\b/.test(bare)) return { text: focus.where === "europe" ? `${focus.title} is in ${focus.country}. Tap it and use the Maps link.` : focus.where === "home" ? "You can do that one at home. Tap it for links." : "Tap it and use the Maps link to find somewhere close.", things: [focus], chips: ["More like this", "Something else"] };
         if (/\b(on my own|alone|by myself|how many (people|players))\b/.test(bare) && /\?|^(can|do|is|how)\b/.test(text)) {
           const t = focus.tags;
           return { text: t.includes("friends") && !t.includes("solo") ? `${focus.title} is better with other people.` : t.includes("solo") ? `Yes, ${focus.title} works on your own.` : `${focus.title} should be fine alone or with people.`, chips: ["More like this", "Something else"] };
@@ -10123,6 +10877,8 @@
       const asking = /\?|^(what|how|tell me|whats|is|can|do you know)\b/.test(text);
       const feeling = askFeeling(text);
       const { changed, rest } = askReadInto(text, c);
+      const tripWords = /\btrips?\b|\bholidays?\b|\btravel|\beurope\b|\babroad\b|\bvisit\b/.test(rest);
+      if ((c.country && askCountryIn(rest) && (tripWords || !askTopicsIn(rest))) || (tripWords && isEuTopic(c.topic) && !/\bday trips?\b/.test(rest))) return askTrip(c);
       const named = askFindThing(rest, asking);
       if (named && !ASK_TOPICS.some((x) => askNorm(x[0]) === bare)) {
         c.topic = { label: named.groupLabel, groups: [named.group] };
@@ -10159,10 +10915,7 @@
       if (r.things && r.things.length) {
         const list = document.createElement("div");
         list.className = "ask-things";
-        list.innerHTML = r.things.map((t) => `<div class="watch-row"><button type="button" class="watch-open" data-thing-id="${escapeHtml(t.id)}">
-            <span class="poster poster-xs" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
-            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)} · ${escapeHtml(thingMetaText(t))}</span></span>
-          </button></div>`).join("");
+        list.innerHTML = r.things.map(placeRow).join("");
         el.appendChild(list);
         hydratePictures(list);
       }
@@ -10284,7 +11037,7 @@
         a2.href = "https://www.justwatch.com/uk/search?q=" + encodeURIComponent(t.title);
       } else if (t.query === "-") {
         linksRow.hidden = true;
-      } else if (t.where === "out") {
+      } else if (t.where !== "home") {
         const mq = t.query || (t.title + " " + (t.tags.includes("bath") ? "Bath" : t.tags.includes("bristol") ? "Bristol" : "Bath Bristol"));
         linksRow.hidden = false;
         a1.hidden = false;
@@ -10430,6 +11183,15 @@
     document.getElementById("exSearch").addEventListener("input", (e) => {
       exQuery = (e.target.value || "").trim();
       exShown = EXPLORE_PAGE;
+      renderExploreGrid();
+    });
+
+    document.getElementById("btnTrip").addEventListener("click", renderTrip);
+    document.getElementById("exCountry").addEventListener("change", (e) => {
+      exCountry = e.target.value;
+      exShown = EXPLORE_PAGE;
+      document.getElementById("tripOut").innerHTML = "";
+      renderExplorePick();
       renderExploreGrid();
     });
 
@@ -10616,7 +11378,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=51").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=52").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
