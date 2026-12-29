@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=54">
+  <link rel="manifest" href="./manifest.webmanifest?v=55">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3850,6 +3850,72 @@
     body.light .home-block > .label { color: #6d28d9; }
     .heading { color: var(--heading); }
     .kicker { color: var(--kicker); }
+
+    /* ---------- Travel map ---------- */
+    @media (max-width: 385px) {
+      .top-icons { gap: 0.28rem; }
+      .top-icons .icon-btn { width: 38px; height: 38px; }
+    }
+    @media (max-width: 345px) { .brand-name { display: none; } }
+    .map-stats { display: grid; gap: 0.5rem; margin: 0 0 0.9rem; }
+    .map-stats > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .map-stats strong { color: var(--heading); font-size: 1.1rem; }
+    .map-stats span { color: var(--muted); font-size: 0.86rem; }
+    .map-bar { height: 8px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+    .map-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--btn-grad); transition: width 0.4s var(--ease-soft); }
+    .map-box {
+      --land: #3b2a5e; --edge: #160d26; --been: #b57bff;
+      position: relative;
+      aspect-ratio: 1.42;
+      margin: 0 0 0.7rem;
+      border-radius: 20px;
+      border: 1px solid var(--surface-border);
+      background: radial-gradient(120% 110% at 50% 0%, #241540, #120a20 75%);
+      overflow: hidden;
+    }
+    body.light .map-box {
+      --land: #cdbaf2; --edge: #f6f1ff; --been: #7c3aed;
+      background: radial-gradient(120% 110% at 50% 0%, #f7f2ff, #e8defb 80%);
+    }
+    @media (min-width: 760px) { .map-box { aspect-ratio: 1.8; } }
+    #mapSvg { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    #mapSvg.zoomed { touch-action: none; cursor: grab; }
+    #mapLand path { fill: var(--land); stroke: var(--edge); stroke-linejoin: round; transition: fill 0.25s var(--ease-soft); }
+    #mapLand path.been { fill: var(--been); }
+    #mapLand path.sel { stroke: var(--heading); }
+    #mapDots path { stroke: var(--land); stroke-linecap: round; fill: none; transition: stroke 0.25s var(--ease-soft); }
+    #mapDots path.been { stroke: var(--been); }
+    #mapDots path.sel { stroke: var(--heading); }
+    .map-zoom { position: absolute; left: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.35rem; } /* over the empty Pacific */
+    .map-zoom button {
+      appearance: none;
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--surface-border);
+      background: var(--panel);
+      color: var(--heading);
+      cursor: pointer;
+    }
+    .map-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    .map-card {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+      min-height: 62px;
+      margin: 0 0 0.9rem;
+      padding: 0.55rem 0.6rem 0.55rem 0.9rem;
+      border-radius: 16px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .map-card > div { flex: 1 1 5.5rem; min-width: 0; display: grid; gap: 0.1rem; }
+    .map-card strong { color: var(--heading); font-size: 1rem; }
+    .map-card span { font-size: 0.8rem; }
+    .map-card .btn { flex: none; margin: 0; min-height: 42px; padding: 0.45rem 0.9rem; font-size: 0.86rem; }
+    .watch-row.been .watch-tick { background: var(--btn-grad); border-color: transparent; color: #fff; }
+    .watch-row:not(.been) .map-tick { color: transparent; }
   </style>
 </head>
 <body>
@@ -3946,6 +4012,9 @@
       <button type="button" class="icon-btn" data-goto-tab="premium" aria-label="Premium" title="Premium">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="m9 3-2 6 5 12 5-12-2-6"/></svg>
       </button>
+      <button type="button" class="icon-btn" data-goto-tab="travel" aria-label="Travel" title="Travel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>
+      </button>
       <button type="button" class="icon-btn" data-goto-tab="saved" aria-label="Saved" title="Saved">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z"/></svg>
       </button>
@@ -4019,7 +4088,11 @@
               <strong>Board</strong>
               <span>See who’s free</span>
             </button>
-
+            <button type="button" class="quick" data-goto-tab="travel">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg></span>
+              <strong>Travel</strong>
+              <span>Map of countries you’ve visited</span>
+            </button>
           </div>
         </div>
 
@@ -4159,10 +4232,33 @@
         <p class="note-warn" style="margin:0">Ideas and local places are suggestions — check opening times, prices and age ratings before you go.</p>
       </section>
 
+      <section class="tab-panel" id="panelTravel" data-panel="travel">
+        <div class="kicker">Travel</div>
+        <h2 class="heading">My world map</h2>
+        <p class="copy">Tap a country you’ve been to and it lights up. Your map is saved on this device.</p>
+        <div class="map-stats">
+          <div><strong id="mapCount"></strong><span id="mapPercent"></span></div>
+          <div class="map-bar" aria-hidden="true"><i id="mapBar"></i></div>
+        </div>
+        <div class="map-box" id="mapBox" data-no-tab-swipe>
+          <svg id="mapSvg" role="img" aria-label="World map of countries you’ve visited"><g id="mapView"><g id="mapLand"></g><g id="mapDots"></g></g></svg>
+          <div class="map-zoom">
+            <button type="button" data-map-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" data-map-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="map-card" id="mapCard" aria-live="polite"></div>
+        <div class="chip-row" id="mapChips" role="group" aria-label="Continents" data-no-tab-swipe></div>
+        <label class="sr-only" for="mapSearch">Search for a country</label>
+        <input class="pay-input ex-search" id="mapSearch" type="search" autocomplete="off" placeholder="Search for a country…">
+        <div id="mapList"></div>
+        <p class="note-warn" style="margin:1rem 0 0">The UK counts as one country, and territories don’t add to the total.</p>
+      </section>
+
       <section class="tab-panel" id="panelSaved" data-panel="saved">
         <div class="kicker">Saved</div>
         <h2 class="heading">Saved for later</h2>
-        <p class="copy">Ideas, films and places you saved. Tap one to open it, or tick it when it’s done.</p>
+        <p class="copy">Everything you saved, with places sorted by country. Tap one to open it, or tick it when it’s done.</p>
         <div id="savedThings"></div>
         <div class="more-row">
           <button type="button" class="btn btn-ghost btn-wide" data-goto-tab="explore">Find more ideas</button>
@@ -4844,7 +4940,7 @@
 
     // Tabs in the bottom bar (also the swipe order). The rest open from buttons.
     const TAB_ORDER = ["home", "sensorize", "explore", "board", "profile"];
-    const ALL_TABS = TAB_ORDER.concat(["premium", "saved", "instructions", "account"]);
+    const ALL_TABS = TAB_ORDER.concat(["premium", "travel", "saved", "instructions", "account"]);
     let activeTab = "home";
 
     const currentTabName = () => activeTab;
@@ -4873,6 +4969,7 @@
       });
       if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
       if (name === "explore" && typeof renderExplore === "function") renderExplore();
+      if (name === "travel" && typeof renderTravel === "function") renderTravel();
       if (name === "saved" && typeof renderSavedThings === "function") renderSavedThings();
       const smoothScroll = !document.body.classList.contains("touch-ui")
         && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -4886,7 +4983,7 @@
     const shiftTab = (delta) => {
       const idx = TAB_ORDER.indexOf(currentTabName());
       if (idx < 0) {
-        // Premium, Saved, Settings and Help sit outside the bar: swiping right goes back home.
+        // Premium, Travel, Saved, Settings and Help sit outside the bar: swiping right goes back home.
         if (delta < 0) setTab("home", { dir: "prev" });
         return;
       }
@@ -10875,14 +10972,22 @@
         `<div class="watch-row${s.done ? " seen" : ""}">
           <button type="button" class="watch-open" data-thing-id="${t.id}">
             <span class="poster poster-xs" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
-            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)}${t.country ? " · " + escapeHtml(t.country) : ""}</span></span>
+            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)}</span></span>
           </button>
           <button type="button" class="watch-tick" data-thing-done="${t.id}" aria-pressed="${!!s.done}" aria-label="${s.done ? "Mark as not done" : "Mark as done"}: ${escapeHtml(t.title)}">✓</button>
         </div>`;
       const block = (label, list) => (list.length
         ? `<div class="home-block"><span class="label">${label}</span><div class="watch-list">${list.map(row).join("")}</div></div>`
         : "");
-      wrap.innerHTML = block("To do", items.filter((x) => !x.s.done)) + block("Done", items.filter((x) => x.s.done));
+      const ideas = items.filter((x) => !x.t.country);
+      const byCountry = new Map();
+      items.forEach((x) => {
+        if (!x.t.country) return;
+        if (!byCountry.has(x.t.country)) byCountry.set(x.t.country, []);
+        byCountry.get(x.t.country).push(x);
+      });
+      wrap.innerHTML = [...byCountry.keys()].sort().map((c) => block(`${escapeHtml(c)} · ${byCountry.get(c).length}`, byCountry.get(c))).join("")
+        + block("To do", ideas.filter((x) => !x.s.done)) + block("Done", ideas.filter((x) => x.s.done));
       hydratePictures(wrap);
     }
 
@@ -11000,6 +11105,304 @@
       try { saved = localStorage.getItem(LANG_KEY) || "en"; } catch (e) {}
       if (saved !== "en") setLanguage(saved, false);
     })();
+
+    // ---------- Travel map ----------
+    // Shapes come from Natural Earth (public domain), simplified into world.json.
+    const TRAVEL_KEY = "senzer_countries";
+    const MAP_MAX_ZOOM = 24;
+    let world = null;          // { w, h, continents, views, places }
+    let worldLoading = null;
+    let worldById = new Map();
+    let mapArea = -1;          // -1 = whole world, otherwise a continent index
+    let mapPick = "";
+    const mapPos = { x: 0, y: 0, z: 1 };
+    let mapAnim = 0;
+    let mapFrame = 0;
+
+    function getTravel() {
+      try {
+        const v = JSON.parse(localStorage.getItem(TRAVEL_KEY) || "{}");
+        return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      } catch (e) { return {}; }
+    }
+    function setBeen(id, on) {
+      const been = getTravel();
+      if (on) been[id] = been[id] || Date.now();
+      else delete been[id];
+      try { localStorage.setItem(TRAVEL_KEY, JSON.stringify(been)); } catch (e) {}
+      paintMap();
+      renderTravelStats();
+      renderMapCard();
+      renderMapList();
+    }
+
+    async function loadWorld() {
+      if (world) return world;
+      if (!worldLoading) {
+        worldLoading = fetch("./world.json").then((r) => {
+          if (!r.ok) throw new Error("map " + r.status);
+          return r.json();
+        }).then((d) => {
+          d.places = d.places.map(([id, name, area, territory, x, y, size, path]) => ({ id, name, area, territory: !!territory, x, y, size, path }));
+          worldById = new Map(d.places.filter((p) => p.name).map((p) => [p.id, p]));
+          world = d;
+          return d;
+        }).finally(() => { worldLoading = null; });
+      }
+      return worldLoading;
+    }
+
+    // Height of the drawing in map units for the box's current shape
+    function mapViewH() {
+      const box = document.getElementById("mapBox");
+      return box.clientWidth ? world.w * box.clientHeight / box.clientWidth : world.h;
+    }
+    function drawMapView() {
+      mapFrame = 0;
+      const vh = mapViewH();
+      const { z } = mapPos;
+      const clamp = (v, view, full) => (full * z <= view ? full / 2 : Math.min(full - view / 2 / z, Math.max(view / 2 / z, v)));
+      mapPos.x = clamp(mapPos.x, world.w, world.w);
+      mapPos.y = clamp(mapPos.y, vh, world.h);
+      const svg = document.getElementById("mapSvg");
+      svg.setAttribute("viewBox", `0 0 ${world.w} ${vh}`);
+      svg.classList.toggle("zoomed", z > 1.02);
+      document.getElementById("mapView").setAttribute("transform", `translate(${world.w / 2 - mapPos.x * z} ${vh / 2 - mapPos.y * z}) scale(${z})`);
+      const px = world.w / (document.getElementById("mapBox").clientWidth || 360) / z; // one screen pixel in map units
+      document.getElementById("mapLand").style.strokeWidth = 0.6 * px;
+      document.getElementById("mapDots").style.strokeWidth = Math.min(8, 3 + z * 0.6) * px;
+    }
+    function queueMapDraw() { if (!mapFrame) mapFrame = requestAnimationFrame(drawMapView); }
+    function flyMap(x, y, z) {
+      cancelAnimationFrame(mapAnim);
+      z = Math.min(MAP_MAX_ZOOM, Math.max(1, z));
+      const from = { ...mapPos };
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        Object.assign(mapPos, { x, y, z });
+        drawMapView();
+        return;
+      }
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, Math.max(0, (now - t0) / 380));
+        const e = 1 - Math.pow(1 - t, 3);
+        const nz = from.z * Math.pow(z / from.z, e);
+        // Move the centre in step with the zoom so the flight stays straight
+        const k = Math.abs(z - from.z) < 0.01 ? e : (1 / nz - 1 / from.z) / (1 / z - 1 / from.z);
+        Object.assign(mapPos, { x: from.x + (x - from.x) * k, y: from.y + (y - from.y) * k, z: nz });
+        drawMapView();
+        if (t < 1) mapAnim = requestAnimationFrame(step);
+      };
+      mapAnim = requestAnimationFrame(step);
+    }
+    function flyToArea(i) {
+      if (i < 0) return flyMap(world.w / 2, world.h / 2, 1);
+      const [l, t, r, b] = world.views[i];
+      flyMap((l + r) / 2, (t + b) / 2, Math.min(world.w / (r - l), mapViewH() / (b - t)));
+    }
+    function flyToPlace(p) {
+      flyMap(p.x, p.y, Math.min(14, world.w / Math.max(p.size * 2.6, 200)));
+    }
+
+    function buildMap() {
+      const land = document.getElementById("mapLand");
+      if (land.childElementCount) return;
+      land.innerHTML = world.places.filter((p) => p.path).map((p) => `<path d="${p.path}"${p.name ? ` data-c="${p.id}"` : ""}/>`).join("");
+      document.getElementById("mapDots").innerHTML = world.places.filter((p) => p.name && p.size < 12)
+        .map((p) => `<path d="M${p.x} ${p.y}h0" data-c="${p.id}"/>`).join("");
+      Object.assign(mapPos, { x: world.w / 2, y: world.h / 2, z: 1 });
+      wireMap();
+    }
+    function paintMap() {
+      const been = getTravel();
+      document.querySelectorAll("#mapView [data-c]").forEach((el) => {
+        el.classList.toggle("been", !!been[el.dataset.c]);
+        el.classList.toggle("sel", el.dataset.c === mapPick);
+      });
+      // Bring the picked outline above its neighbours
+      const sel = document.querySelector("#mapLand .sel");
+      if (sel && sel.nextElementSibling) sel.parentNode.appendChild(sel);
+    }
+
+    function renderTravelStats() {
+      const been = getTravel();
+      const all = world.places.filter((p) => p.name && !p.territory);
+      const done = all.filter((p) => been[p.id]);
+      const pct = done.length / all.length * 100;
+      document.getElementById("mapCount").textContent = `${done.length} of ${all.length} countries`;
+      document.getElementById("mapPercent").textContent = `${done.length && pct < 1 ? 1 : Math.round(pct)}% of the world`;
+      document.getElementById("mapBar").style.width = pct + "%";
+      const chip = (i, label, list) => `<button type="button" class="chip${mapArea === i ? " active" : ""}" data-map-area="${i}" aria-pressed="${mapArea === i}">${label}${list ? ` · ${list.filter((p) => been[p.id]).length}/${list.length}` : ""}</button>`;
+      const row = document.getElementById("mapChips");
+      const left = row.scrollLeft;
+      row.innerHTML = chip(-1, "World") + world.continents.map((c, i) => chip(i, c, all.filter((p) => p.area === i))).join("");
+      row.scrollLeft = left;
+    }
+    function renderMapCard() {
+      const card = document.getElementById("mapCard");
+      const p = worldById.get(mapPick);
+      if (!p) {
+        card.innerHTML = "<div>Tap a country to mark it. Pinch or use the buttons to zoom in.</div>";
+        return;
+      }
+      const on = !!getTravel()[p.id];
+      const where = p.territory ? "Territory" : world.continents[p.area];
+      card.innerHTML = `<div><strong>${escapeHtml(p.name)}</strong><span>${on ? "Visited" : "Not visited yet"} · ${where}</span></div>`
+        + (EU_COUNTRIES.includes(p.name) ? `<button type="button" class="btn btn-ghost" data-map-ideas="${escapeHtml(p.name)}">See places</button>` : "")
+        + `<button type="button" class="btn ${on ? "btn-ghost" : "btn-primary"}" data-map-set="${p.id}">${on ? "Remove" : "I’ve been here"}</button>`;
+    }
+    function renderMapList() {
+      const been = getTravel();
+      const q = askNorm(document.getElementById("mapSearch").value).trim();
+      const shown = (p) => trText(p.name);
+      let list = world.places.filter((p) => p.name);
+      if (q) list = list.filter((p) => askNorm(p.name).includes(q) || askNorm(shown(p)).includes(q));
+      else if (mapArea >= 0) list = list.filter((p) => p.area === mapArea);
+      else list = list.filter((p) => been[p.id]);
+      list.sort((a, b) => a.territory - b.territory || shown(a).localeCompare(shown(b), lang));
+      const label = q ? "Results" : mapArea >= 0 ? world.continents[mapArea] : "Countries you’ve visited";
+      const rows = list.map((p) => `<div class="watch-row${been[p.id] ? " been" : ""}">
+          <button type="button" class="watch-open" data-map-go="${p.id}"><span><strong>${escapeHtml(p.name)}</strong><span>${p.territory ? "Territory" : world.continents[p.area]}</span></span></button>
+          <button type="button" class="watch-tick map-tick" data-map-tick="${p.id}" aria-pressed="${!!been[p.id]}" aria-label="${escapeHtml(shown(p))}">✓</button>
+        </div>`).join("");
+      document.getElementById("mapList").innerHTML = `<div class="home-block"><span class="label">${label}</span>`
+        + (rows ? `<div class="watch-list">${rows}</div>` : `<p class="empty-note">${q ? "No country matches that." : "None yet. Tap the map, or pick a continent to see its list."}</p>`) + "</div>";
+    }
+
+    async function renderTravel() {
+      try { await loadWorld(); } catch (e) {
+        document.getElementById("mapCard").innerHTML = '<div>The map didn’t load. Check your connection, then try again.</div><button type="button" class="btn btn-primary" data-map-retry>Try again</button>';
+        return;
+      }
+      buildMap();
+      paintMap();
+      renderTravelStats();
+      renderMapCard();
+      renderMapList();
+      drawMapView();
+    }
+
+    function wireMap() {
+      const svg = document.getElementById("mapSvg");
+      const fingers = new Map();
+      let moved = 0;
+      let pinched = false;
+      const unit = () => world.w / svg.clientWidth; // map units per pixel at zoom 1
+      const zoomAt = (cx, cy, z) => {
+        const b = svg.getBoundingClientRect();
+        z = Math.min(MAP_MAX_ZOOM, Math.max(1, z));
+        const dx = (cx - b.left - b.width / 2) * unit();
+        const dy = (cy - b.top - b.height / 2) * unit();
+        mapPos.x += dx / mapPos.z - dx / z;
+        mapPos.y += dy / mapPos.z - dy / z;
+        mapPos.z = z;
+        queueMapDraw();
+      };
+      // Tiny countries are hard to hit, so a tap close to a dot counts when it's in open sea or zoomed in
+      const placeAt = (cx, cy) => {
+        const el = document.elementFromPoint(cx, cy);
+        const land = el && el.closest("#mapLand [data-c]");
+        const b = svg.getBoundingClientRect();
+        const k = mapPos.z / unit();
+        const mx = mapPos.x + (cx - b.left - b.width / 2) / k;
+        const my = mapPos.y + (cy - b.top - b.height / 2) / k;
+        let best = null;
+        let near = land ? (mapPos.z >= 8 ? 9 : 0) : 14;
+        world.places.forEach((p) => {
+          if (!p.name || p.size >= 12) return;
+          const d = Math.hypot(p.x - mx, p.y - my) * k;
+          if (d < near) { near = d; best = p; }
+        });
+        return best || (land ? worldById.get(land.dataset.c) : null);
+      };
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button) return;
+        cancelAnimationFrame(mapAnim);
+        if (!fingers.size) { moved = 0; pinched = false; }
+        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (fingers.size > 1) pinched = true;
+        try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      svg.addEventListener("pointermove", (e) => {
+        const f = fingers.get(e.pointerId);
+        if (!f) return;
+        const dx = e.clientX - f.x;
+        const dy = e.clientY - f.y;
+        if (fingers.size === 1) {
+          moved += Math.hypot(dx, dy);
+          if (mapPos.z > 1.02 && moved > 6) {
+            mapPos.x -= dx * unit() / mapPos.z;
+            mapPos.y -= dy * unit() / mapPos.z;
+            queueMapDraw();
+          }
+        } else if (fingers.size === 2) {
+          const other = [...fingers].find(([id]) => id !== e.pointerId)[1];
+          const was = Math.hypot(f.x - other.x, f.y - other.y);
+          const now = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+          mapPos.x -= dx / 2 * unit() / mapPos.z;
+          mapPos.y -= dy / 2 * unit() / mapPos.z;
+          if (was > 10) zoomAt((e.clientX + other.x) / 2, (e.clientY + other.y) / 2, mapPos.z * now / was);
+        }
+        f.x = e.clientX;
+        f.y = e.clientY;
+      });
+      const lift = (e) => {
+        if (!fingers.delete(e.pointerId) || fingers.size) return;
+        if (e.type !== "pointerup" || pinched || moved > 8) return;
+        const p = placeAt(e.clientX, e.clientY);
+        if (!p) return;
+        const again = mapPick === p.id;
+        mapPick = p.id;
+        // Only ever adds, so a stray tap can't wipe a country. The card has the Remove button.
+        if (!getTravel()[p.id] && !again) setBeen(p.id, true);
+        else { paintMap(); renderMapCard(); }
+      };
+      svg.addEventListener("pointerup", lift);
+      svg.addEventListener("pointercancel", lift);
+      // Stops the page zooming while two fingers are on the map
+      svg.addEventListener("touchmove", (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+      svg.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        zoomAt(e.clientX, e.clientY, mapPos.z * Math.exp(-e.deltaY * 0.01));
+      }, { passive: false });
+      window.addEventListener("resize", () => { if (currentTabName() === "travel") drawMapView(); });
+    }
+
+    document.getElementById("panelTravel").addEventListener("click", (e) => {
+      const hit = (sel) => e.target.closest(sel);
+      let b;
+      if (hit("[data-map-retry]")) renderTravel();
+      else if (!world) return;
+      else if ((b = hit("[data-map-zoom]"))) flyMap(mapPos.x, mapPos.y, mapPos.z * (b.dataset.mapZoom === "in" ? 2 : 0.5));
+      else if ((b = hit("[data-map-area]"))) {
+        mapArea = Number(b.dataset.mapArea);
+        document.getElementById("mapSearch").value = "";
+        renderTravelStats();
+        renderMapList();
+        flyToArea(mapArea);
+      } else if ((b = hit("[data-map-set]"))) setBeen(b.dataset.mapSet, !getTravel()[b.dataset.mapSet]);
+      else if ((b = hit("[data-map-tick]"))) {
+        const id = b.dataset.mapTick;
+        mapPick = id;
+        setBeen(id, !getTravel()[id]);
+        const next = document.querySelector(`[data-map-tick="${id}"]`);
+        if (next) next.focus({ preventScroll: true });
+      } else if ((b = hit("[data-map-go]"))) {
+        mapPick = b.dataset.mapGo;
+        paintMap();
+        renderMapCard();
+        flyToPlace(worldById.get(mapPick));
+        document.getElementById("mapBox").scrollIntoView({ block: "center", behavior: "smooth" });
+      } else if ((b = hit("[data-map-ideas]"))) {
+        openExplore({ where: "europe", group: "all", quick: "" });
+        exCountry = b.dataset.mapIdeas;
+        exShown = EXPLORE_PAGE;
+        document.getElementById("tripOut").innerHTML = "";
+        renderExplore();
+      }
+    });
+    document.getElementById("mapSearch").addEventListener("input", () => { if (world) renderMapList(); });
 
     // ---------- Sensorize replies ----------
     // Matches words in the browser and answers from THINGS. Nothing typed here leaves the device.
@@ -11902,7 +12305,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=54").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=55").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
