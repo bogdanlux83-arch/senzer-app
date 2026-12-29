@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=56">
+  <link rel="manifest" href="./manifest.webmanifest?v=57">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3597,8 +3597,10 @@
       background: var(--accent-strong);
       color: #fff;
     }
-    #exWhere { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #exWhere { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0.6rem; }
+    #exAreas button { line-height: 1.2; padding-inline: 0.2rem; }
     @media (min-width: 560px) { #exWhere { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 760px) { #exAreas { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     .chip-row[hidden], .trip-box[hidden] { display: none; }
     .trip-box {
       display: grid;
@@ -4210,7 +4212,15 @@
           <button type="button" data-ex-where="world" aria-pressed="false">World</button>
         </div>
 
-        <div class="chip-row" id="exAreas" role="group" aria-label="Continents" data-no-tab-swipe hidden></div>
+        <div class="seg" id="exAreas" role="group" aria-label="Continents">
+          <button type="button" data-ex-area="Europe" aria-pressed="false">Europe</button>
+          <button type="button" data-ex-area="Africa" aria-pressed="false">Africa</button>
+          <button type="button" data-ex-area="Asia" aria-pressed="false">Asia</button>
+          <button type="button" data-ex-area="North America" aria-pressed="false">North America</button>
+          <button type="button" data-ex-area="South America" aria-pressed="false">South America</button>
+          <button type="button" data-ex-area="Oceania" aria-pressed="false">Oceania</button>
+        </div>
+
         <div class="trip-box" id="tripBox" hidden>
           <strong>Plan a trip</strong>
           <span>Pick a country, or leave it open, and get three places to go.</span>
@@ -11653,7 +11663,7 @@
     let exQuick = "";   // "", "free", "quick", "friends", "solo", "rain", "eve", "bath", "bristol"
     let exQuery = "";
     let exCountry = ""; // World tab only
-    let exArea = "";    // World tab only: a continent
+    let exArea = "";    // a continent, which always goes with the World tab
     let exShown = EXPLORE_PAGE;
     let exPickId = "";
     let exSheetId = "";
@@ -11785,11 +11795,11 @@
       if (abroad && exQuick) { exQuick = ""; renderExploreQuick(); }
       document.getElementById("exQuick").hidden = abroad;
       document.getElementById("tripBox").hidden = !abroad;
-      const row = document.getElementById("exAreas");
-      row.hidden = !abroad;
-      const left = row.scrollLeft;
-      row.innerHTML = ["", ...AREAS].map((a) => `<button type="button" class="chip${exArea === a ? " active" : ""}" data-ex-area="${a}" aria-pressed="${exArea === a}">${a || "Everywhere"}</button>`).join("");
-      row.scrollLeft = left;
+      document.querySelectorAll("#exAreas button").forEach((b) => {
+        const on = abroad && b.dataset.exArea === exArea;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
       const pick = document.getElementById("exCountry");
       if (!abroad) return;
       pick.length = 1;
@@ -13064,6 +13074,9 @@
       const wb = t.closest("[data-ex-where]");
       if (wb) {
         exWhere = wb.dataset.exWhere;
+        exArea = "";
+        exCountry = "";
+        document.getElementById("tripOut").innerHTML = "";
         exGroup = "all";
         exMood = "all";
         exShown = EXPLORE_PAGE;
@@ -13075,7 +13088,11 @@
       }
       const ab = t.closest("[data-ex-area]");
       if (ab) {
-        exArea = ab.dataset.exArea;
+        // Works from any tab. Tapping the same one again goes back to the whole world.
+        const same = exWhere === "world" && exArea === ab.dataset.exArea;
+        if (exWhere !== "world") { exGroup = "all"; exMood = "all"; }
+        exWhere = "world";
+        exArea = same ? "" : ab.dataset.exArea;
         exCountry = "";
         exShown = EXPLORE_PAGE;
         document.getElementById("tripOut").innerHTML = "";
@@ -13316,7 +13333,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=56").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=57").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
