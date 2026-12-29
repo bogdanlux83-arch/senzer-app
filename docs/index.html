@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=49">
+  <link rel="manifest" href="./manifest.webmanifest?v=50">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3644,6 +3644,19 @@
       height: auto;
       aspect-ratio: 2 / 3;
     }
+    .pic-wait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+      background-size: 220% 100%;
+      animation: picWait 1.3s linear infinite;
+    }
+    @keyframes picWait { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+    @media (prefers-reduced-motion: reduce) { .pic-wait::after { animation: none; } }
+    .more-row { display: flex; gap: 0.6rem; }
+    .more-row .btn { flex: 1; min-width: 0; }
+    .more-row .btn[hidden] { display: none; }
     .pic-top .poster-img { object-position: center 10%; }
     .pic-logo.has-poster { background: #f6f2fd; }
     .pic-logo .poster-img { object-fit: contain; box-sizing: border-box; padding: 8%; }
@@ -4089,7 +4102,10 @@
           <div class="chip-row chip-row-sub" id="exQuick" role="group" aria-label="Quick filters" data-no-tab-swipe></div>
           <p class="post-hint" id="exCount" aria-live="polite"></p>
           <div class="thing-grid" id="exGrid"></div>
-          <button type="button" class="btn btn-ghost btn-wide" id="btnMoreThings" hidden>Show more</button>
+          <div class="more-row">
+            <button type="button" class="btn btn-ghost btn-wide" id="btnMoreThings" hidden>Show more</button>
+            <button type="button" class="btn btn-ghost btn-wide" id="btnAllThings" hidden>Show all</button>
+          </div>
         </div>
 
         <div class="home-block">
@@ -8643,66 +8659,106 @@
       }
       return pictureIndexLoad;
     }
+    // Saved pictures remember which link they came from, so a changed picture is downloaded again.
+    const pictureLink = (id) => (pictureIndex && pictureIndex[id] && pictureIndex[id].url) || "";
+    async function fetchPicture(remote) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, attempt * 1500 + Math.random() * 500));
+        try {
+          const res = await fetch(remote, { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" });
+          if (res.ok) return await res.blob();
+          if (res.status !== 429 && res.status < 500) return null;
+        } catch (e) {}
+      }
+      return null;
+    }
+    async function savePicture(id) {
+      const remote = pictureLink(id);
+      if (!remote) return null;
+      let cache = null;
+      try { cache = window.caches ? await caches.open(PIC_CACHE) : null; } catch (e) {}
+      const key = pictureKey(id);
+      const old = cache ? await cache.match(key).catch(() => null) : null;
+      if (old) {
+        const from = old.headers.get("x-senzer-from") || old.url;
+        if (from === remote) {
+          const saved = await old.blob();
+          if (saved.size) return saved;
+        }
+      }
+      const blob = await fetchPicture(remote);
+      // Offline: the older saved picture is better than an empty box
+      if (!blob || !blob.size) return old ? old.blob().catch(() => null) : null;
+      if (cache) {
+        try {
+          await cache.put(key, new Response(blob, { headers: { "content-type": blob.type || "image/jpeg", "x-senzer-from": remote } }));
+        } catch (e) {}
+      }
+      return blob;
+    }
+    function pictureJob(id) {
+      if (!pictureJobs.has(id)) {
+        pictureJobs.set(id, loadPictureIndex().then(() => savePicture(id)).finally(() => pictureJobs.delete(id)));
+      }
+      return pictureJobs.get(id);
+    }
     async function storedPictureUrl(id) {
       if (pictureBlobUrls.has(id)) return pictureBlobUrls.get(id);
-      if (pictureJobs.has(id)) return pictureJobs.get(id);
-      const job = (async () => {
-        const index = await loadPictureIndex();
-        const remote = index[id] && index[id].url;
-        if (!remote) return "";
-        if (!window.caches) return remote;
-        const cache = await caches.open(PIC_CACHE);
-        const key = pictureKey(id);
-        let hit = await cache.match(key);
-        if (!hit) {
-          try {
-            const res = await fetch(remote, { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" });
-            if (res.ok) {
-              await cache.put(key, res.clone());
-              hit = res;
-            }
-          } catch (e) {
-            return remote;
-          }
-        }
-        if (!hit) return remote;
-        const blob = await hit.blob();
-        const url = URL.createObjectURL(blob);
-        pictureBlobUrls.set(id, url);
-        return url;
-      })().finally(() => pictureJobs.delete(id));
-      pictureJobs.set(id, job);
-      return job;
+      const blob = await pictureJob(id);
+      if (!blob) return "";
+      if (!pictureBlobUrls.has(id)) pictureBlobUrls.set(id, URL.createObjectURL(blob));
+      return pictureBlobUrls.get(id);
     }
-    function paintPicture(el, url) {
-      if (!el || !url) return;
-      const existing = el.querySelector(".poster-img");
-      if (existing) {
-        if (existing.getAttribute("src") !== url) existing.src = url;
-        return;
+    function paintPicture(el, id, url) {
+      const fit = pictureIndex && pictureIndex[id] && pictureIndex[id].fit;
+      el.classList.toggle("pic-logo", fit === "logo");
+      el.classList.toggle("pic-top", fit === "top");
+      el.classList.remove("pic-wait");
+      let img = el.querySelector(".poster-img");
+      if (img && img.getAttribute("src") === url) return;
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "poster-img";
+        img.alt = "";
+        img.decoding = "async";
+        el.insertBefore(img, el.firstChild);
       }
-      const img = document.createElement("img");
-      img.className = "poster-img";
-      img.alt = "";
-      img.decoding = "async";
-      img.referrerPolicy = "no-referrer";
       img.onload = () => el.classList.add("has-poster");
       img.onerror = () => { img.remove(); el.classList.remove("has-poster"); };
-      el.insertBefore(img, el.firstChild);
       img.src = url;
     }
+    function loadPictureInto(el) {
+      const id = el.dataset.pictureId;
+      storedPictureUrl(id).then((url) => {
+        if (!el.isConnected || el.dataset.pictureId !== id) return;
+        if (url) paintPicture(el, id, url);
+        else el.classList.remove("pic-wait");
+      }).catch(() => el.classList.remove("pic-wait"));
+    }
+    // Pictures load as they come near the screen, so Show all stays quick.
+    const pictureWatcher = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            pictureWatcher.unobserve(entry.target);
+            loadPictureInto(entry.target);
+          });
+        }, { rootMargin: "500px 0px" })
+      : null;
     function hydratePictures(root) {
-      const scope = root || document;
-      const nodes = [...scope.querySelectorAll("[data-picture-id]")];
-      nodes.forEach((el) => {
+      [...(root || document).querySelectorAll("[data-picture-id]")].forEach((el) => {
         const id = el.dataset.pictureId;
-        storedPictureUrl(id).then((url) => {
-          if (!el.isConnected || el.dataset.pictureId !== id) return;
-          const fit = pictureIndex && pictureIndex[id] && pictureIndex[id].fit;
-          el.classList.toggle("pic-logo", fit === "logo");
-          el.classList.toggle("pic-top", fit === "top");
-          paintPicture(el, url);
-        }).catch(() => {});
+        if (el.dataset.pictureShown && el.dataset.pictureShown !== id) {
+          const img = el.querySelector(".poster-img");
+          if (img) img.remove();
+          el.classList.remove("has-poster", "pic-logo", "pic-top");
+        }
+        el.dataset.pictureShown = id;
+        // Already loaded once: show it straight away instead of flashing the purple background
+        if (pictureBlobUrls.has(id)) { paintPicture(el, id, pictureBlobUrls.get(id)); return; }
+        el.classList.add("pic-wait");
+        if (pictureWatcher) { pictureWatcher.unobserve(el); pictureWatcher.observe(el); }
+        else loadPictureInto(el);
       });
     }
     async function downloadAllPictures() {
@@ -8712,12 +8768,14 @@
       async function worker() {
         while (cursor < ids.length) {
           const id = ids[cursor++];
-          try { await storedPictureUrl(id); } catch (e) {}
+          try { await pictureJob(id); } catch (e) {}
         }
       }
-      await Promise.all([worker(), worker(), worker(), worker()]);
+      await Promise.all([worker(), worker(), worker()]);
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     }
+    // Anything missed while offline is picked up when the connection comes back.
+    window.addEventListener("online", () => { downloadAllPictures().then(() => hydratePictures(document)).catch(() => {}); });
 
     function movieTagText(m, max) {
       return m.tags.filter((t) => t !== "short").slice(0, max || 2).map((t) => MOVIE_TAG_LABEL[t]).join(" · ");
@@ -9685,6 +9743,9 @@
         const left = list.length - shown.length;
         more.hidden = left <= 0;
         more.textContent = `Show ${Math.min(left, EXPLORE_PAGE)} more`;
+        const all = document.getElementById("btnAllThings");
+        all.hidden = left <= EXPLORE_PAGE;
+        all.textContent = `Show all ${list.length}`;
       }
       hydratePictures(grid);
     }
@@ -10388,6 +10449,11 @@
       renderExploreGrid();
     });
 
+    document.getElementById("btnAllThings").addEventListener("click", () => {
+      exShown = Infinity;
+      renderExploreGrid();
+    });
+
     document.getElementById("btnCloseMovie").addEventListener("click", closeThing);
     document.getElementById("movieOverlay").addEventListener("click", (e) => {
       if (e.target === e.currentTarget) closeThing();
@@ -10548,7 +10614,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=49").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=50").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
