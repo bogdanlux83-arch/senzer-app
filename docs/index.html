@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=52">
+  <link rel="manifest" href="./manifest.webmanifest?v=53">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2825,7 +2825,7 @@
       stroke-linejoin: round;
     }
     @media (max-width: 520px) {
-      .top-actions .btn-signin { display: none; }
+      .top-actions { display: none; }
     }
     @media (hover: hover) and (pointer: fine) {
       .icon-btn:hover { color: var(--heading); border-color: var(--line); }
@@ -3946,6 +3946,9 @@
       <button type="button" class="icon-btn" data-goto-tab="premium" aria-label="Premium" title="Premium">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="m9 3-2 6 5 12 5-12-2-6"/></svg>
       </button>
+      <button type="button" class="icon-btn" data-goto-tab="saved" aria-label="Saved" title="Saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z"/></svg>
+      </button>
       <button type="button" class="icon-btn" data-goto-tab="account" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8.6M17.4 6H20M4 12h2.6M11.4 12H20M4 18h10.6M19.4 18h.6"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg>
       </button>
@@ -4153,11 +4156,17 @@
           </div>
         </div>
 
-        <div class="home-block">
-          <span class="label">Saved for later</span>
-          <div class="watch-list" id="savedThings"></div>
-        </div>
         <p class="note-warn" style="margin:0">Ideas and local places are suggestions — check opening times, prices and age ratings before you go.</p>
+      </section>
+
+      <section class="tab-panel" id="panelSaved" data-panel="saved">
+        <div class="kicker">Saved</div>
+        <h2 class="heading">Saved for later</h2>
+        <p class="copy">Ideas, films and places you saved. Tap one to open it, or tick it when it’s done.</p>
+        <div id="savedThings"></div>
+        <div class="more-row">
+          <button type="button" class="btn btn-ghost btn-wide" data-goto-tab="explore">Find more ideas</button>
+        </div>
       </section>
 
       <section class="tab-panel" id="panelBoard" data-panel="board">
@@ -4835,7 +4844,7 @@
 
     // Tabs in the bottom bar (also the swipe order). The rest open from buttons.
     const TAB_ORDER = ["home", "sensorize", "explore", "board", "profile"];
-    const ALL_TABS = TAB_ORDER.concat(["premium", "instructions", "account"]);
+    const ALL_TABS = TAB_ORDER.concat(["premium", "saved", "instructions", "account"]);
     let activeTab = "home";
 
     const currentTabName = () => activeTab;
@@ -4864,6 +4873,7 @@
       });
       if (name === "profile" && typeof renderProfileUI === "function") renderProfileUI();
       if (name === "explore" && typeof renderExplore === "function") renderExplore();
+      if (name === "saved" && typeof renderSavedThings === "function") renderSavedThings();
       const smoothScroll = !document.body.classList.contains("touch-ui")
         && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: smoothScroll ? "smooth" : "auto" });
@@ -4876,7 +4886,7 @@
     const shiftTab = (delta) => {
       const idx = TAB_ORDER.indexOf(currentTabName());
       if (idx < 0) {
-        // Premium, Settings and Help sit outside the bar: swiping right goes back home.
+        // Premium, Saved, Settings and Help sit outside the bar: swiping right goes back home.
         if (delta < 0) setTab("home", { dir: "prev" });
         return;
       }
@@ -10355,15 +10365,18 @@
         wrap.innerHTML = `<p class="empty-note">Nothing saved yet. Tap any idea or film, then “Save for later”.</p>`;
         return;
       }
-      wrap.innerHTML = items.map(({ t, s }) =>
+      const row = ({ t, s }) =>
         `<div class="watch-row${s.done ? " seen" : ""}">
           <button type="button" class="watch-open" data-thing-id="${t.id}">
             <span class="poster poster-xs" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
-            <span><strong>${escapeHtml(t.title)}</strong><span>${s.done ? "Done" : "To do"} · ${escapeHtml(t.groupLabel)}</span></span>
+            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)}${t.country ? " · " + escapeHtml(t.country) : ""}</span></span>
           </button>
           <button type="button" class="watch-tick" data-thing-done="${t.id}" aria-pressed="${!!s.done}" aria-label="${s.done ? "Mark as not done" : "Mark as done"}: ${escapeHtml(t.title)}">✓</button>
-        </div>`
-      ).join("");
+        </div>`;
+      const block = (label, list) => (list.length
+        ? `<div class="home-block"><span class="label">${label}</span><div class="watch-list">${list.map(row).join("")}</div></div>`
+        : "");
+      wrap.innerHTML = block("To do", items.filter((x) => !x.s.done)) + block("Done", items.filter((x) => x.s.done));
       hydratePictures(wrap);
     }
 
@@ -10387,7 +10400,6 @@
       renderExploreCopy();
       renderExplorePick();
       renderExploreGrid();
-      renderSavedThings();
       hydratePictures(document.getElementById("panelExplore"));
     }
 
@@ -11378,7 +11390,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=52").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=53").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
