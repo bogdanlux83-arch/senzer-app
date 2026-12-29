@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=55">
+  <link rel="manifest" href="./manifest.webmanifest?v=56">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3471,7 +3471,18 @@
       font-size: 0.86rem;
       line-height: 1.45;
     }
-    .movie-local[hidden] { display: none; }
+    .movie-local[hidden], .caution[hidden] { display: none; }
+    .caution {
+      display: block;
+      margin: 0;
+      padding: 0.65rem 0.8rem;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--heading) !important;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
     .movie-local::before { content: "Round here: "; font-weight: 800; }
     .movie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 
@@ -3607,6 +3618,7 @@
     .trip-out { display: grid; gap: 0.45rem; }
     .trip-out:not(:empty) { margin-top: 0.5rem; }
     .trip-head { display: grid; gap: 0.15rem; margin: 0 0 0.2rem; }
+    .trip-head .caution { margin: 0.45rem 0 0.3rem; }
     .trip-head strong { color: var(--heading); }
     .trip-head span { color: var(--muted); font-size: 0.88rem; }
     #langSelect { flex: 0 1 10rem; width: auto; }
@@ -4078,10 +4090,10 @@
               <strong>Out in town</strong>
               <span>Walks, food, cinema &amp; trips</span>
             </button>
-            <button type="button" class="quick" data-open-explore="europe:all">
+            <button type="button" class="quick" data-open-explore="world:all">
               <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 19 6.5-11 4 6.5 2-3 6.5 7.5z"/><circle cx="17" cy="6" r="2"/></svg></span>
-              <strong>Europe</strong>
-              <span>Mountains, waterfalls &amp; city trips</span>
+              <strong>World</strong>
+              <span>Beaches, mountains &amp; city trips</span>
             </button>
             <button type="button" class="quick" data-goto-tab="board">
               <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
@@ -4189,21 +4201,22 @@
       <section class="tab-panel" id="panelExplore" data-panel="explore">
         <div class="kicker">Explore</div>
         <h2 class="heading">Everything to do</h2>
-        <p class="copy" id="exCopy">Things to do at home, out around Bath and Bristol, or on a trip somewhere in Europe.</p>
+        <p class="copy" id="exCopy">Things to do at home, out around Bath and Bristol, or on a trip anywhere in the world.</p>
 
         <div class="seg" id="exWhere" role="group" aria-label="Where">
           <button type="button" class="active" data-ex-where="all" aria-pressed="true">Everything</button>
           <button type="button" data-ex-where="home" aria-pressed="false">At home</button>
           <button type="button" data-ex-where="out" aria-pressed="false">Out in town</button>
-          <button type="button" data-ex-where="europe" aria-pressed="false">Europe</button>
+          <button type="button" data-ex-where="world" aria-pressed="false">World</button>
         </div>
 
+        <div class="chip-row" id="exAreas" role="group" aria-label="Continents" data-no-tab-swipe hidden></div>
         <div class="trip-box" id="tripBox" hidden>
           <strong>Plan a trip</strong>
           <span>Pick a country, or leave it open, and get three places to go.</span>
           <div class="trip-row">
             <label class="sr-only" for="exCountry">Country</label>
-            <select class="pay-input" id="exCountry"><option value="">All of Europe</option></select>
+            <select class="pay-input" id="exCountry"><option value="">All countries</option></select>
             <button type="button" class="btn btn-primary" id="btnTrip">Suggest a trip</button>
           </div>
           <div class="trip-out" id="tripOut" aria-live="polite"></div>
@@ -4330,7 +4343,7 @@
             <li>A Board tab to post hangout ideas for Bath and Bristol</li>
             <li>Shared Board — post once and others see it, with likes, views, and followers</li>
             <li>Scroll feed — swipe posts full-screen like Shorts</li>
-            <li>Explore — hundreds of things to do at home (movies, games, cooking, making, chilling) out in Bath and Bristol (walks, food, shows, day trips), or around Europe (mountains, waterfalls, beaches, cities, villages)</li>
+            <li>Explore — hundreds of things to do at home (movies, games, cooking, making, chilling) out in Bath and Bristol (walks, food, shows, day trips), or around the world (mountains, waterfalls, beaches, cities, villages)</li>
             <li>Premium — weekly / monthly plans via Stripe to grow Sensorize sharper over time</li>
             <li>More cities later in the mobile app</li>
           </ul>
@@ -4356,7 +4369,7 @@
             <p class="sz-foot-note">
               By using Senzer you agree that suggestions are for general inspiration only.
               Always check opening times, travel, and safety yourself. Local ideas cover
-              Bath and Bristol, and trip ideas cover Europe. We are not responsible for third-party venues, events, or services.
+              Bath and Bristol, and trip ideas cover the whole world. We are not responsible for third-party venues, events, or services.
             </p>
           </div>
           <div class="sz-legal" id="privacy">
@@ -4630,6 +4643,7 @@
       </div>
       <p class="movie-blurb" id="movieSheetBlurb"></p>
       <p class="movie-local" id="movieSheetLocal" hidden></p>
+      <p class="caution" id="movieSheetCaution" hidden></p>
       <div class="movie-actions">
         <button type="button" class="btn btn-primary" id="btnMovieSave">Add to watchlist</button>
         <button type="button" class="btn btn-ghost" id="btnMovieSeen">Seen it</button>
@@ -9650,8 +9664,8 @@
         ["Cheer on a big run", "free", "The Bath Half in spring and Bristol’s races in May and September pass right through town.", "📣", "-"],
       ] },
 
-      // ---- Around Europe: [title, tags, blurb, "", maps search, country] ----
-      { id: "gems", where: "europe", label: "Hidden gems", hue: 320, rows: [
+      // ---- Around the world: [title, tags, blurb, "", maps search, country] ----
+      { id: "gems", where: "world", label: "Hidden gems", hue: 320, rows: [
         ["Blue Eye", "", "A spring so deep that nobody has reached the bottom.", "", "Blue Eye, Albania", "Albania"],
         ["Osum Canyon", "", "A twisty canyon you can raft in spring.", "", "Osum Canyon, Albania", "Albania"],
         ["Lake Koman", "", "A ferry ride that looks like Norway.", "", "Lake Koman, Albania", "Albania"],
@@ -9833,8 +9847,103 @@
         ["Skomer", "", "Puffins everywhere from spring to midsummer.", "", "Skomer, Wales", "Wales"],
         ["Tenby", "", "A pastel harbour with sandy beaches on each side.", "", "Tenby, Wales", "Wales"],
         ["Dan yr Ogof", "", "Show caves with underground lakes and falls.", "", "Dan yr Ogof, Wales", "Wales"],
+        ["Ghardaïa", "", "A honey-coloured desert town built in rings.", "", "Ghardaïa, Algeria", "Algeria"],
+        ["Black Rocks at Pungo Andongo", "", "Giant dark boulders rising out of flat savanna.", "", "Black Rocks at Pungo Andongo, Angola", "Angola"],
+        ["Makgadikgadi Pan", "", "Endless white salt flats and giant baobabs.", "", "Makgadikgadi Pan, Botswana", "Botswana"],
+        ["Tsodilo", "", "Sacred hills covered in thousands of rock paintings.", "", "Tsodilo, Botswana", "Botswana"],
+        ["Tiébélé", "", "Mud houses painted by hand in bold patterns.", "", "Tiébélé, Burkina Faso", "Burkina Faso"],
+        ["Sindou Peaks", "", "Strange stone towers you can wander between.", "", "Sindou Peaks, Burkina Faso", "Burkina Faso"],
+        ["Loropéni", "", "Mysterious stone walls lost in the trees.", "", "Loropéni, Burkina Faso", "Burkina Faso"],
+        ["Lake Abbe", "", "Rock chimneys puffing steam on a bare plain.", "", "Lake Abbe, Djibouti", "Djibouti"],
+        ["Siwa Oasis", "", "Palm trees, salt pools and springs in the desert.", "", "Siwa Oasis, Egypt", "Egypt"],
+        ["Massawa", "", "An old coral-stone port on its own island.", "", "Massawa, Eritrea", "Eritrea"],
+        ["Danakil Depression", "", "Neon yellow springs in one of the hottest places on Earth.", "", "Danakil Depression, Ethiopia", "Ethiopia"],
+        ["Wassu stone circles", "", "Ancient rings of stone nobody fully understands.", "", "Wassu stone circles, Gambia", "Gambia"],
+        ["Larabanga Mosque", "", "A small white mud mosque with wooden spikes.", "", "Larabanga Mosque, Ghana", "Ghana"],
+        ["Bolama", "", "A faded old capital with empty grand buildings.", "", "Bolama, Guinea-Bissau", "Guinea-Bissau"],
+        ["Grand-Bassam", "", "A sleepy beach town with old colonial houses.", "", "Grand-Bassam, Ivory Coast", "Ivory Coast"],
+        ["Lamu", "", "An old island town with donkeys instead of cars.", "", "Lamu, Kenya", "Kenya"],
+        ["Ghadames", "", "A white desert town with covered lanes.", "", "Ghadames, Libya", "Libya"],
+        ["Tsingy de Bemaraha", "", "A forest of razor-sharp stone needles.", "", "Tsingy de Bemaraha, Madagascar", "Madagascar"],
+        ["Bandiagara Escarpment", "", "Dogon villages tucked under a long cliff.", "", "Bandiagara Escarpment, Mali", "Mali"],
+        ["Timbuktu", "", "A legendary desert city of old manuscripts.", "", "Timbuktu, Mali", "Mali"],
+        ["Chinguetti", "", "A half-buried desert town with ancient libraries.", "", "Chinguetti, Mauritania", "Mauritania"],
+        ["Richat Structure", "", "A giant bullseye in the desert, best seen from above.", "", "Richat Structure, Mauritania", "Mauritania"],
+        ["Chamarel", "", "Dunes in seven different colours.", "", "Chamarel, Mauritius", "Mauritius"],
+        ["Chefchaouen", "", "A mountain town painted blue.", "", "Chefchaouen, Morocco", "Morocco"],
+        ["Island of Mozambique", "", "An old stone town on a tiny island.", "", "Island of Mozambique", "Mozambique"],
+        ["Kolmanskop", "", "A ghost town being filled up by sand.", "", "Kolmanskop, Namibia", "Namibia"],
+        ["Quiver Tree Forest", "", "Odd, spiky trees that glow at sunset.", "", "Quiver Tree Forest, Namibia", "Namibia"],
+        ["Agadez", "", "A desert city with a tall mud minaret.", "", "Agadez, Niger", "Niger"],
+        ["Osun-Osogbo", "", "A sacred forest full of sculptures.", "", "Osun-Osogbo, Nigeria", "Nigeria"],
+        ["Lake Retba", "", "A salty lake that sometimes turns pink.", "", "Lake Retba, Senegal", "Senegal"],
+        ["Aldabra", "", "A far-off atoll run by tortoises.", "", "Aldabra, Seychelles", "Seychelles"],
+        ["Laas Geel", "", "Bright cave paintings of cows, thousands of years old.", "", "Laas Geel, Somalia", "Somalia"],
+        ["Suakin", "", "A crumbling old island port on the Red Sea.", "", "Suakin, Sudan", "Sudan"],
+        ["Pico Cão Grande", "", "A stone needle shooting up out of the jungle.", "", "Pico Cão Grande, São Tomé and Príncipe", "São Tomé and Príncipe"],
+        ["Koutammakou", "", "Mud tower houses like small castles.", "", "Koutammakou, Togo", "Togo"],
+        ["Matmata", "", "Homes dug into the ground, seen in Star Wars.", "", "Matmata, Tunisia", "Tunisia"],
+        ["Yanar Dag", "", "A hillside that has been burning for years.", "", "Yanar Dag, Azerbaijan", "Azerbaijan"],
+        ["Gobustan", "", "Mud volcanoes and ancient rock carvings.", "", "Gobustan, Azerbaijan", "Azerbaijan"],
+        ["Tree of Life", "", "One old tree alone in the desert.", "", "Tree of Life, Bahrain", "Bahrain"],
+        ["Zhangye Danxia", "", "Hills striped like a rainbow.", "", "Zhangye Danxia, China", "China"],
+        ["Stone Forest", "", "A maze of grey stone trees.", "", "Stone Forest, China", "China"],
+        ["Living root bridges", "", "Bridges grown from living tree roots.", "", "Living root bridges, India", "India"],
+        ["Chand Baori", "", "A giant well with thousands of steps.", "", "Chand Baori, India", "India"],
+        ["Tana Toraja", "", "Boat-shaped roofs in green highlands.", "", "Tana Toraja, Indonesia", "Indonesia"],
+        ["Hormuz Island", "", "Red, yellow and purple earth by the sea.", "", "Hormuz Island, Iran", "Iran"],
+        ["Arashiyama", "", "Tall bamboo and quiet river walks.", "", "Arashiyama, Japan", "Japan"],
+        ["Jigokudani", "", "Snow monkeys soaking in hot springs.", "", "Jigokudani, Japan", "Japan"],
+        ["Bozjyra", "", "White cliffs like fangs on an old seabed.", "", "Bozjyra, Kazakhstan", "Kazakhstan"],
+        ["Plain of Jars", "", "Fields of giant stone jars.", "", "Plain of Jars, Laos", "Laos"],
+        ["Jeita Grotto", "", "Caves you can cross by boat.", "", "Jeita Grotto, Lebanon", "Lebanon"],
+        ["Gunung Mulu", "", "Huge caves with rivers of bats.", "", "Gunung Mulu, Malaysia", "Malaysia"],
+        ["Kaesong", "", "An old city with traditional houses.", "", "Kaesong, North Korea", "North Korea"],
+        ["Mar Saba", "", "A monastery clinging to a desert canyon.", "", "Mar Saba, Palestine", "Palestine"],
+        ["Puerto Princesa Underground River", "", "A boat ride through a cave.", "", "Puerto Princesa Underground River, Philippines", "Philippines"],
+        ["Elephant Rock", "", "A rock that really looks like an elephant.", "", "Elephant Rock, Saudi Arabia", "Saudi Arabia"],
+        ["Pulau Ubin", "", "A bike island that feels like old Singapore.", "", "Pulau Ubin, Singapore", "Singapore"],
+        ["Jiufen", "", "Red lanterns on steep old lanes.", "", "Jiufen, Taiwan", "Taiwan"],
+        ["Phanom Rung", "", "A temple on an old volcano.", "", "Phanom Rung, Thailand", "Thailand"],
+        ["Cappadocia", "", "Fairy chimneys and hot-air balloons.", "", "Cappadocia, Turkey", "Turkey"],
+        ["Darvaza gas crater", "", "A burning hole in the desert, though the flames have shrunk.", "", "Darvaza gas crater, Turkmenistan", "Turkmenistan"],
+        ["Hatta", "", "Kayak on a blue lake between rocky hills.", "", "Hatta, United Arab Emirates", "United Arab Emirates"],
+        ["Moynaq", "", "Ships stranded where the sea used to be.", "", "Moynaq, Uzbekistan", "Uzbekistan"],
+        ["Sơn Đoòng Cave", "", "A cave so big it has its own forest.", "", "Sơn Đoòng Cave, Vietnam", "Vietnam"],
+        ["Socotra", "", "Umbrella-shaped dragon blood trees.", "", "Socotra, Yemen", "Yemen"],
+        ["Shibam", "", "Mud skyscrapers in the desert.", "", "Shibam, Yemen", "Yemen"],
+        ["Dean’s Blue Hole", "", "A deep dark circle in a pale bay.", "", "Dean’s Blue Hole, Bahamas", "Bahamas"],
+        ["Harrison’s Cave", "", "A tram ride through dripping crystal caves.", "", "Harrison’s Cave, Barbados", "Barbados"],
+        ["Great Blue Hole", "", "A perfect dark circle in the reef.", "", "Great Blue Hole, Belize", "Belize"],
+        ["Actun Tunichil Muknal", "", "Wade through a cave to Maya treasures.", "", "Actun Tunichil Muknal, Belize", "Belize"],
+        ["Champagne Reef", "", "Snorkel through warm bubbles.", "", "Champagne Reef, Dominica", "Dominica"],
+        ["Underwater Sculpture Park", "", "Statues on the seabed you can snorkel over.", "", "Underwater Sculpture Park, Grenada", "Grenada"],
+        ["Semuc Champey", "", "Stepped turquoise pools over a river.", "", "Semuc Champey, Guatemala", "Guatemala"],
+        ["Blue Lagoon", "", "A deep pool that changes colour.", "", "Blue Lagoon, Jamaica", "Jamaica"],
+        ["Hierve el Agua", "", "A waterfall frozen into stone.", "", "Hierve el Agua, Mexico", "Mexico"],
+        ["Cenote Ik Kil", "", "Swim in a round pool with hanging vines.", "", "Cenote Ik Kil, Mexico", "Mexico"],
+        ["Sulphur Springs", "", "Warm mud baths in a volcano.", "", "Sulphur Springs, St. Lucia", "St. Lucia"],
+        ["Pitch Lake", "", "A lake of natural tar you can walk on.", "", "Pitch Lake, Trinidad and Tobago", "Trinidad and Tobago"],
+        ["Antelope Canyon", "", "Smooth, glowing slot canyon walls.", "", "Antelope Canyon, United States", "United States"],
+        ["Mosquito Bay", "", "The water glows when you move it at night.", "", "Mosquito Bay, Puerto Rico", "Puerto Rico"],
+        ["Laguna Colorada", "", "A red lake full of flamingos.", "", "Laguna Colorada, Bolivia", "Bolivia"],
+        ["Inhotim", "", "Giant modern art in a tropical garden.", "", "Inhotim, Brazil", "Brazil"],
+        ["Caño Cristales", "", "A river that turns red, yellow and green.", "", "Caño Cristales, Colombia", "Colombia"],
+        ["Guatapé", "", "Painted houses and a giant rock to climb.", "", "Guatapé, Colombia", "Colombia"],
+        ["Nazca Lines", "", "Giant drawings in the desert.", "", "Nazca Lines, Peru", "Peru"],
+        ["Huacachina", "", "A tiny oasis in huge dunes.", "", "Huacachina, Peru", "Peru"],
+        ["Cabo Polonio", "", "A beach village with no roads and hardly any power.", "", "Cabo Polonio, Uruguay", "Uruguay"],
+        ["Lake Hillier", "", "A lake as pink as bubblegum.", "", "Lake Hillier, Australia", "Australia"],
+        ["Coober Pedy", "", "A town where people live underground.", "", "Coober Pedy, Australia", "Australia"],
+        ["Nan Madol", "", "A ruined city built on coral islets.", "", "Nan Madol, Micronesia", "Micronesia"],
+        ["Yap", "", "Giant stone coins as tall as people.", "", "Yap, Micronesia", "Micronesia"],
+        ["Command Ridge", "", "Rusty wartime relics on the highest point.", "", "Command Ridge, Nauru", "Nauru"],
+        ["Waitomo Glowworm Caves", "", "A ceiling of tiny blue lights.", "", "Waitomo Glowworm Caves, New Zealand", "New Zealand"],
+        ["Jellyfish Lake", "", "Swim among golden jellyfish.", "", "Jellyfish Lake, Palau", "Palau"],
+        ["To Sua Ocean Trench", "", "Climb down a ladder to a giant swimming hole.", "", "To Sua Ocean Trench, Samoa", "Samoa"],
+        ["Pentecost Island", "", "Where bungee jumping got its idea.", "", "Pentecost Island, Vanuatu", "Vanuatu"],
       ] },
-      { id: "meadows", where: "europe", label: "Peaceful meadows", hue: 110, rows: [
+      { id: "meadows", where: "world", label: "Peaceful meadows", hue: 110, rows: [
         ["Val di Funes", "", "Soft green fields, a tiny church and jagged peaks behind. Pure calm.", "", "Val di Funes, Italy", "Italy"],
         ["Alpstein", "", "Rounded green pastures, cowbells and pointy little peaks.", "", "Alpstein, Switzerland", "Switzerland"],
         ["Engelberg", "", "A wide green valley with snowy mountains all round.", "", "Engelberg, Switzerland", "Switzerland"],
@@ -9869,8 +9978,24 @@
         ["Þórsmörk", "", "A mossy green valley tucked between glaciers.", "", "Þórsmörk, Iceland", "Iceland"],
         ["Yorkshire Dales", "", "Hay meadows, stone barns and slow rivers.", "", "Yorkshire Dales, England", "England"],
         ["Dovedale", "", "A gentle green valley with stepping stones over the river.", "", "Dovedale, England", "England"],
+        ["Sehlabathebe National Park", "", "Lonely high meadows, rock pools and wildflowers.", "", "Sehlabathebe National Park, Lesotho", "Lesotho"],
+        ["Nyika Plateau", "", "Rolling high grassland with zebras and orchids.", "", "Nyika Plateau, Malawi", "Malawi"],
+        ["Liuwa Plain", "", "Wide open grassland with wildebeest and wildflowers.", "", "Liuwa Plain, Zambia", "Zambia"],
+        ["Phobjikha Valley", "", "A wide, quiet valley where cranes spend winter.", "", "Phobjikha Valley, Bhutan", "Bhutan"],
+        ["Tusheti", "", "Remote meadows with sheep, flowers and old towers.", "", "Tusheti, Georgia", "Georgia"],
+        ["Valley of Flowers", "", "A Himalayan valley that blooms in summer.", "", "Valley of Flowers, India", "India"],
+        ["Altyn-Emel", "", "Singing dunes, coloured hills and wide steppe.", "", "Altyn-Emel, Kazakhstan", "Kazakhstan"],
+        ["Song-Köl", "", "Sleep in a yurt by a lake in high meadows.", "", "Song-Köl, Kyrgyzstan", "Kyrgyzstan"],
+        ["Orkhon Valley", "", "Green river meadows with horses and yurts.", "", "Orkhon Valley, Mongolia", "Mongolia"],
+        ["Gorkhi-Terelj", "", "Grassy valleys and a rock shaped like a turtle.", "", "Gorkhi-Terelj, Mongolia", "Mongolia"],
+        ["Langtang", "", "Yak meadows and rhododendron forest.", "", "Langtang, Nepal", "Nepal"],
+        ["Fairy Meadows", "", "A grassy camp facing a huge white mountain.", "", "Fairy Meadows, Pakistan", "Pakistan"],
+        ["Horton Plains", "", "Misty grassland with a cliff called World’s End.", "", "Horton Plains, Sri Lanka", "Sri Lanka"],
+        ["Glacier National Park", "", "Alpine meadows, wildflowers and mountain goats.", "", "Glacier National Park, United States", "United States"],
+        ["Qaqortoq", "", "Green southern hills with a harbour town.", "", "Qaqortoq, Greenland", "Greenland"],
+        ["Gran Sabana", "", "Open grassland dotted with table mountains.", "", "Gran Sabana, Venezuela", "Venezuela"],
       ] },
-      { id: "taiga", where: "europe", label: "Taiga & northern forests", hue: 160, rows: [
+      { id: "taiga", where: "world", label: "Taiga & northern forests", hue: 160, rows: [
         ["Oulanka National Park", "", "Pines, rapids and hanging bridges. Classic northern taiga.", "", "Oulanka National Park, Finland", "Finland"],
         ["Koli National Park", "", "The famous view: forest islands on a silver-blue lake.", "", "Koli National Park, Finland", "Finland"],
         ["Pallas-Yllästunturi", "", "Bare, rounded fells above endless forest. Said to have super clean air.", "", "Pallas-Yllästunturi, Finland", "Finland"],
@@ -9897,8 +10022,16 @@
         ["Soomaa", "", "Bogs and flooded forest you can cross by canoe.", "", "Soomaa, Estonia", "Estonia"],
         ["Ķemeri", "", "A wooden path over a misty bog. Magic at sunrise.", "", "Ķemeri, Latvia", "Latvia"],
         ["Aukštaitija", "", "Pine forest wrapped around more than a hundred lakes.", "", "Aukštaitija, Lithuania", "Lithuania"],
+        ["Shiretoko", "", "Wild forest, bears and drifting sea ice.", "", "Shiretoko, Japan", "Japan"],
+        ["Khövsgöl Lake", "", "A deep blue lake edged by taiga forest.", "", "Khövsgöl Lake, Mongolia", "Mongolia"],
+        ["Virgin Komi Forests", "", "Europe’s largest untouched forest.", "", "Virgin Komi Forests, Russia", "Russia"],
+        ["Stolby", "", "Rock pillars rising out of Siberian forest.", "", "Stolby, Russia", "Russia"],
+        ["Wood Buffalo", "", "Endless northern forest with wild bison.", "", "Wood Buffalo, Canada", "Canada"],
+        ["Algonquin", "", "Maple and pine forest full of lakes and moose.", "", "Algonquin, Canada", "Canada"],
+        ["Kluane", "", "Icefields, forest and Canada’s highest mountains.", "", "Kluane, Canada", "Canada"],
+        ["Tongass", "", "Rainforest, glaciers and whales in Alaska.", "", "Tongass, United States", "United States"],
       ] },
-      { id: "calmlakes", where: "europe", label: "Quiet mountain lakes", hue: 190, rows: [
+      { id: "calmlakes", where: "world", label: "Quiet mountain lakes", hue: 190, rows: [
         ["Eibsee", "", "Green-blue water and tiny islands under the Zugspitze.", "", "Eibsee, Germany", "Germany"],
         ["Obersee", "", "A mirror-still lake hidden behind the Königssee.", "", "Obersee, Germany", "Germany"],
         ["Walchensee", "", "Deep turquoise water with mountains all round.", "", "Walchensee, Germany", "Germany"],
@@ -9934,8 +10067,32 @@
         ["Buttermere", "", "A flat, easy walk all the way round, with fells reflected in it.", "", "Buttermere, England", "England"],
         ["Llyn Gwynant", "", "A peaceful lake with grassy banks in Snowdonia.", "", "Llyn Gwynant, Wales", "Wales"],
         ["Lough Tay", "", "A dark lake with a pale beach, down in the Wicklow hills.", "", "Lough Tay, Ireland", "Ireland"],
+        ["Band-e Amir", "", "Deep blue lakes held in by natural stone walls.", "", "Band-e Amir, Afghanistan", "Afghanistan"],
+        ["Göygöl", "", "A clear lake in the forest, made by an earthquake.", "", "Göygöl, Azerbaijan", "Azerbaijan"],
+        ["Jiuzhaigou", "", "Clear turquoise lakes in a forest valley.", "", "Jiuzhaigou, China", "China"],
+        ["Pangong Lake", "", "A long blue lake high in bare mountains.", "", "Pangong Lake, India", "India"],
+        ["Kamikōchi", "", "A clear river valley under the Alps.", "", "Kamikōchi, Japan", "Japan"],
+        ["Kaindy Lake", "", "Drowned trees standing in blue-green water.", "", "Kaindy Lake, Kazakhstan", "Kazakhstan"],
+        ["Big Almaty Lake", "", "A turquoise lake near the city.", "", "Big Almaty Lake, Kazakhstan", "Kazakhstan"],
+        ["Ala-Kul", "", "A bright turquoise lake above the valleys.", "", "Ala-Kul, Kyrgyzstan", "Kyrgyzstan"],
+        ["Gokyo Lakes", "", "Turquoise lakes high near Everest.", "", "Gokyo Lakes, Nepal", "Nepal"],
+        ["Attabad Lake", "", "A bright blue lake made by a landslide.", "", "Attabad Lake, Pakistan", "Pakistan"],
+        ["Saiful Muluk", "", "A mountain lake with its own fairy story.", "", "Saiful Muluk, Pakistan", "Pakistan"],
+        ["Kayangan Lake", "", "A very clear lake between cliffs.", "", "Kayangan Lake, Philippines", "Philippines"],
+        ["Iskanderkul", "", "A mountain lake said to be named after Alexander.", "", "Iskanderkul, Tajikistan", "Tajikistan"],
+        ["Uzungöl", "", "A mountain lake village in misty forest.", "", "Uzungöl, Turkey", "Turkey"],
+        ["Braslaw Lakes", "", "Quiet blue lakes among pine woods.", "", "Braslaw Lakes, Belarus", "Belarus"],
+        ["Synevyr", "", "A lake in deep Carpathian forest.", "", "Synevyr, Ukraine", "Ukraine"],
+        ["Moraine Lake", "", "Bright blue water under ten peaks.", "", "Moraine Lake, Canada", "Canada"],
+        ["Lake Louise", "", "A glacier lake you can canoe across.", "", "Lake Louise, Canada", "Canada"],
+        ["Bacalar", "", "A lagoon with seven shades of blue.", "", "Bacalar, Mexico", "Mexico"],
+        ["Crater Lake", "", "A deep blue lake in a volcano.", "", "Crater Lake, United States", "United States"],
+        ["Marble Caves", "", "Swirling blue caves on a lake.", "", "Marble Caves, Chile", "Chile"],
+        ["Quilotoa", "", "A green lake in a crater.", "", "Quilotoa, Ecuador", "Ecuador"],
+        ["Laguna 69", "", "A bright blue lake after a tough walk.", "", "Laguna 69, Peru", "Peru"],
+        ["Lake Tekapo", "", "Blue water, lupins and dark skies.", "", "Lake Tekapo, New Zealand", "New Zealand"],
       ] },
-      { id: "landmarks", where: "europe", label: "Landmarks", hue: 265, rows: [
+      { id: "landmarks", where: "world", label: "Landmarks", hue: 265, rows: [
         ["Eiffel Tower", "", "Go at dusk and wait for it to sparkle after dark.", "", "Eiffel Tower, France", "France"],
         ["Mont-Saint-Michel", "", "An abbey on a rock that the tide turns into an island.", "", "Mont-Saint-Michel, France", "France"],
         ["Colosseum", "", "Nearly two thousand years old and still enormous when you stand under it.", "", "Colosseum, Italy", "Italy"],
@@ -10057,9 +10214,102 @@
         ["Gardens of Vatican City", "", "Quiet green gardens you can visit on a tour.", "", "Gardens of Vatican City, Vatican City", "Vatican City"],
         ["Caernarfon Castle", "", "Massive walls beside the water.", "", "Caernarfon Castle, Wales", "Wales"],
         ["Pontcysyllte Aqueduct", "", "Boats cross the sky on a thin iron canal.", "", "Pontcysyllte Aqueduct, Wales", "Wales"],
+        ["Djémila", "", "A Roman town high in green mountains.", "", "Djémila, Algeria", "Algeria"],
+        ["Pyramids of Giza", "", "The last ancient wonder still standing.", "", "Pyramids of Giza, Egypt", "Egypt"],
+        ["Abu Simbel", "", "Giant kings carved into a cliff.", "", "Abu Simbel, Egypt", "Egypt"],
+        ["Karnak", "", "A forest of huge stone columns in Luxor.", "", "Karnak, Egypt", "Egypt"],
+        ["Valley of the Kings", "", "Painted tombs hidden in dry hills.", "", "Valley of the Kings, Egypt", "Egypt"],
+        ["Lalibela", "", "Churches carved straight down into the rock.", "", "Lalibela, Ethiopia", "Ethiopia"],
+        ["Cape Coast Castle", "", "A powerful, sad place that tells the story of slavery.", "", "Cape Coast Castle, Ghana", "Ghana"],
+        ["Basilica of Our Lady of Peace", "", "One of the largest churches in the world.", "", "Basilica of Our Lady of Peace, Ivory Coast", "Ivory Coast"],
+        ["Leptis Magna", "", "One of the best-preserved Roman cities anywhere.", "", "Leptis Magna, Libya", "Libya"],
+        ["Avenue of the Baobabs", "", "Giant upside-down-looking trees along a dirt road.", "", "Avenue of the Baobabs, Madagascar", "Madagascar"],
+        ["Great Mosque of Djenné", "", "The biggest mud-brick building in the world.", "", "Great Mosque of Djenné, Mali", "Mali"],
+        ["Gorée", "", "A quiet, important island about the slave trade.", "", "Gorée, Senegal", "Senegal"],
+        ["Pyramids of Meroë", "", "Steep little pyramids standing in the sand.", "", "Pyramids of Meroë, Sudan", "Sudan"],
+        ["Amphitheatre of El Jem", "", "A Roman arena almost as grand as Rome’s.", "", "Amphitheatre of El Jem, Tunisia", "Tunisia"],
+        ["Great Zimbabwe", "", "Curving stone walls of a lost city.", "", "Great Zimbabwe", "Zimbabwe"],
+        ["Minaret of Jam", "", "A lone carved tower in a remote valley.", "", "Minaret of Jam, Afghanistan", "Afghanistan"],
+        ["Geghard", "", "A monastery partly carved out of the cliff.", "", "Geghard, Armenia", "Armenia"],
+        ["Tatev Monastery", "", "Reached by one of the world’s longest cable cars.", "", "Tatev Monastery, Armenia", "Armenia"],
+        ["Qal’at al-Bahrain", "", "A sandy fort on top of 4,000 years of history.", "", "Qal’at al-Bahrain", "Bahrain"],
+        ["Somapura Mahavihara", "", "The ruins of a giant Buddhist monastery.", "", "Somapura Mahavihara, Bangladesh", "Bangladesh"],
+        ["Paro Taktsang", "", "The Tiger’s Nest, a temple stuck to a cliff.", "", "Paro Taktsang, Bhutan", "Bhutan"],
+        ["Omar Ali Saifuddien Mosque", "", "A golden dome beside a lagoon.", "", "Omar Ali Saifuddien Mosque, Brunei", "Brunei"],
+        ["Angkor Wat", "", "The world’s largest temple, best at sunrise.", "", "Angkor Wat, Cambodia", "Cambodia"],
+        ["Ta Prohm", "", "Ruins wrapped in giant tree roots.", "", "Ta Prohm, Cambodia", "Cambodia"],
+        ["Great Wall of China", "", "Thousands of miles of wall over green ridges.", "", "Great Wall of China", "China"],
+        ["Terracotta Army", "", "Thousands of clay soldiers, all different.", "", "Terracotta Army, China", "China"],
+        ["Forbidden City", "", "A palace with nearly a thousand buildings.", "", "Forbidden City, China", "China"],
+        ["Vardzia", "", "A cave city cut into a cliff.", "", "Vardzia, Georgia", "Georgia"],
+        ["Taj Mahal", "", "White marble that changes colour with the light.", "", "Taj Mahal, India", "India"],
+        ["Golden Temple", "", "A golden shrine glowing in a pool.", "", "Golden Temple, India", "India"],
+        ["Borobudur", "", "A giant temple you can watch the sun rise over.", "", "Borobudur, Indonesia", "Indonesia"],
+        ["Persepolis", "", "Grand stone stairs of a lost empire.", "", "Persepolis, Iran", "Iran"],
+        ["Nasir al-Mulk Mosque", "", "Coloured light spilling over carpets.", "", "Nasir al-Mulk Mosque, Iran", "Iran"],
+        ["Ziggurat of Ur", "", "A stepped tower over 4,000 years old.", "", "Ziggurat of Ur, Iraq", "Iraq"],
+        ["Masada", "", "A desert fortress on a flat-topped rock.", "", "Masada, Israel", "Israel"],
+        ["Fushimi Inari", "", "A path through thousands of red gates.", "", "Fushimi Inari, Japan", "Japan"],
+        ["Himeji Castle", "", "A white castle like a bird taking off.", "", "Himeji Castle, Japan", "Japan"],
+        ["Petra", "", "A city carved in rose-coloured rock.", "", "Petra, Jordan", "Jordan"],
+        ["Kuwait Towers", "", "Blue-dotted globes on the seafront.", "", "Kuwait Towers", "Kuwait"],
+        ["Tash Rabat", "", "A stone inn from the Silk Road, hidden in a valley.", "", "Tash Rabat, Kyrgyzstan", "Kyrgyzstan"],
+        ["Baalbek", "", "Some of the biggest Roman columns ever built.", "", "Baalbek, Lebanon", "Lebanon"],
+        ["Batu Caves", "", "Rainbow steps to a temple in a cave.", "", "Batu Caves, Malaysia", "Malaysia"],
+        ["Bagan", "", "Thousands of temples on a misty plain.", "", "Bagan, Myanmar", "Myanmar"],
+        ["Golden Rock", "", "A gold boulder balancing on a cliff.", "", "Golden Rock, Myanmar", "Myanmar"],
+        ["Boudhanath", "", "A giant white dome with painted eyes.", "", "Boudhanath, Nepal", "Nepal"],
+        ["Sultan Qaboos Grand Mosque", "", "Marble, a giant chandelier and quiet gardens.", "", "Sultan Qaboos Grand Mosque, Oman", "Oman"],
+        ["Mohenjo-daro", "", "Streets of a city over 4,000 years old.", "", "Mohenjo-daro, Pakistan", "Pakistan"],
+        ["Museum of Islamic Art", "", "A striking museum on its own island.", "", "Museum of Islamic Art, Qatar", "Qatar"],
+        ["Al Zubarah", "", "A desert fort by a ruined pearl town.", "", "Al Zubarah, Qatar", "Qatar"],
+        ["Hegra", "", "Tombs carved into lone desert rocks.", "", "Hegra, Saudi Arabia", "Saudi Arabia"],
+        ["Gardens by the Bay", "", "Glowing giant metal trees.", "", "Gardens by the Bay, Singapore", "Singapore"],
+        ["Marina Bay Sands", "", "A ship-shaped park on top of three towers.", "", "Marina Bay Sands, Singapore", "Singapore"],
+        ["Gyeongbokgung", "", "A grand palace under the mountains of Seoul.", "", "Gyeongbokgung, South Korea", "South Korea"],
+        ["Sigiriya", "", "A palace on top of a giant rock.", "", "Sigiriya, Sri Lanka", "Sri Lanka"],
+        ["Krak des Chevaliers", "", "One of the great crusader castles.", "", "Krak des Chevaliers, Syria", "Syria"],
+        ["Palmyra", "", "Desert ruins of a caravan city.", "", "Palmyra, Syria", "Syria"],
+        ["Wat Rong Khun", "", "A dazzling all-white temple.", "", "Wat Rong Khun, Thailand", "Thailand"],
+        ["Wat Arun", "", "A riverside temple covered in porcelain.", "", "Wat Arun, Thailand", "Thailand"],
+        ["Hagia Sophia", "", "A giant dome over 1,400 years old.", "", "Hagia Sophia, Turkey", "Turkey"],
+        ["Ephesus", "", "Walk down a Roman street to a grand library.", "", "Ephesus, Turkey", "Turkey"],
+        ["Mount Nemrut", "", "Giant stone heads on a mountaintop.", "", "Mount Nemrut, Turkey", "Turkey"],
+        ["Sumela Monastery", "", "A monastery stuck to a cliff in the forest.", "", "Sumela Monastery, Turkey", "Turkey"],
+        ["Merv", "", "Ruins of a great Silk Road city.", "", "Merv, Turkmenistan", "Turkmenistan"],
+        ["Burj Khalifa", "", "The tallest building in the world.", "", "Burj Khalifa, United Arab Emirates", "United Arab Emirates"],
+        ["Sheikh Zayed Grand Mosque", "", "White domes and mirror pools.", "", "Sheikh Zayed Grand Mosque, United Arab Emirates", "United Arab Emirates"],
+        ["Registan", "", "Three dazzling tiled buildings around a square.", "", "Registan, Uzbekistan", "Uzbekistan"],
+        ["Golden Bridge", "", "A bridge held up by giant stone hands.", "", "Golden Bridge, Vietnam", "Vietnam"],
+        ["Dar al-Hajar", "", "A palace perched on a rock.", "", "Dar al-Hajar, Yemen", "Yemen"],
+        ["Mir Castle", "", "A red-towered castle by a lake.", "", "Mir Castle, Belarus", "Belarus"],
+        ["Nesvizh Castle", "", "A palace with water gardens.", "", "Nesvizh Castle, Belarus", "Belarus"],
+        ["Saint Basil’s Cathedral", "", "Swirling coloured domes in Moscow.", "", "Saint Basil’s Cathedral, Russia", "Russia"],
+        ["Kamianets-Podilskyi Castle", "", "A castle guarding a town on a rock.", "", "Kamianets-Podilskyi Castle, Ukraine", "Ukraine"],
+        ["Nelson’s Dockyard", "", "An old navy harbour full of sailing boats.", "", "Nelson’s Dockyard, Antigua and Barbuda", "Antigua and Barbuda"],
+        ["Xunantunich", "", "Climb a Maya pyramid above the jungle.", "", "Xunantunich, Belize", "Belize"],
+        ["Tikal", "", "Pyramids poking out of the jungle.", "", "Tikal, Guatemala", "Guatemala"],
+        ["Citadelle Laferrière", "", "A huge fortress on a mountaintop.", "", "Citadelle Laferrière, Haiti", "Haiti"],
+        ["Copán", "", "Maya carvings with amazing detail.", "", "Copán, Honduras", "Honduras"],
+        ["Chichen Itza", "", "A Maya pyramid lined up with the sun.", "", "Chichen Itza, Mexico", "Mexico"],
+        ["Teotihuacan", "", "Giant pyramids near Mexico City.", "", "Teotihuacan, Mexico", "Mexico"],
+        ["Panama Canal", "", "Watch giant ships being lifted.", "", "Panama Canal", "Panama"],
+        ["Brimstone Hill", "", "A hilltop fort with sea views.", "", "Brimstone Hill, St. Kitts and Nevis", "St. Kitts and Nevis"],
+        ["Statue of Liberty", "", "The famous welcome to New York.", "", "Statue of Liberty, United States", "United States"],
+        ["Golden Gate Bridge", "", "A red bridge often wrapped in fog.", "", "Golden Gate Bridge, United States", "United States"],
+        ["Tiwanaku", "", "Mysterious stone gates near the lake.", "", "Tiwanaku, Bolivia", "Bolivia"],
+        ["Christ the Redeemer", "", "Open arms above Rio.", "", "Christ the Redeemer, Brazil", "Brazil"],
+        ["Moai of Easter Island", "", "Stone faces on a far-off island.", "", "Moai of Easter Island, Chile", "Chile"],
+        ["Ciudad Perdida", "", "A lost city at the end of a jungle trek.", "", "Ciudad Perdida, Colombia", "Colombia"],
+        ["La Santísima Trinidad de Paraná", "", "Red stone ruins on a green hill.", "", "La Santísima Trinidad de Paraná, Paraguay", "Paraguay"],
+        ["Machu Picchu", "", "An Inca city in the clouds.", "", "Machu Picchu, Peru", "Peru"],
+        ["Uluru", "", "A giant red rock that glows at sunset.", "", "Uluru, Australia", "Australia"],
+        ["Sydney Opera House", "", "White sails on the harbour.", "", "Sydney Opera House, Australia", "Australia"],
+        ["Hobbiton", "", "Round doors in soft green hills.", "", "Hobbiton, New Zealand", "New Zealand"],
+        ["Haʻamonga ʻa Maui", "", "A giant ancient stone gateway.", "", "Haʻamonga ʻa Maui, Tonga", "Tonga"],
       ] },
 
-      { id: "mountains", where: "europe", label: "Mountains", hue: 215, rows: [
+      { id: "mountains", where: "world", label: "Mountains", hue: 215, rows: [
         ["Troodos Mountains", "", "Cool pine forest, painted churches and even snow in winter.", "", "Troodos Mountains, Cyprus", "Cyprus"],
         ["Kirkjufell", "", "A lone cone-shaped mountain with small waterfalls in front. Very calm.", "", "Kirkjufell, Iceland", "Iceland"],
         ["Landmannalaugar", "", "Soft striped hills in pink, green and gold, with a warm spring to sit in.", "", "Landmannalaugar, Iceland", "Iceland"],
@@ -10143,9 +10393,105 @@
         ["Tryfan", "", "A spiky peak with two standing stones on top.", "", "Tryfan, Wales", "Wales"],
         ["Cadair Idris", "", "A giant’s chair with a dark lake in its lap.", "", "Cadair Idris, Wales", "Wales"],
         ["Mam Tor", "", "An easy ridge walk with views all round.", "", "Mam Tor, England", "England"],
+        ["Mount Cameroon", "", "An active volcano rising right up from the sea.", "", "Mount Cameroon", "Cameroon"],
+        ["Pico do Fogo", "", "A volcano you can climb, with a village in the crater.", "", "Pico do Fogo, Cape Verde", "Cape Verde"],
+        ["Mount Karthala", "", "An active volcano with a giant crater.", "", "Mount Karthala, Comoros", "Comoros"],
+        ["Mount Nyiragongo", "", "A volcano known for its glowing lava lake.", "", "Mount Nyiragongo, DR Congo", "DR Congo"],
+        ["Mount Sinai", "", "Climb in the dark to watch the sun come up.", "", "Mount Sinai, Egypt", "Egypt"],
+        ["Pico Basile", "", "A forested volcano on Bioko island.", "", "Pico Basile, Equatorial Guinea", "Equatorial Guinea"],
+        ["Sibebe", "", "One of the biggest single granite rocks in the world.", "", "Sibebe, Eswatini", "Eswatini"],
+        ["Simien Mountains", "", "Jagged peaks and grass-eating monkeys.", "", "Simien Mountains, Ethiopia", "Ethiopia"],
+        ["Mount Nimba", "", "A steep ridge with rare toads and thick forest.", "", "Mount Nimba, Guinea", "Guinea"],
+        ["Mount Loura", "", "High cliffs with huge views over Fouta Djallon.", "", "Mount Loura, Guinea", "Guinea"],
+        ["Mount Kenya", "", "Africa’s second-highest mountain, with ice near the equator.", "", "Mount Kenya", "Kenya"],
+        ["Sani Pass", "", "A wild zigzag road up to the clouds.", "", "Sani Pass, Lesotho", "Lesotho"],
+        ["Thabana Ntlenyana", "", "The highest point in southern Africa.", "", "Thabana Ntlenyana, Lesotho", "Lesotho"],
+        ["Mount Mulanje", "", "A huge granite block rising from tea fields.", "", "Mount Mulanje, Malawi", "Malawi"],
+        ["Le Morne Brabant", "", "A huge rock standing over a turquoise lagoon.", "", "Le Morne Brabant, Mauritius", "Mauritius"],
+        ["Toubkal", "", "The highest peak in North Africa.", "", "Toubkal, Morocco", "Morocco"],
+        ["Spitzkoppe", "", "Orange granite peaks with a natural arch.", "", "Spitzkoppe, Namibia", "Namibia"],
+        ["Aïr Mountains", "", "Dark mountains in the middle of the Sahara.", "", "Aïr Mountains, Niger", "Niger"],
+        ["Zuma Rock", "", "A giant rock with a face-like pattern.", "", "Zuma Rock, Nigeria", "Nigeria"],
+        ["Volcanoes National Park", "", "Misty volcanoes with mountain gorillas.", "", "Volcanoes National Park, Rwanda", "Rwanda"],
+        ["Mount Bintumani", "", "The highest mountain in the area, above the forest.", "", "Mount Bintumani, Sierra Leone", "Sierra Leone"],
+        ["Cal Madow", "", "Green mountains above a dry coast.", "", "Cal Madow, Somalia", "Somalia"],
+        ["Table Mountain", "", "A flat-topped mountain above Cape Town.", "", "Table Mountain, South Africa", "South Africa"],
+        ["Drakensberg", "", "A wall of green cliffs and peaks.", "", "Drakensberg, South Africa", "South Africa"],
+        ["Kinyeti", "", "A forest-covered peak in the far south.", "", "Kinyeti, South Sudan", "South Sudan"],
+        ["Jebel Barkal", "", "A flat holy mountain above the Nile.", "", "Jebel Barkal, Sudan", "Sudan"],
+        ["Kilimanjaro", "", "Africa’s highest mountain, topped with ice.", "", "Kilimanjaro, Tanzania", "Tanzania"],
+        ["Mount Agou", "", "Togo’s highest hill, covered in coffee and cocoa.", "", "Mount Agou, Togo", "Togo"],
+        ["Rwenzori Mountains", "", "Snowy peaks and giant, strange plants.", "", "Rwenzori Mountains, Uganda", "Uganda"],
+        ["Matobo Hills", "", "Granite domes with boulders balanced on top.", "", "Matobo Hills, Zimbabwe", "Zimbabwe"],
+        ["Chimanimani Mountains", "", "Wild peaks, pools and caves.", "", "Chimanimani Mountains, Zimbabwe", "Zimbabwe"],
+        ["Wakhan", "", "A long mountain corridor to the roof of the world.", "", "Wakhan, Afghanistan", "Afghanistan"],
+        ["Mount Aragats", "", "Four peaks around a crater lake.", "", "Mount Aragats, Armenia", "Armenia"],
+        ["Jomolhari", "", "A sacred snowy peak above yak meadows.", "", "Jomolhari, Bhutan", "Bhutan"],
+        ["Bokor", "", "A misty hill with an abandoned old hotel.", "", "Bokor, Cambodia", "Cambodia"],
+        ["Zhangjiajie", "", "Tall stone pillars that inspired Avatar.", "", "Zhangjiajie, China", "China"],
+        ["Huangshan", "", "Twisted pines and seas of cloud.", "", "Huangshan, China", "China"],
+        ["Mount Kazbek", "", "A snowy giant above a tiny hilltop church.", "", "Mount Kazbek, Georgia", "Georgia"],
+        ["Mount Bromo", "", "A smoking crater in a sea of sand.", "", "Mount Bromo, Indonesia", "Indonesia"],
+        ["Kelimutu", "", "Three crater lakes, each a different colour.", "", "Kelimutu, Indonesia", "Indonesia"],
+        ["Rinjani", "", "A big volcano with a lake inside.", "", "Rinjani, Indonesia", "Indonesia"],
+        ["Rawandiz", "", "Deep gorges and green hills in Kurdistan.", "", "Rawandiz, Iraq", "Iraq"],
+        ["Mount Fuji", "", "Japan’s perfect volcano.", "", "Mount Fuji, Japan", "Japan"],
+        ["Vang Vieng", "", "Rounded green peaks by a lazy river.", "", "Vang Vieng, Laos", "Laos"],
+        ["Mount Kinabalu", "", "A granite giant above the rainforest.", "", "Mount Kinabalu, Malaysia", "Malaysia"],
+        ["Altai Tavan Bogd", "", "Snowy peaks where eagle hunters live.", "", "Altai Tavan Bogd, Mongolia", "Mongolia"],
+        ["Mount Everest", "", "The top of the world.", "", "Mount Everest, Nepal", "Nepal"],
+        ["Annapurna", "", "A classic trek through villages and snow.", "", "Annapurna, Nepal", "Nepal"],
+        ["Mount Paektu", "", "A volcano with a deep blue lake on top.", "", "Mount Paektu, North Korea", "North Korea"],
+        ["Mount Kumgang", "", "Sharp granite peaks and waterfalls.", "", "Mount Kumgang, North Korea", "North Korea"],
+        ["Jebel Shams", "", "The edge of Oman’s Grand Canyon.", "", "Jebel Shams, Oman", "Oman"],
+        ["K2", "", "The second-highest mountain in the world.", "", "K2, Pakistan", "Pakistan"],
+        ["Mayon", "", "An almost perfect cone volcano.", "", "Mayon, Philippines", "Philippines"],
+        ["Jabal Sawda", "", "Cool, misty mountains with juniper trees.", "", "Jabal Sawda, Saudi Arabia", "Saudi Arabia"],
+        ["Seoraksan", "", "Jagged peaks with fiery autumn leaves.", "", "Seoraksan, South Korea", "South Korea"],
+        ["Hallasan", "", "A gentle giant volcano with a crater lake.", "", "Hallasan, South Korea", "South Korea"],
+        ["Adam’s Peak", "", "Climb thousands of steps for sunrise.", "", "Adam’s Peak, Sri Lanka", "Sri Lanka"],
+        ["Alishan", "", "Forest trains and seas of cloud.", "", "Alishan, Taiwan", "Taiwan"],
+        ["Pamir Mountains", "", "One of the highest roads on Earth runs through here.", "", "Pamir Mountains, Tajikistan", "Tajikistan"],
+        ["Fann Mountains", "", "Bright lakes under sharp peaks.", "", "Fann Mountains, Tajikistan", "Tajikistan"],
+        ["Doi Inthanon", "", "Thailand’s highest point, with misty trails.", "", "Doi Inthanon, Thailand", "Thailand"],
+        ["Mount Ramelau", "", "Climb for sunrise over both coasts.", "", "Mount Ramelau, Timor-Leste", "Timor-Leste"],
+        ["Jebel Jais", "", "A twisting road up the country’s highest mountain.", "", "Jebel Jais, United Arab Emirates", "United Arab Emirates"],
+        ["Chimgan", "", "Green mountains an easy trip from Tashkent.", "", "Chimgan, Uzbekistan", "Uzbekistan"],
+        ["Mount Robson", "", "The highest peak in the Canadian Rockies.", "", "Mount Robson, Canada", "Canada"],
+        ["Arenal", "", "A cone volcano with hot springs.", "", "Arenal, Costa Rica", "Costa Rica"],
+        ["Pico Duarte", "", "The highest peak in the Caribbean.", "", "Pico Duarte, Dominican Republic", "Dominican Republic"],
+        ["Santa Ana Volcano", "", "A crater with a bright green lake.", "", "Santa Ana Volcano, El Salvador", "El Salvador"],
+        ["Volcán de Fuego", "", "A volcano that often puffs and glows.", "", "Volcán de Fuego, Guatemala", "Guatemala"],
+        ["Blue Mountains", "", "Cool, misty peaks where coffee grows.", "", "Blue Mountains, Jamaica", "Jamaica"],
+        ["Popocatépetl", "", "A huge smoking volcano.", "", "Popocatépetl, Mexico", "Mexico"],
+        ["Ometepe", "", "An island made of two volcanoes in a lake.", "", "Ometepe, Nicaragua", "Nicaragua"],
+        ["Masaya Volcano", "", "Look down into a glowing crater.", "", "Masaya Volcano, Nicaragua", "Nicaragua"],
+        ["Nevis Peak", "", "A cloud-topped volcano in the middle of an island.", "", "Nevis Peak, St. Kitts and Nevis", "St. Kitts and Nevis"],
+        ["Mount Liamuiga", "", "Hike through forest to a crater.", "", "Mount Liamuiga, St. Kitts and Nevis", "St. Kitts and Nevis"],
+        ["The Pitons", "", "A matching pair of steep green mountains.", "", "The Pitons, St. Lucia", "St. Lucia"],
+        ["La Soufrière", "", "A volcano you can hike when it’s quiet.", "", "La Soufrière, St. Vincent and Grenadines", "St. Vincent and Grenadines"],
+        ["Yosemite", "", "Granite walls, waterfalls and meadows.", "", "Yosemite, United States", "United States"],
+        ["Denali", "", "The highest mountain in North America, in Alaska.", "", "Denali, United States", "United States"],
+        ["Great Smoky Mountains", "", "Misty blue ridges and forest.", "", "Great Smoky Mountains, United States", "United States"],
+        ["Fitz Roy", "", "A jagged skyline in Patagonia.", "", "Fitz Roy, Argentina", "Argentina"],
+        ["Aconcagua", "", "The highest mountain outside Asia.", "", "Aconcagua, Argentina", "Argentina"],
+        ["Sugarloaf Mountain", "", "Take a cable car above the bay.", "", "Sugarloaf Mountain, Brazil", "Brazil"],
+        ["Torres del Paine", "", "Three granite towers above a blue lake.", "", "Torres del Paine, Chile", "Chile"],
+        ["Osorno", "", "A snowy cone above a lake.", "", "Osorno, Chile", "Chile"],
+        ["Cotopaxi", "", "A snow-topped volcano with wild horses.", "", "Cotopaxi, Ecuador", "Ecuador"],
+        ["Vinicunca", "", "The striped Rainbow Mountain.", "", "Vinicunca, Peru", "Peru"],
+        ["Mount Roraima", "", "A flat mountain that inspired The Lost World.", "", "Mount Roraima, Venezuela", "Venezuela"],
+        ["Blue Mountains of Sydney", "", "Blue haze over deep valleys.", "", "Blue Mountains of Sydney, Australia", "Australia"],
+        ["Cradle Mountain", "", "A craggy peak over Tasmanian lakes.", "", "Cradle Mountain, Australia", "Australia"],
+        ["Aoraki / Mount Cook", "", "New Zealand’s highest mountain.", "", "Aoraki / Mount Cook, New Zealand", "New Zealand"],
+        ["Mount Wilhelm", "", "The country’s highest peak.", "", "Mount Wilhelm, Papua New Guinea", "Papua New Guinea"],
+        ["Mount Tavurvur", "", "A volcano looking over an old harbour town.", "", "Mount Tavurvur, Papua New Guinea", "Papua New Guinea"],
+        ["Tofua", "", "A volcano island with a lake inside.", "", "Tofua, Tonga", "Tonga"],
+        ["Mount Yasur", "", "A glowing volcano with an easy path up.", "", "Mount Yasur, Vanuatu", "Vanuatu"],
+        ["Moorea", "", "Heart-shaped island with steep valleys.", "", "Moorea, French Polynesia", "French Polynesia"],
       ] },
 
-      { id: "hills", where: "europe", label: "Hills & grasslands", hue: 95, rows: [
+      { id: "hills", where: "world", label: "Hills & grasslands", hue: 95, rows: [
         ["Val d’Orcia", "", "Rolling Tuscan hills, lines of cypress trees and golden light.", "", "Val d’Orcia, Italy", "Italy"],
         ["Alpe di Siusi", "", "A huge high meadow in front of the Dolomites. Flowers in early summer.", "", "Alpe di Siusi, Italy", "Italy"],
         ["South Downs", "", "Smooth green chalk hills running down to white cliffs.", "", "South Downs, England", "England"],
@@ -10167,9 +10513,41 @@
         ["Velika Planina", "", "A high pasture dotted with little wooden herders’ huts.", "", "Velika Planina, Slovenia", "Slovenia"],
         ["Faroe Islands hills", "", "Bright green slopes that drop straight into the sea.", "", "Faroe Islands hills, Faroe Islands", "Faroe Islands"],
         ["Alentejo", "", "Wide golden plains, cork trees and almost no one about.", "", "Alentejo, Portugal", "Portugal"],
+        ["Santo Antão", "", "Steep green valleys and old cobbled paths.", "", "Santo Antão, Cape Verde", "Cape Verde"],
+        ["Malolotja", "", "Rolling grasslands, waterfalls and wildflowers.", "", "Malolotja, Eswatini", "Eswatini"],
+        ["Fouta Djallon", "", "Cool grassy plateaus, canyons and waterfalls.", "", "Fouta Djallon, Guinea", "Guinea"],
+        ["Amboseli", "", "Elephants walking in front of Kilimanjaro.", "", "Amboseli, Kenya", "Kenya"],
+        ["Obudu Plateau", "", "A cool green plateau above the clouds.", "", "Obudu Plateau, Nigeria", "Nigeria"],
+        ["Usambara Mountains", "", "Green hills, villages and forest walks.", "", "Usambara Mountains, Tanzania", "Tanzania"],
+        ["Srimangal", "", "Soft green hills covered in tea.", "", "Srimangal, Bangladesh", "Bangladesh"],
+        ["Longsheng Rice Terraces", "", "Green steps curling round the hills.", "", "Longsheng Rice Terraces, China", "China"],
+        ["Munnar", "", "Rolling hills covered in tea.", "", "Munnar, India", "India"],
+        ["Tegallalang", "", "Curving rice terraces near Ubud.", "", "Tegallalang, Indonesia", "Indonesia"],
+        ["Furano", "", "Striped fields of lavender in summer.", "", "Furano, Japan", "Japan"],
+        ["Cameron Highlands", "", "Cool hills covered in tea.", "", "Cameron Highlands, Malaysia", "Malaysia"],
+        ["Deosai", "", "High flowery plains with brown bears.", "", "Deosai, Pakistan", "Pakistan"],
+        ["Battir", "", "Old terraces still watered by a Roman-era spring.", "", "Battir, Palestine", "Palestine"],
+        ["Chocolate Hills", "", "Over a thousand round hills that turn brown.", "", "Chocolate Hills, Philippines", "Philippines"],
+        ["Banaue Rice Terraces", "", "Steps carved in the mountains 2,000 years ago.", "", "Banaue Rice Terraces, Philippines", "Philippines"],
+        ["Boseong", "", "Curving rows of green tea.", "", "Boseong, South Korea", "South Korea"],
+        ["Ella", "", "Green hills and a famous curved bridge.", "", "Ella, Sri Lanka", "Sri Lanka"],
+        ["Pokut Plateau", "", "Wooden houses floating above the clouds.", "", "Pokut Plateau, Turkey", "Turkey"],
+        ["Mù Cang Chải", "", "Golden rice terraces in autumn.", "", "Mù Cang Chải, Vietnam", "Vietnam"],
+        ["Viñales", "", "Round green hills and tobacco farms.", "", "Viñales, Cuba", "Cuba"],
+        ["Boquete", "", "Cool hills, coffee and rainbows.", "", "Boquete, Panama", "Panama"],
+        ["Palouse", "", "Soft green hills like waves.", "", "Palouse, United States", "United States"],
+        ["Hill of Seven Colours", "", "A striped hill behind a little village.", "", "Hill of Seven Colours, Argentina", "Argentina"],
+        ["Chapada Diamantina", "", "Flat-topped mountains, caves and pools.", "", "Chapada Diamantina, Brazil", "Brazil"],
+        ["Cocora Valley", "", "The tallest palm trees in the world.", "", "Cocora Valley, Colombia", "Colombia"],
+        ["Baños", "", "Waterfalls and a swing over the edge.", "", "Baños, Ecuador", "Ecuador"],
+        ["Rupununi", "", "Golden savanna with giant anteaters.", "", "Rupununi, Guyana", "Guyana"],
+        ["Sacred Valley", "", "Terraces, markets and quiet villages.", "", "Sacred Valley, Peru", "Peru"],
+        ["Sigatoka Sand Dunes", "", "Giant dunes above the surf.", "", "Sigatoka Sand Dunes, Fiji", "Fiji"],
+        ["Moeraki Boulders", "", "Big round stones like eggs on the beach.", "", "Moeraki Boulders, New Zealand", "New Zealand"],
+        ["Nuku Hiva", "", "Wild cliffs and wild horses.", "", "Nuku Hiva, French Polynesia", "French Polynesia"],
       ] },
 
-      { id: "waterfalls", where: "europe", label: "Waterfalls", hue: 195, rows: [
+      { id: "waterfalls", where: "world", label: "Waterfalls", hue: 195, rows: [
         ["Skógafoss", "", "A wide, thundering curtain of water, often with a rainbow in it.", "", "Skógafoss, Iceland", "Iceland"],
         ["Seljalandsfoss", "", "You can walk right behind this one. Bring a waterproof.", "", "Seljalandsfoss, Iceland", "Iceland"],
         ["Gullfoss", "", "A huge two-step waterfall dropping into a canyon.", "", "Gullfoss, Iceland", "Iceland"],
@@ -10197,9 +10575,43 @@
         ["Powerscourt Waterfall", "", "A tall, gentle fall with grass at the bottom for a picnic.", "", "Powerscourt Waterfall, Ireland", "Ireland"],
         ["Jägala Waterfall", "", "A wide, low fall that can freeze solid in winter.", "", "Jägala Waterfall, Estonia", "Estonia"],
         ["Ventas Rumba", "", "Very low, but it stretches right across the river.", "", "Ventas Rumba, Latvia", "Latvia"],
+        ["Kalandula Falls", "", "A wide curtain of water in the middle of green bush.", "", "Kalandula Falls, Angola", "Angola"],
+        ["Boali Falls", "", "A wide waterfall north-west of the capital.", "", "Boali Falls, Central African Republic", "Central African Republic"],
+        ["Blue Nile Falls", "", "Known locally as the smoking water.", "", "Blue Nile Falls, Ethiopia", "Ethiopia"],
+        ["Kongou Falls", "", "Wild falls deep in the rainforest.", "", "Kongou Falls, Gabon", "Gabon"],
+        ["Wli Waterfalls", "", "A tall fall reached by a forest path.", "", "Wli Waterfalls, Ghana", "Ghana"],
+        ["Maletsunyane Falls", "", "One long drop into a deep green gorge.", "", "Maletsunyane Falls, Lesotho", "Lesotho"],
+        ["Ouzoud Falls", "", "Rainbows, monkeys and red cliffs.", "", "Ouzoud Falls, Morocco", "Morocco"],
+        ["Erin-Ijesha", "", "A waterfall that climbs in seven steps.", "", "Erin-Ijesha, Nigeria", "Nigeria"],
+        ["Tugela Falls", "", "One of the tallest waterfalls in the world.", "", "Tugela Falls, South Africa", "South Africa"],
+        ["Murchison Falls", "", "The whole Nile squeezes through a narrow gap.", "", "Murchison Falls, Uganda", "Uganda"],
+        ["Victoria Falls", "", "A mile-wide wall of water known as the smoke that thunders.", "", "Victoria Falls, Zambia", "Zambia"],
+        ["Jog Falls", "", "Four streams falling side by side in the rains.", "", "Jog Falls, India", "India"],
+        ["Tumpak Sewu", "", "A curtain of a thousand thin waterfalls.", "", "Tumpak Sewu, Indonesia", "Indonesia"],
+        ["Kegon Falls", "", "A tall fall framed by autumn leaves.", "", "Kegon Falls, Japan", "Japan"],
+        ["Kuang Si Falls", "", "Milky blue pools in the forest.", "", "Kuang Si Falls, Laos", "Laos"],
+        ["Baatara gorge waterfall", "", "Water falling past three stone bridges.", "", "Baatara gorge waterfall, Lebanon", "Lebanon"],
+        ["Kawasan Falls", "", "Bright blue water for jumping into.", "", "Kawasan Falls, Philippines", "Philippines"],
+        ["Erawan Falls", "", "Seven levels of clear blue pools.", "", "Erawan Falls, Thailand", "Thailand"],
+        ["Ban Gioc", "", "A wide waterfall on the border.", "", "Ban Gioc, Vietnam", "Vietnam"],
+        ["Niagara Falls", "", "A thundering wall of water shared with the USA.", "", "Niagara Falls, Canada", "Canada"],
+        ["Río Celeste", "", "A sky-blue river and waterfall.", "", "Río Celeste, Costa Rica", "Costa Rica"],
+        ["Trafalgar Falls", "", "Two waterfalls side by side in the forest.", "", "Trafalgar Falls, Dominica", "Dominica"],
+        ["El Limón", "", "A tall waterfall reached on foot or horse.", "", "El Limón, Dominican Republic", "Dominican Republic"],
+        ["Saut-Mathurine", "", "A wide green waterfall in the south.", "", "Saut-Mathurine, Haiti", "Haiti"],
+        ["Dunn’s River Falls", "", "Climb a waterfall from the beach.", "", "Dunn’s River Falls, Jamaica", "Jamaica"],
+        ["Agua Azul", "", "Bright blue steps of water in the jungle.", "", "Agua Azul, Mexico", "Mexico"],
+        ["Multnomah Falls", "", "A tall fall with a footbridge halfway up.", "", "Multnomah Falls, United States", "United States"],
+        ["Iguazu Falls", "", "Hundreds of falls in the jungle, shared with Brazil.", "", "Iguazu Falls, Argentina", "Argentina"],
+        ["Caracol Falls", "", "One clean drop into the forest.", "", "Caracol Falls, Brazil", "Brazil"],
+        ["Kaieteur Falls", "", "A giant single drop in untouched jungle.", "", "Kaieteur Falls, Guyana", "Guyana"],
+        ["Monday Falls", "", "A wide roaring waterfall near the border.", "", "Monday Falls, Paraguay", "Paraguay"],
+        ["Angel Falls", "", "Water falling nearly a kilometre.", "", "Angel Falls, Venezuela", "Venezuela"],
+        ["Mitchell Falls", "", "Four steps of water in the wild north-west.", "", "Mitchell Falls, Australia", "Australia"],
+        ["Ngardmau Waterfall", "", "The biggest waterfall in Palau.", "", "Ngardmau Waterfall, Palau", "Palau"],
       ] },
 
-      { id: "forests", where: "europe", label: "Forests", hue: 130, rows: [
+      { id: "forests", where: "world", label: "Forests", hue: 130, rows: [
         ["Mullerthal", "", "Mossy rocks, narrow gorges and a little stone bridge.", "", "Mullerthal, Luxembourg", "Luxembourg"],
         ["Black Forest", "", "Dark pines, cuckoo clocks and very good cake.", "", "Black Forest, Germany", "Germany"],
         ["Bavarian Forest National Park", "", "Forest left to grow wild, with a treetop walkway.", "", "Bavarian Forest National Park, Germany", "Germany"],
@@ -10252,9 +10664,56 @@
         ["Söderåsen", "", "A deep valley of beeches that glow in autumn.", "", "Söderåsen, Sweden", "Sweden"],
         ["Swiss National Park", "", "Completely wild valleys where nothing is touched.", "", "Swiss National Park, Switzerland", "Switzerland"],
         ["Gwydir Forest", "", "Mossy woods with old mines and small lakes.", "", "Gwydir Forest, Wales", "Wales"],
+        ["Kibira National Park", "", "Misty mountain forest with chimpanzees.", "", "Kibira National Park, Burundi", "Burundi"],
+        ["Dzanga-Sangha", "", "Forest elephants gather in a big sunny clearing.", "", "Dzanga-Sangha, Central African Republic", "Central African Republic"],
+        ["Salonga National Park", "", "One of the biggest rainforest parks in the world.", "", "Salonga National Park, DR Congo", "DR Congo"],
+        ["Day Forest National Park", "", "A cool patch of juniper forest above the desert.", "", "Day Forest National Park, Djibouti", "Djibouti"],
+        ["Monte Alén National Park", "", "Thick rainforest with gorillas and waterfalls.", "", "Monte Alén National Park, Equatorial Guinea", "Equatorial Guinea"],
+        ["Lopé National Park", "", "Forest and savanna mixed, with mandrills and gorillas.", "", "Lopé National Park, Gabon", "Gabon"],
+        ["Kakum National Park", "", "Walk between treetops on rope bridges.", "", "Kakum National Park, Ghana", "Ghana"],
+        ["Taï National Park", "", "Ancient rainforest with tool-using chimpanzees.", "", "Taï National Park, Ivory Coast", "Ivory Coast"],
+        ["Sapo National Park", "", "Dense rainforest with pygmy hippos.", "", "Sapo National Park, Liberia", "Liberia"],
+        ["Andasibe", "", "Rainforest where the biggest lemurs sing.", "", "Andasibe, Madagascar", "Madagascar"],
+        ["Black River Gorges", "", "Forest trails, viewpoints and waterfalls.", "", "Black River Gorges, Mauritius", "Mauritius"],
+        ["Odzala-Kokoua", "", "Gorillas and forest elephants in quiet clearings.", "", "Odzala-Kokoua, Republic of the Congo", "Republic of the Congo"],
+        ["Nouabalé-Ndoki", "", "One of the most untouched forests on Earth.", "", "Nouabalé-Ndoki, Republic of the Congo", "Republic of the Congo"],
+        ["Nyungwe Forest", "", "A canopy bridge over old rainforest.", "", "Nyungwe Forest, Rwanda", "Rwanda"],
+        ["Vallée de Mai", "", "A palm forest with giant coconuts.", "", "Vallée de Mai, Seychelles", "Seychelles"],
+        ["Tiwai Island", "", "A river island full of monkeys.", "", "Tiwai Island, Sierra Leone", "Sierra Leone"],
+        ["Tsitsikamma", "", "Forest, cliffs and a rope bridge by the sea.", "", "Tsitsikamma, South Africa", "South Africa"],
+        ["Obo National Park", "", "Rainforest with orchids and rare birds.", "", "Obo National Park, São Tomé and Príncipe", "São Tomé and Príncipe"],
+        ["Bwindi", "", "Misty forest where mountain gorillas live.", "", "Bwindi, Uganda", "Uganda"],
+        ["Dilijan", "", "Thick green forest with hidden churches.", "", "Dilijan, Armenia", "Armenia"],
+        ["Sundarbans", "", "The biggest mangrove forest on Earth, with tigers.", "", "Sundarbans, Bangladesh", "Bangladesh"],
+        ["Ulu Temburong", "", "Untouched rainforest with a walkway in the sky.", "", "Ulu Temburong, Brunei", "Brunei"],
+        ["Yakushima", "", "Mossy forest with trees thousands of years old.", "", "Yakushima, Japan", "Japan"],
+        ["Ajloun", "", "Green hills with a small castle on top.", "", "Ajloun, Jordan", "Jordan"],
+        ["Arslanbob", "", "The biggest walnut forest in the world.", "", "Arslanbob, Kyrgyzstan", "Kyrgyzstan"],
+        ["Cedars of God", "", "The last old cedar forest.", "", "Cedars of God, Lebanon", "Lebanon"],
+        ["Taman Negara", "", "One of the oldest rainforests in the world.", "", "Taman Negara, Malaysia", "Malaysia"],
+        ["Rara", "", "Pine forest around Nepal’s biggest lake.", "", "Rara, Nepal", "Nepal"],
+        ["MacRitchie", "", "A forest walk with a hanging bridge.", "", "MacRitchie, Singapore", "Singapore"],
+        ["Tunnel of Love", "", "A railway through a tunnel of leaves.", "", "Tunnel of Love, Ukraine", "Ukraine"],
+        ["Cathedral Grove", "", "Giant old trees on Vancouver Island.", "", "Cathedral Grove, Canada", "Canada"],
+        ["Monteverde", "", "Hanging bridges through cloud forest.", "", "Monteverde, Costa Rica", "Costa Rica"],
+        ["Grand Etang", "", "Forest around a crater lake.", "", "Grand Etang, Grenada", "Grenada"],
+        ["Pico Bonito", "", "Rainforest, rivers and waterfalls.", "", "Pico Bonito, Honduras", "Honduras"],
+        ["Monarch Butterfly Reserve", "", "Trees covered in millions of butterflies.", "", "Monarch Butterfly Reserve, Mexico", "Mexico"],
+        ["Redwood", "", "The tallest trees in the world.", "", "Redwood, United States", "United States"],
+        ["El Yunque", "", "Rainforest trails and river pools.", "", "El Yunque, Puerto Rico", "Puerto Rico"],
+        ["Madidi", "", "Rainforest with macaws and monkeys.", "", "Madidi, Bolivia", "Bolivia"],
+        ["Amazon rainforest", "", "The biggest rainforest on Earth.", "", "Amazon rainforest, Brazil", "Brazil"],
+        ["Alerce Costero", "", "Trees among the oldest on Earth.", "", "Alerce Costero, Chile", "Chile"],
+        ["Yasuní", "", "Rainforest with an incredible number of species.", "", "Yasuní, Ecuador", "Ecuador"],
+        ["Iwokrama", "", "A canopy walk above the rainforest.", "", "Iwokrama, Guyana", "Guyana"],
+        ["Manu", "", "Rainforest from the mountains to the Amazon.", "", "Manu, Peru", "Peru"],
+        ["Central Suriname Nature Reserve", "", "Untouched jungle and granite domes.", "", "Central Suriname Nature Reserve", "Suriname"],
+        ["Daintree Rainforest", "", "Ancient forest that touches the reef.", "", "Daintree Rainforest, Australia", "Australia"],
+        ["Bouma", "", "Three waterfalls on the Garden Island.", "", "Bouma, Fiji", "Fiji"],
+        ["Waipoua Forest", "", "Home of a giant ancient kauri tree.", "", "Waipoua Forest, New Zealand", "New Zealand"],
       ] },
 
-      { id: "beaches", where: "europe", label: "Beaches", hue: 200, rows: [
+      { id: "beaches", where: "world", label: "Beaches", hue: 200, rows: [
         ["Nissi Beach", "", "Shallow turquoise water and pale sand.", "", "Nissi Beach, Cyprus", "Cyprus"],
         ["Reynisfjara", "", "Black sand and basalt columns. Stay well back: the waves are dangerous.", "", "Reynisfjara, Iceland", "Iceland"],
         ["Diamond Beach", "", "Lumps of clear ice washed up on black sand.", "", "Diamond Beach, Iceland", "Iceland"],
@@ -10332,9 +10791,130 @@
         ["Fårö", "", "An island of strange stone pillars on the shore.", "", "Fårö, Sweden", "Sweden"],
         ["Three Cliffs Bay", "", "Three pointed cliffs, a river and a ruined castle.", "", "Three Cliffs Bay, Wales", "Wales"],
         ["Ynys Llanddwyn", "", "A tidal island with a lighthouse and wild ponies.", "", "Ynys Llanddwyn, Wales", "Wales"],
+        ["Kribi", "", "Quiet beaches near a waterfall that drops towards the sea.", "", "Kribi, Cameroon", "Cameroon"],
+        ["Santa Maria, Sal", "", "Turquoise water, wooden pier and white sand.", "", "Santa Maria, Sal, Cape Verde", "Cape Verde"],
+        ["Mohéli", "", "A quiet island where turtles come to nest.", "", "Mohéli, Comoros", "Comoros"],
+        ["Ras Muhammad", "", "Coral reefs with very clear water.", "", "Ras Muhammad, Egypt", "Egypt"],
+        ["Corisco", "", "A tiny island with pale, empty beaches.", "", "Corisco, Equatorial Guinea", "Equatorial Guinea"],
+        ["Dahlak Archipelago", "", "Islands and reefs in the Red Sea.", "", "Dahlak Archipelago, Eritrea", "Eritrea"],
+        ["Loango National Park", "", "Hippos and elephants wander along the sand.", "", "Loango National Park, Gabon", "Gabon"],
+        ["Bakau", "", "A fishing town with beaches and a crocodile pool.", "", "Bakau, Gambia", "Gambia"],
+        ["Bijagós Islands", "", "Islands where turtles nest and hippos swim in the sea.", "", "Bijagós Islands, Guinea-Bissau", "Guinea-Bissau"],
+        ["Diani Beach", "", "Soft white sand, palms and warm water.", "", "Diani Beach, Kenya", "Kenya"],
+        ["Robertsport", "", "A laid-back surf village with long waves.", "", "Robertsport, Liberia", "Liberia"],
+        ["Nosy Be", "", "Warm island beaches and whale sharks.", "", "Nosy Be, Madagascar", "Madagascar"],
+        ["Likoma Island", "", "A small island with a surprisingly big cathedral.", "", "Likoma Island, Malawi", "Malawi"],
+        ["Banc d’Arguin", "", "Wild coast with millions of birds.", "", "Banc d’Arguin, Mauritania", "Mauritania"],
+        ["Île aux Cerfs", "", "A sandy island for a slow beach day.", "", "Île aux Cerfs, Mauritius", "Mauritius"],
+        ["Legzira", "", "A red stone arch on a wild beach.", "", "Legzira, Morocco", "Morocco"],
+        ["Bazaruto", "", "Swirls of sandbanks and blue water.", "", "Bazaruto, Mozambique", "Mozambique"],
+        ["Tofo", "", "A beach town known for whale sharks.", "", "Tofo, Mozambique", "Mozambique"],
+        ["Skeleton Coast", "", "Fog, seals and shipwrecks.", "", "Skeleton Coast, Namibia", "Namibia"],
+        ["Anse Source d’Argent", "", "Pink-grey boulders on powder-soft sand.", "", "Anse Source d’Argent, Seychelles", "Seychelles"],
+        ["Curieuse Island", "", "Giant tortoises and red earth.", "", "Curieuse Island, Seychelles", "Seychelles"],
+        ["River Number Two Beach", "", "White sand where a river meets the sea.", "", "River Number Two Beach, Sierra Leone", "Sierra Leone"],
+        ["Boulders Beach", "", "A beach shared with penguins.", "", "Boulders Beach, South Africa", "South Africa"],
+        ["Príncipe", "", "Empty beaches below misty forest.", "", "Príncipe, São Tomé and Príncipe", "São Tomé and Príncipe"],
+        ["Zanzibar", "", "White beaches and an old stone town.", "", "Zanzibar, Tanzania", "Tanzania"],
+        ["Mafia Island", "", "Quiet beaches and slow-swimming whale sharks.", "", "Mafia Island, Tanzania", "Tanzania"],
+        ["Djerba", "", "A sunny island with street art and palm trees.", "", "Djerba, Tunisia", "Tunisia"],
+        ["Hawar Islands", "", "Quiet islands with birds and shallow sea.", "", "Hawar Islands, Bahrain", "Bahrain"],
+        ["Cox’s Bazar", "", "One of the longest beaches in the world.", "", "Cox’s Bazar, Bangladesh", "Bangladesh"],
+        ["Koh Rong", "", "White beaches and glowing plankton at night.", "", "Koh Rong, Cambodia", "Cambodia"],
+        ["Radhanagar Beach", "", "White sand edged by tall rainforest.", "", "Radhanagar Beach, India", "India"],
+        ["Raja Ampat", "", "Green islands over some of the richest reefs anywhere.", "", "Raja Ampat, Indonesia", "Indonesia"],
+        ["Nusa Penida", "", "Cliffs shaped like a dinosaur over blue sea.", "", "Nusa Penida, Indonesia", "Indonesia"],
+        ["Miyako Island", "", "Bright blue water and very white sand.", "", "Miyako Island, Japan", "Japan"],
+        ["Failaka Island", "", "Old ruins and beaches a boat ride away.", "", "Failaka Island, Kuwait", "Kuwait"],
+        ["Perhentian Islands", "", "Clear water with turtles and reefs.", "", "Perhentian Islands, Malaysia", "Malaysia"],
+        ["Langkawi", "", "Beaches and a curved bridge in the sky.", "", "Langkawi, Malaysia", "Malaysia"],
+        ["Baa Atoll", "", "Manta rays gather here in big numbers.", "", "Baa Atoll, Maldives", "Maldives"],
+        ["Vaadhoo", "", "A beach known for glowing waves at night.", "", "Vaadhoo, Maldives", "Maldives"],
+        ["Maafushi", "", "An easy island with beaches and guesthouses.", "", "Maafushi, Maldives", "Maldives"],
+        ["Musandam", "", "Desert mountains dropping into fjords.", "", "Musandam, Oman", "Oman"],
+        ["Ras al Jinz", "", "A beach where turtles come up at night.", "", "Ras al Jinz, Oman", "Oman"],
+        ["El Nido", "", "Limestone cliffs and secret lagoons.", "", "El Nido, Philippines", "Philippines"],
+        ["Boracay", "", "White sand and big sunsets.", "", "Boracay, Philippines", "Philippines"],
+        ["Siargao", "", "Surf, palms and island hopping.", "", "Siargao, Philippines", "Philippines"],
+        ["Farasan Islands", "", "Quiet islands with gazelles and reefs.", "", "Farasan Islands, Saudi Arabia", "Saudi Arabia"],
+        ["Jeju Island", "", "A volcanic island with waterfalls and tangerines.", "", "Jeju Island, South Korea", "South Korea"],
+        ["Mirissa", "", "Palm trees, waves and whales.", "", "Mirissa, Sri Lanka", "Sri Lanka"],
+        ["Kenting", "", "Warm beaches at the southern tip.", "", "Kenting, Taiwan", "Taiwan"],
+        ["Phi Phi Islands", "", "Tall green cliffs over turquoise bays.", "", "Phi Phi Islands, Thailand", "Thailand"],
+        ["Railay Beach", "", "A beach you can only reach by boat.", "", "Railay Beach, Thailand", "Thailand"],
+        ["Atauro Island", "", "Some of the richest reefs in the world.", "", "Atauro Island, Timor-Leste", "Timor-Leste"],
+        ["Jaco Island", "", "An empty, sacred island with white sand.", "", "Jaco Island, Timor-Leste", "Timor-Leste"],
+        ["Ölüdeniz", "", "A blue lagoon under a green mountain.", "", "Ölüdeniz, Turkey", "Turkey"],
+        ["Hạ Long Bay", "", "Thousands of green islands in calm water.", "", "Hạ Long Bay, Vietnam", "Vietnam"],
+        ["Phú Quốc", "", "An island of beaches and fishing villages.", "", "Phú Quốc, Vietnam", "Vietnam"],
+        ["Half Moon Bay", "", "A long curve of sand with gentle waves.", "", "Half Moon Bay, Antigua and Barbuda", "Antigua and Barbuda"],
+        ["Codrington Lagoon", "", "Thousands of frigatebirds on Barbuda.", "", "Codrington Lagoon, Antigua and Barbuda", "Antigua and Barbuda"],
+        ["Pink Sands Beach", "", "A beach that’s really pink.", "", "Pink Sands Beach, Bahamas", "Bahamas"],
+        ["Exuma", "", "Hundreds of tiny islands, and pigs that swim.", "", "Exuma, Bahamas", "Bahamas"],
+        ["Bathsheba", "", "Big rocks and wild Atlantic waves.", "", "Bathsheba, Barbados", "Barbados"],
+        ["Crane Beach", "", "Soft pinkish sand below cliffs.", "", "Crane Beach, Barbados", "Barbados"],
+        ["Caye Caulker", "", "A tiny island whose motto is Go Slow.", "", "Caye Caulker, Belize", "Belize"],
+        ["Hopewell Rocks", "", "Walk on the seabed, then come back at high tide.", "", "Hopewell Rocks, Canada", "Canada"],
+        ["Manuel Antonio", "", "Monkeys on a jungle beach.", "", "Manuel Antonio, Costa Rica", "Costa Rica"],
+        ["Varadero", "", "A very long strip of white sand.", "", "Varadero, Cuba", "Cuba"],
+        ["Cayo Coco", "", "Flamingos and shallow blue sea.", "", "Cayo Coco, Cuba", "Cuba"],
+        ["Punta Cana", "", "Palms and calm turquoise sea.", "", "Punta Cana, Dominican Republic", "Dominican Republic"],
+        ["Saona Island", "", "A postcard island with starfish shallows.", "", "Saona Island, Dominican Republic", "Dominican Republic"],
+        ["Bahía de las Águilas", "", "Miles of beach with nobody on it.", "", "Bahía de las Águilas, Dominican Republic", "Dominican Republic"],
+        ["El Tunco", "", "A black-sand surf beach.", "", "El Tunco, El Salvador", "El Salvador"],
+        ["Grand Anse Beach", "", "A long, soft beach near the capital.", "", "Grand Anse Beach, Grenada", "Grenada"],
+        ["Île-à-Vache", "", "A quiet island of palms and beaches.", "", "Île-à-Vache, Haiti", "Haiti"],
+        ["Roatán", "", "Reefs you can swim to from the beach.", "", "Roatán, Honduras", "Honduras"],
+        ["Negril", "", "Seven miles of beach and cliff-top sunsets.", "", "Negril, Jamaica", "Jamaica"],
+        ["Tulum", "", "Maya ruins above a turquoise beach.", "", "Tulum, Mexico", "Mexico"],
+        ["Corn Islands", "", "Slow Caribbean islands with clear water.", "", "Corn Islands, Nicaragua", "Nicaragua"],
+        ["San Blas Islands", "", "Tiny palm islands run by the Guna people.", "", "San Blas Islands, Panama", "Panama"],
+        ["Bocas del Toro", "", "Boat taxis, reefs and sloths.", "", "Bocas del Toro, Panama", "Panama"],
+        ["Marigot Bay", "", "A sheltered bay of palms and boats.", "", "Marigot Bay, St. Lucia", "St. Lucia"],
+        ["Tobago Cays", "", "Swim with turtles in shallow blue water.", "", "Tobago Cays, St. Vincent and Grenadines", "St. Vincent and Grenadines"],
+        ["Bequia", "", "A small, friendly island of boatbuilders.", "", "Bequia, St. Vincent and Grenadines", "St. Vincent and Grenadines"],
+        ["Maracas Beach", "", "A green-backed bay with famous fish sandwiches.", "", "Maracas Beach, Trinidad and Tobago", "Trinidad and Tobago"],
+        ["Pigeon Point", "", "A thatched jetty over a calm lagoon.", "", "Pigeon Point, Trinidad and Tobago", "Trinidad and Tobago"],
+        ["Nā Pali Coast", "", "Green cliffs on the edge of Hawaii.", "", "Nā Pali Coast, United States", "United States"],
+        ["Flamenco Beach", "", "A perfect half-moon of sand.", "", "Flamenco Beach, Puerto Rico", "Puerto Rico"],
+        ["Fernando de Noronha", "", "Islands with dolphins and wild beaches.", "", "Fernando de Noronha, Brazil", "Brazil"],
+        ["Jericoacoara", "", "A sandy village with hammocks in the water.", "", "Jericoacoara, Brazil", "Brazil"],
+        ["Chiloé", "", "Stilt houses, wooden churches and mist.", "", "Chiloé, Chile", "Chile"],
+        ["Tayrona", "", "Jungle beaches with huge boulders.", "", "Tayrona, Colombia", "Colombia"],
+        ["Paracas", "", "Red beaches, sea lions and penguins.", "", "Paracas, Peru", "Peru"],
+        ["Galibi", "", "A beach where giant turtles nest.", "", "Galibi, Suriname", "Suriname"],
+        ["Punta del Este", "", "Beaches and a giant hand in the sand.", "", "Punta del Este, Uruguay", "Uruguay"],
+        ["Los Roques", "", "Coral islands with pale blue water.", "", "Los Roques, Venezuela", "Venezuela"],
+        ["Great Barrier Reef", "", "The biggest living thing on Earth.", "", "Great Barrier Reef, Australia", "Australia"],
+        ["Whitehaven Beach", "", "Swirling white sand and blue tide.", "", "Whitehaven Beach, Australia", "Australia"],
+        ["Twelve Apostles", "", "Rock towers on the Great Ocean Road.", "", "Twelve Apostles, Australia", "Australia"],
+        ["Rottnest Island", "", "Bikes, bays and smiling quokkas.", "", "Rottnest Island, Australia", "Australia"],
+        ["Mamanuca Islands", "", "Little round islands with reefs.", "", "Mamanuca Islands, Fiji", "Fiji"],
+        ["Yasawa Islands", "", "Dry hills, blue bays and village stays.", "", "Yasawa Islands, Fiji", "Fiji"],
+        ["Kiritimati", "", "One of the biggest coral atolls in the world.", "", "Kiritimati, Kiribati", "Kiribati"],
+        ["Phoenix Islands", "", "Remote reefs, almost untouched.", "", "Phoenix Islands, Kiribati", "Kiribati"],
+        ["Abaiang", "", "A calm atoll of palms and lagoon.", "", "Abaiang, Kiribati", "Kiribati"],
+        ["Bikini Atoll", "", "Famous wrecks and a heavy history of nuclear tests.", "", "Bikini Atoll, Marshall Islands", "Marshall Islands"],
+        ["Laura Beach", "", "The calm, sandy end of Majuro.", "", "Laura Beach, Marshall Islands", "Marshall Islands"],
+        ["Jaluit Atoll", "", "Lagoon, birds and wartime ruins.", "", "Jaluit Atoll, Marshall Islands", "Marshall Islands"],
+        ["Chuuk Lagoon", "", "A lagoon full of sunken ships.", "", "Chuuk Lagoon, Micronesia", "Micronesia"],
+        ["Anibare Bay", "", "Coral pillars on a palm beach.", "", "Anibare Bay, Nauru", "Nauru"],
+        ["Cathedral Cove", "", "A white stone arch on the sand.", "", "Cathedral Cove, New Zealand", "New Zealand"],
+        ["Abel Tasman", "", "Golden beaches joined by a coast walk.", "", "Abel Tasman, New Zealand", "New Zealand"],
+        ["Rock Islands", "", "Hundreds of green domes in blue water.", "", "Rock Islands, Palau", "Palau"],
+        ["Lalomanu", "", "A bright lagoon beach with open huts.", "", "Lalomanu, Samoa", "Samoa"],
+        ["Rennell Island", "", "A raised coral island with a big lake.", "", "Rennell Island, Solomon Islands", "Solomon Islands"],
+        ["Gizo", "", "A laid-back harbour town with islands and reefs all around.", "", "Gizo, Solomon Islands", "Solomon Islands"],
+        ["Vavaʻu", "", "Swim near humpback whales.", "", "Vavaʻu, Tonga", "Tonga"],
+        ["Funafuti Conservation Area", "", "Tiny islets and calm reef water.", "", "Funafuti Conservation Area, Tuvalu", "Tuvalu"],
+        ["Nanumea", "", "A slim atoll with a tall-steepled church.", "", "Nanumea, Tuvalu", "Tuvalu"],
+        ["Nukufetau", "", "A ring of palms around a wide lagoon.", "", "Nukufetau, Tuvalu", "Tuvalu"],
+        ["Champagne Beach", "", "Powder sand on Espiritu Santo.", "", "Champagne Beach, Vanuatu", "Vanuatu"],
+        ["Bora Bora", "", "A blue lagoon around a dark peak.", "", "Bora Bora, French Polynesia", "French Polynesia"],
+        ["Rangiroa", "", "One of the biggest atolls on Earth.", "", "Rangiroa, French Polynesia", "French Polynesia"],
       ] },
 
-      { id: "lakes", where: "europe", label: "Lakes & fjords", hue: 205, rows: [
+      { id: "lakes", where: "world", label: "Lakes & fjords", hue: 205, rows: [
         ["Madriu-Perafita-Claror Valley", "", "A quiet high valley with streams, lakes and stone huts.", "", "Madriu-Perafita-Claror Valley, Andorra", "Andorra"],
         ["Lake Bled", "", "A tiny island with a church, and a castle on the cliff.", "", "Lake Bled, Slovenia", "Slovenia"],
         ["Lake Bohinj", "", "Bled’s quieter neighbour. Still, clear and calming.", "", "Lake Bohinj, Slovenia", "Slovenia"],
@@ -10361,9 +10941,43 @@
         ["Seven Rila Lakes", "", "Seven lakes on steps up a mountain.", "", "Seven Rila Lakes, Bulgaria", "Bulgaria"],
         ["Lake Balaton", "", "Huge, shallow and warm. Hungary’s seaside.", "", "Lake Balaton, Hungary", "Hungary"],
         ["Štrbské pleso", "", "A mirror-still mountain lake with an easy path round it.", "", "Štrbské pleso, Slovakia", "Slovakia"],
+        ["Lake Tanganyika", "", "One of the deepest, clearest lakes on Earth, with beaches.", "", "Lake Tanganyika, Burundi", "Burundi"],
+        ["Lakes of Ounianga", "", "Blue and green lakes surrounded by desert dunes.", "", "Lakes of Ounianga, Chad", "Chad"],
+        ["Lake Assal", "", "Bright blue, very salty, and the lowest point in Africa.", "", "Lake Assal, Djibouti", "Djibouti"],
+        ["Lake Tana", "", "Island monasteries on the source of the Blue Nile.", "", "Lake Tana, Ethiopia", "Ethiopia"],
+        ["Lake Nakuru", "", "A pale lake with flamingos and rhinos.", "", "Lake Nakuru, Kenya", "Kenya"],
+        ["Lake Piso", "", "A big, calm lagoon close to the sea.", "", "Lake Piso, Liberia", "Liberia"],
+        ["Lake Malawi", "", "Clear water full of bright little fish.", "", "Lake Malawi", "Malawi"],
+        ["Lake Kivu", "", "A big calm lake with little islands.", "", "Lake Kivu, Rwanda", "Rwanda"],
+        ["Lake Natron", "", "A red salty lake beside a volcano.", "", "Lake Natron, Tanzania", "Tanzania"],
+        ["Lake Togo", "", "Calm water for a slow canoe ride.", "", "Lake Togo", "Togo"],
+        ["Lake Bunyonyi", "", "A calm lake with little green islands.", "", "Lake Bunyonyi, Uganda", "Uganda"],
+        ["Lake Kariba", "", "Houseboats, sunsets and drowned trees.", "", "Lake Kariba, Zimbabwe", "Zimbabwe"],
+        ["Lake Sevan", "", "A big blue lake up in the mountains.", "", "Lake Sevan, Armenia", "Armenia"],
+        ["Tonlé Sap", "", "A giant lake with floating villages.", "", "Tonlé Sap, Cambodia", "Cambodia"],
+        ["West Lake", "", "Willow trees, bridges and tea hills.", "", "West Lake, China", "China"],
+        ["Kerala backwaters", "", "Slow boats between palm trees.", "", "Kerala backwaters, India", "India"],
+        ["Lake Toba", "", "A huge lake in an old supervolcano.", "", "Lake Toba, Indonesia", "Indonesia"],
+        ["Dead Sea", "", "Float without trying in super-salty water.", "", "Dead Sea, Jordan", "Jordan"],
+        ["Issyk-Kul", "", "A giant warm lake ringed by snow.", "", "Issyk-Kul, Kyrgyzstan", "Kyrgyzstan"],
+        ["Inle Lake", "", "Floating gardens and fishermen rowing with one leg.", "", "Inle Lake, Myanmar", "Myanmar"],
+        ["Phewa Lake", "", "Rowing boats under snowy peaks.", "", "Phewa Lake, Nepal", "Nepal"],
+        ["Sun Moon Lake", "", "A misty lake with bike paths.", "", "Sun Moon Lake, Taiwan", "Taiwan"],
+        ["Karakul", "", "A deep blue lake in an old meteor crater.", "", "Karakul, Tajikistan", "Tajikistan"],
+        ["Cheow Lan Lake", "", "Sleep in a floating hut between cliffs.", "", "Cheow Lan Lake, Thailand", "Thailand"],
+        ["Lake Baikal", "", "The deepest lake in the world.", "", "Lake Baikal, Russia", "Russia"],
+        ["Boiling Lake", "", "A steaming grey lake at the end of a tough hike.", "", "Boiling Lake, Dominica", "Dominica"],
+        ["Lake Coatepeque", "", "Swim in an old volcano.", "", "Lake Coatepeque, El Salvador", "El Salvador"],
+        ["Lake Atitlán", "", "A big lake ringed by volcanoes.", "", "Lake Atitlán, Guatemala", "Guatemala"],
+        ["Lake Yojoa", "", "A calm lake with hundreds of kinds of birds.", "", "Lake Yojoa, Honduras", "Honduras"],
+        ["Nahuel Huapi", "", "A big blue lake by Bariloche.", "", "Nahuel Huapi, Argentina", "Argentina"],
+        ["Lake Titicaca", "", "A huge high lake with reed boats.", "", "Lake Titicaca, Bolivia", "Bolivia"],
+        ["Buada Lagoon", "", "A green pond ringed by palms.", "", "Buada Lagoon, Nauru", "Nauru"],
+        ["Lake Wānaka", "", "A lone willow in still water.", "", "Lake Wānaka, New Zealand", "New Zealand"],
+        ["Marovo Lagoon", "", "A huge double-barrier lagoon.", "", "Marovo Lagoon, Solomon Islands", "Solomon Islands"],
       ] },
 
-      { id: "wild", where: "europe", label: "Volcanoes, ice & wild places", hue: 15, rows: [
+      { id: "wild", where: "world", label: "Volcanoes, ice & wild places", hue: 15, rows: [
         ["Gauja valley", "", "Sandstone cliffs and caves above a slow river.", "", "Gauja valley, Latvia", "Latvia"],
         ["Vatnajökull", "", "An ice cap so big it covers volcanoes. Visit with a guide.", "", "Vatnajökull, Iceland", "Iceland"],
         ["Jökulsárlón glacier lagoon", "", "Icebergs drifting slowly towards the sea.", "", "Jökulsárlón glacier lagoon, Iceland", "Iceland"],
@@ -10391,9 +11005,99 @@
         ["Tara River Canyon", "", "Europe’s deepest canyon, popular for rafting.", "", "Tara River Canyon, Montenegro", "Montenegro"],
         ["Belogradchik Rocks", "", "Red rock towers with a fortress built between them.", "", "Belogradchik Rocks, Bulgaria", "Bulgaria"],
         ["Berca Mud Volcanoes", "", "Small grey cones that bubble cold mud.", "", "Berca Mud Volcanoes, Romania", "Romania"],
+        ["Tassili n’Ajjer", "", "Rock arches and ancient paintings deep in the desert.", "", "Tassili n’Ajjer, Algeria", "Algeria"],
+        ["Pendjari National Park", "", "Elephants and lions, up in the far north.", "", "Pendjari National Park, Benin", "Benin"],
+        ["Okavango Delta", "", "A river that ends in the desert and makes a green maze.", "", "Okavango Delta, Botswana", "Botswana"],
+        ["Chobe National Park", "", "Huge elephant herds by the river.", "", "Chobe National Park, Botswana", "Botswana"],
+        ["Rusizi National Park", "", "Hippos and birds where the river meets the lake.", "", "Rusizi National Park, Burundi", "Burundi"],
+        ["Waza National Park", "", "Giraffes and elephants on the dry northern plains.", "", "Waza National Park, Cameroon", "Cameroon"],
+        ["Manovo-Gounda St. Floris", "", "A huge, remote savanna park.", "", "Manovo-Gounda St. Floris, Central African Republic", "Central African Republic"],
+        ["Ennedi Plateau", "", "Towering arches and hidden waterholes in the sand.", "", "Ennedi Plateau, Chad", "Chad"],
+        ["Zakouma National Park", "", "Elephants and huge flocks of birds.", "", "Zakouma National Park, Chad", "Chad"],
+        ["Virunga National Park", "", "Volcanoes, lakes and mountain gorillas.", "", "Virunga National Park, DR Congo", "DR Congo"],
+        ["White Desert", "", "Chalk shapes that glow under the stars.", "", "White Desert, Egypt", "Egypt"],
+        ["Hlane Royal National Park", "", "Rhinos, lions and ancient trees.", "", "Hlane Royal National Park, Eswatini", "Eswatini"],
+        ["River Gambia National Park", "", "River islands where chimpanzees live free.", "", "River Gambia National Park", "Gambia"],
+        ["Mole National Park", "", "Walk near elephants with a guide.", "", "Mole National Park, Ghana", "Ghana"],
+        ["Orango", "", "Home to rare saltwater hippos.", "", "Orango, Guinea-Bissau", "Guinea-Bissau"],
+        ["Maasai Mara", "", "Golden plains and the great wildebeest crossing.", "", "Maasai Mara, Kenya", "Kenya"],
+        ["Acacus Mountains", "", "Rock arches and ancient art in the Sahara.", "", "Acacus Mountains, Libya", "Libya"],
+        ["Erg Chebbi", "", "Tall orange dunes and camel rides at sunset.", "", "Erg Chebbi, Morocco", "Morocco"],
+        ["Todgha Gorge", "", "High orange walls with a shallow stream.", "", "Todgha Gorge, Morocco", "Morocco"],
+        ["Gorongosa", "", "A park brought back to life, full of animals.", "", "Gorongosa, Mozambique", "Mozambique"],
+        ["Sossusvlei", "", "Huge red dunes around a white clay floor.", "", "Sossusvlei, Namibia", "Namibia"],
+        ["Etosha", "", "Animals gather at waterholes beside a salt pan.", "", "Etosha, Namibia", "Namibia"],
+        ["W National Park", "", "River bends with elephants and hippos.", "", "W National Park, Niger", "Niger"],
+        ["Yankari", "", "Warm springs and wild elephants.", "", "Yankari, Nigeria", "Nigeria"],
+        ["Akagera", "", "Lakes, savanna and lions again after years away.", "", "Akagera, Rwanda", "Rwanda"],
+        ["Djoudj", "", "A bird park with thousands of pelicans.", "", "Djoudj, Senegal", "Senegal"],
+        ["Kruger National Park", "", "One of the best places to see wild animals.", "", "Kruger National Park, South Africa", "South Africa"],
+        ["Blyde River Canyon", "", "A deep green canyon with round peaks.", "", "Blyde River Canyon, South Africa", "South Africa"],
+        ["Namaqualand", "", "Dry land that fills with flowers in spring.", "", "Namaqualand, South Africa", "South Africa"],
+        ["Boma National Park", "", "Antelope cross these plains in huge numbers.", "", "Boma National Park, South Sudan", "South Sudan"],
+        ["Sudd", "", "One of the largest wetlands in the world.", "", "Sudd, South Sudan", "South Sudan"],
+        ["Serengeti", "", "Endless plains and millions of animals.", "", "Serengeti, Tanzania", "Tanzania"],
+        ["Ngorongoro Crater", "", "A giant old crater full of wildlife.", "", "Ngorongoro Crater, Tanzania", "Tanzania"],
+        ["Chott el Djerid", "", "A huge salt lake full of mirages.", "", "Chott el Djerid, Tunisia", "Tunisia"],
+        ["Queen Elizabeth National Park", "", "Crater lakes, hippos and lions in trees.", "", "Queen Elizabeth National Park, Uganda", "Uganda"],
+        ["South Luangwa", "", "Leopards and hippos along a winding river.", "", "South Luangwa, Zambia", "Zambia"],
+        ["Lower Zambezi", "", "Canoe past elephants at the water’s edge.", "", "Lower Zambezi, Zambia", "Zambia"],
+        ["Hwange", "", "Elephants by the hundred at dry-season waterholes.", "", "Hwange, Zimbabwe", "Zimbabwe"],
+        ["Li River", "", "Boats drifting between round green peaks.", "", "Li River, China", "China"],
+        ["Martvili Canyon", "", "Float through a green gorge by boat.", "", "Martvili Canyon, Georgia", "Georgia"],
+        ["Rann of Kutch", "", "A white salt desert that glows by moonlight.", "", "Rann of Kutch, India", "India"],
+        ["Ranthambore", "", "Tigers walking past old ruins.", "", "Ranthambore, India", "India"],
+        ["Komodo", "", "Dragons, pink sand and dry hills.", "", "Komodo, Indonesia", "Indonesia"],
+        ["Mesopotamian Marshes", "", "Reed houses and boats in a watery world.", "", "Mesopotamian Marshes, Iraq", "Iraq"],
+        ["Makhtesh Ramon", "", "A giant natural crater in the desert.", "", "Makhtesh Ramon, Israel", "Israel"],
+        ["Wadi Rum", "", "Red sand and stone like another planet.", "", "Wadi Rum, Jordan", "Jordan"],
+        ["Wadi Mujib", "", "Splash up a canyon to a waterfall.", "", "Wadi Mujib, Jordan", "Jordan"],
+        ["Charyn Canyon", "", "A red canyon known as the Valley of Castles.", "", "Charyn Canyon, Kazakhstan", "Kazakhstan"],
+        ["Skazka Canyon", "", "Orange walls called the Fairytale Canyon.", "", "Skazka Canyon, Kyrgyzstan", "Kyrgyzstan"],
+        ["Si Phan Don", "", "Four thousand river islands and hammocks.", "", "Si Phan Don, Laos", "Laos"],
+        ["Gobi Desert", "", "Dunes, dinosaur fossils and silence.", "", "Gobi Desert, Mongolia", "Mongolia"],
+        ["Chitwan", "", "Rhinos in the tall grass.", "", "Chitwan, Nepal", "Nepal"],
+        ["Wadi Shab", "", "Swim through green pools to a hidden waterfall.", "", "Wadi Shab, Oman", "Oman"],
+        ["Wahiba Sands", "", "Soft golden dunes and starry nights.", "", "Wahiba Sands, Oman", "Oman"],
+        ["Khor Al Adaid", "", "Dunes that roll straight into the sea.", "", "Khor Al Adaid, Qatar", "Qatar"],
+        ["Al Wahbah", "", "A huge crater with a white salt floor.", "", "Al Wahbah, Saudi Arabia", "Saudi Arabia"],
+        ["Yala", "", "A park with lots of leopards.", "", "Yala, Sri Lanka", "Sri Lanka"],
+        ["Taroko Gorge", "", "Marble cliffs with a river below. Check which trails are open.", "", "Taroko Gorge, Taiwan", "Taiwan"],
+        ["Pamukkale", "", "White terraces filled with warm water.", "", "Pamukkale, Turkey", "Turkey"],
+        ["Yangykala Canyon", "", "Pink and white striped cliffs.", "", "Yangykala Canyon, Turkmenistan", "Turkmenistan"],
+        ["Liwa Oasis", "", "Giant dunes at the edge of the Empty Quarter.", "", "Liwa Oasis, United Arab Emirates", "United Arab Emirates"],
+        ["Hà Giang", "", "A wild mountain loop road near China.", "", "Hà Giang, Vietnam", "Vietnam"],
+        ["Ninh Bình", "", "Row past cliffs, caves and rice fields.", "", "Ninh Bình, Vietnam", "Vietnam"],
+        ["Valley of Geysers", "", "Steam and hot rivers in Kamchatka.", "", "Valley of Geysers, Russia", "Russia"],
+        ["Gros Morne", "", "Fjords and orange rocks in Newfoundland.", "", "Gros Morne, Canada", "Canada"],
+        ["Corcovado", "", "One of the wildest rainforests left.", "", "Corcovado, Costa Rica", "Costa Rica"],
+        ["Copper Canyon", "", "A network of canyons with a train running through.", "", "Copper Canyon, Mexico", "Mexico"],
+        ["Caroni Swamp", "", "Scarlet birds fly home at sunset.", "", "Caroni Swamp, Trinidad and Tobago", "Trinidad and Tobago"],
+        ["Grand Canyon", "", "A mile deep and full of colour.", "", "Grand Canyon, United States", "United States"],
+        ["Yellowstone", "", "Geysers, rainbow pools and bison.", "", "Yellowstone, United States", "United States"],
+        ["Monument Valley", "", "Red rock towers from every Western film.", "", "Monument Valley, United States", "United States"],
+        ["Zion", "", "River walks between giant red walls.", "", "Zion, United States", "United States"],
+        ["Everglades", "", "A slow river of grass with alligators.", "", "Everglades, United States", "United States"],
+        ["Ilulissat Icefjord", "", "Giant icebergs drifting past the shore.", "", "Ilulissat Icefjord, Greenland", "Greenland"],
+        ["Perito Moreno", "", "A blue glacier that cracks and crashes.", "", "Perito Moreno, Argentina", "Argentina"],
+        ["Ischigualasto", "", "The Valley of the Moon, full of odd rocks.", "", "Ischigualasto, Argentina", "Argentina"],
+        ["Salar de Uyuni", "", "A giant mirror when it rains.", "", "Salar de Uyuni, Bolivia", "Bolivia"],
+        ["Lençóis Maranhenses", "", "White dunes filled with blue pools.", "", "Lençóis Maranhenses, Brazil", "Brazil"],
+        ["Pantanal", "", "Wetlands where jaguars hunt by the river.", "", "Pantanal, Brazil", "Brazil"],
+        ["Atacama Desert", "", "The driest desert, with amazing stars.", "", "Atacama Desert, Chile", "Chile"],
+        ["Galápagos Islands", "", "Animals that aren’t scared of you.", "", "Galápagos Islands, Ecuador", "Ecuador"],
+        ["Gran Chaco", "", "Hot, thorny wilderness with big cats.", "", "Gran Chaco, Paraguay", "Paraguay"],
+        ["Colca Canyon", "", "Condors glide past the cliffs.", "", "Colca Canyon, Peru", "Peru"],
+        ["Brownsberg", "", "Waterfalls and views over a huge lake.", "", "Brownsberg, Suriname", "Suriname"],
+        ["Purnululu", "", "Striped beehive-shaped domes.", "", "Purnululu, Australia", "Australia"],
+        ["Milford Sound", "", "Waterfalls dropping off giant cliffs.", "", "Milford Sound, New Zealand", "New Zealand"],
+        ["Rotorua", "", "Bubbling mud and steaming ground.", "", "Rotorua, New Zealand", "New Zealand"],
+        ["Kokoda Track", "", "A tough jungle walk with wartime history.", "", "Kokoda Track, Papua New Guinea", "Papua New Guinea"],
+        ["Sepik River", "", "A long brown river with carved spirit houses.", "", "Sepik River, Papua New Guinea", "Papua New Guinea"],
+        ["Alofaaga Blowholes", "", "The sea shoots up through lava rock.", "", "Alofaaga Blowholes, Samoa", "Samoa"],
       ] },
 
-      { id: "camping", where: "europe", label: "Camping spots", hue: 80, rows: [
+      { id: "camping", where: "world", label: "Camping spots", hue: 80, rows: [
         ["Camp in the Mendips", "", "Campsites near Cheddar Gorge, under an hour from Bristol.", "", "campsites Mendips, England", "England"],
         ["Camp in the Forest of Dean", "", "Wake up in the woods. Great with bikes.", "", "campsites Forest of Dean, England", "England"],
         ["Camp in the New Forest", "", "Ponies may wander past your tent.", "", "campsites New Forest, England", "England"],
@@ -10420,7 +11124,7 @@
         ["Camp in the Masurian Lakes", "", "Lakes linked by canals, good for boats.", "", "campsites Masurian Lakes, Poland", "Poland"],
       ] },
 
-      { id: "cities", where: "europe", label: "Cities", hue: 285, rows: [
+      { id: "cities", where: "world", label: "Cities", hue: 285, rows: [
         ["Paphos", "", "Roman mosaics and a harbour with a small castle.", "", "Paphos, Cyprus", "Cyprus"],
         ["Vaduz", "", "A tiny capital with a castle watching over it.", "", "Vaduz, Liechtenstein", "Liechtenstein"],
         ["Andorra la Vella", "", "A small capital squeezed between high peaks.", "", "Andorra la Vella, Andorra", "Andorra"],
@@ -10476,9 +11180,65 @@
         ["Tirana", "", "Painted buildings, cafés and a cable car up the mountain.", "", "Tirana, Albania", "Albania"],
         ["Prizren", "", "A stone bridge, a fortress and cafés by the river.", "", "Prizren, Kosovo", "Kosovo"],
         ["Chișinău", "", "Leafy parks, with famous wine cellars nearby.", "", "Chișinău, Moldova", "Moldova"],
+        ["Constantine", "", "A city of dizzying bridges over a gorge.", "", "Constantine, Algeria", "Algeria"],
+        ["Luanda", "", "The seaside capital, with a long sandy strip.", "", "Luanda, Angola", "Angola"],
+        ["Porto-Novo", "", "A calm capital with a painted, church-like mosque.", "", "Porto-Novo, Benin", "Benin"],
+        ["Yaoundé", "", "A capital spread over seven green hills.", "", "Yaoundé, Cameroon", "Cameroon"],
+        ["Mindelo", "", "A pastel harbour town full of live music.", "", "Mindelo, Cape Verde", "Cape Verde"],
+        ["Mutsamudu", "", "A tangle of old Swahili alleys by the sea.", "", "Mutsamudu, Comoros", "Comoros"],
+        ["Asmara", "", "Wide streets, cafés and futuristic 1930s buildings.", "", "Asmara, Eritrea", "Eritrea"],
+        ["Marrakesh", "", "Gardens, palaces and a very busy square.", "", "Marrakesh, Morocco", "Morocco"],
+        ["Fez", "", "A giant maze of medieval lanes.", "", "Fez, Morocco", "Morocco"],
+        ["Pointe-Noire", "", "A beach city with surf and seafood.", "", "Pointe-Noire, Republic of the Congo", "Republic of the Congo"],
+        ["Saint-Louis", "", "Old balconies on an island city.", "", "Saint-Louis, Senegal", "Senegal"],
+        ["Berbera", "", "An old port with warm, clear water.", "", "Berbera, Somalia", "Somalia"],
+        ["Cape Town", "", "Beaches, a mountain and bright painted houses.", "", "Cape Town, South Africa", "South Africa"],
+        ["Thimphu", "", "A capital with no traffic lights.", "", "Thimphu, Bhutan", "Bhutan"],
+        ["Shanghai", "", "Futuristic towers facing grand old ones.", "", "Shanghai, China", "China"],
+        ["Tbilisi", "", "Wooden balconies, hot baths and hills.", "", "Tbilisi, Georgia", "Georgia"],
+        ["Jaipur", "", "The Pink City, with forts and palaces.", "", "Jaipur, India", "India"],
+        ["Varanasi", "", "Lamps and boats on the Ganges.", "", "Varanasi, India", "India"],
+        ["Tel Aviv", "", "Beach life and white Bauhaus buildings.", "", "Tel Aviv, Israel", "Israel"],
+        ["Kyoto", "", "Temples, gardens and lantern-lit streets.", "", "Kyoto, Japan", "Japan"],
+        ["Tokyo", "", "Neon, noodles and tiny quiet shrines.", "", "Tokyo, Japan", "Japan"],
+        ["Almaty", "", "A leafy city under snowy peaks.", "", "Almaty, Kazakhstan", "Kazakhstan"],
+        ["Souq Al-Mubarakiya", "", "An old covered market for dates, spices and dinner.", "", "Souq Al-Mubarakiya, Kuwait", "Kuwait"],
+        ["Luang Prabang", "", "A peaceful temple town on the Mekong.", "", "Luang Prabang, Laos", "Laos"],
+        ["George Town", "", "Street art, food and old shophouses.", "", "George Town, Malaysia", "Malaysia"],
+        ["Bethlehem", "", "Stone lanes and a very old church.", "", "Bethlehem, Palestine", "Palestine"],
+        ["Seoul", "", "Night markets, palaces and neon.", "", "Seoul, South Korea", "South Korea"],
+        ["Damascus", "", "One of the oldest cities people still live in.", "", "Damascus, Syria", "Syria"],
+        ["Chiang Mai", "", "Temples, markets and mountain cafés.", "", "Chiang Mai, Thailand", "Thailand"],
+        ["Bangkok", "", "Boats, food and golden rooftops.", "", "Bangkok, Thailand", "Thailand"],
+        ["Istanbul", "", "One city across two continents.", "", "Istanbul, Turkey", "Turkey"],
+        ["Bukhara", "", "Old domes, minarets and quiet courtyards.", "", "Bukhara, Uzbekistan", "Uzbekistan"],
+        ["Khiva", "", "A walled desert city like a film set.", "", "Khiva, Uzbekistan", "Uzbekistan"],
+        ["Hội An", "", "Lanterns, bikes and yellow old houses.", "", "Hội An, Vietnam", "Vietnam"],
+        ["Lviv", "", "Coffee, cobbles and old rooftops.", "", "Lviv, Ukraine", "Ukraine"],
+        ["Quebec City", "", "Stone walls and a castle-like hotel.", "", "Quebec City, Canada", "Canada"],
+        ["Vancouver", "", "A city with beaches, forest and ski slopes.", "", "Vancouver, Canada", "Canada"],
+        ["Havana", "", "Colourful streets and sea spray.", "", "Havana, Cuba", "Cuba"],
+        ["Antigua Guatemala", "", "Bright old streets under a volcano.", "", "Antigua Guatemala", "Guatemala"],
+        ["Guanajuato", "", "A rainbow of houses in a valley.", "", "Guanajuato, Mexico", "Mexico"],
+        ["Mexico City", "", "Museums, markets and canals.", "", "Mexico City", "Mexico"],
+        ["Granada, Nicaragua", "", "A bright yellow cathedral and horse carts.", "", "Granada, Nicaragua", "Nicaragua"],
+        ["New York City", "", "The city that needs no introduction.", "", "New York City, United States", "United States"],
+        ["New Orleans", "", "Jazz, balconies and great food.", "", "New Orleans, United States", "United States"],
+        ["San Juan", "", "Blue cobbles and a fort by the sea.", "", "San Juan, Puerto Rico", "Puerto Rico"],
+        ["Buenos Aires", "", "Tango, steak and painted streets.", "", "Buenos Aires, Argentina", "Argentina"],
+        ["Ushuaia", "", "The city at the end of the world.", "", "Ushuaia, Argentina", "Argentina"],
+        ["La Paz", "", "A city in a bowl, with cable cars for buses.", "", "La Paz, Bolivia", "Bolivia"],
+        ["Rio de Janeiro", "", "Beaches, mountains and music.", "", "Rio de Janeiro, Brazil", "Brazil"],
+        ["Cartagena", "", "Balconies, flowers and city walls.", "", "Cartagena, Colombia", "Colombia"],
+        ["Medellín", "", "A valley city with cable cars and flowers.", "", "Medellín, Colombia", "Colombia"],
+        ["Quito", "", "Old churches high in the Andes.", "", "Quito, Ecuador", "Ecuador"],
+        ["Cusco", "", "Inca walls and red rooftops.", "", "Cusco, Peru", "Peru"],
+        ["Colonia del Sacramento", "", "Cobbled lanes by a wide river.", "", "Colonia del Sacramento, Uruguay", "Uruguay"],
+        ["Melbourne", "", "Lanes, coffee and street art.", "", "Melbourne, Australia", "Australia"],
+        ["Queenstown", "", "Lake, mountains and adrenaline.", "", "Queenstown, New Zealand", "New Zealand"],
       ] },
 
-      { id: "villages", where: "europe", label: "Villages", hue: 30, rows: [
+      { id: "villages", where: "world", label: "Villages", hue: 30, rows: [
         ["Hallstatt", "", "A lakeside village squeezed under a mountain. Go early.", "", "Hallstatt, Austria", "Austria"],
         ["Castle Combe village", "", "Stone cottages and a stream, close to Bath.", "", "Castle Combe village, England", "England"],
         ["Bibury", "", "A famous row of old weavers’ cottages in the Cotswolds.", "", "Bibury, England", "England"],
@@ -10518,9 +11278,21 @@
         ["Kaysersberg", "", "Vineyards, a ruined castle and storks.", "", "Kaysersberg, France", "France"],
         ["Ærøskøbing", "", "Tiny colourful houses on a peaceful island.", "", "Ærøskøbing, Denmark", "Denmark"],
         ["Zalipie", "", "A village where people paint flowers on everything.", "", "Zalipie, Poland", "Poland"],
+        ["Ganvie", "", "A whole town on stilts in a lake.", "", "Ganvie, Benin", "Benin"],
+        ["Sidi Bou Said", "", "A white village with blue doors above the sea.", "", "Sidi Bou Said, Tunisia", "Tunisia"],
+        ["Khinalug", "", "One of the highest villages in the Caucasus.", "", "Khinalug, Azerbaijan", "Azerbaijan"],
+        ["Kampong Ayer", "", "A village on stilts with its own schools.", "", "Kampong Ayer, Brunei", "Brunei"],
+        ["Hongcun", "", "An old village mirrored in a pond.", "", "Hongcun, China", "China"],
+        ["Ushguli", "", "Stone towers in a high mountain village.", "", "Ushguli, Georgia", "Georgia"],
+        ["Shirakawa-go", "", "Steep thatched roofs deep in snow.", "", "Shirakawa-go, Japan", "Japan"],
+        ["Hunza Valley", "", "Apricot trees under snowy giants.", "", "Hunza Valley, Pakistan", "Pakistan"],
+        ["Gamcheon", "", "A hillside of brightly coloured houses.", "", "Gamcheon, South Korea", "South Korea"],
+        ["Peggy’s Cove", "", "A lighthouse on smooth rocks by the sea.", "", "Peggy’s Cove, Canada", "Canada"],
+        ["Suchitoto", "", "Cobbled streets above a lake.", "", "Suchitoto, El Salvador", "El Salvador"],
+        ["Kulusuk", "", "Bright little houses among the ice.", "", "Kulusuk, Greenland", "Greenland"],
       ] },
 
-      { id: "counties", where: "europe", label: "Counties & regions", hue: 60, rows: [
+      { id: "counties", where: "world", label: "Counties & regions", hue: 60, rows: [
         ["Somerset", "", "Levels, hills, caves and cider country, right on your doorstep.", "", "Somerset, England", "England"],
         ["Wiltshire", "", "Stone circles, white horses and open downs.", "", "Wiltshire, England", "England"],
         ["Gloucestershire", "", "Cotswold villages, the Severn and the Forest of Dean.", "", "Gloucestershire, England", "England"],
@@ -10559,7 +11331,7 @@
         ["Lesser Poland", "", "Kraków, mountains and wooden churches.", "", "Lesser Poland, Poland", "Poland"],
       ] },
 
-      { id: "countries", where: "europe", label: "Countries", hue: 245, rows: [
+      { id: "countries", where: "world", label: "Countries", hue: 245, rows: [
         ["Iceland", "", "Waterfalls, soft green mountains, glaciers and hot springs. As calm as it gets.", "", "Iceland", "Iceland"],
         ["Norway", "", "Fjords, mountains and, up north, the northern lights.", "", "Norway", "Norway"],
         ["Sweden", "", "Forests, lakes and thousands of islands.", "", "Sweden", "Sweden"],
@@ -10607,11 +11379,185 @@
         ["Lithuania", "", "Dunes, forests and lakes.", "", "Lithuania", "Lithuania"],
         ["Latvia", "", "Half forest, with long, empty beaches.", "", "Latvia", "Latvia"],
         ["Estonia", "", "Bogs, islands and medieval streets.", "", "Estonia", "Estonia"],
+        ["Algeria", "", "Sahara dunes, Roman ruins and a long Mediterranean coast.", "", "Algeria", "Algeria"],
+        ["Angola", "", "Huge waterfalls, strange black rocks and an Atlantic coast.", "", "Angola", "Angola"],
+        ["Benin", "", "Lake villages, royal palaces and the birthplace of Vodun.", "", "Benin", "Benin"],
+        ["Botswana", "", "Wild rivers, salt pans and more elephants than anywhere.", "", "Botswana", "Botswana"],
+        ["Burkina Faso", "", "Painted villages, strange rock domes and big music culture.", "", "Burkina Faso", "Burkina Faso"],
+        ["Burundi", "", "Green hills, drummers and one very deep lake.", "", "Burundi", "Burundi"],
+        ["Cameroon", "", "Beaches, rainforest, desert and a volcano, all in one country.", "", "Cameroon", "Cameroon"],
+        ["Cape Verde", "", "Sunny Atlantic islands with volcanoes and gentle music.", "", "Cape Verde", "Cape Verde"],
+        ["Central African Republic", "", "Deep rainforest with some of Africa’s last wild places.", "", "Central African Republic", "Central African Republic"],
+        ["Chad", "", "Desert lakes and sandstone arches at the edge of the Sahara.", "", "Chad", "Chad"],
+        ["Comoros", "", "Small volcanic islands scented with ylang-ylang.", "", "Comoros", "Comoros"],
+        ["DR Congo", "", "A giant river, rainforest and rare mountain gorillas.", "", "DR Congo", "DR Congo"],
+        ["Djibouti", "", "Salt lakes, steaming chimneys and whale sharks.", "", "Djibouti", "Djibouti"],
+        ["Egypt", "", "Pyramids, temples, desert and the long green Nile.", "", "Egypt", "Egypt"],
+        ["Equatorial Guinea", "", "A small country split between an island and the rainforest.", "", "Equatorial Guinea", "Equatorial Guinea"],
+        ["Eritrea", "", "A cool highland capital and coral islands.", "", "Eritrea", "Eritrea"],
+        ["Eswatini", "", "Small, green and hilly, with big traditions.", "", "Eswatini", "Eswatini"],
+        ["Ethiopia", "", "High green mountains, rock churches and coffee.", "", "Ethiopia", "Ethiopia"],
+        ["Gabon", "", "Mostly rainforest, with elephants on the beach.", "", "Gabon", "Gabon"],
+        ["Gambia", "", "A sliver of a country following one river.", "", "Gambia", "Gambia"],
+        ["Ghana", "", "Friendly cities, forts, forest walkways and beaches.", "", "Ghana", "Ghana"],
+        ["Guinea", "", "Green highlands where big rivers begin.", "", "Guinea", "Guinea"],
+        ["Guinea-Bissau", "", "Dozens of quiet islands and mangroves.", "", "Guinea-Bissau", "Guinea-Bissau"],
+        ["Ivory Coast", "", "Lagoons, beaches, rainforest and a giant basilica.", "", "Ivory Coast", "Ivory Coast"],
+        ["Kenya", "", "Safari plains, snowy equator peaks and white beaches.", "", "Kenya", "Kenya"],
+        ["Lesotho", "", "A whole country in the mountains, known as the Kingdom in the Sky.", "", "Lesotho", "Lesotho"],
+        ["Liberia", "", "Surf beaches and big rainforest.", "", "Liberia", "Liberia"],
+        ["Libya", "", "Great Roman ruins and huge desert.", "", "Libya", "Libya"],
+        ["Madagascar", "", "Lemurs, baobabs and animals found nowhere else.", "", "Madagascar", "Madagascar"],
+        ["Malawi", "", "The warm heart of Africa, built around a giant lake.", "", "Malawi", "Malawi"],
+        ["Mali", "", "Mud mosques, cliff villages and desert blues.", "", "Mali", "Mali"],
+        ["Mauritania", "", "Endless desert, old caravan towns and a very long train.", "", "Mauritania", "Mauritania"],
+        ["Mauritius", "", "Blue lagoons, green peaks and sugar cane.", "", "Mauritius", "Mauritius"],
+        ["Morocco", "", "Markets, mountains, desert and surf.", "", "Morocco", "Morocco"],
+        ["Mozambique", "", "Long, warm coast with islands and reefs.", "", "Mozambique", "Mozambique"],
+        ["Namibia", "", "Red dunes, foggy coast and giant empty spaces.", "", "Namibia", "Namibia"],
+        ["Niger", "", "Sahara dunes, old mud cities and wild giraffes.", "", "Niger", "Niger"],
+        ["Nigeria", "", "Huge, loud and creative, with mountains and waterfalls too.", "", "Nigeria", "Nigeria"],
+        ["Republic of the Congo", "", "River rapids and deep forest full of gorillas.", "", "Republic of the Congo", "Republic of the Congo"],
+        ["Rwanda", "", "The land of a thousand green hills.", "", "Rwanda", "Rwanda"],
+        ["Senegal", "", "Music, beaches and a pink lake.", "", "Senegal", "Senegal"],
+        ["Seychelles", "", "Granite boulders, palm forest and perfect beaches.", "", "Seychelles", "Seychelles"],
+        ["Sierra Leone", "", "Beaches, green mountains and chimpanzee forests.", "", "Sierra Leone", "Sierra Leone"],
+        ["Somalia", "", "Africa’s longest mainland coast and ancient rock art.", "", "Somalia", "Somalia"],
+        ["South Africa", "", "Mountains by the sea, safaris and vineyards.", "", "South Africa", "South Africa"],
+        ["South Sudan", "", "Vast wetlands and one of the biggest animal migrations.", "", "South Sudan", "South Sudan"],
+        ["Sudan", "", "More pyramids than Egypt, in quiet desert.", "", "Sudan", "Sudan"],
+        ["São Tomé and Príncipe", "", "Tiny green islands of cocoa and rainforest.", "", "São Tomé and Príncipe", "São Tomé and Príncipe"],
+        ["Tanzania", "", "Kilimanjaro, the Serengeti and Zanzibar. Wow after wow.", "", "Tanzania", "Tanzania"],
+        ["Togo", "", "A thin country with hills, beaches and mud towers.", "", "Togo", "Togo"],
+        ["Tunisia", "", "Blue-and-white villages, Roman ruins and film-set desert.", "", "Tunisia", "Tunisia"],
+        ["Uganda", "", "Gorillas, crater lakes and the source of the Nile.", "", "Uganda", "Uganda"],
+        ["Zambia", "", "Victoria Falls, wild rivers and walking safaris.", "", "Zambia", "Zambia"],
+        ["Zimbabwe", "", "Stone cities, balancing rocks and great wildlife.", "", "Zimbabwe", "Zimbabwe"],
+        ["Afghanistan", "", "High mountains, blue lakes and very old valleys.", "", "Afghanistan", "Afghanistan"],
+        ["Armenia", "", "Ancient monasteries in big mountain scenery.", "", "Armenia", "Armenia"],
+        ["Azerbaijan", "", "Fire, mud volcanoes and mountain villages.", "", "Azerbaijan", "Azerbaijan"],
+        ["Bahrain", "", "A small island country with pearls and forts.", "", "Bahrain", "Bahrain"],
+        ["Bangladesh", "", "Rivers, tea gardens and tigers.", "", "Bangladesh", "Bangladesh"],
+        ["Bhutan", "", "Himalayan forest, monasteries and calm.", "", "Bhutan", "Bhutan"],
+        ["Brunei", "", "A small, rich country that’s mostly rainforest.", "", "Brunei", "Brunei"],
+        ["Cambodia", "", "Jungle temples, rivers and quiet islands.", "", "Cambodia", "Cambodia"],
+        ["China", "", "Rainbow mountains, stone forests and a very long wall.", "", "China", "China"],
+        ["Georgia", "", "Mountain churches, green valleys and amazing food.", "", "Georgia", "Georgia"],
+        ["India", "", "Everything at once: Himalaya, palaces, beaches and tigers.", "", "India", "India"],
+        ["Indonesia", "", "Thousands of islands, volcanoes and coral seas.", "", "Indonesia", "Indonesia"],
+        ["Iran", "", "Tiled mosques, deserts and ancient cities.", "", "Iran", "Iran"],
+        ["Iraq", "", "Where some of the first cities began.", "", "Iraq", "Iraq"],
+        ["Israel", "", "Old cities, desert and the Dead Sea.", "", "Israel", "Israel"],
+        ["Japan", "", "Mountains, shrines, forests and neon cities.", "", "Japan", "Japan"],
+        ["Jordan", "", "A pink stone city and a red desert.", "", "Jordan", "Jordan"],
+        ["Kazakhstan", "", "Giant steppe, canyons and mountain lakes.", "", "Kazakhstan", "Kazakhstan"],
+        ["Kuwait", "", "Futuristic towers and a quiet desert.", "", "Kuwait", "Kuwait"],
+        ["Kyrgyzstan", "", "Summer pastures, yurts and huge mountains.", "", "Kyrgyzstan", "Kyrgyzstan"],
+        ["Laos", "", "Slow rivers, waterfalls and golden temples.", "", "Laos", "Laos"],
+        ["Lebanon", "", "Mountains and sea less than an hour apart.", "", "Lebanon", "Lebanon"],
+        ["Malaysia", "", "Rainforest, islands and tea hills.", "", "Malaysia", "Malaysia"],
+        ["Maldives", "", "Tiny islands, lagoons and total quiet.", "", "Maldives", "Maldives"],
+        ["Mongolia", "", "Open steppe, horses and huge skies.", "", "Mongolia", "Mongolia"],
+        ["Myanmar", "", "Golden temples and lake villages.", "", "Myanmar", "Myanmar"],
+        ["Nepal", "", "The highest mountains on Earth.", "", "Nepal", "Nepal"],
+        ["North Korea", "", "A closed country with big, little-seen mountains.", "", "North Korea", "North Korea"],
+        ["Oman", "", "Mountains, desert, forts and turtle beaches.", "", "Oman", "Oman"],
+        ["Pakistan", "", "Giant peaks, apricot valleys and old forts.", "", "Pakistan", "Pakistan"],
+        ["Palestine", "", "Olive hills, holy cities and ancient towns.", "", "Palestine", "Palestine"],
+        ["Philippines", "", "Over seven thousand islands of blue water.", "", "Philippines", "Philippines"],
+        ["Qatar", "", "Bold buildings between the desert and the sea.", "", "Qatar", "Qatar"],
+        ["Saudi Arabia", "", "Carved tombs, volcano craters and Red Sea reefs.", "", "Saudi Arabia", "Saudi Arabia"],
+        ["Singapore", "", "A garden city with great food.", "", "Singapore", "Singapore"],
+        ["South Korea", "", "Palaces, mountains and islands.", "", "South Korea", "South Korea"],
+        ["Sri Lanka", "", "Tea hills, beaches, trains and elephants.", "", "Sri Lanka", "Sri Lanka"],
+        ["Syria", "", "Very old cities and castles.", "", "Syria", "Syria"],
+        ["Taiwan", "", "Marble gorges, night markets and hot springs.", "", "Taiwan", "Taiwan"],
+        ["Tajikistan", "", "High roads through the Pamir mountains.", "", "Tajikistan", "Tajikistan"],
+        ["Thailand", "", "Temples, jungle and island beaches.", "", "Thailand", "Thailand"],
+        ["Timor-Leste", "", "Reefs, hills and very few crowds.", "", "Timor-Leste", "Timor-Leste"],
+        ["Turkey", "", "Balloons, ruins, bazaars and warm coves.", "", "Turkey", "Turkey"],
+        ["Turkmenistan", "", "Desert, marble and a crater on fire.", "", "Turkmenistan", "Turkmenistan"],
+        ["United Arab Emirates", "", "Skyscrapers, dunes and mountain pools.", "", "United Arab Emirates", "United Arab Emirates"],
+        ["Uzbekistan", "", "Blue-tiled Silk Road cities.", "", "Uzbekistan", "Uzbekistan"],
+        ["Vietnam", "", "Bays, rice terraces and lantern-lit towns.", "", "Vietnam", "Vietnam"],
+        ["Yemen", "", "Tower houses and alien-looking trees.", "", "Yemen", "Yemen"],
+        ["Belarus", "", "Flat forests, lakes and castles.", "", "Belarus", "Belarus"],
+        ["Russia", "", "The biggest country on Earth, from taiga to volcanoes.", "", "Russia", "Russia"],
+        ["Ukraine", "", "Golden domes, the Carpathians and wide plains.", "", "Ukraine", "Ukraine"],
+        ["Antigua and Barbuda", "", "A beach for every day of the year.", "", "Antigua and Barbuda", "Antigua and Barbuda"],
+        ["Bahamas", "", "Swimming pigs, sandbars and electric-blue water.", "", "Bahamas", "Bahamas"],
+        ["Barbados", "", "Easy-going island with surf, caves and rum.", "", "Barbados", "Barbados"],
+        ["Belize", "", "Reef, rainforest and Maya ruins.", "", "Belize", "Belize"],
+        ["Canada", "", "Turquoise lakes, endless forest and huge mountains.", "", "Canada", "Canada"],
+        ["Costa Rica", "", "Rainforest, volcanoes and sloths.", "", "Costa Rica", "Costa Rica"],
+        ["Cuba", "", "Classic cars, music and beaches.", "", "Cuba", "Cuba"],
+        ["Dominica", "", "The nature island, with rivers, hot springs and whales.", "", "Dominica", "Dominica"],
+        ["Dominican Republic", "", "Beaches, waterfalls and the Caribbean’s highest mountain.", "", "Dominican Republic", "Dominican Republic"],
+        ["El Salvador", "", "Small, with volcanoes and great surf.", "", "El Salvador", "El Salvador"],
+        ["Grenada", "", "The spice island, with waterfalls and calm bays.", "", "Grenada", "Grenada"],
+        ["Guatemala", "", "Maya temples, volcanoes and highland lakes.", "", "Guatemala", "Guatemala"],
+        ["Haiti", "", "Mountains, art and a giant hilltop fortress.", "", "Haiti", "Haiti"],
+        ["Honduras", "", "Maya ruins, reefs and cloud forest.", "", "Honduras", "Honduras"],
+        ["Jamaica", "", "Reggae, waterfalls and misty mountains.", "", "Jamaica", "Jamaica"],
+        ["Mexico", "", "Pyramids, canyons, cenotes and beaches.", "", "Mexico", "Mexico"],
+        ["Nicaragua", "", "Lakes, volcanoes and colonial towns.", "", "Nicaragua", "Nicaragua"],
+        ["Panama", "", "A canal, cloud forest and island life.", "", "Panama", "Panama"],
+        ["St. Kitts and Nevis", "", "Two green volcanic islands with a slow pace.", "", "St. Kitts and Nevis", "St. Kitts and Nevis"],
+        ["St. Lucia", "", "Two pointed peaks above the sea.", "", "St. Lucia", "St. Lucia"],
+        ["St. Vincent and Grenadines", "", "A volcano and a string of sailing islands.", "", "St. Vincent and Grenadines", "St. Vincent and Grenadines"],
+        ["Trinidad and Tobago", "", "Carnival, rainforest and wild birds.", "", "Trinidad and Tobago", "Trinidad and Tobago"],
+        ["United States", "", "Canyons, forests, coasts and big cities.", "", "United States", "United States"],
+        ["Greenland", "", "Icebergs, colourful houses and total quiet.", "", "Greenland", "Greenland"],
+        ["Puerto Rico", "", "Glowing bays, rainforest and old forts.", "", "Puerto Rico", "Puerto Rico"],
+        ["Argentina", "", "Glaciers, wine, waterfalls and tango.", "", "Argentina", "Argentina"],
+        ["Bolivia", "", "Salt flats, high lakes and jungle.", "", "Bolivia", "Bolivia"],
+        ["Brazil", "", "Rainforest, beaches and giant waterfalls.", "", "Brazil", "Brazil"],
+        ["Chile", "", "Desert at the top, glaciers at the bottom.", "", "Chile", "Chile"],
+        ["Colombia", "", "Coffee hills, Caribbean coast and rainbow rivers.", "", "Colombia", "Colombia"],
+        ["Ecuador", "", "Volcanoes, cloud forest and the Galápagos.", "", "Ecuador", "Ecuador"],
+        ["Guyana", "", "Wild rainforest and one incredible waterfall.", "", "Guyana", "Guyana"],
+        ["Paraguay", "", "Rivers, ruins and wild plains.", "", "Paraguay", "Paraguay"],
+        ["Peru", "", "Inca cities, rainbow mountains and the Amazon.", "", "Peru", "Peru"],
+        ["Suriname", "", "Almost all rainforest, with a wooden capital.", "", "Suriname", "Suriname"],
+        ["Uruguay", "", "Easy beaches, cowboys and calm towns.", "", "Uruguay", "Uruguay"],
+        ["Venezuela", "", "The world’s tallest waterfall and flat-topped mountains.", "", "Venezuela", "Venezuela"],
+        ["Australia", "", "Reef, red desert and beaches forever.", "", "Australia", "Australia"],
+        ["Fiji", "", "Hundreds of islands and a big warm welcome.", "", "Fiji", "Fiji"],
+        ["Kiribati", "", "Low coral islands, among the first to see each new day.", "", "Kiribati", "Kiribati"],
+        ["Marshall Islands", "", "Ribbons of coral with old wrecks below.", "", "Marshall Islands", "Marshall Islands"],
+        ["Micronesia", "", "Stone cities and sunken ships.", "", "Micronesia", "Micronesia"],
+        ["Nauru", "", "The smallest island country, easy to circle in a day.", "", "Nauru", "Nauru"],
+        ["New Zealand", "", "Fjords, green hills and film-set mountains.", "", "New Zealand", "New Zealand"],
+        ["Palau", "", "Mushroom-shaped islands in clear lagoons.", "", "Palau", "Palau"],
+        ["Papua New Guinea", "", "Mountains, reefs and hundreds of cultures.", "", "Papua New Guinea", "Papua New Guinea"],
+        ["Samoa", "", "Lagoons, waterfalls and a gentle pace.", "", "Samoa", "Samoa"],
+        ["Solomon Islands", "", "Lagoons, reefs and wartime wrecks.", "", "Solomon Islands", "Solomon Islands"],
+        ["Tonga", "", "Whales, reefs and a proud kingdom.", "", "Tonga", "Tonga"],
+        ["Tuvalu", "", "One of the smallest, quietest countries anywhere.", "", "Tuvalu", "Tuvalu"],
+        ["Vanuatu", "", "Volcanoes, blue holes and land diving.", "", "Vanuatu", "Vanuatu"],
+        ["French Polynesia", "", "Lagoons, sharp green peaks and houses over the water.", "", "French Polynesia", "French Polynesia"],
       ] },
     ];
 
     // ---------- Everything to do (Explore) ----------
     // Built from THING_GROUPS (home + out in town) plus MOVIES.
+    const AREA_COUNTRIES = {
+      "Asia": ["Afghanistan", "Armenia", "Azerbaijan", "Bahrain", "Bangladesh", "Bhutan", "Brunei", "Cambodia", "China", "Georgia", "India", "Indonesia", "Iran", "Iraq", "Israel", "Japan", "Jordan", "Kazakhstan", "Kuwait", "Kyrgyzstan", "Laos", "Lebanon", "Malaysia", "Maldives", "Mongolia", "Myanmar", "Nepal", "North Korea", "Oman", "Pakistan", "Palestine", "Philippines", "Qatar", "Saudi Arabia", "Singapore", "South Korea", "Sri Lanka", "Syria", "Taiwan", "Tajikistan", "Thailand", "Timor-Leste", "Turkey", "Turkmenistan", "United Arab Emirates", "Uzbekistan", "Vietnam", "Yemen"],
+      "Africa": ["Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cameroon", "Cape Verde", "Central African Republic", "Chad", "Comoros", "DR Congo", "Djibouti", "Egypt", "Equatorial Guinea", "Eritrea", "Eswatini", "Ethiopia", "Gabon", "Gambia", "Ghana", "Guinea", "Guinea-Bissau", "Ivory Coast", "Kenya", "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Mali", "Mauritania", "Mauritius", "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Republic of the Congo", "Rwanda", "Senegal", "Seychelles", "Sierra Leone", "Somalia", "South Africa", "South Sudan", "Sudan", "São Tomé and Príncipe", "Tanzania", "Togo", "Tunisia", "Uganda", "Zambia", "Zimbabwe"],
+      "North America": ["Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Canada", "Costa Rica", "Cuba", "Dominica", "Dominican Republic", "El Salvador", "Greenland", "Grenada", "Guatemala", "Haiti", "Honduras", "Jamaica", "Mexico", "Nicaragua", "Panama", "Puerto Rico", "St. Kitts and Nevis", "St. Lucia", "St. Vincent and Grenadines", "Trinidad and Tobago", "United States"],
+      "South America": ["Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"],
+      "Oceania": ["Australia", "Fiji", "French Polynesia", "Kiribati", "Marshall Islands", "Micronesia", "Nauru", "New Zealand", "Palau", "Papua New Guinea", "Samoa", "Solomon Islands", "Tonga", "Tuvalu", "Vanuatu"],
+      "Europe": ["Belarus", "Russia", "Ukraine"],
+    };
+    const AREAS = ["Europe", "Africa", "Asia", "North America", "South America", "Oceania"];
+    const AREA_OF = new Map(Object.entries(AREA_COUNTRIES).flatMap(([a, list]) => list.map((c) => [c, a])));
+    // The map counts the UK as one country, while places are listed under its four nations
+    const UK = "United Kingdom";
+    const UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"];
+    const isIn = (t, country) => (country === UK ? UK_NATIONS.includes(t.country) : t.country === country);
+    // Never suggested unless someone picks the country, and always shown with a warning
+    const CAUTION = new Set(["Afghanistan", "Belarus", "Burkina Faso", "Central African Republic", "Chad", "DR Congo", "Haiti", "Iran", "Iraq", "Israel", "Lebanon", "Libya", "Mali", "Myanmar", "Niger", "North Korea", "Palestine", "Russia", "Somalia", "South Sudan", "Sudan", "Syria", "Ukraine", "Venezuela", "Yemen"]);
+    const CAUTION_NOTE = "Check official travel advice first. Some or all of this country may not be safe to visit.";
     const THING_GROUP_BY_ID = new Map(THING_GROUPS.map((g) => [g.id, g]));
     const THINGS = [];
     THING_GROUPS.forEach((g) => {
@@ -10629,6 +11575,7 @@
           emoji,
           query: query || "",
           country: country || "",
+          area: country ? AREA_OF.get(country) || "Europe" : "",
         });
       });
     });
@@ -10652,19 +11599,20 @@
       });
     });
     const THING_BY_ID = new Map(THINGS.map((x) => [x.id, x]));
-    const EU_THINGS = THINGS.filter((t) => t.where === "europe");
-    const EU_GROUPS = THING_GROUPS.filter((g) => g.where === "europe").map((g) => g.id);
-    const EU_NATURE = ["meadows", "taiga", "calmlakes", "mountains", "hills", "waterfalls", "forests", "beaches", "lakes", "wild"];
-    const EU_COUNTRIES = [...new Set(EU_THINGS.map((t) => t.country))].sort();
-    const WHERE_LABEL = { home: "At home", out: "Out in town", europe: "Europe" };
+    const PLACES = THINGS.filter((t) => t.where === "world");
+    const PLACE_GROUPS = THING_GROUPS.filter((g) => g.where === "world").map((g) => g.id);
+    const NATURE_GROUPS = ["meadows", "taiga", "calmlakes", "mountains", "hills", "waterfalls", "forests", "beaches", "lakes", "wild"];
+    const PLACE_COUNTRIES = [...new Set(PLACES.map((t) => t.country)), UK].sort();
+    const WHERE_LABEL = { home: "At home", out: "Out in town", world: "World" };
 
     // Three stops in one country: somewhere to stay, then the places that fit what was asked for.
     let lastTripKey = "";
-    function planTrip(country, wanted) {
-      const nature = wanted && wanted.length ? wanted.filter((g) => g !== "countries") : EU_NATURE;
-      const inCountry = (c) => EU_THINGS.filter((t) => t.country === c && t.group !== "countries");
+    function planTrip(country, wanted, area) {
+      if (country === UK) country = shuffle(UK_NATIONS.slice())[0];
+      const nature = wanted && wanted.length ? wanted.filter((g) => g !== "countries") : NATURE_GROUPS;
+      const inCountry = (c) => PLACES.filter((t) => t.country === c && t.group !== "countries");
       const fits = (c) => inCountry(c).some((t) => nature.includes(t.group));
-      const choices = country ? [country] : EU_COUNTRIES.filter((c) => inCountry(c).length >= 3 && (!nature.length || fits(c)));
+      const choices = country ? [country] : PLACE_COUNTRIES.filter((c) => c !== UK && !CAUTION.has(c) && (!area || (AREA_OF.get(c) || "Europe") === area) && inCountry(c).length >= 3 && (!nature.length || fits(c)));
       const build = () => {
         const c = shuffle(choices.slice())[0];
         if (!c) return null;
@@ -10673,11 +11621,11 @@
         const take = (gs, max) => pool.forEach((t) => { if (stops.length < max && gs.includes(t.group) && !stops.includes(t)) stops.push(t); });
         take(["cities", "villages"], 1);
         const base = stops[0] || null;
-        if (nature === EU_NATURE) take(["gems"], 2);
+        if (nature === NATURE_GROUPS) take(["gems"], 2);
         take(nature, 3);
-        take(EU_NATURE.concat("gems", "landmarks"), 3);
-        take(EU_GROUPS.filter((g) => g !== "countries"), 3);
-        const about = EU_THINGS.find((t) => t.group === "countries" && t.country === c);
+        take(NATURE_GROUPS.concat("gems", "landmarks"), 3);
+        take(PLACE_GROUPS.filter((g) => g !== "countries"), 3);
+        const about = PLACES.find((t) => t.group === "countries" && t.country === c);
         if (!stops.length && about) stops.push(about); // tiny countries are one stop on their own
         return { country: c, base, stops, about };
       };
@@ -10704,7 +11652,8 @@
     let exMood = "all"; // movie mood chip when exGroup === "movies"
     let exQuick = "";   // "", "free", "quick", "friends", "solo", "rain", "eve", "bath", "bristol"
     let exQuery = "";
-    let exCountry = ""; // Europe tab only
+    let exCountry = ""; // World tab only
+    let exArea = "";    // World tab only: a continent
     let exShown = EXPLORE_PAGE;
     let exPickId = "";
     let exSheetId = "";
@@ -10753,7 +11702,8 @@
 
     function thingMatches(t) {
       if (exWhere !== "all" && t.where !== exWhere) return false;
-      if (exWhere === "europe" && exCountry && t.country !== exCountry) return false;
+      if (exWhere === "world" && exCountry && !isIn(t, exCountry)) return false;
+      if (exWhere === "world" && exArea && t.area !== exArea) return false;
       if (exGroup !== "all" && t.group !== exGroup) return false;
       if (exGroup === "movies" && exMood !== "all") {
         if (!t.movieTags || !t.movieTags.includes(exMood)) return false;
@@ -10780,7 +11730,7 @@
       }
       if (exQuery) {
         const q = exQuery.toLowerCase();
-        const hay = (t.title + " " + t.blurb + " " + t.groupLabel + " " + (t.local || "") + " " + (t.country || "") + " " + (t.tags || []).join(" ")).toLowerCase();
+        const hay = (t.title + " " + t.blurb + " " + t.groupLabel + " " + (t.local || "") + " " + (t.country || "") + " " + (t.area || "") + " " + (t.tags || []).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -10798,7 +11748,7 @@
 
     function thingMetaText(t) {
       if (t.movie) return `${t.year} · ${movieTagText(t.movie, 1)}`;
-      if (t.where === "europe") return t.country;
+      if (t.where === "world") return t.country;
       const bits = [];
       if (t.tags.includes("bath")) bits.push("Bath");
       else if (t.tags.includes("bristol")) bits.push("Bristol");
@@ -10812,7 +11762,7 @@
     function thingBadges(t) {
       if (t.movie) return t.movieTags.filter((x) => x !== "short").map((x) => MOVIE_TAG_LABEL[x]);
       const out = [t.groupLabel];
-      if (t.where === "europe") return out.concat(t.country);
+      if (t.where === "world") return out.concat(t.country);
       if (t.tags.includes("bath")) out.push("Bath");
       else if (t.tags.includes("bristol")) out.push("Bristol");
       else if (t.tags.includes("trip")) out.push("Day trip");
@@ -10831,20 +11781,26 @@
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", String(on));
       });
-      const europe = exWhere === "europe";
-      if (europe && exQuick) { exQuick = ""; renderExploreQuick(); }
-      document.getElementById("exQuick").hidden = europe;
-      const box = document.getElementById("tripBox");
-      box.hidden = !europe;
+      const abroad = exWhere === "world";
+      if (abroad && exQuick) { exQuick = ""; renderExploreQuick(); }
+      document.getElementById("exQuick").hidden = abroad;
+      document.getElementById("tripBox").hidden = !abroad;
+      const row = document.getElementById("exAreas");
+      row.hidden = !abroad;
+      const left = row.scrollLeft;
+      row.innerHTML = ["", ...AREAS].map((a) => `<button type="button" class="chip${exArea === a ? " active" : ""}" data-ex-area="${a}" aria-pressed="${exArea === a}">${a || "Everywhere"}</button>`).join("");
+      row.scrollLeft = left;
       const pick = document.getElementById("exCountry");
-      if (europe && pick.options.length < 2) {
-        EU_COUNTRIES.forEach((c) => pick.add(new Option(c, c)));
-      }
+      if (!abroad) return;
+      pick.length = 1;
+      PLACE_COUNTRIES.filter((c) => !exArea || (AREA_OF.get(c) || "Europe") === exArea)
+        .sort((a, b) => trText(a).localeCompare(trText(b), lang))
+        .forEach((c) => pick.add(new Option(c, c)));
       pick.value = exCountry;
     }
 
     function renderTrip() {
-      const trip = planTrip(exCountry, exGroup !== "all" ? [exGroup] : null);
+      const trip = planTrip(exCountry, exGroup !== "all" ? [exGroup] : null, exArea);
       const out = document.getElementById("tripOut");
       if (!trip) {
         out.innerHTML = `<p class="empty-note">No trip fits that yet. Try another country or category.</p>`;
@@ -10861,6 +11817,12 @@
         head.appendChild(about);
       }
       out.innerHTML = trip.stops.map(placeRow).join("");
+      if (CAUTION.has(trip.country)) {
+        const warn = document.createElement("span");
+        warn.className = "caution";
+        warn.textContent = CAUTION_NOTE;
+        head.appendChild(warn);
+      }
       out.prepend(head);
       hydratePictures(out);
     }
@@ -10869,8 +11831,8 @@
       const wrap = document.getElementById("exGroups");
       if (!wrap) return;
       let groups = THING_GROUPS.filter((g) => exWhere === "all" || g.where === exWhere);
-      // Only offer categories the chosen country has places in
-      if (exWhere === "europe" && exCountry) groups = groups.filter((g) => EU_THINGS.some((t) => t.group === g.id && t.country === exCountry));
+      // Only offer categories the chosen country or continent has places in
+      if (exWhere === "world" && (exCountry || exArea)) groups = groups.filter((g) => PLACES.some((t) => t.group === g.id && (!exCountry || isIn(t, exCountry)) && (!exArea || t.area === exArea)));
       if (exGroup !== "all" && !groups.some((g) => g.id === exGroup)) exGroup = "all";
       const allBtn = `<button type="button" class="chip${exGroup === "all" ? " active" : ""}" data-ex-group="all" aria-pressed="${exGroup === "all"}">Everything</button>`;
       wrap.innerHTML = allBtn + groups.map((g) =>
@@ -10995,7 +11957,7 @@
       const el = document.getElementById("exCopy");
       if (!el) return;
       const temp = parseFloat((document.getElementById("sz-bath").textContent || "").replace("°C", ""));
-      let line = `${THINGS.length} ideas — games, movies, cooking, walks, and trips all over Europe.`;
+      let line = `${THINGS.length} ideas — games, movies, cooking, walks, and trips all over the world.`;
       if (!Number.isNaN(temp) && temp <= 7) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C out, so try At home or Rainy day.`;
       else if (!Number.isNaN(temp) && temp >= 20) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C — good weather for Out in town.`;
       el.textContent = line;
@@ -11089,6 +12051,7 @@
       document.documentElement.lang = code;
       document.getElementById("langSelect").value = code;
       trTree(document.body);
+      if (exploreReady) renderExploreWhere();
     }
     (() => {
       const pick = document.getElementById("langSelect");
@@ -11248,7 +12211,7 @@
       const on = !!getTravel()[p.id];
       const where = p.territory ? "Territory" : world.continents[p.area];
       card.innerHTML = `<div><strong>${escapeHtml(p.name)}</strong><span>${on ? "Visited" : "Not visited yet"} · ${where}</span></div>`
-        + (EU_COUNTRIES.includes(p.name) ? `<button type="button" class="btn btn-ghost" data-map-ideas="${escapeHtml(p.name)}">See places</button>` : "")
+        + (PLACE_COUNTRIES.includes(p.name) ? `<button type="button" class="btn btn-ghost" data-map-ideas="${escapeHtml(p.name)}">See places</button>` : "")
         + `<button type="button" class="btn ${on ? "btn-ghost" : "btn-primary"}" data-map-set="${p.id}">${on ? "Remove" : "I’ve been here"}</button>`;
     }
     function renderMapList() {
@@ -11395,7 +12358,8 @@
         flyToPlace(worldById.get(mapPick));
         document.getElementById("mapBox").scrollIntoView({ block: "center", behavior: "smooth" });
       } else if ((b = hit("[data-map-ideas]"))) {
-        openExplore({ where: "europe", group: "all", quick: "" });
+        openExplore({ where: "world", group: "all", quick: "" });
+        exArea = "";
         exCountry = b.dataset.mapIdeas;
         exShown = EXPLORE_PAGE;
         document.getElementById("tripOut").innerHTML = "";
@@ -11450,17 +12414,23 @@
       ["Villages", ["villages"], /\bvillages?\b/],
       ["Counties and regions", ["counties"], /\bcount(y|ies)\b|\bregions?\b/],
       ["Beautiful scenery", ["meadows", "taiga", "calmlakes", "mountains", "hills", "waterfalls", "forests", "lakes", "wild"], /\bscenery\b|\bbeautiful\b|\bviews\b/],
-      ["Trips in Europe", [...EU_NATURE, "landmarks", "cities", "villages"], /\beurope\b|\babroad\b|\bholidays?\b|\btravel|\bcountr(y|ies)\b/],
+      ["Trips abroad", [...NATURE_GROUPS, "landmarks", "cities", "villages"], /\babroad\b|\bholidays?\b|\btravel|\bcountr(y|ies)\b|\b(around|in|across) the world\b/],
     );
-    const isEuTopic = (topic) => !!topic && topic.groups.some((g) => EU_GROUPS.includes(g));
-    const ASK_COUNTRY = EU_COUNTRIES.map((c) => [c, askWords(c)]).concat([
+    const isPlaceTopic = (topic) => !!topic && topic.groups.some((g) => PLACE_GROUPS.includes(g));
+    const ASK_COUNTRY = PLACE_COUNTRIES.map((c) => [c, askWords(c)]).concat([
       ["Czech Republic", " czechia "], ["Netherlands", " holland "], ["Bosnia and Herzegovina", " bosnia "], ["Vatican City", " vatican "],
+      ["United States", " usa "], ["United States", " the states "], ["United Arab Emirates", " uae "], ["United Arab Emirates", " dubai "], [UK, " uk "], [UK, " britain "], ["South Korea", " korea "], ["DR Congo", " congo "], ["Turkey", " turkiye "], ["Myanmar", " burma "], ["Eswatini", " swaziland "], ["Cape Verde", " cabo verde "], ["St. Lucia", " saint lucia "], ["French Polynesia", " tahiti "], ["United States", " hawaii "], ["Indonesia", " bali "],
     ]).sort((a, b) => b[1].length - a[1].length);
     function askCountryIn(text) {
       const hay = askWords(text);
-      const hit = ASK_COUNTRY.find((x) => hay.includes(x[1]));
+      // Some countries are also names or food, so those need "in", "to" and so on in front
+      const hit = ASK_COUNTRY.find((x) => hay.includes(x[1]) && (!ASK_NAME_LIKE.has(x[0]) || hay === x[1]
+        || ["in", "to", "visit", "visiting", "around", "of"].some((w) => hay.includes(` ${w}${x[1]}`))));
       return hit ? hit[0] : "";
     }
+    const ASK_NAME_LIKE = new Set(["Turkey", "Chad", "Jordan", "Georgia", "Guinea", "China"]);
+    const ASK_AREAS = [["Europe", /\beurope(an)?\b/], ["Africa", /(?<!south )\bafrican?\b/], ["Asia", /\basian?\b/], ["South America", /\b(south|latin) america\b/], ["North America", /\b(north|central) america\b|\bcaribbean\b/], ["Oceania", /\boceania\b|\bpacific islands?\b/]];
+    const askAreaIn = (text) => (ASK_AREAS.find((x) => x[1].test(text)) || [""])[0];
     const ASK_VIDEO = /\bvideo ?games?|\bgaming\b|\bxbox\b/;
     const ASK_GAMES = /\bgames?\b|\bplay\b/;
 
@@ -11469,16 +12439,17 @@
 
     const ASK_STOP = new Set("what whats when where which about something anything some thing things stuff want wants wanted like would could should really very just maybe with without have having from that this there then them they your youre mine need needs feel feeling feels think know doing does dont cant wont today tonight tomorrow going good nice best more else idea ideas please play playing game games time bored boring boredom find give show tell make around near little long quick free friends friend alone home outside today after school work week weekend because been were into over much many mind bits brain world".split(" "));
 
-    const askFresh = () => ({ topic: null, where: "", who: "", time: "", free: false, place: "", country: "", rain: false, eve: false, avoid: new Set(), shown: new Set(), last: [], focus: "", asked: new Set() });
+    const askFresh = () => ({ topic: null, where: "", who: "", time: "", free: false, place: "", country: "", area: "", rain: false, eve: false, avoid: new Set(), shown: new Set(), last: [], focus: "", asked: new Set() });
     let askCtx = askFresh();
     let askBusy = 0;
 
+    const ASK_PLAIN_WORDS = new Set(["Split", "Ella", "Merv", "Manu", "Lamu"]); // too easy to say by accident
     let askTitleList = null;
     function askTitles() {
       if (askTitleList) return askTitleList;
       askTitleList = [];
       THINGS.forEach((t) => {
-        if (t.group === "countries" || t.title === "Split") return;
+        if (t.group === "countries" || ASK_PLAIN_WORDS.has(t.title)) return;
         const names = new Set([t.title, t.title.split(/[:(,]/)[0], t.title.replace(/^Marvel[’']s /, "")]);
         names.forEach((n) => {
           const w = askWords(n).trim();
@@ -11503,7 +12474,7 @@
       // "Mountain lakes" and "grass in the mountains" want the lake or the meadow, not a bare peak
       if (/\bmountain lakes?\b/.test(text) || hits.some((x) => x[1][0] === "meadows")) hits = hits.filter((x) => x[1][0] !== "mountains" || x[1].length > 1);
       // "Calm mountains" or "a trip to a waterfall" is about the place, not the other word
-      const places = hits.filter((h) => isEuTopic({ groups: h[1] }));
+      const places = hits.filter((h) => isPlaceTopic({ groups: h[1] }));
       if (places.length) hits = places.length > 1 ? places.filter((h) => h[1].length < 6) : places;
       if (places.length && !hits.length) hits = places.slice(0, 1);
       if (hits.length) return { label: hits.map((h) => h[0]).join(" + "), groups: [...new Set(hits.flatMap((h) => h[1]))] };
@@ -11549,7 +12520,15 @@
     }
 
     const askTopicWheres = (topic) => new Set(topic.groups.map((g) => (THING_GROUP_BY_ID.get(g) || {}).where));
+    // Back to things to do here, after talking about a trip
+    function askLeaveTrip(c) {
+      c.country = "";
+      c.area = "";
+      if (isPlaceTopic(c.topic)) c.topic = null;
+    }
+
     function askSetWhere(c, where) {
+      if (c.country || c.area) askLeaveTrip(c);
       c.where = where;
       if (c.topic && !askTopicWheres(c.topic).has(where)) c.topic = null;
     }
@@ -11560,16 +12539,31 @@
       let changed = neg.changed;
       const where = askWhereIn(rest);
       if (where) { askSetWhere(c, where); changed = true; }
+      const local = /\bbristol\b/.test(rest) ? "bristol" : /\bbath\b/.test(rest) && !/\b(a|the|hot|bubble) bath\b/.test(rest) ? "bath" : "";
+      if (local) {
+        c.place = local;
+        askLeaveTrip(c);
+        if (!c.where && (!c.topic || askTopicWheres(c.topic).has("out"))) c.where = "out";
+        changed = true;
+      }
       const topic = askTopicsIn(rest);
       const country = askCountryIn(rest);
+      const area = country ? "" : askAreaIn(rest);
       if (country) {
         c.country = country;
+        c.area = "";
         c.where = "";
-        if (!isEuTopic(c.topic)) c.topic = null;
+        if (!isPlaceTopic(c.topic)) c.topic = null;
         changed = true;
-      } else if (topic && !isEuTopic(topic)) c.country = "";
-      if (isEuTopic(topic)) c.where = "";
-      if (topic && !(country && !isEuTopic(topic))) {
+      } else if (area) {
+        c.area = area;
+        c.country = "";
+        c.where = "";
+        if (!isPlaceTopic(c.topic)) c.topic = null;
+        changed = true;
+      } else if (topic && !isPlaceTopic(topic)) { c.country = ""; c.area = ""; }
+      if (isPlaceTopic(topic)) c.where = "";
+      if (topic && !((country || area) && !isPlaceTopic(topic))) {
         // "play something with my brother" shouldn't wipe out "PS5 games" from a moment ago
         const vague = topic.ask === "game" && c.topic && c.topic.groups.every((g) => ASK_GAME_GROUPS.includes(g));
         if (!vague) {
@@ -11585,8 +12579,6 @@
       if (mins ? Number(mins[1]) <= 45 : /\bquick|\bhalf an hour\b|\bshort\b/.test(rest)) { c.time = "quick"; changed = true; }
       else if (mins || /\ball (day|afternoon|evening)\b|\bhours\b|\bages\b|\bwhole day\b/.test(rest)) { c.time = "long"; changed = true; }
       if (/\b(skint|broke|cheap)\b|(^|[^m] )free\b(?! (all|this|today|tonight|until|now|time|after|on))/.test(rest) && !/\bi'?m free\b/.test(rest)) { c.free = true; changed = true; }
-      if (/\bbristol\b/.test(rest)) { c.place = "bristol"; changed = true; }
-      else if (/\bbath\b/.test(rest) && !/\b(a|the|hot|bubble) bath\b/.test(rest)) { c.place = "bath"; changed = true; }
       if (/\brain(ing|y)?\b|\bpouring\b/.test(rest)) { c.rain = true; changed = true; }
       if (/\btonight\b|\bthis evening\b/.test(rest)) { c.eve = true; changed = true; }
       return { changed, rest };
@@ -11609,21 +12601,22 @@
       ["place", "in that city", (t, c) => !c.place || t.where === "home" || !["bath", "bristol", "trip"].some((p) => p !== c.place && t.tags.includes(p)) || t.tags.includes(c.place)],
       ["who", "right for that many people", (t, c) => !c.who || (c.who === "solo" ? !t.tags.includes("friends") || t.tags.includes("solo") : !t.tags.includes("solo") || t.tags.includes("friends"))],
       ["rain", "rain-proof", (t, c) => !c.rain || (t.where === "home" && t.group !== "doorstep") || t.tags.includes("rain")],
-      ["where", "in the right place", (t, c) => !c.where || t.where === c.where || t.where === "europe"],
-      ["country", "in that country", (t, c) => !c.country || t.country === c.country],
+      ["where", "in the right place", (t, c) => !c.where || t.where === c.where || t.where === "world"],
+      ["country", "in that country", (t, c) => !c.country || isIn(t, c.country)],
+      ["area", "on that continent", (t, c) => !c.area || t.area === c.area],
     ];
     // Evening, rain and who's coming only make sense for local ideas
     const ASK_LOCAL_RULES = new Set(["time", "eve", "place", "who", "rain"]);
 
     function askPick(c, groups, n) {
       // Trips only come up when someone asks for one, so "I'm bored" doesn't suggest Iceland
-      const trips = !!c.country || !!(groups && groups.some((g) => EU_GROUPS.includes(g)));
-      const base = THINGS.filter((t) => !c.avoid.has(t.group) && (!groups || groups.includes(t.group)) && (t.where === "europe") === trips);
+      const trips = !!c.country || !!c.area || !!(groups && groups.some((g) => PLACE_GROUPS.includes(g)));
+      const base = THINGS.filter((t) => !c.avoid.has(t.group) && (!groups || groups.includes(t.group)) && (t.where === "world") === trips && (!CAUTION.has(t.country) || t.country === c.country));
       const dropped = [];
       let pool = [];
       for (let skip = 0; skip <= ASK_RULES.length; skip++) {
         const rules = ASK_RULES.slice(skip);
-        pool = base.filter((t) => rules.every((r) => (t.where === "europe" && ASK_LOCAL_RULES.has(r[0])) || r[2](t, c)));
+        pool = base.filter((t) => rules.every((r) => (t.where === "world" && ASK_LOCAL_RULES.has(r[0])) || r[2](t, c)));
         if (pool.length) break;
         const rule = ASK_RULES[skip];
         if (rule && c[rule[0]]) dropped.push(rule[1]);
@@ -11656,12 +12649,12 @@
           else if (blurb.includes(` ${stem} `) || blurb.includes(` ${w} `)) s += 1;
         });
         return { t, s };
-      }).filter((x) => x.s && !c.avoid.has(x.t.group) && (x.s > 1 || x.t.where !== "europe")).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.t);
+      }).filter((x) => x.s && !c.avoid.has(x.t.group) && (x.s > 1 || x.t.where !== "world")).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.t);
     }
 
     function askQuestion(c) {
-      if (isEuTopic(c.topic) || c.country) {
-        if (!c.country && !c.asked.has("country")) { c.asked.add("country"); return ["Any country in mind?", ["Iceland", "Italy", "Norway", "Romania", "Plan me a trip"]]; }
+      if (isPlaceTopic(c.topic) || c.country || c.area) {
+        if (!c.country && !c.asked.has("country")) { c.asked.add("country"); return ["Any country in mind?", ["Iceland", "Japan", "Italy", "Brazil", "Morocco", "Plan me a trip"]]; }
         return ["", ["Plan me a trip"]];
       }
       if (c.topic && c.topic.ask === "game" && !c.asked.has("game")) { c.asked.add("game"); return ["What kind of game?", [...(c.where === "out" ? [] : ["Board games", "PC games", "PS5 games"]), ...(c.where === "home" ? [] : ["Physical games", "Pokémon"])]]; }
@@ -11682,8 +12675,8 @@
       if (c.free) bits.push("free");
       if (c.place && c.where !== "home" && !(c.topic && !askTopicWheres(c.topic).has("out"))) bits.push(c.place === "bath" ? "in Bath" : "in Bristol");
       if (c.rain) bits.push("rain-proof");
-      if (c.country) return `${c.topic ? c.topic.label + " in " : ""}${c.country}`;
-      if (isEuTopic(c.topic)) return c.topic.label;
+      if (c.country || c.area) return `${c.topic ? c.topic.label + " in " : ""}${c.country || c.area}`;
+      if (isPlaceTopic(c.topic)) return c.topic.label;
       const line = bits.join(", ");
       return line ? line[0].toUpperCase() + line.slice(1) : "";
     }
@@ -11702,8 +12695,8 @@
     }
 
     function askTrip(c) {
-      if (c.topic && !isEuTopic(c.topic)) c.topic = null;
-      const trip = planTrip(c.country, isEuTopic(c.topic) && c.topic.groups.length < 6 ? c.topic.groups : null);
+      if (c.topic && !isPlaceTopic(c.topic)) c.topic = null;
+      const trip = planTrip(c.country, isPlaceTopic(c.topic) && c.topic.groups.length < 6 ? c.topic.groups : null, c.area);
       if (!trip || !trip.stops.length) return { text: "I haven’t got enough places there for a trip yet.", chips: ["Trip somewhere else", "Start again"] };
       c.last = trip.stops.map((t) => t.id);
       c.focus = "";
@@ -11711,7 +12704,7 @@
       const see = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
       const plan = trip.base ? `Stay around ${trip.base.title}${see ? `, then see ${see}` : ""}.` : trip.stops[0] === trip.about ? "It’s small enough to see in a day." : `See ${see}.`;
       return {
-        text: `${trip.country}. ${trip.about ? trip.about.blurb + " " : ""}${plan}`,
+        text: `${trip.country}. ${CAUTION.has(trip.country) ? CAUTION_NOTE + " " : ""}${trip.about ? trip.about.blurb + " " : ""}${plan}`,
         things: trip.stops,
         after: "They can be far apart, so check the map before you plan.",
         chips: [c.country ? "Another trip here" : "Another trip", "Trip somewhere else", "Mountains", "Waterfalls", "Villages"],
@@ -11759,8 +12752,8 @@
         return { text: `I’m Senzer’s idea finder, not a person or a proper AI. I look for words I know and match them to ${THINGS.length} ideas. Tell me what you like, who’s with you, how long you’ve got, or what you don’t want.`, chips: ["Games", "Going out", "Surprise me"] };
       }
 
-      if (/^(another trip( here)?|plan me a trip|trip somewhere else|anywhere( in europe)?)$/.test(bare)) {
-        if (/else|anywhere/.test(bare)) c.country = "";
+      if (/^(another trip( here)?|plan me a trip|trip somewhere else|anywhere( in (europe|the world))?)$/.test(bare)) {
+        if (/else|anywhere/.test(bare)) { c.country = ""; c.area = askAreaIn(bare); }
         return askTrip(c);
       }
 
@@ -11793,7 +12786,7 @@
       if (focus) {
         if (/\b(how much|cost|price|is it free|expensive)\b/.test(bare)) return { text: focus.tags.includes("free") ? `${focus.title} is marked as free.` : `I haven’t got a price for ${focus.title}. It isn’t marked as free, so check before you go for it.`, chips: ["Something free", "Something else"] };
         if (/\b(how long|is it quick)\b/.test(bare)) return { text: focus.tags.includes("quick") ? `${focus.title} is a quick one.` : `I haven’t got an exact time for ${focus.title}, but it isn’t marked as quick.`, chips: ["Something quick", "Something else"] };
-        if (/^where\b|\bwhere (is|can|do)\b/.test(bare)) return { text: focus.where === "europe" ? `${focus.title} is in ${focus.country}. Tap it and use the Maps link.` : focus.where === "home" ? "You can do that one at home. Tap it for links." : "Tap it and use the Maps link to find somewhere close.", things: [focus], chips: ["More like this", "Something else"] };
+        if (/^where\b|\bwhere (is|can|do)\b/.test(bare)) return { text: focus.where === "world" ? `${focus.title} is in ${focus.country}. Tap it and use the Maps link.` : focus.where === "home" ? "You can do that one at home. Tap it for links." : "Tap it and use the Maps link to find somewhere close.", things: [focus], chips: ["More like this", "Something else"] };
         if (/\b(on my own|alone|by myself|how many (people|players))\b/.test(bare) && /\?|^(can|do|is|how)\b/.test(text)) {
           const t = focus.tags;
           return { text: t.includes("friends") && !t.includes("solo") ? `${focus.title} is better with other people.` : t.includes("solo") ? `Yes, ${focus.title} works on your own.` : `${focus.title} should be fine alone or with people.`, chips: ["More like this", "Something else"] };
@@ -11803,8 +12796,8 @@
       const asking = /\?|^(what|how|tell me|whats|is|can|do you know)\b/.test(text);
       const feeling = askFeeling(text);
       const { changed, rest } = askReadInto(text, c);
-      const tripWords = /\btrips?\b|\bholidays?\b|\btravel|\beurope\b|\babroad\b|\bvisit\b/.test(rest);
-      if ((c.country && askCountryIn(rest) && (tripWords || !askTopicsIn(rest))) || (tripWords && isEuTopic(c.topic) && !/\bday trips?\b/.test(rest))) return askTrip(c);
+      const tripWords = /\btrips?\b|\bholidays?\b|\btravel|\babroad\b|\bvisit\b/.test(rest);
+      if ((((c.country && askCountryIn(rest)) || (c.area && askAreaIn(rest))) && (tripWords || !askTopicsIn(rest))) || (tripWords && isPlaceTopic(c.topic) && !/\bday trips?\b/.test(rest))) return askTrip(c);
       const named = askFindThing(rest, asking);
       if (named && !ASK_TOPICS.some((x) => askNorm(x[0]) === bare)) {
         c.topic = { label: named.groupLabel, groups: [named.group] };
@@ -11821,7 +12814,10 @@
         c.focus = found.length === 1 ? found[0].id : "";
         return { text: "Closest I’ve got to that:", things: found, chips: ["Something else", "Start again"] };
       }
-      if (/\bbored\b|\bboring\b|\bnothing to do\b/.test(bare)) return askSuggest(c, "Let’s fix that. Any of these?");
+      if (/\bbored\b|\bboring\b|\bnothing to do\b/.test(bare)) {
+        if (c.country || c.area) askLeaveTrip(c);
+        return askSuggest(c, "Let’s fix that. Any of these?");
+      }
       return { text: "I didn’t get that one. Tell me what you like, who’s with you, or how long you’ve got.", chips: ["Games", "Films", "Going out", "Surprise me"] };
     }
 
@@ -11906,7 +12902,7 @@
     function openExplore(opts) {
       if (opts) {
         if (opts.where) exWhere = opts.where;
-        if (opts.group) { exGroup = opts.group; exCountry = ""; }
+        if (opts.group) { exGroup = opts.group; exCountry = ""; exArea = ""; }
         if ("quick" in opts) exQuick = opts.quick;
         exMood = "all";
         exShown = EXPLORE_PAGE;
@@ -11949,6 +12945,9 @@
       const local = document.getElementById("movieSheetLocal");
       local.hidden = !t.local;
       local.textContent = t.local || "";
+      const caution = document.getElementById("movieSheetCaution");
+      caution.hidden = !CAUTION.has(t.country);
+      caution.textContent = CAUTION_NOTE;
 
       const linksRow = document.getElementById("movieLinksRow");
       const a1 = document.getElementById("movieTrailerLink");
@@ -12068,6 +13067,18 @@
         exGroup = "all";
         exMood = "all";
         exShown = EXPLORE_PAGE;
+        renderExploreWhere();
+        renderExploreGroups();
+        renderExplorePick();
+        renderExploreGrid();
+        return;
+      }
+      const ab = t.closest("[data-ex-area]");
+      if (ab) {
+        exArea = ab.dataset.exArea;
+        exCountry = "";
+        exShown = EXPLORE_PAGE;
+        document.getElementById("tripOut").innerHTML = "";
         renderExploreWhere();
         renderExploreGroups();
         renderExplorePick();
@@ -12305,7 +13316,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=55").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=56").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
