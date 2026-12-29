@@ -41,7 +41,7 @@
   },
   "m-les-mis-rables-2012": {
     "url": "https://upload.wikimedia.org/wikipedia/en/b/b0/Les-miserables-movie-poster1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "page": "Les Mis\u00e9rables (2012 film)"
+    "page": "Les Misérables (2012 film)"
   },
   "m-harry-potter-and-the-philosopher-s-stone-2001": {
     "url": "https://upload.wikimedia.org/wikipedia/en/7/7a/Harry_Potter_and_the_Philosopher%27s_Stone_banner.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -949,7 +949,7 @@
   },
   "sort-18-write-a-first-cv": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Resume.pdf/page1-500px-Resume.pdf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "page": "R\u00e9sum\u00e9"
+    "page": "Résumé"
   },
   "sort-20-sort-your-bookshelf": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Interior_of_Biblioth%C3%A8que_Mazarine_003.JPG/500px-Interior_of_Biblioth%C3%A8que_Mazarine_003.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2326,5 +2326,470 @@
   "season-12-heritage-open-days": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/EnglishHeritageLogo.svg/500px-EnglishHeritageLogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "page": "English Heritage"
+  },
+  "boardgames-0-catan": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Catan-2015-boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Catan"
+  },
+  "boardgames-1-ticket-to-ride": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/9/92/Ticket_to_Ride_Board_Game_Box_EN.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Ticket to Ride (board game)"
+  },
+  "boardgames-2-carcassonne": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/5e/Carcassonne-game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Carcassonne (board game)"
+  },
+  "boardgames-3-codenames": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Codenames_board_game.jpg/500px-Codenames_board_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Codenames (board game)"
+  },
+  "boardgames-4-uno": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/UNO_Logo.svg/500px-UNO_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Uno (card game)",
+    "fit": "logo"
+  },
+  "boardgames-5-dobble": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Dobble_jeu.jpg/500px-Dobble_jeu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dobble"
+  },
+  "boardgames-6-monopoly": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monopoly_board_on_white_bg.jpg/500px-Monopoly_board_on_white_bg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Monopoly (game)"
+  },
+  "boardgames-7-cluedo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Cluedo_Clue_pack_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Cluedo",
+    "fit": "logo"
+  },
+  "boardgames-8-scrabble": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scrabble_game_in_progress.jpg/500px-Scrabble_game_in_progress.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Scrabble"
+  },
+  "boardgames-9-exploding-kittens": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a6/Exploding_Kittens.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Exploding Kittens"
+  },
+  "boardgames-10-pandemic": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/3/36/Pandemic_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Pandemic (board game)"
+  },
+  "boardgames-11-azul": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/23/Picture_of_Azul_game_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Azul (board game)"
+  },
+  "boardgames-12-splendor": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/2e/BoardGameSplendorLogoFairUse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Splendor (game)",
+    "fit": "logo"
+  },
+  "boardgames-13-king-of-tokyo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Deskohran%C3%AD_2012_-_6869.JPG/500px-Deskohran%C3%AD_2012_-_6869.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "King of Tokyo"
+  },
+  "boardgames-14-dixit": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dixitgame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Dixit (board game)"
+  },
+  "boardgames-15-risk": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Amsterdam_-_Risk_players_-_1136_%28cropped%29.jpg/500px-Amsterdam_-_Risk_players_-_1136_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Risk (game)"
+  },
+  "boardgames-16-jenga": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Jenga_brand_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Jenga",
+    "fit": "logo"
+  },
+  "boardgames-17-connect-4": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Connect-four.jpg/500px-Connect-four.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Connect Four"
+  },
+  "boardgames-18-draughts": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/CheckersStandard.jpg/500px-CheckersStandard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Checkers"
+  },
+  "boardgames-19-backgammon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Backgammon_lg.png/500px-Backgammon_lg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Backgammon"
+  },
+  "boardgames-20-battleship": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Hra_n%C3%A1mo%C5%99n%C3%AD_bitva_%281%29.jpg/500px-Hra_n%C3%A1mo%C5%99n%C3%AD_bitva_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Battleship (game)"
+  },
+  "boardgames-21-twister": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/E3_2011_-_IndieCade_Twister_race_%285831107414%29.jpg/500px-E3_2011_-_IndieCade_Twister_race_%285831107414%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Twister (game)"
+  },
+  "boardgames-22-dungeons-dragons-starter-adv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/D%26D_Game_1.jpg/500px-D%26D_Game_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dungeons & Dragons"
+  },
+  "boardgames-23-solo-board-game": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/c/c3/3d-wingspan-768x752.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Wingspan (board game)"
+  },
+  "pcgames-0-minecraft": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Minecraft_Logo_%28higher_quality%29.png/500px-Minecraft_Logo_%28higher_quality%29.png",
+    "page": "Minecraft",
+    "fit": "logo"
+  },
+  "pcgames-1-stardew-valley": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/fd/Logo_of_Stardew_Valley.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Stardew Valley",
+    "fit": "top"
+  },
+  "pcgames-2-terraria": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/1/1a/Terraria_Steam_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Terraria",
+    "fit": "top"
+  },
+  "pcgames-3-portal-2": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/f9/Portal2cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Portal 2",
+    "fit": "top"
+  },
+  "pcgames-4-rocket-league": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rocket_League_coverart.jpg/500px-Rocket_League_coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Rocket League",
+    "fit": "top"
+  },
+  "pcgames-5-fall-guys": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/9/90/Fall_Guys_Lick_of_Paint_2025_keyart.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Fall Guys",
+    "fit": "top"
+  },
+  "pcgames-6-roblox": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Roblox_Logo_2022.svg/500px-Roblox_Logo_2022.svg.png",
+    "page": "Roblox",
+    "fit": "logo"
+  },
+  "pcgames-7-among-us": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/9/9a/Among_Us_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Among Us",
+    "fit": "top"
+  },
+  "pcgames-8-the-sims-4": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/7f/Sims4_Rebrand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "The Sims 4",
+    "fit": "top"
+  },
+  "pcgames-9-hollow-knight": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Hollow Knight",
+    "fit": "top"
+  },
+  "pcgames-10-celeste": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Celeste_box_art_full.png/500px-Celeste_box_art_full.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Celeste (video game)",
+    "fit": "top"
+  },
+  "pcgames-11-balatro": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/8/89/Balatro_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Balatro",
+    "fit": "top"
+  },
+  "pcgames-12-slay-the-spire": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/b7/Slay_the_spire_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Slay the Spire",
+    "fit": "top"
+  },
+  "pcgames-13-civilization-vi": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/3/3b/Civilization_VI_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Civilization VI",
+    "fit": "top"
+  },
+  "pcgames-14-cities-skylines": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/58/Cities_Skylines_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Cities: Skylines",
+    "fit": "top"
+  },
+  "pcgames-15-factorio": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/08/Factorio_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Factorio",
+    "fit": "top"
+  },
+  "pcgames-16-subnautica": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/6d/Subnautica_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Subnautica",
+    "fit": "top"
+  },
+  "pcgames-17-age-of-empires-ii": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/56/Age_of_Empires_II_-_The_Age_of_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Age of Empires II",
+    "fit": "top"
+  },
+  "pcgames-18-euro-truck-simulator-2": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/0e/Euro_Truck_Simulator_2_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Euro Truck Simulator 2",
+    "fit": "top"
+  },
+  "pcgames-19-planet-coaster": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/60/Planet_coaster_box.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Planet Coaster",
+    "fit": "top"
+  },
+  "pcgames-20-football-manager": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/e/e2/Football_Manager_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Football Manager 2024",
+    "fit": "top"
+  },
+  "pcgames-21-try-a-free-demo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/Steam_%28service%29.png/500px-Steam_%28service%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Steam (service)",
+    "fit": "top"
+  },
+  "ps5-0-astro-s-playroom": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/c/c6/Astro%27s_Playroom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Astro's Playroom",
+    "fit": "top"
+  },
+  "ps5-1-astro-bot": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Astro Bot",
+    "fit": "top"
+  },
+  "ps5-2-marvel-s-spider-man-2": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/0f/SpiderMan2PS5BoxArt.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Marvel's Spider-Man 2",
+    "fit": "top"
+  },
+  "ps5-3-spider-man-miles-morales": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Spider-Man_Miles_Morales.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Marvel's Spider-Man: Miles Morales",
+    "fit": "top"
+  },
+  "ps5-4-ratchet-clank-rift-apart": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Ratchet_%26_Clank_-_Rift_Apart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Ratchet & Clank: Rift Apart",
+    "fit": "top"
+  },
+  "ps5-5-sackboy-a-big-adventure": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/bc/Sackboy_-_A_Big_Adventure_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Sackboy: A Big Adventure",
+    "fit": "top"
+  },
+  "ps5-6-it-takes-two": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/aa/It_Takes_Two_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "It Takes Two (video game)",
+    "fit": "top"
+  },
+  "ps5-7-split-fiction": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/4/40/Split_Fiction_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Split Fiction",
+    "fit": "top"
+  },
+  "ps5-8-overcooked-all-you-can-eat": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/69/Overcooked_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Overcooked",
+    "fit": "top"
+  },
+  "ps5-9-gran-turismo-7": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Gran Turismo 7",
+    "fit": "top"
+  },
+  "ps5-10-ea-sports-fc-tournament": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/b3/EA_FC24_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "EA Sports FC 24",
+    "fit": "top"
+  },
+  "ps5-11-nba-2k": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/4/48/NBA_2K24_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "NBA 2K24",
+    "fit": "top"
+  },
+  "ps5-12-fortnite": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FortniteLogo.svg/500px-FortniteLogo.svg.png",
+    "page": "Fortnite",
+    "fit": "logo"
+  },
+  "ps5-13-stray": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/f1/Stray_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Stray (video game)",
+    "fit": "top"
+  },
+  "ps5-14-hogwarts-legacy": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/fb/Hogwarts_legacyboxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Hogwarts Legacy",
+    "fit": "top"
+  },
+  "ps5-15-horizon-forbidden-west": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/69/Horizon_Forbidden_West_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Horizon Forbidden West",
+    "fit": "top"
+  },
+  "ps5-16-lego-star-wars-the-skywalker": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/0a/Lego_Star_Wars_The_Skywalker_Saga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Lego Star Wars: The Skywalker Saga",
+    "fit": "top"
+  },
+  "ps5-17-elden-ring": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Elden Ring",
+    "fit": "top"
+  },
+  "ps5-18-tetris-effect": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/ae/Tetris_Effect_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Tetris Effect",
+    "fit": "top"
+  },
+  "ps5-19-photo-mode-challenge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/500px-Black_and_white_Playstation_5_base_edition_with_controller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "PlayStation 5",
+    "fit": "logo"
+  },
+  "physical-0-tag-properly": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jongensspelen_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Tag (game)"
+  },
+  "physical-1-capture-the-flag": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Boys_Playing_Capture_the_Flag_%2814980437786%29.jpg/500px-Boys_Playing_Capture_the_Flag_%2814980437786%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Capture the flag"
+  },
+  "physical-2-hide-and-seek-in-the-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Meyerheim_Versteckspiel.jpg/500px-Meyerheim_Versteckspiel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hide-and-seek"
+  },
+  "physical-3-kick-the-can": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Discarded_beverage_can_%2829573613%29.jpg/500px-Discarded_beverage_can_%2829573613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kick the can"
+  },
+  "physical-4-stuck-in-the-mud": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jongensspelen_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Tag (game)"
+  },
+  "physical-5-rounders": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Game_of_rounders_on_Christmas_Day_at_Baroona%2C_Glamorgan_Vale%2C_1913.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Rounders"
+  },
+  "physical-6-frisbee": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Frisbee_090719.jpg/500px-Frisbee_090719.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Frisbee"
+  },
+  "physical-7-ultimate-frisbee": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/James_White_Flick.jpg/500px-James_White_Flick.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Ultimate frisbee"
+  },
+  "physical-8-disc-golf": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Disc_golf_WTDGC_Varazdin_Croatia_08.jpg/500px-Disc_golf_WTDGC_Varazdin_Croatia_08.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Disc golf"
+  },
+  "physical-9-dodgeball": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Dodgeball_%28cropped%29.jpg/500px-Dodgeball_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Dodgeball"
+  },
+  "physical-10-boules-or-p-tanque": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Petanque_on_a_beach_of_Nice.jpg/500px-Petanque_on_a_beach_of_Nice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pétanque"
+  },
+  "physical-11-m-lkky": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/M%C3%B6lkky_game.jpg/500px-M%C3%B6lkky_game.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Mölkky"
+  },
+  "physical-12-kubb": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/US_National_Kubb_Championship.jpg/500px-US_National_Kubb_Championship.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kubb"
+  },
+  "physical-13-roundnet-spikeball": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Roundnet_Spike.jpg/500px-Roundnet_Spike.jpg",
+    "page": "Roundnet"
+  },
+  "physical-14-badminton-without-a-court": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Olympics_2012_Mixed_Doubles_Final.jpg/500px-Olympics_2012_Mixed_Doubles_Final.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Badminton"
+  },
+  "physical-15-skipping-games": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ghanaian_kid_%28skipping_rope%29_06_%28cropped%29.jpg/500px-Ghanaian_kid_%28skipping_rope%29_06_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Skipping rope"
+  },
+  "physical-16-hopscotch": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hopscotch_in_California.jpg/500px-Hopscotch_in_California.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Hopscotch"
+  },
+  "physical-17-conkers": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Conker_%28248814699%29.jpeg/500px-Conker_%28248814699%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Conkers"
+  },
+  "physical-18-tug-of-war": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Queen_Mary%27s_Auxilary_Army_Corps_tug-o-war%2C_3_August_1918_%28cropped%29.jpg/500px-Queen_Mary%27s_Auxilary_Army_Corps_tug-o-war%2C_3_August_1918_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Tug of war"
+  },
+  "physical-19-water-balloon-toss": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Hands_holding_water_balloons.jpg/500px-Hands_holding_water_balloons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Water balloon"
+  },
+  "physical-20-fly-a-kite": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Kitesflying.jpg/500px-Kitesflying.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Kite"
+  },
+  "physical-21-park-obstacle-course": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Small_Assault_Course_-_geograph.org.uk_-_5185541.jpg/500px-Small_Assault_Course_-_geograph.org.uk_-_5185541.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Assault course"
+  },
+  "pokemon-0-pok-mon-go-walk": {
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Pokemon_Go.svg/500px-Pokemon_Go.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pokémon Go",
+    "fit": "logo"
+  },
+  "pokemon-1-pok-mon-go-community-day": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a9/Pok%C3%A9mon_Eevee_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Eevee",
+    "fit": "logo"
+  },
+  "pokemon-2-join-a-raid": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/4/43/Pok%C3%A9mon_Mewtwo_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Mewtwo",
+    "fit": "logo"
+  },
+  "pokemon-3-egg-hatching-walk": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a6/Pok%C3%A9mon_Pikachu_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Pikachu",
+    "fit": "logo"
+  },
+  "pokemon-4-gym-takeover-tour": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/1/1f/Pok%C3%A9mon_Charizard_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Charizard",
+    "fit": "logo"
+  },
+  "pokemon-5-catch-only-one-type": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/59/Pok%C3%A9mon_Squirtle_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Squirtle",
+    "fit": "logo"
+  },
+  "pokemon-6-pok-mon-ar-photo-hunt": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/3/3f/Pok%C3%A9mon_Snorlax_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Snorlax",
+    "fit": "logo"
+  },
+  "pokemon-7-swap-pok-mon-cards": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Pok%C3%A9mon_Trading_Card_Game_logo.svg/500px-Pok%C3%A9mon_Trading_Card_Game_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Pokémon Trading Card Game",
+    "fit": "logo"
+  },
+  "pokemon-8-pok-mon-card-league-or-shop-": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/24/CCG_card_back_image_assortment.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Collectible card game"
+  },
+  "pokemon-9-shiny-hunt": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/bf/Pok%C3%A9mon_Gengar_art.png",
+    "page": "Gengar",
+    "fit": "logo"
+  },
+  "pokemon-10-pikmin-bloom-walk": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/f2/Pikmin_Bloom_App_icon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Pikmin Bloom",
+    "fit": "logo"
+  },
+  "pokemon-11-monster-hunter-now": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a7/Monster_Hunter_Now_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Monster Hunter Now",
+    "fit": "logo"
+  },
+  "pokemon-12-letterboxing": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/WorldWideLetterBox016.png/500px-WorldWideLetterBox016.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "Letterboxing (hobby)"
+  },
+  "pokemon-13-orienteering-course": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Tajfuto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "Orienteering"
   }
 }

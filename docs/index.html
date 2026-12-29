@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=48">
+  <link rel="manifest" href="./manifest.webmanifest?v=49">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1287,6 +1287,58 @@
     }
     .mood-summary.show { display: block; }
     .mood-summary strong { color: var(--heading); }
+    .ask { margin: 0.35rem 0 1rem; }
+    .ask[hidden], .ask-chips[hidden] { display: none; }
+    .ask-log { display: flex; flex-direction: column; gap: 0.6rem; }
+    .ask-msg {
+      max-width: 92%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      scroll-margin: 90px 0 200px;
+    }
+    .ask-me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #8b46d9, #6425b8);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+    .ask-bot {
+      align-self: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-bottom-left-radius: 5px;
+    }
+    .ask-bot p { margin: 0; }
+    .ask-things { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
+    .ask-things:last-child { margin-bottom: 0; }
+    .ask-bot:has(.ask-things) { width: 92%; }
+    .ask-call {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 48px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .ask-call strong { color: var(--heading); white-space: nowrap; }
+    .ask-typing { display: flex; gap: 0.3rem; padding: 0.9rem; }
+    .ask-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: askDot 0.9s ease-in-out infinite; }
+    .ask-typing i:nth-child(2) { animation-delay: 0.15s; }
+    .ask-typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes askDot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .ask-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 0 0; }
+    .ask-form { display: flex; gap: 0.5rem; margin: 0.7rem 0 0; }
+    .ask-form .pay-input { flex: 1; min-width: 0; min-height: 46px; font-size: 16px; }
+    .ask-form .btn { flex: none; width: auto; margin: 0; }
     .mood-options {
       display: none;
       grid-template-columns: 1fr;
@@ -3592,6 +3644,10 @@
       height: auto;
       aspect-ratio: 2 / 3;
     }
+    .pic-top .poster-img { object-position: center 10%; }
+    .pic-logo.has-poster { background: #f6f2fd; }
+    .pic-logo .poster-img { object-fit: contain; box-sizing: border-box; padding: 8%; }
+    .poster-xs.pic-logo .poster-img { padding: 3px; }
     .thing-body {
       display: flex;
       flex-direction: column;
@@ -3949,7 +4005,7 @@
 
         <div class="mood-box" id="moodBox" hidden>
           <strong style="color:var(--heading)">Continuous mood sense</strong>
-          <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer loads, then gives options from this check-in plus your recent ones. Only uses text you type here.</p>
+          <p class="note-warn" style="margin:0.35rem 0 0">Add how you feel anytime. Senzer replies with ideas, and you can answer back to narrow them down. Replies don’t use up your daily senses. Only uses text you type here.</p>
           <div class="mood-growth-pill" id="moodGrowthPill">Growth Lv 1 · Streak 0 · 3/3 today · Free</div>
           <p class="note-warn" id="senseStreakNote" style="margin:0.45rem 0 0">Sensing streak: 0 days</p>
           <p class="note-warn" id="senseQuotaNote" style="margin:0.35rem 0 0">Today: 3 senses left on Free</p>
@@ -3957,6 +4013,15 @@
           <button type="button" class="btn-sense" id="btnMoodCheck">Run sense</button>
           <div class="mood-loading" id="moodLoading"><div class="mood-spinner" aria-hidden="true"></div><span id="moodLoadingText">Sensing patterns…</span></div>
           <div class="mood-summary" id="moodSummary"></div>
+          <div class="ask" id="askThread" hidden>
+            <div class="ask-log" id="askLog" role="log" aria-live="polite" aria-label="Senzer’s replies"></div>
+            <div class="ask-chips" id="askChips" role="group" aria-label="Quick replies" data-no-tab-swipe hidden></div>
+            <form class="ask-form" id="askForm">
+              <label class="sr-only" for="askInput">Reply to Senzer</label>
+              <input class="pay-input" id="askInput" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="Reply to Senzer…">
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
           <div class="mood-options" id="moodOptions"></div>
           <div class="mood-history" id="moodHistory">
             <h4>Over time</h4>
@@ -4003,7 +4068,7 @@
       <section class="tab-panel" id="panelExplore" data-panel="explore">
         <div class="kicker">Explore</div>
         <h2 class="heading">Everything to do</h2>
-        <p class="copy" id="exCopy">Movies, games, cooking, walks, food, day trips — at home or out around Bath and Bristol.</p>
+        <p class="copy" id="exCopy">Movies, board games, PC and PS5 games, cooking, walks, Pokémon, day trips — at home or out around Bath and Bristol.</p>
 
         <div class="seg" id="exWhere" role="group" aria-label="At home or out in town">
           <button type="button" class="active" data-ex-where="all" aria-pressed="true">Everything</button>
@@ -4018,7 +4083,7 @@
 
         <div class="home-block">
           <label class="sr-only" for="exSearch">Search ideas</label>
-          <input class="pay-input ex-search" id="exSearch" type="search" autocomplete="off" placeholder="Search anything — movie, bake, walk, cinema, free…">
+          <input class="pay-input ex-search" id="exSearch" type="search" autocomplete="off" placeholder="Search anything — movie, board game, PS5, Pokémon, free…">
           <div class="chip-row" id="exGroups" role="group" aria-label="Categories" data-no-tab-swipe></div>
           <div class="chip-row chip-row-sub" id="exMovieMoods" role="group" aria-label="Movie moods" data-no-tab-swipe hidden></div>
           <div class="chip-row chip-row-sub" id="exQuick" role="group" aria-label="Quick filters" data-no-tab-swipe></div>
@@ -8260,6 +8325,14 @@
         return;
       }
 
+      const plain = askNorm(text);
+      if (ASK_CRISIS.test(plain) || ASK_DANGER.test(plain)) {
+        moodSummary.classList.remove("show");
+        moodOptions.classList.remove("show");
+        askStart(text);
+        return;
+      }
+
       const quotaBefore = getSenseQuotaState();
       if (quotaBefore.atCap) {
         const tip = quotaBefore.planId === "free"
@@ -8349,6 +8422,7 @@
         `${result.trend}${countNote}${growthNote}` + metersHtml;
       moodSummary.classList.add("show");
       rememberOptions(result.options.map((o) => o.title));
+      askStart(text);
       await showMoodOptions(result.options, slowRegular && growthAfter.level < 6);
       renderMoodHistory();
     });
@@ -8623,7 +8697,11 @@
       nodes.forEach((el) => {
         const id = el.dataset.pictureId;
         storedPictureUrl(id).then((url) => {
-          if (el.isConnected && el.dataset.pictureId === id) paintPicture(el, url);
+          if (!el.isConnected || el.dataset.pictureId !== id) return;
+          const fit = pictureIndex && pictureIndex[id] && pictureIndex[id].fit;
+          el.classList.toggle("pic-logo", fit === "logo");
+          el.classList.toggle("pic-top", fit === "top");
+          paintPicture(el, url);
         }).catch(() => {});
       });
     }
@@ -8721,6 +8799,81 @@
         ["Domino or marble run", "free", "Books, tubes, anything. Film the one run that works.", "🁢", "homemade marble run ideas"],
         ["The floor is lava", "free friends quick", "Cushions out. Across the living room without touching carpet.", "🌋", "-"],
         ["Active video game session", "friends", "Dance, sport or rhythm games. It counts as exercise.", "💃", "-"],
+      ] },
+
+      { id: "boardgames", where: "home", label: "Board games", hue: 40, rows: [
+        ["Catan", "friends", "Trade sheep for bricks, build roads, block your best mate’s settlement.", "", "how to play catan"],
+        ["Ticket to Ride", "friends", "Collect train cards and claim routes across the map. Easy to teach.", "", "how to play ticket to ride"],
+        ["Carcassonne", "friends", "Lay tiles, build a medieval map together, steal each other’s cities.", "", "how to play carcassonne"],
+        ["Codenames", "friends quick", "Two teams, one-word clues, and a lot of “how did you get that from that?”", "", "how to play codenames"],
+        ["Uno", "friends quick", "Agree the plus-four rules before you start. Seriously.", "", "official uno rules"],
+        ["Dobble", "friends quick", "Spot the matching picture first. Loud, fast, over in minutes.", "", "how to play dobble"],
+        ["Monopoly", "friends", "Set a time limit and count up the money at the end. Friendships survive that way.", "", "official monopoly rules"],
+        ["Cluedo", "friends", "Who, where, and with what. Watch what everyone else is asking.", "", "how to play cluedo"],
+        ["Scrabble", "friends", "Learn five two-letter words first and you’ll win more than you should.", "", "scrabble two letter words"],
+        ["Exploding Kittens", "friends quick", "Russian roulette with cats. Draw cards until somebody blows up.", "", "how to play exploding kittens"],
+        ["Pandemic", "friends", "Everyone plays on the same side against the board. The board often wins.", "", "how to play pandemic board game"],
+        ["Azul", "friends", "Pick tiles, make a pretty wall, leave the bad ones for the next person.", "", "how to play azul"],
+        ["Splendor", "friends", "Collect gems, buy cards, snowball. One more round every time.", "", "how to play splendor"],
+        ["King of Tokyo", "friends quick", "Giant monsters, big dice, punching.", "", "how to play king of tokyo"],
+        ["Dixit", "friends", "Give a clue for a strange painting: not too obvious, not too weird.", "", "how to play dixit"],
+        ["Risk", "friends", "World domination over a very long afternoon. Never trust an alliance.", "", "how to play risk"],
+        ["Jenga", "friends quick", "Steady hands. Whoever knocks it over makes the drinks.", "", "-"],
+        ["Connect 4", "friends quick", "Best of five. Start in the middle column.", "", "connect 4 strategy"],
+        ["Draughts", "free friends quick", "Any chessboard and some counters. Bottle tops work.", "", "how to play draughts"],
+        ["Backgammon", "friends", "Half luck, half cunning, and thousands of years old.", "", "how to play backgammon"],
+        ["Battleship", "friends quick", "B7. Miss. Squared paper works if you haven’t got the set.", "", "how to play battleship on paper"],
+        ["Twister", "friends quick", "A mat, a spinner and no dignity.", "", "-"],
+        ["Dungeons & Dragons starter adventure", "friends", "The basic rules are free online. One of you runs the story, the rest cause problems.", "", "dungeons and dragons free basic rules"],
+        ["Solo board game", "solo", "Lots of modern board games have a one-player mode. Check the back of the box.", "", "best solo board games"],
+      ] },
+
+      { id: "pcgames", where: "home", label: "PC games", hue: 205, rows: [
+        ["Minecraft", "", "Start a new world with one rule: no going back to the old base.", "", "minecraft survival challenge ideas"],
+        ["Stardew Valley", "", "Inherit a farm, grow parsnips, lose four hours. Has co-op too.", "", "stardew valley beginner tips"],
+        ["Terraria", "", "Dig down, find treasure, get flattened by a giant eyeball.", "", "terraria beginner guide"],
+        ["Portal 2", "", "Puzzles with portals and a very rude robot. The co-op is brilliant.", "", "portal 2 trailer"],
+        ["Rocket League", "free", "Football with rocket cars. Free to play, and one match is about five minutes.", "", "rocket league beginner tips"],
+        ["Fall Guys", "free", "Jelly beans on an obstacle course. Free to play.", "", "fall guys tips"],
+        ["Roblox", "free", "Thousands of player-made games. Take turns picking one each.", "", "best roblox games to play with friends"],
+        ["Among Us", "friends quick", "Somebody on this spaceship is lying. Better with voices you know.", "", "among us tips"],
+        ["The Sims 4", "solo", "The base game is free. Build your dream house, then remove the pool ladder.", "", "sims 4 house build ideas"],
+        ["Hollow Knight", "solo", "A tiny bug with a nail explores a huge ruined kingdom. Tough and beautiful.", "", "hollow knight beginner tips"],
+        ["Celeste", "solo", "Climb a mountain one tricky jump at a time. Dying is quick and fair.", "", "celeste game trailer"],
+        ["Balatro", "solo", "Poker, but you’re allowed to break it with silly jokers. No betting involved.", "", "balatro beginner tips"],
+        ["Slay the Spire", "solo", "Build a deck, climb a tower, fail, try again immediately.", "", "slay the spire beginner tips"],
+        ["Civilization VI", "", "One more turn. It’s now 2am.", "", "civilization 6 beginner guide"],
+        ["Cities: Skylines", "solo", "Build a city, then spend all evening fixing one roundabout.", "", "cities skylines beginner tips"],
+        ["Factorio", "", "Build a factory that builds the factory. There’s a free demo.", "", "factorio demo"],
+        ["Subnautica", "solo", "Crash-land on an ocean planet. It’s lovely until something roars.", "", "subnautica trailer"],
+        ["Age of Empires II", "", "Villagers, castles, trebuchets. Still great, and runs on most PCs.", "", "age of empires 2 definitive edition beginner"],
+        ["Euro Truck Simulator 2", "solo", "Drive a lorry across Europe with the radio on. Weirdly relaxing.", "", "euro truck simulator 2 trailer"],
+        ["Planet Coaster", "solo", "Design the rollercoaster you’d be too scared to ride.", "", "planet coaster build ideas"],
+        ["Football Manager", "solo", "Take a tiny club to the top, or get sacked by October.", "", "football manager best teams to start with"],
+        ["Try a free demo", "free solo", "Steam has demos for loads of games. Play three, keep the best one.", "", "best free demos on steam"],
+      ] },
+
+      { id: "ps5", where: "home", label: "PS5 games", hue: 225, rows: [
+        ["Astro’s Playroom", "free solo", "Already on your PS5 for free, and it shows off everything the controller can do.", "", "astro's playroom tips"],
+        ["Astro Bot", "solo", "A joyful platformer stuffed with PlayStation cameos.", "", "astro bot trailer"],
+        ["Marvel’s Spider-Man 2", "solo", "Swing across New York as Peter and Miles. The travelling is half the fun.", "", "marvel's spider-man 2 ps5 trailer"],
+        ["Spider-Man: Miles Morales", "solo", "Shorter than the others, snowy, and great from start to finish.", "", "spider-man miles morales trailer"],
+        ["Ratchet & Clank: Rift Apart", "solo", "Jump through dimensions with ridiculous weapons.", "", "ratchet and clank rift apart trailer"],
+        ["Sackboy: A Big Adventure", "", "Bouncy platforming for up to four on one sofa.", "", "sackboy a big adventure trailer"],
+        ["It Takes Two", "friends", "Made only for two players. A new idea every ten minutes.", "", "it takes two game trailer"],
+        ["Split Fiction", "friends", "Two players, two worlds, sci-fi and fantasy crashing together.", "", "split fiction trailer"],
+        ["Overcooked! All You Can Eat", "friends", "Run a kitchen together. Expect shouting.", "", "overcooked all you can eat trailer"],
+        ["Gran Turismo 7", "", "Real cars, real tracks, and split-screen for settling arguments.", "", "gran turismo 7 beginner tips"],
+        ["EA Sports FC tournament", "friends", "Everyone picks a team at random. Winner stays on.", "", "ea sports fc random team generator"],
+        ["NBA 2K", "", "Quick game, first to 21, loser does the washing up.", "", "nba 2k beginner tips"],
+        ["Fortnite", "free", "Free to play. Drop somewhere you never land.", "", "fortnite tips for beginners"],
+        ["Stray", "solo", "You’re a cat in a neon city of robots. There’s a meow button.", "", "stray game trailer"],
+        ["Hogwarts Legacy", "solo", "Explore the castle and go flying over the hills.", "", "hogwarts legacy trailer"],
+        ["Horizon Forbidden West", "solo", "Hunt robot dinosaurs with a bow. Enormous map.", "", "horizon forbidden west trailer"],
+        ["Lego Star Wars: The Skywalker Saga", "", "All nine films in brick form, with drop-in co-op.", "", "lego star wars skywalker saga trailer"],
+        ["Elden Ring", "", "Famously hard. Check the age rating, then beat one boss and feel unstoppable.", "", "elden ring beginner tips"],
+        ["Tetris Effect", "solo", "Tetris with music and lights that move with you. Very calming.", "", "tetris effect trailer"],
+        ["Photo mode challenge", "free solo quick", "Pick any game you own, find photo mode, take one picture worth framing.", "", "best ps5 games with photo mode"],
       ] },
 
       { id: "food", where: "home", label: "Cook & bake", hue: 25, rows: [
@@ -9076,6 +9229,48 @@
         ["City treasure trail", "friends", "Follow clues round the streets. Buy a printed trail or write one for each other.", "🗺️", "-"],
         ["The rock slide by the Observatory", "free bristol quick", "A strip of rock polished smooth by two hundred years of people sliding down it.", "🪨", "Clifton Rock Slide"],
         ["Crazy golf at the seaside", "trip friends", "Weston and Clevedon both have courses by the front.", "⛳", "crazy golf Weston-super-Mare"],
+      ] },
+
+      { id: "physical", where: "out", label: "Physical games", hue: 145, rows: [
+        ["Tag, properly", "free friends quick", "Set the edges, pick who’s on, no tagging back. Still brilliant.", "", "tag game variations"],
+        ["Capture the flag", "free friends", "Two teams, two flags (jumpers will do), one park.", "", "capture the flag rules"],
+        ["Hide and seek in the park", "free friends", "Agree the boundaries and a time everyone comes back.", "", "-"],
+        ["Kick the can", "free friends", "Hide and seek crossed with tag. One can, lots of sprinting.", "", "how to play kick the can"],
+        ["Stuck in the mud", "free friends quick", "Get tagged, freeze, wait for someone to crawl through and free you.", "", "stuck in the mud rules"],
+        ["Rounders", "friends", "A bat, a ball, four jumpers for posts.", "", "rounders rules simple"],
+        ["Frisbee", "friends quick", "Count your best streak without a drop, then try to beat it.", "", "how to throw a frisbee"],
+        ["Ultimate frisbee", "friends", "Catch it in the end zone to score. No running while you’re holding it.", "", "ultimate frisbee rules"],
+        ["Disc golf", "friends", "Golf with frisbees. Pick trees as targets if there’s no course near you.", "", "disc golf course near me"],
+        ["Dodgeball", "friends", "Soft balls only. Five Ds and all that.", "", "dodgeball rules"],
+        ["Boules or pétanque", "friends", "Closest to the little ball wins. A gravel path is perfect.", "", "petanque rules"],
+        ["Mölkky", "friends", "Throw a stick at numbered pins and score exactly fifty.", "", "how to play molkky"],
+        ["Kubb", "friends", "Viking-ish garden skittles. Knock the blocks down, then the king.", "", "how to play kubb"],
+        ["Roundnet (Spikeball)", "friends", "Two against two round a mini trampoline. More tiring than it looks.", "", "roundnet rules"],
+        ["Badminton without a court", "friends quick", "Two rackets, a shuttlecock and a day with no wind.", "", "-"],
+        ["Skipping games", "free quick", "One long rope, two turners, everyone else jumps in.", "", "skipping rope games"],
+        ["Hopscotch", "free quick", "Chalk, a stone and a dry bit of pavement.", "", "hopscotch rules"],
+        ["Conkers", "free friends quick", "Autumn only. String, a conker, and mind your knuckles.", "", "how to play conkers"],
+        ["Tug of war", "friends quick", "A thick rope, soft grass, even teams.", "", "tug of war rules"],
+        ["Water balloon toss", "friends quick", "Throw to your partner, step back after every catch. Last dry pair wins. Pick up the bits after.", "", "-"],
+        ["Fly a kite", "quick", "Any windy hill. Let the string out slowly.", "", "best places to fly a kite Bath Bristol"],
+        ["Park obstacle course", "free friends quick", "Benches, trees, steps. Time each other and shout.", "", "-"],
+      ] },
+
+      { id: "pokemon", where: "out", label: "Pokémon & quests", hue: 48, rows: [
+        ["Pokémon GO walk", "free", "Pick a park or the city centre and walk until you’ve filled a page of new catches.", "", "pokemon go beginner tips"],
+        ["Pokémon GO Community Day", "free friends", "One Pokémon turns up everywhere for a few hours, usually once a month. Check the date in the app.", "", "pokemon go community day next"],
+        ["Join a raid", "free friends", "Big Pokémon need a group. Ask around at a busy gym, or bring your own team.", "", "pokemon go raid groups Bristol Bath"],
+        ["Egg-hatching walk", "free solo", "Put an egg in the incubator and don’t go home until it cracks.", "", "pokemon go egg distances"],
+        ["Gym takeover tour", "free friends", "Choose a team, claim three gyms, defend them from the bench.", "", "pokemon go gym tips"],
+        ["Catch only one type", "free", "Water types by the harbour or river, whatever turns up elsewhere. First to ten wins.", "", "pokemon go types chart"],
+        ["Pokémon AR photo hunt", "free quick", "Use the camera mode to put a Pokémon somewhere ridiculous.", "", "pokemon go ar photo ideas"],
+        ["Swap Pokémon cards", "friends", "Bring your doubles, meet a friend, agree what’s fair before you trade.", "", "how to trade pokemon cards fairly"],
+        ["Pokémon card league or shop night", "friends rain eve", "Lots of game shops run beginner-friendly card sessions. Ask before you go.", "", "pokemon card game league near me"],
+        ["Shiny hunt", "free", "Choose one Pokémon and keep tapping until a rare-coloured one turns up. Good excuse for a long walk.", "", "pokemon go shiny hunting tips"],
+        ["Pikmin Bloom walk", "free solo", "Grow little plant creatures by walking, and leave a trail of flowers behind.", "", "pikmin bloom beginner tips"],
+        ["Monster Hunter Now", "free", "Quick monster fights on your phone while you walk. Better with two.", "", "monster hunter now beginner tips"],
+        ["Letterboxing", "free", "Follow clues to a hidden box and collect its stamp. It started on Dartmoor.", "", "letterboxing how to start"],
+        ["Orienteering course", "", "A map, a compass and markers to find. Some parks have permanent courses.", "", "permanent orienteering course near me"],
       ] },
 
       { id: "sport", where: "out", label: "Sport & active", hue: 170, rows: [
@@ -9522,7 +9717,7 @@
       const el = document.getElementById("exCopy");
       if (!el) return;
       const temp = parseFloat((document.getElementById("sz-bath").textContent || "").replace("°C", ""));
-      let line = `${THINGS.length} ideas — movies, games, cooking, walks, food, day trips and everything between.`;
+      let line = `${THINGS.length} ideas — movies, board games, PC and PS5 games, Pokémon, cooking, walks, day trips and more.`;
       if (!Number.isNaN(temp) && temp <= 7) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C out, so try At home or Rainy day.`;
       else if (!Number.isNaN(temp) && temp >= 20) line = `${THINGS.length} ideas for Bath & Bristol. It’s ${temp.toFixed(0)}°C — good weather for Out in town.`;
       el.textContent = line;
@@ -9541,6 +9736,430 @@
       renderSavedThings();
       hydratePictures(document.getElementById("panelExplore"));
     }
+
+    // ---------- Sensorize replies ----------
+    // Matches words in the browser and answers from THINGS. Nothing typed here leaves the device.
+    const askNorm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'");
+    const askWords = (s) => ` ${askNorm(s).replace(/'/g, "").replace(/[^a-z0-9]+/g, " ").trim()} `;
+
+    const ASK_GAME_GROUPS = ["games", "boardgames", "pcgames", "ps5", "physical", "pokemon", "play"];
+    // [label used in replies, groups, words]
+    const ASK_TOPICS = [
+      ["Pokémon and quests", ["pokemon"], /\bpoke ?mon|\bpikachu|\bgeocach|treasure hunt|\bpikmin/],
+      ["Board games", ["boardgames"], /\bboard ?games?|\btabletop|\bcard games?|\bdice\b/],
+      ["PC games", ["pcgames"], /\bpc\b|\blaptop\b|\bcomputer\b|\bsteam\b/],
+      ["PS5 games", ["ps5"], /\bps ?[45]\b|\bplaystation|\bconsole\b/],
+      ["Physical games", ["physical"], /\bphysical|\boutdoor games?|\boutside games?|\brun(ning)? (around|about)|\bpark games?|\btag\b|\bfrisbee\b|\brounders\b/],
+      ["Films", ["movies"], /\bfilms?\b|\bmovies?\b/],
+      ["Things to watch or listen to", ["watch"], /\bwatch\b|\bseries\b|\bpodcasts?\b|\bmusic\b|\btv\b/],
+      ["Cooking and baking", ["food"], /\bcook|\bbak(e|ing)\b|\brecipe/],
+      ["Food", ["eat"], /\beat(ing)? out|\bcafes?\b|\brestaurant|\bcoffee\b|\bpizza\b|\bfood\b|\bhungry\b|\bstarving\b/],
+      ["Making things", ["make"], /\bcraft|\bdraw(ing)?\b|\bpaint(ing)?\b|\bmak(e|ing) (something|things|stuff)|\bcreative\b|\bart\b/],
+      ["Something active", ["move", "sport", "physical"], /\bactive\b|\bexercise\b|\bworkout\b|\bgym\b(?! takeover)|\bsports?\b|\bfootball\b|\bswim|\bclimb/],
+      ["Walks and nature", ["walks", "parks"], /\bwalks?\b|\bwalking\b|\bnature\b|\bparks?\b|\bhike|\bfresh air\b/],
+      ["Sights and museums", ["sights"], /\bmuseum|\bgaller(y|ies)\b|\bsights?\b|\bhistory\b/],
+      ["Cinema, shows and gigs", ["shows"], /\bcinema\b|\btheatre\b|\bgigs?\b|\bconcert|\bcomedy\b/],
+      ["Shops", ["shops"], /\bshop(s|ping)?\b|\bmarkets?\b/],
+      ["Hanging out", ["hang"], /\bhang(ing)? out\b/],
+      ["Day trips", ["trips"], /\bday (trip|out)s?\b|\btrips?\b/],
+      ["Chilling", ["chill"], /\bchill|\brelax|\bcalm\b|\bcosy\b/],
+      ["Learning something", ["learn"], /\blearn/],
+      ["Sorting things out", ["sort"], /\btidy|\bclean(ing)?\b|\borgani[sz]e/],
+    ];
+    const ASK_VIDEO = /\bvideo ?games?|\bgaming\b|\bxbox\b/;
+    const ASK_GAMES = /\bgames?\b|\bplay\b/;
+
+    const ASK_CRISIS = /suicid|kill(ing)? my ?self|end(ing)? (it all|my life)|want(ed)? to die|wanna die|(don'?t|do not) (want to|wanna) (be here anymore|live|be alive|exist)|self[- ]?harm|(hurt|cut|harm)(ing)? my ?self|no reason to live|better off (dead|without me)/;
+    const ASK_DANGER = /\b(he|she|they|someone|dad|mum|stepdad|stepmum|boyfriend|girlfriend)\b[^.!?]{0,20}\b(hits|hitting|hurts|hurting|abuses|abusing|touches|touching) me\b|being abused|not safe at home|unsafe at home/;
+
+    const ASK_STOP = new Set("what whats when where which about something anything some thing things stuff want wants wanted like would could should really very just maybe with without have having from that this there then them they your youre mine need needs feel feeling feels think know doing does dont cant wont today tonight tomorrow going good nice best more else idea ideas please play playing game games time bored boring boredom find give show tell make around near little long quick free friends friend alone home outside today after school work week weekend because been were into over much many mind bits brain world".split(" "));
+
+    const askFresh = () => ({ topic: null, where: "", who: "", time: "", free: false, place: "", rain: false, eve: false, avoid: new Set(), shown: new Set(), last: [], focus: "", asked: new Set() });
+    let askCtx = askFresh();
+    let askBusy = 0;
+
+    let askTitleList = null;
+    function askTitles() {
+      if (askTitleList) return askTitleList;
+      askTitleList = [];
+      THINGS.forEach((t) => {
+        const names = new Set([t.title, t.title.split(/[:(,]/)[0], t.title.replace(/^Marvel[’']s /, "")]);
+        names.forEach((n) => {
+          const w = askWords(n).trim();
+          if (w.length < 4 || (w !== askWords(t.title).trim() && !w.includes(" ") && /^[^:(]*,/.test(t.title))) return;
+          askTitleList.push({ t, w, single: !w.includes(" ") });
+        });
+      });
+      askTitleList.sort((a, b) => b.w.length - a.w.length);
+      return askTitleList;
+    }
+
+    // A named idea in the message. One-word film titles only count when the message is clearly about a film.
+    function askFindThing(text, asking) {
+      const hay = askWords(text).replace(/ spiderman /g, " spider man ");
+      const filmy = asking || /\bfilms?\b|\bmovies?\b|\bwatch\b/.test(hay);
+      const hit = askTitles().find((x) => hay.includes(` ${x.w} `) && !(x.t.movie && x.single && !filmy));
+      return hit ? hit.t : null;
+    }
+
+    function askTopicsIn(text) {
+      const hits = ASK_TOPICS.filter((x) => x[2].test(text));
+      if (hits.length) return { label: hits.map((h) => h[0]).join(" + "), groups: [...new Set(hits.flatMap((h) => h[1]))] };
+      if (ASK_VIDEO.test(text)) return { label: "Video games", groups: ["pcgames", "ps5"], ask: "video" };
+      if (ASK_GAMES.test(text)) return { label: "Games", groups: ASK_GAME_GROUPS.slice(), ask: "game" };
+      return null;
+    }
+
+    function askWhereIn(text) {
+      if (/\b(at home|home|indoors|inside|in bed|my room|stay(ing)? in)\b/.test(text)) return "home";
+      if (/\b(go(ing)? out|get out|head(ing)? out|outside|outdoors|out in town|into town|out and about)\b/.test(text)) return "out";
+      return "";
+    }
+
+    // Splits off "no X", "don't want X", "bored of X" and records it, returning what is left.
+    function askTakeNegatives(text, c) {
+      const re = /\b(?:no|not|don'?t (?:want|like|fancy|have|feel like)|haven'?t got|can'?t|cannot|without|hate|anything but|except|bored of|sick of|tired of)\s+/g;
+      let rest = text.replace(/\bwhy not\b/g, " ");
+      let changed = false;
+      let m;
+      let guard = 0;
+      while ((m = re.exec(rest)) && guard++ < 12) {
+        const from = m.index + m[0].length;
+        const frag = rest.slice(from).split(/[,.;!?]|\b(?:and (?=no\b|not\b|don'?t\b|i\b)|but|maybe|just|instead|i want|rather|let'?s|so)\b/)[0];
+        if (/^(i|i'm|give|show|something|sure|bad|really)\b/.test(frag)) continue;
+        const topics = askTopicsIn(frag);
+        const where = askWhereIn(frag);
+        const thing = askFindThing(frag, false);
+        if (thing) { c.shown.add(thing.id); changed = true; }
+        else if (topics) {
+          topics.groups.forEach((g) => c.avoid.add(g));
+          if (c.topic && c.topic.groups.every((g) => c.avoid.has(g))) c.topic = null;
+          changed = true;
+        } else if (where) { askSetWhere(c, where === "home" ? "out" : "home"); changed = true; }
+        else if (/^(friends?|mates?|any ?one|people)\b/.test(frag)) { c.who = "solo"; changed = true; }
+        else if (/^money\b/.test(frag)) { c.free = true; changed = true; }
+        else if (/^(much time|long|time)\b/.test(frag)) { c.time = "quick"; changed = true; }
+        else continue;
+        rest = rest.slice(0, m.index) + " " + rest.slice(from + frag.length);
+        re.lastIndex = m.index;
+      }
+      return { rest, changed };
+    }
+
+    const askTopicWheres = (topic) => new Set(topic.groups.map((g) => (THING_GROUP_BY_ID.get(g) || {}).where));
+    function askSetWhere(c, where) {
+      c.where = where;
+      if (c.topic && !askTopicWheres(c.topic).has(where)) c.topic = null;
+    }
+
+    function askReadInto(text, c) {
+      const neg = askTakeNegatives(text, c);
+      const rest = neg.rest;
+      let changed = neg.changed;
+      const where = askWhereIn(rest);
+      if (where) { askSetWhere(c, where); changed = true; }
+      const topic = askTopicsIn(rest);
+      if (topic) {
+        // "play something with my brother" shouldn't wipe out "PS5 games" from a moment ago
+        const vague = topic.ask === "game" && c.topic && c.topic.groups.every((g) => ASK_GAME_GROUPS.includes(g));
+        if (!vague) {
+          c.topic = topic;
+          topic.groups.forEach((g) => c.avoid.delete(g));
+          if (c.where && !where && !askTopicWheres(topic).has(c.where)) c.where = "";
+        }
+        changed = true;
+      }
+      if (/\b(alone|by myself|on my own|just me|solo)\b/.test(rest)) { c.who = "solo"; changed = true; }
+      else if (/\b(friends?|mates?|brothers?|sisters?|siblings?|family|cousins?|mum|dad|girlfriend|boyfriend|two of us|with people)\b/.test(rest)) { c.who = "friends"; changed = true; }
+      const mins = rest.match(/\b(\d{1,3}) ?(m|min|mins|minutes)\b/);
+      if (mins ? Number(mins[1]) <= 45 : /\bquick|\bhalf an hour\b|\bshort\b/.test(rest)) { c.time = "quick"; changed = true; }
+      else if (mins || /\ball (day|afternoon|evening)\b|\bhours\b|\bages\b|\bwhole day\b/.test(rest)) { c.time = "long"; changed = true; }
+      if (/\b(skint|broke|cheap)\b|(^|[^m] )free\b(?! (all|this|today|tonight|until|now|time|after|on))/.test(rest) && !/\bi'?m free\b/.test(rest)) { c.free = true; changed = true; }
+      if (/\bbristol\b/.test(rest)) { c.place = "bristol"; changed = true; }
+      else if (/\bbath\b/.test(rest) && !/\b(a|the|hot|bubble) bath\b/.test(rest)) { c.place = "bath"; changed = true; }
+      if (/\brain(ing|y)?\b|\bpouring\b/.test(rest)) { c.rain = true; changed = true; }
+      if (/\btonight\b|\bthis evening\b/.test(rest)) { c.eve = true; changed = true; }
+      return { changed, rest };
+    }
+
+    function askFeeling(text) {
+      if (/\b(sad|upset|down|crying|heartbroken|lonely|miserable|depressed)\b/.test(text)) return ["Sorry it’s been rough. Nothing big needed here.", ["chill", "watch", "movies", "parks"]];
+      if (/\b(stressed|anxious|worried|overwhelmed|panic\w*)\b/.test(text)) return ["That sounds like a lot. Let’s keep it gentle.", ["chill", "walks", "parks", "make"]];
+      if (/\b(angry|annoyed|furious|raging)\b/.test(text)) return ["Fair enough. Moving about can help with that.", ["move", "physical", "sport", "walks"]];
+      if (/\b(tired|knackered|exhausted|sleepy|worn out)\b/.test(text)) return ["Low energy, got it. Easy ones only.", ["chill", "watch", "movies"]];
+      if (/\b(happy|excited|hyper|great mood)\b/.test(text)) return ["Love that. Let’s use the energy.", null];
+      return null;
+    }
+
+    // Rules in the order they get dropped when nothing fits, with how to say so.
+    const ASK_RULES = [
+      ["time", "quick", (t, c) => c.time !== "quick" || t.tags.includes("quick")],
+      ["free", "free", (t, c) => !c.free || (!t.movie && t.tags.includes("free"))],
+      ["eve", "for the evening", (t, c) => !c.eve || t.where === "home" || t.tags.includes("eve")],
+      ["place", "in that city", (t, c) => !c.place || t.where === "home" || !["bath", "bristol", "trip"].some((p) => p !== c.place && t.tags.includes(p)) || t.tags.includes(c.place)],
+      ["who", "right for that many people", (t, c) => !c.who || (c.who === "solo" ? !t.tags.includes("friends") || t.tags.includes("solo") : !t.tags.includes("solo") || t.tags.includes("friends"))],
+      ["rain", "rain-proof", (t, c) => !c.rain || (t.where === "home" && t.group !== "doorstep") || t.tags.includes("rain")],
+      ["where", "in the right place", (t, c) => !c.where || t.where === c.where],
+    ];
+
+    function askPick(c, groups, n) {
+      const base = THINGS.filter((t) => !c.avoid.has(t.group) && (!groups || groups.includes(t.group)));
+      const dropped = [];
+      let pool = [];
+      for (let skip = 0; skip <= ASK_RULES.length; skip++) {
+        const rules = ASK_RULES.slice(skip);
+        pool = base.filter((t) => rules.every((r) => r[2](t, c)));
+        if (pool.length) break;
+        const rule = ASK_RULES[skip];
+        if (rule && c[rule[0]]) dropped.push(rule[1]);
+      }
+      let fresh = pool.filter((t) => !c.shown.has(t.id));
+      let looped = false;
+      if (!fresh.length && pool.length) { looped = true; pool.forEach((t) => c.shown.delete(t.id)); fresh = pool; }
+      // Take from different categories first, so three picks aren't all films
+      const picks = [];
+      const used = new Set();
+      const mixed = shuffle(fresh.slice());
+      const liked = (t) => (c.who && t.tags.includes(c.who) ? 0 : 1);
+      mixed.sort((a, b) => liked(a) - liked(b));
+      mixed.forEach((t) => { if (picks.length < n && !used.has(t.group)) { picks.push(t); used.add(t.group); } });
+      mixed.forEach((t) => { if (picks.length < n && !picks.includes(t)) picks.push(t); });
+      picks.forEach((t) => c.shown.add(t.id));
+      return { picks, dropped, looped };
+    }
+
+    function askKeywordPick(rest, c) {
+      const words = askWords(rest).trim().split(" ").filter((w) => w.length > 3 && !ASK_STOP.has(w));
+      if (!words.length) return [];
+      return THINGS.map((t) => {
+        const title = askWords(t.title);
+        const blurb = askWords(t.blurb);
+        let s = 0;
+        words.forEach((w) => {
+          const stem = w.replace(/s$/, "");
+          if (title.includes(` ${stem}`)) s += 3;
+          else if (blurb.includes(` ${stem} `) || blurb.includes(` ${w} `)) s += 1;
+        });
+        return { t, s };
+      }).filter((x) => x.s && !c.avoid.has(x.t.group)).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.t);
+    }
+
+    function askQuestion(c) {
+      if (c.topic && c.topic.ask === "game" && !c.asked.has("game")) { c.asked.add("game"); return ["What kind of game?", [...(c.where === "out" ? [] : ["Board games", "PC games", "PS5 games"]), ...(c.where === "home" ? [] : ["Physical games", "Pokémon"])]]; }
+      if (c.topic && c.topic.ask === "video" && !c.asked.has("video")) { c.asked.add("video"); return ["What are you playing on?", ["PC games", "PS5 games"]]; }
+      if (!c.topic && !c.asked.has("topic")) { c.asked.add("topic"); return ["What are you in the mood for?", ["Games", "Films", "Something active", "Making something", "Going out"]]; }
+      if (!c.who && !c.asked.has("who")) { c.asked.add("who"); return ["Is it just you, or with friends?", ["Just me", "With friends"]]; }
+      if (!c.where && !(c.topic && askTopicWheres(c.topic).size === 1) && !c.asked.has("where")) { c.asked.add("where"); return ["Staying in or going out?", ["At home", "Going out"]]; }
+      if (!c.time && !c.asked.has("time")) { c.asked.add("time"); return ["How long have you got?", ["Under 30 mins", "All day"]]; }
+      return ["", []];
+    }
+
+    function askDescribe(c) {
+      const bits = [];
+      if (c.topic) bits.push(c.topic.label);
+      if (c.who) bits.push(c.who === "solo" ? "just you" : "with friends");
+      if (c.where) bits.push(c.where === "home" ? "at home" : "out");
+      if (c.time === "quick") bits.push("quick");
+      if (c.free) bits.push("free");
+      if (c.place && c.where !== "home" && !(c.topic && !askTopicWheres(c.topic).has("out"))) bits.push(c.place === "bath" ? "in Bath" : "in Bristol");
+      if (c.rain) bits.push("rain-proof");
+      const line = bits.join(", ");
+      return line ? line[0].toUpperCase() + line.slice(1) : "";
+    }
+
+    function askSuggest(c, lead, groups) {
+      const { picks, dropped, looped } = askPick(c, c.topic ? c.topic.groups : groups || null, 3);
+      if (!picks.length) return { text: "You’ve ruled everything out. Start again and I’ll forget the rules.", chips: ["Start again"] };
+      c.last = picks.map((t) => t.id);
+      c.focus = "";
+      const [q, chips] = askQuestion(c);
+      const parts = [];
+      if (dropped.length) parts.push(`I couldn’t find one that’s ${dropped.join(" and ")}, so these are the closest.`);
+      if (looped) parts.push("That’s everything I’ve got for this, so some are repeats.");
+      if (!parts.length || lead) parts.push(lead || (askDescribe(c) ? `${askDescribe(c)}. Try one of these:` : "Try one of these:"));
+      return { text: parts.join(" "), things: picks, after: q, chips: chips.concat("Something else") };
+    }
+
+    function askAbout(t, c, lead) {
+      c.focus = t.id;
+      c.last = [t.id];
+      c.shown.add(t.id);
+      return { text: `${lead || ""}${t.title}: ${t.blurb}`, things: [t], after: "Tap it to save it or get links.", chips: ["More like this", "Something else"] };
+    }
+
+    const askSupport = (danger) => ({
+      text: danger
+        ? "I’m really sorry that’s happening. It isn’t your fault, and you deserve to be safe. Please tell an adult you trust, or call one of these now."
+        : "I’m really glad you said that. I’m only an app, so please talk to a real person now: someone you trust, or one of these. They’re free, day or night.",
+      calls: [
+        ["Childline (under 19)", "0800 1111", "tel:08001111"],
+        ["Samaritans (any age)", "116 123", "tel:116123"],
+        ["In danger right now", "999", "tel:999"],
+      ],
+      chips: [],
+    });
+
+    function askReply(raw) {
+      const text = askNorm(raw).trim();
+      const bare = askWords(raw).trim();
+      let c = askCtx;
+      if (ASK_CRISIS.test(text)) return askSupport(false);
+      if (ASK_DANGER.test(text)) return askSupport(true);
+      if (/\b(talk to (someone|somebody|a person)|need help)\b/.test(text)) return askSupport(false);
+
+      if (/^(start again|start over|reset|clear)$/.test(bare)) {
+        c = askCtx = askFresh();
+        const [q, chips] = askQuestion(c);
+        return { text: `Fresh start. ${q}`, chips: chips.concat("Surprise me") };
+      }
+      if (/^(hi|hey|hello|hiya|yo|sup|alright|whats up)( senzer)?$/.test(bare)) {
+        c.asked.delete("topic");
+        return { text: "Hey. What are you in the mood for?", chips: ["Games", "Films", "Something active", "Going out", "Surprise me"] };
+      }
+      if (/^(thanks|thank you|thx|ta|cheers|nice one)\b/.test(bare)) return { text: "Any time. Have a good one.", chips: ["Something else"] };
+      if (/\b(are you (an? )?(ai|real|human|robot|bot|person)|who are you|what are you|what can you do|how do you work)\b/.test(bare)) {
+        return { text: `I’m Senzer’s idea finder, not a person or a proper AI. I look for words I know and match them to ${THINGS.length} ideas. Tell me what you like, who’s with you, how long you’ve got, or what you don’t want.`, chips: ["Games", "Going out", "Surprise me"] };
+      }
+
+      const focus = THING_BY_ID.get(c.focus);
+      if (/^more like (this|that)$/.test(bare) && focus) {
+        c.topic = { label: focus.groupLabel, groups: [focus.group] };
+        c.avoid.delete(focus.group);
+        if (c.where && c.where !== focus.where) c.where = "";
+        return askSuggest(c, `More from ${focus.groupLabel}:`);
+      }
+      const nth = bare.match(/\b(first|1st|second|2nd|third|3rd|last) ?(one)?$/);
+      if (nth && c.last.length) {
+        const i = { first: 0, "1st": 0, second: 1, "2nd": 1, third: 2, "3rd": 2, last: c.last.length - 1 }[nth[1]];
+        const t = THING_BY_ID.get(c.last[i]);
+        if (t) return askAbout(t, c, "Good choice. ");
+      }
+      if (/^(yes|yeah|yep|ok|okay|sure|perfect|sounds good|love it|that one|lets do it|lets do that|cool|great)$/.test(bare) && c.last.length) {
+        if (c.last.length === 1) return { text: "Go for it. Tell me if you want another one after.", chips: ["More like this", "Something else"] };
+        return { text: "Which one?", chips: c.last.map((id) => THING_BY_ID.get(id).title).concat("Something else") };
+      }
+      if (/^(no|nah|nope|more|next|another|another one|others?|something else|something different|anything else|not (that|those|these|really)|none( of (them|those|these))?|show me more|different ones?)$/.test(bare)) {
+        return askSuggest(c, "OK, how about these:");
+      }
+      if (/^(surprise me|anything|whatever|idk|dunno|not sure|no idea|im not sure|i dont (know|mind)|dont (know|mind)|you (choose|pick|decide)|random)$/.test(bare)) {
+        const { picks } = askPick(c, c.topic ? c.topic.groups : null, 1);
+        if (picks.length) return askAbout(picks[0], c, "I’m picking for you. ");
+      }
+
+      // Questions about the idea we were just on
+      if (focus) {
+        if (/\b(how much|cost|price|is it free|expensive)\b/.test(bare)) return { text: focus.tags.includes("free") ? `${focus.title} is marked as free.` : `I haven’t got a price for ${focus.title}. It isn’t marked as free, so check before you go for it.`, chips: ["Something free", "Something else"] };
+        if (/\b(how long|is it quick)\b/.test(bare)) return { text: focus.tags.includes("quick") ? `${focus.title} is a quick one.` : `I haven’t got an exact time for ${focus.title}, but it isn’t marked as quick.`, chips: ["Something quick", "Something else"] };
+        if (/^where\b|\bwhere (is|can|do)\b/.test(bare)) return { text: focus.where === "home" ? "You can do that one at home. Tap it for links." : "Tap it and use the Maps link to find somewhere close.", things: [focus], chips: ["More like this", "Something else"] };
+        if (/\b(on my own|alone|by myself|how many (people|players))\b/.test(bare) && /\?|^(can|do|is|how)\b/.test(text)) {
+          const t = focus.tags;
+          return { text: t.includes("friends") && !t.includes("solo") ? `${focus.title} is better with other people.` : t.includes("solo") ? `Yes, ${focus.title} works on your own.` : `${focus.title} should be fine alone or with people.`, chips: ["More like this", "Something else"] };
+        }
+      }
+
+      const asking = /\?|^(what|how|tell me|whats|is|can|do you know)\b/.test(text);
+      const feeling = askFeeling(text);
+      const { changed, rest } = askReadInto(text, c);
+      const named = askFindThing(rest, asking);
+      if (named && !ASK_TOPICS.some((x) => askNorm(x[0]) === bare)) {
+        c.topic = { label: named.groupLabel, groups: [named.group] };
+        return askAbout(named, c);
+      }
+      if (changed || feeling) {
+        const lead = feeling ? `${feeling[0]} ${askDescribe(c) ? askDescribe(c) + ":" : "Maybe one of these:"}` : "";
+        return askSuggest(c, lead, feeling && feeling[1]);
+      }
+      const found = askKeywordPick(rest, c);
+      if (found.length) {
+        found.forEach((t) => c.shown.add(t.id));
+        c.last = found.map((t) => t.id);
+        c.focus = found.length === 1 ? found[0].id : "";
+        return { text: "Closest I’ve got to that:", things: found, chips: ["Something else", "Start again"] };
+      }
+      if (/\bbored\b|\bboring\b|\bnothing to do\b/.test(bare)) return askSuggest(c, "Let’s fix that. Any of these?");
+      return { text: "I didn’t get that one. Tell me what you like, who’s with you, or how long you’ve got.", chips: ["Games", "Films", "Going out", "Surprise me"] };
+    }
+
+    function askBubble(who) {
+      const el = document.createElement("div");
+      el.className = `ask-msg ask-${who}`;
+      document.getElementById("askLog").appendChild(el);
+      return el;
+    }
+
+    function askShowReply(r) {
+      const log = document.getElementById("askLog");
+      const el = askBubble("bot");
+      const p = document.createElement("p");
+      p.textContent = r.text;
+      el.appendChild(p);
+      if (r.things && r.things.length) {
+        const list = document.createElement("div");
+        list.className = "ask-things";
+        list.innerHTML = r.things.map((t) => `<div class="watch-row"><button type="button" class="watch-open" data-thing-id="${escapeHtml(t.id)}">
+            <span class="poster poster-xs" style="--h:${t.hue}" data-picture-id="${escapeHtml(t.id)}" aria-hidden="true"></span>
+            <span><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(t.groupLabel)} · ${escapeHtml(thingMetaText(t))}</span></span>
+          </button></div>`).join("");
+        el.appendChild(list);
+        hydratePictures(list);
+      }
+      if (r.calls) {
+        const list = document.createElement("div");
+        list.className = "ask-things";
+        list.innerHTML = r.calls.map(([name, num, href]) => `<a class="ask-call" href="${href}"><span>${escapeHtml(name)}</span><strong>${num}</strong></a>`).join("");
+        el.appendChild(list);
+      }
+      if (r.after) {
+        const q = document.createElement("p");
+        q.textContent = r.after;
+        el.appendChild(q);
+      }
+      const chips = document.getElementById("askChips");
+      chips.innerHTML = "";
+      [...new Set(r.chips || [])].forEach((label) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip chip-sub";
+        b.textContent = label;
+        b.addEventListener("click", () => askSend(label));
+        chips.appendChild(b);
+      });
+      chips.hidden = !chips.children.length;
+      while (log.children.length > 40) log.firstElementChild.remove();
+      el.scrollIntoView({ block: "nearest" });
+    }
+
+    function askSend(raw) {
+      const text = String(raw || "").trim().slice(0, 400);
+      if (!text) return;
+      document.getElementById("askThread").hidden = false;
+      askBubble("me").textContent = text;
+      const turn = ++askBusy;
+      const typing = askBubble("bot");
+      typing.classList.add("ask-typing");
+      typing.innerHTML = "<i></i><i></i><i></i>";
+      typing.scrollIntoView({ block: "nearest" });
+      const r = askReply(text);
+      setTimeout(() => {
+        typing.remove();
+        // Two quick taps: only the newest answer is shown
+        if (turn === askBusy) askShowReply(r);
+      }, 380);
+    }
+
+    // A new sense starts a new conversation.
+    function askStart(text) {
+      askCtx = askFresh();
+      document.getElementById("askLog").innerHTML = "";
+      askSend(text);
+    }
+
+    document.getElementById("askForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("askInput");
+      askSend(input.value);
+      input.value = "";
+    });
 
     function openExplore(opts) {
       if (opts) {
@@ -9929,7 +10548,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=48").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=49").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
