@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=58">
+  <link rel="manifest" href="./manifest.webmanifest?v=59">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3940,6 +3940,49 @@
     #exGrid.swap { animation: fadeRise var(--motion-fast) var(--ease-out) both; }
     .watch-row.been .watch-tick { background: var(--btn-grad); border-color: transparent; color: #fff; }
     .watch-row:not(.been) .map-tick { color: transparent; }
+
+    .game-list { display: grid; gap: 0.7rem; }
+    .game-card {
+      display: grid; grid-template-columns: 52px 1fr; gap: 0.75rem; align-items: center;
+      width: 100%; text-align: left; cursor: pointer;
+      padding: 0.8rem 0.9rem; border-radius: 18px;
+      border: 1px solid var(--surface-border); background: var(--surface); color: var(--ink);
+      transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion) var(--ease-soft);
+    }
+    .game-card:active { transform: scale(0.98); }
+    .game-card strong { display: block; color: var(--heading); font-size: 1.02rem; font-family: Outfit, Manrope, sans-serif; }
+    .game-card span span { color: var(--muted); font-size: 0.86rem; }
+    .game-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(168,85,247,.16); color: #e9d5ff; }
+    body.light .game-ico { color: #6d28d9; background: rgba(124,58,237,.12); }
+    .game-ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .game-play[hidden], .game-list[hidden], #panelGames.playing .game-intro { display: none; }
+    .game-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0 0 0.7rem; }
+    .game-bar strong { color: var(--heading); }
+    .game-status { margin: 0 0 0.7rem; color: var(--muted); min-height: 1.3em; }
+    .chess-board, .ttt-board, .c4-board { width: min(100%, 420px); margin: 0 auto 0.8rem; display: grid; touch-action: manipulation; }
+    .chess-board { grid-template-columns: repeat(8, 1fr); border-radius: 14px; overflow: hidden; border: 1px solid var(--surface-border); }
+    .chess-board button { appearance: none; aspect-ratio: 1; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; }
+    .chess-board button.light { background: #e4d4fb; }
+    .chess-board button.dark { background: #7c3aed; }
+    body:not(.light) .chess-board button.light { background: #4c3a6e; }
+    body:not(.light) .chess-board button.dark { background: #6d28d9; }
+    .chess-board button.sel { outline: 3px solid #f5d0fe; outline-offset: -3px; }
+    .chess-board button.hint { box-shadow: inset 0 0 0 3px rgba(255,255,255,.55); }
+    .chess-board svg { width: 88%; height: 88%; stroke-linecap: round; stroke-linejoin: round; }
+    .chess-board .wp { fill: #fff; stroke: #2e1065; stroke-width: 1.55; }
+    .chess-board .bp { fill: #160b28; stroke: #f5e9ff; stroke-width: 1.35; }
+    .promo { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0 0 0.7rem; }
+    .promo[hidden] { display: none; }
+    .ttt-board { grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+    .ttt-board button { appearance: none; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--surface-border); background: var(--surface); color: var(--heading); cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .ttt-board svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .c4-board { grid-template-columns: repeat(7, 1fr); gap: 0.28rem; padding: 0.45rem; border-radius: 16px; background: #5b21b6; }
+    .c4-board button { appearance: none; aspect-ratio: 1; border: 0; border-radius: 50%; background: #1e1033; cursor: pointer; padding: 0; }
+    body.light .c4-board button { background: #f5f3ff; }
+    .c4-board button.you { background: #f5d0fe; }
+    .c4-board button.bot { background: #2e1065; }
+    body.light .c4-board button.bot { background: #4c1d95; }
+    .game-actions { display: flex; gap: 0.5rem; justify-content: center; }
   </style>
 </head>
 <body>
@@ -4117,6 +4160,11 @@
               <strong>Travel</strong>
               <span>Map of countries you’ve visited</span>
             </button>
+            <button type="button" class="quick" data-goto-tab="games">
+              <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="11" rx="3"/><path d="M8 12.5h3M9.5 11v3"/><circle cx="15.2" cy="11.4" r="0.8"/><circle cx="17" cy="13.4" r="0.8"/></svg></span>
+              <strong>Mini games</strong>
+              <span>Chess and quick games against Senzer</span>
+            </button>
           </div>
         </div>
 
@@ -4286,6 +4334,40 @@
         <input class="pay-input ex-search" id="mapSearch" type="search" autocomplete="off" placeholder="Search for a country…">
         <div id="mapList"></div>
         <p class="note-warn" style="margin:1rem 0 0">The UK counts as one country, and territories don’t add to the total.</p>
+      </section>
+
+      <section class="tab-panel" id="panelGames" data-panel="games">
+        <div class="game-intro" id="gameIntro">
+          <div class="kicker">Mini games</div>
+          <h2 class="heading">Play a quick game</h2>
+          <p class="copy">Chess, noughts and crosses, and four in a row. You play against Senzer, on this device.</p>
+        </div>
+        <div class="game-list" id="gameList">
+          <button type="button" class="game-card" data-game="chess">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 20h8M9 20v-2.2c0-1.4.6-2 1.4-2.8L9 12.5h6l-1.4 2.5c.8.8 1.4 1.4 1.4 2.8V20"/><path d="M10 12.5 9 8.5h6l-1 4"/><path d="M12 8.5V5.5"/><path d="M10.2 6.2h3.6"/></svg></span>
+            <span><strong>Chess</strong><span>Play a full game against Senzer.</span></span>
+          </button>
+          <button type="button" class="game-card" data-game="ttt">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span>
+            <span><strong>Noughts and crosses</strong><span>Three in a row on a small board.</span></span>
+          </button>
+          <button type="button" class="game-card" data-game="c4">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8" cy="15.5" r="1.5"/><circle cx="12" cy="15.5" r="1.5"/><circle cx="16" cy="15.5" r="1.5"/><circle cx="12" cy="11.2" r="1.5"/></svg></span>
+            <span><strong>Four in a row</strong><span>Drop counters and line up four.</span></span>
+          </button>
+        </div>
+        <div class="game-play" id="gamePlay" hidden>
+          <div class="game-bar">
+            <button type="button" class="btn btn-ghost" id="gameBack">All games</button>
+            <strong id="gameTitle">Chess</strong>
+          </div>
+          <p class="game-status" id="gameStatus">Your turn</p>
+          <div class="promo" id="gamePromo" hidden></div>
+          <div id="gameBoard" data-no-tab-swipe></div>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="gameNew">New game</button>
+          </div>
+        </div>
       </section>
 
       <section class="tab-panel" id="panelSaved" data-panel="saved">
@@ -4974,7 +5056,7 @@
 
     // Tabs in the bottom bar (also the swipe order). The rest open from buttons.
     const TAB_ORDER = ["home", "sensorize", "explore", "board", "profile"];
-    const ALL_TABS = TAB_ORDER.concat(["premium", "travel", "saved", "instructions", "account"]);
+    const ALL_TABS = TAB_ORDER.concat(["premium", "travel", "saved", "games", "instructions", "account"]);
     let activeTab = "home";
 
     const currentTabName = () => activeTab;
@@ -5005,6 +5087,7 @@
       if (name === "explore" && typeof renderExplore === "function") renderExplore();
       if (name === "travel" && typeof renderTravel === "function") renderTravel();
       if (name === "saved" && typeof renderSavedThings === "function") renderSavedThings();
+      if (name === "games" && typeof renderGames === "function") renderGames();
       const smoothScroll = !document.body.classList.contains("touch-ui")
         && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: smoothScroll ? "smooth" : "auto" });
@@ -13346,6 +13429,510 @@
       hardReloadApp(pendingVersion || localStorage.getItem(VERSION_KEY) || String(Date.now()));
     });
 
+
+    // ---------- Mini games ----------
+    const PIECE_SVG = {
+      1: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.3"/><path d="M9.1 11.2h5.8l1.5 6.1H7.6z"/><path d="M6.6 19.6h10.8v-2.1H6.6z"/></svg>',
+      2: '<svg viewBox="0 0 24 24"><path d="M6.4 19.7h11.2v-2.2H6.4z"/><path d="M7.6 17.5c.2-2.4.8-3.8 2.2-5.1L7.2 10.6c-.4-1.5.3-3.3 1.8-4.2L8.2 4.2l3.4 1.5c2.6.2 4.8 2.2 5.2 4.8.3 2.1-.6 4.2-2.3 5.4-.8.6-1.2 1.2-1.3 1.6z"/><circle cx="10.1" cy="8.1" r="0.7" fill="currentColor" stroke="none"/></svg>',
+      3: '<svg viewBox="0 0 24 24"><path d="M6.8 19.7h10.4v-2.1H6.8z"/><path d="M8.4 17.6c.3-2.4 1.3-3.8 3.6-5.2 2.3 1.4 3.3 2.8 3.6 5.2z"/><path d="M12 3.2c2.8 2 4.1 4.1 4.1 6.2 0 1.9-1.7 3.3-4.1 3.3S7.9 11.3 7.9 9.4c0-2.1 1.3-4.2 4.1-6.2z"/><path d="M9.2 8.6h5.6" fill="none"/><path d="M12 5.6v3.2" fill="none"/></svg>',
+      4: '<svg viewBox="0 0 24 24"><path d="M6.4 19.7h11.2v-2.1H6.4z"/><path d="M8 17.6V10h8v7.6z"/><path d="M6.6 10h10.8V5.4h-2.1v1.7h-1.7V5.4h-2.2v1.7h-1.7V5.4H6.6z"/></svg>',
+      5: '<svg viewBox="0 0 24 24"><path d="M6.6 19.7h10.8v-2.1H6.6z"/><path d="M8 17.6 6.5 9.4l3.4 2.2L12 5.4l2.1 6.2 3.4-2.2-1.5 8.2z"/><circle cx="6.5" cy="8.2" r="1.15"/><circle cx="12" cy="4.3" r="1.15"/><circle cx="17.5" cy="8.2" r="1.15"/></svg>',
+      6: '<svg viewBox="0 0 24 24"><path d="M6.6 19.7h10.8v-2.1H6.6z"/><path d="M8 17.6c.2-2.6 1.2-4.1 4-5.6 2.8 1.5 3.8 3 4 5.6z"/><path d="M8.6 11.4h6.8v-2.2H8.6z"/><path d="M12 2.8v4.2M9.9 4.9h4.2" fill="none"/></svg>',
+    };
+    const TTT_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    const TTT_O = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/></svg>';
+    let gameKind = "";
+    let chess = null;
+    let chessPick = -1;
+    let chessOver = false;
+    let promoWait = null;
+    let ttt = null;
+    let c4 = null;
+    let gameBusy = false;
+    let gameToken = 0;
+
+    function gameStatus(text) { document.getElementById("gameStatus").textContent = text; }
+
+    function renderGames() {
+      const playing = !!gameKind;
+      document.getElementById("panelGames").classList.toggle("playing", playing);
+      document.getElementById("gameList").hidden = playing;
+      document.getElementById("gamePlay").hidden = !playing;
+    }
+
+    function openGame(kind) {
+      gameKind = kind;
+      renderGames();
+      document.getElementById("gameTitle").textContent = kind === "chess" ? "Chess" : kind === "ttt" ? "Noughts and crosses" : "Four in a row";
+      document.getElementById("gamePromo").hidden = true;
+      startGame();
+    }
+
+    function startGame() {
+      gameToken += 1;
+      gameBusy = false;
+      promoWait = null;
+      document.getElementById("gamePromo").hidden = true;
+      if (gameKind === "chess") {
+        chess = chessStart();
+        chessPick = -1;
+        chessOver = false;
+        drawChess();
+        gameStatus("Your turn. You play the light pieces.");
+      }
+      if (gameKind === "ttt") {
+        ttt = Array(9).fill(0);
+        drawTtt();
+        gameStatus("Your turn. You play crosses.");
+      }
+      if (gameKind === "c4") {
+        c4 = Array(42).fill(0);
+        drawC4();
+        gameStatus("Your turn. You are the light counters.");
+      }
+    }
+
+    function drawChess() {
+      const moves = chessOver ? [] : chessMoves(chess).filter((m) => m.from === chessPick);
+      const hints = new Set(moves.map((m) => m.to));
+      let html = "";
+      for (let row = 7; row >= 0; row--) {
+        for (let file = 0; file < 8; file++) {
+          const sq = row * 8 + file;
+          const piece = chess.b[sq];
+          const shade = (row + file) % 2 ? "light" : "dark";
+          const mark = sq === chessPick ? " sel" : hints.has(sq) ? " hint" : "";
+          const art = piece ? PIECE_SVG[Math.abs(piece)].replace("<svg ", `<svg class="${piece > 0 ? "wp" : "bp"}" `) : "";
+          html += `<button type="button" class="${shade}${mark}" data-sq="${sq}" aria-label="Square">${art}</button>`;
+        }
+      }
+      document.getElementById("gameBoard").innerHTML = `<div class="chess-board" data-no-tr>${html}</div>`;
+    }
+
+    function finishChess() {
+      const moves = chessMoves(chess);
+      if (moves.length) {
+        if (chess.turn > 0) gameStatus(chessInCheck(chess) ? "Your turn. You are in check." : "Your turn. You play the light pieces.");
+        return false;
+      }
+      chessOver = true;
+      if (chessInCheck(chess)) gameStatus(chess.turn > 0 ? "Checkmate. Senzer wins." : "Checkmate. You win.");
+      else gameStatus("Stalemate. It’s a draw.");
+      drawChess();
+      return true;
+    }
+
+    function playChessMove(move) {
+      chess = chessApply(chess, move);
+      chessPick = -1;
+      drawChess();
+      if (finishChess()) return;
+      if (chess.turn < 0) {
+        const token = gameToken;
+        gameBusy = true;
+        gameStatus("Senzer is thinking…");
+        setTimeout(() => {
+          if (token !== gameToken || gameKind !== "chess") return;
+          const reply = chessBotMove(chess, 2);
+          gameBusy = false;
+          if (!reply) return;
+          chess = chessApply(chess, reply);
+          drawChess();
+          finishChess();
+        }, 420);
+      }
+    }
+
+    function onChessSquare(sq) {
+      if (gameBusy || chessOver || !chess || chess.turn < 0 || promoWait) return;
+      const mine = chessMoves(chess).filter((m) => m.from === chessPick);
+      const chosen = mine.filter((m) => m.to === sq);
+      if (chosen.length) {
+        if (chosen.some((m) => m.promo)) {
+          promoWait = chosen;
+          const box = document.getElementById("gamePromo");
+          box.hidden = false;
+          box.innerHTML = [5, 4, 3, 2].map((n) => `<button type="button" class="btn btn-ghost" data-promo="${n}">${["", "", "Knight", "Bishop", "Rook", "Queen"][n]}</button>`).join("");
+          gameStatus("Choose what the pawn becomes.");
+          return;
+        }
+        playChessMove(chosen[0]);
+        return;
+      }
+      chessPick = chess.b[sq] > 0 ? sq : -1;
+      drawChess();
+    }
+
+    function tttWinner(board) {
+      const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+      for (const [a, c, d] of lines) if (board[a] && board[a] === board[c] && board[a] === board[d]) return board[a];
+      return board.every(Boolean) ? 3 : 0;
+    }
+    function tttBest(board, side) {
+      const win = tttWinner(board);
+      if (win === 2) return { score: 1 };
+      if (win === 1) return { score: -1 };
+      if (win === 3) return { score: 0 };
+      let best = null;
+      for (let i = 0; i < 9; i++) {
+        if (board[i]) continue;
+        board[i] = side;
+        const score = tttBest(board, side === 2 ? 1 : 2).score;
+        board[i] = 0;
+        if (!best || (side === 2 ? score > best.score : score < best.score)) best = { score, i };
+      }
+      return best;
+    }
+    function drawTtt() {
+      document.getElementById("gameBoard").innerHTML = `<div class="ttt-board">${ttt.map((v, i) => `<button type="button" data-ttt="${i}" aria-label="Square ${i + 1}">${v === 1 ? TTT_X : v === 2 ? TTT_O : ""}</button>`).join("")}</div>`;
+    }
+    function tttTap(i) {
+      if (gameBusy || !ttt || ttt[i] || tttWinner(ttt)) return;
+      ttt[i] = 1;
+      drawTtt();
+      const end = tttWinner(ttt);
+      if (end) { gameStatus(end === 3 ? "It’s a draw." : "You win."); return; }
+      const token = gameToken;
+      gameBusy = true;
+      gameStatus("Senzer is thinking…");
+      setTimeout(() => {
+        if (token !== gameToken || gameKind !== "ttt") return;
+        const pick = tttBest(ttt.slice(), 2);
+        if (pick && pick.i != null) ttt[pick.i] = 2;
+        gameBusy = false;
+        drawTtt();
+        const done = tttWinner(ttt);
+        gameStatus(done === 3 ? "It’s a draw." : done === 2 ? "Senzer wins." : "Your turn. You play crosses.");
+      }, 360);
+    }
+
+    function c4Drop(board, col, side) {
+      for (let row = 0; row < 6; row++) {
+        const i = row * 7 + col;
+        if (!board[i]) { board[i] = side; return i; }
+      }
+      return -1;
+    }
+    function c4Win(board, side) {
+      const at = (r, c) => (r < 0 || r > 5 || c < 0 || c > 6) ? 0 : board[r * 7 + c];
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+        if (at(r, c) !== side) continue;
+        for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+          if (at(r + dr, c + dc) === side && at(r + 2 * dr, c + 2 * dc) === side && at(r + 3 * dr, c + 3 * dc) === side) return true;
+        }
+      }
+      return false;
+    }
+    function c4Score(board, depth, side, alpha, beta) {
+      if (c4Win(board, 2)) return 1000 + depth;
+      if (c4Win(board, 1)) return -1000 - depth;
+      if (board.every(Boolean) || depth === 0) return 0;
+      if (side === 2) {
+        let best = -Infinity;
+        for (let col = 0; col < 7; col++) {
+          const copy = board.slice();
+          if (c4Drop(copy, col, 2) < 0) continue;
+          best = Math.max(best, c4Score(copy, depth - 1, 1, alpha, beta));
+          alpha = Math.max(alpha, best);
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+      let best = Infinity;
+      for (let col = 0; col < 7; col++) {
+        const copy = board.slice();
+        if (c4Drop(copy, col, 1) < 0) continue;
+        best = Math.min(best, c4Score(copy, depth - 1, 2, alpha, beta));
+        beta = Math.min(beta, best);
+        if (beta <= alpha) break;
+      }
+      return best;
+    }
+    function c4Bot() {
+      let bestCol = 3, best = -Infinity;
+      for (const col of [3, 2, 4, 1, 5, 0, 6]) {
+        const copy = c4.slice();
+        if (c4Drop(copy, col, 2) < 0) continue;
+        const score = c4Score(copy, 4, 1, -Infinity, Infinity);
+        if (score > best) { best = score; bestCol = col; }
+      }
+      return bestCol;
+    }
+    function drawC4() {
+      let html = "";
+      for (let row = 5; row >= 0; row--) for (let col = 0; col < 7; col++) {
+        const v = c4[row * 7 + col];
+        html += `<button type="button" class="${v === 1 ? "you" : v === 2 ? "bot" : ""}" data-c4="${col}" aria-label="Column ${col + 1}"></button>`;
+      }
+      document.getElementById("gameBoard").innerHTML = `<div class="c4-board">${html}</div>`;
+    }
+    function c4Tap(col) {
+      if (gameBusy || !c4 || c4Win(c4, 1) || c4Win(c4, 2) || c4.every(Boolean)) return;
+      if (c4Drop(c4, col, 1) < 0) return;
+      drawC4();
+      if (c4Win(c4, 1)) { gameStatus("You win."); return; }
+      if (c4.every(Boolean)) { gameStatus("It’s a draw."); return; }
+      const token = gameToken;
+      gameBusy = true;
+      gameStatus("Senzer is thinking…");
+      setTimeout(() => {
+        if (token !== gameToken || gameKind !== "c4") return;
+        c4Drop(c4, c4Bot(), 2);
+        gameBusy = false;
+        drawC4();
+        gameStatus(c4Win(c4, 2) ? "Senzer wins." : c4.every(Boolean) ? "It’s a draw." : "Your turn. You are the light counters.");
+      }, 360);
+    }
+
+    document.getElementById("gameList").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-game]");
+      if (card) openGame(card.dataset.game);
+    });
+    document.getElementById("gameBack").addEventListener("click", () => {
+      gameKind = "";
+      gameBusy = false;
+      gameToken += 1;
+      renderGames();
+    });
+    document.getElementById("gameNew").addEventListener("click", startGame);
+    document.getElementById("gameBoard").addEventListener("click", (e) => {
+      const sq = e.target.closest("[data-sq]");
+      if (sq) onChessSquare(Number(sq.dataset.sq));
+      const cell = e.target.closest("[data-ttt]");
+      if (cell) tttTap(Number(cell.dataset.ttt));
+      const col = e.target.closest("[data-c4]");
+      if (col) c4Tap(Number(col.dataset.c4));
+    });
+    document.getElementById("gamePromo").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-promo]");
+      if (!btn || !promoWait) return;
+      const move = promoWait.find((m) => m.promo === Number(btn.dataset.promo));
+      promoWait = null;
+      document.getElementById("gamePromo").hidden = true;
+      if (move) playChessMove(move);
+    });
+
+// Compact chess: board index 0 is a1, 7 is h1, 56 is a8.
+const START_BOARD = (() => {
+  const b = Array(64).fill(0);
+  const back = [4, 2, 3, 5, 6, 3, 2, 4];
+  for (let f = 0; f < 8; f++) {
+    b[f] = back[f];
+    b[8 + f] = 1;
+    b[48 + f] = -1;
+    b[56 + f] = -back[f];
+  }
+  return b;
+})();
+
+function chessStart() {
+  return { b: START_BOARD.slice(), turn: 1, castle: 15, ep: -1 };
+}
+
+function chessClone(s) {
+  return { b: s.b.slice(), turn: s.turn, castle: s.castle, ep: s.ep };
+}
+
+const KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+const KG = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+const BI = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+const RK = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+function onBoard(f, r) { return f >= 0 && f < 8 && r >= 0 && r < 8; }
+
+function attacked(b, sq, by) {
+  const f = sq & 7, r = sq >> 3;
+  const pawnDir = by > 0 ? -1 : 1;
+  for (const df of [-1, 1]) {
+    const nf = f + df, nr = r + pawnDir;
+    if (onBoard(nf, nr) && b[nr * 8 + nf] === by) return true;
+  }
+  for (const [df, dr] of KN) {
+    const nf = f + df, nr = r + dr;
+    if (onBoard(nf, nr) && b[nr * 8 + nf] === 2 * by) return true;
+  }
+  for (const [df, dr] of KG) {
+    const nf = f + df, nr = r + dr;
+    if (onBoard(nf, nr) && b[nr * 8 + nf] === 6 * by) return true;
+  }
+  const slide = (dirs, kinds) => {
+    for (const [df, dr] of dirs) {
+      let nf = f + df, nr = r + dr;
+      while (onBoard(nf, nr)) {
+        const p = b[nr * 8 + nf];
+        if (p) {
+          if (p * by > 0 && kinds.includes(Math.abs(p))) return true;
+          break;
+        }
+        nf += df; nr += dr;
+      }
+    }
+    return false;
+  };
+  return slide(BI, [3, 5]) || slide(RK, [4, 5]);
+}
+
+function kingSq(b, side) {
+  return b.indexOf(6 * side);
+}
+
+function addSlide(b, moves, from, side, dirs) {
+  const f = from & 7, r = from >> 3;
+  for (const [df, dr] of dirs) {
+    let nf = f + df, nr = r + dr;
+    while (onBoard(nf, nr)) {
+      const to = nr * 8 + nf;
+      const p = b[to];
+      if (!p) moves.push({ from, to });
+      else { if (p * side < 0) moves.push({ from, to }); break; }
+      nf += df; nr += dr;
+    }
+  }
+}
+
+function pseudoMoves(s) {
+  const { b, turn: side } = s;
+  const moves = [];
+  for (let from = 0; from < 64; from++) {
+    const p = b[from];
+    if (!p || p * side < 0) continue;
+    const kind = Math.abs(p);
+    const f = from & 7, r = from >> 3;
+    if (kind === 1) {
+      const dir = side > 0 ? 1 : -1;
+      const start = side > 0 ? 1 : 6;
+      const last = side > 0 ? 7 : 0;
+      const one = (r + dir) * 8 + f;
+      if (onBoard(f, r + dir) && !b[one]) {
+        if (r + dir === last) for (const promo of [5, 4, 3, 2]) moves.push({ from, to: one, promo });
+        else moves.push({ from, to: one });
+        const two = (r + 2 * dir) * 8 + f;
+        if (r === start && !b[two]) moves.push({ from, to: two });
+      }
+      for (const df of [-1, 1]) {
+        const nf = f + df, nr = r + dir;
+        if (!onBoard(nf, nr)) continue;
+        const to = nr * 8 + nf;
+        if (b[to] * side < 0 || to === s.ep) {
+          if (nr === last) for (const promo of [5, 4, 3, 2]) moves.push({ from, to, promo });
+          else moves.push({ from, to });
+        }
+      }
+    } else if (kind === 2 || kind === 6) {
+      for (const [df, dr] of kind === 2 ? KN : KG) {
+        const nf = f + df, nr = r + dr;
+        if (!onBoard(nf, nr)) continue;
+        const to = nr * 8 + nf;
+        if (b[to] * side <= 0) moves.push({ from, to });
+      }
+    } else if (kind === 3) addSlide(b, moves, from, side, BI);
+    else if (kind === 4) addSlide(b, moves, from, side, RK);
+    else if (kind === 5) { addSlide(b, moves, from, side, BI); addSlide(b, moves, from, side, RK); }
+  }
+  if (side > 0) {
+    if ((s.castle & 1) && !b[5] && !b[6] && b[7] === 4 && b[4] === 6 && !attacked(b, 4, -1) && !attacked(b, 5, -1) && !attacked(b, 6, -1)) moves.push({ from: 4, to: 6, castle: "K" });
+    if ((s.castle & 2) && !b[1] && !b[2] && !b[3] && b[0] === 4 && b[4] === 6 && !attacked(b, 4, -1) && !attacked(b, 3, -1) && !attacked(b, 2, -1)) moves.push({ from: 4, to: 2, castle: "Q" });
+  } else {
+    if ((s.castle & 4) && !b[61] && !b[62] && b[63] === -4 && b[60] === -6 && !attacked(b, 60, 1) && !attacked(b, 61, 1) && !attacked(b, 62, 1)) moves.push({ from: 60, to: 62, castle: "k" });
+    if ((s.castle & 8) && !b[57] && !b[58] && !b[59] && b[56] === -4 && b[60] === -6 && !attacked(b, 60, 1) && !attacked(b, 59, 1) && !attacked(b, 58, 1)) moves.push({ from: 60, to: 58, castle: "q" });
+  }
+  return moves;
+}
+
+function chessApply(s, m) {
+  const n = chessClone(s);
+  const p = n.b[m.from];
+  const side = p > 0 ? 1 : -1;
+  if (m.to === n.ep && Math.abs(p) === 1 && !n.b[m.to]) n.b[m.to + (side > 0 ? -8 : 8)] = 0;
+  n.b[m.to] = m.promo ? m.promo * side : p;
+  n.b[m.from] = 0;
+  if (m.castle === "K") { n.b[5] = 4; n.b[7] = 0; }
+  if (m.castle === "Q") { n.b[3] = 4; n.b[0] = 0; }
+  if (m.castle === "k") { n.b[61] = -4; n.b[63] = 0; }
+  if (m.castle === "q") { n.b[59] = -4; n.b[56] = 0; }
+  if (Math.abs(p) === 6) n.castle &= side > 0 ? ~3 : ~12;
+  if (m.from === 0 || m.to === 0) n.castle &= ~2;
+  if (m.from === 7 || m.to === 7) n.castle &= ~1;
+  if (m.from === 56 || m.to === 56) n.castle &= ~8;
+  if (m.from === 63 || m.to === 63) n.castle &= ~4;
+  n.ep = Math.abs(p) === 1 && Math.abs(m.to - m.from) === 16 ? (m.from + m.to) / 2 : -1;
+  n.turn = -side;
+  return n;
+}
+
+function chessMoves(s) {
+  const side = s.turn;
+  return pseudoMoves(s).filter((m) => {
+    const n = chessApply(s, m);
+    const k = kingSq(n.b, side);
+    return k >= 0 && !attacked(n.b, k, -side);
+  });
+}
+
+function chessInCheck(s, side = s.turn) {
+  const k = kingSq(s.b, side);
+  return k >= 0 && attacked(s.b, k, -side);
+}
+
+const VALUE = [0, 100, 320, 330, 500, 900, 0];
+function chessEval(s) {
+  let score = 0;
+  for (let i = 0; i < 64; i++) {
+    const p = s.b[i];
+    if (!p) continue;
+    const side = p > 0 ? 1 : -1;
+    score += side * VALUE[Math.abs(p)];
+    const r = i >> 3, f = i & 7;
+    const mid = 3.5 - Math.abs(3.5 - f) + (3.5 - Math.abs(3.5 - r));
+    if (Math.abs(p) === 1) score += side * ((side > 0 ? r : 7 - r) * 6);
+    else if (Math.abs(p) !== 6) score += side * mid * 2;
+  }
+  return score;
+}
+
+function chessSearch(s, depth, alpha, beta) {
+  const moves = chessMoves(s);
+  if (!moves.length) return chessInCheck(s) ? -20000 * s.turn : 0;
+  if (depth === 0) return chessEval(s);
+  if (s.turn > 0) {
+    let best = -Infinity;
+    for (const m of moves) {
+      best = Math.max(best, chessSearch(chessApply(s, m), depth - 1, alpha, beta));
+      alpha = Math.max(alpha, best);
+      if (beta <= alpha) break;
+    }
+    return best;
+  }
+  let best = Infinity;
+  for (const m of moves) {
+    best = Math.min(best, chessSearch(chessApply(s, m), depth - 1, alpha, beta));
+    beta = Math.min(beta, best);
+    if (beta <= alpha) break;
+  }
+  return best;
+}
+
+function chessBotMove(s, depth = 2) {
+  const moves = chessMoves(s);
+  if (!moves.length) return null;
+  let best = null;
+  let bestScore = s.turn > 0 ? -Infinity : Infinity;
+  const ordered = moves.slice().sort((a, b) => (s.b[b.to] ? 1 : 0) - (s.b[a.to] ? 1 : 0));
+  for (const m of ordered) {
+    const score = chessSearch(chessApply(s, m), depth - 1, -Infinity, Infinity);
+    if (s.turn > 0 ? score > bestScore : score < bestScore) { bestScore = score; best = m; }
+  }
+  return best;
+}
+
+function perft(s, depth) {
+  if (depth === 0) return 1;
+  let n = 0;
+  for (const m of chessMoves(s)) n += perft(chessApply(s, m), depth - 1);
+  return n;
+}
+
+
     checkForUpdate();
     setTimeout(checkForUpdate, 800);
     setTimeout(checkForUpdate, 2500);
@@ -13377,7 +13964,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=58").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=59").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
