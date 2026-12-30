@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=57">
+  <link rel="manifest" href="./manifest.webmanifest?v=58">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3928,6 +3928,16 @@
     .map-card strong { color: var(--heading); font-size: 1rem; }
     .map-card span { font-size: 0.8rem; }
     .map-card .btn { flex: none; margin: 0; min-height: 42px; padding: 0.45rem 0.9rem; font-size: 0.86rem; }
+    .map-card.swap { animation: fadeRise var(--motion) var(--ease-out) both; }
+    #mapLand path.sel { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.85)); }
+    .seg button, .chip, .map-zoom button, .map-card .btn, #btnTrip, #btnSurprise {
+      transition: transform var(--motion-fast) var(--ease-out), background var(--motion) var(--ease-soft), color var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft), box-shadow var(--motion) var(--ease-soft);
+    }
+    .seg button:active, .chip:active, .map-zoom button:active { transform: scale(0.97); }
+    .seg button.active { box-shadow: 0 8px 18px rgba(124, 58, 237, 0.24); }
+    .ask-msg { animation: fadeRise var(--motion) var(--ease-out) both; }
+    #tripOut:not(:empty) { animation: fadeRise var(--motion) var(--ease-out) both; }
+    #exGrid.swap { animation: fadeRise var(--motion-fast) var(--ease-out) both; }
     .watch-row.been .watch-tick { background: var(--btn-grad); border-color: transparent; color: #fff; }
     .watch-row:not(.been) .map-tick { color: transparent; }
   </style>
@@ -7032,7 +7042,7 @@
       growth.lastSenseDay = today;
       growth.bestStreak = Math.max(growth.bestStreak || 0, growth.streak || 0);
       // Tiny XP nudge for keeping the streak (caps low)
-      const bonus = Math.min(4, Math.floor((growth.streak || 1) / 3));
+      const bonus = Math.min(2, Math.floor((growth.streak || 1) / 6));
       if (bonus > 0) growth.xp = Math.min(28 * 10, (growth.xp || 0) + bonus);
       return growth;
     };
@@ -7122,7 +7132,7 @@
     const bumpGrowthFromSense = () => {
       const state = getGrowthState();
       const growth = getGrowth();
-      const gain = Math.max(2, Math.round(6 * state.plan.growthRate + state.level * 0.4));
+      const gain = Math.max(1, Math.round(3 * state.plan.growthRate + state.level * 0.2));
       growth.xp = Math.min(28 * 10, (growth.xp || 0) + gain);
       growth.senses = (growth.senses || 0) + 1;
       growth.updatedAt = Date.now();
@@ -7131,7 +7141,7 @@
       if (isSubActive()) {
         const sub = getSub();
         const daysOn = Math.max(0, (Date.now() - (sub.startsAt || Date.now())) / 86400000);
-        growth.xp = Math.min(28 * 10, growth.xp + Math.min(4, Math.floor(daysOn) * 0.15));
+        growth.xp = Math.min(28 * 10, growth.xp + Math.min(2, Math.floor(daysOn) * 0.08));
       }
       saveGrowth(growth);
       return getGrowthState();
@@ -7309,7 +7319,7 @@
       });
       clearPendingPlan();
       const growth = getGrowth();
-      growth.xp = Math.min(28 * 10, (growth.xp || 0) + Math.round(8 * def.growthRate));
+      growth.xp = Math.min(28 * 10, (growth.xp || 0) + Math.round(4 * def.growthRate));
       growth.updatedAt = Date.now();
       saveGrowth(growth);
       renderSubscriptionUI();
@@ -8516,7 +8526,7 @@
           moodSummary.classList.add("show");
         });
         moodOptions.appendChild(btn);
-        if (slow) await new Promise((r) => setTimeout(r, i < 3 ? 90 : 55));
+        if (slow) await new Promise((r) => setTimeout(r, i < 3 ? 130 : 80));
       }
     };
 
@@ -8555,14 +8565,14 @@
       moodOptions.classList.remove("show");
       moodLoading.classList.add("show");
 
-      // Free loads a bit slower; Weekly ~20% faster, Monthly ~24% faster (+1%/level)
+      // Free waits longer; paid plans stay nearer the old pace, and growth still speeds things up a little
       const growthBefore = getGrowthState();
       const logPeek = getMoodLog();
       const preview = analyzeMood(text, logPeek);
       const slowRegular = !preview.deepMode;
-      const speed = Math.max(0.5, 1 - growthBefore.speedBoost);
-      // Free baseline is intentionally a touch slower
-      const baseStage = slowRegular ? 900 : 600;
+      const freePace = growthBefore.planId === "free" ? 1.28 : 1;
+      const speed = Math.max(0.55, freePace * (1 - growthBefore.speedBoost));
+      const baseStage = slowRegular ? 980 : 680;
       const stageDelay = Math.round(baseStage * speed);
       const stages = slowRegular
         ? [
@@ -8578,7 +8588,7 @@
           ];
       for (let i = 0; i < stages.length; i++) {
         moodLoadingText.textContent = stages[i];
-        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? Math.round(180 * speed) : 0)));
+        await new Promise((r) => setTimeout(r, stageDelay + (i === 0 ? Math.round(220 * speed) : 0)));
       }
 
       const log = getMoodLog();
@@ -8590,7 +8600,7 @@
       renderSubscriptionUI();
 
       moodLoading.classList.remove("show");
-      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 200 : 110) * speed)));
+      await new Promise((r) => setTimeout(r, Math.round((slowRegular ? 280 : 160) * speed)));
 
       const metersHtml = `<div class="mood-meters">${result.meters.map((m) =>
         `<div class="mood-meter" data-rank="${m.rank || ""}"><span>${m.label}</span><div class="bar"><i style="width:${m.value}%"></i></div><span>${m.value}%</span></div>`
@@ -11909,6 +11919,11 @@
             </button>`;
         }).join("");
       }
+      if (exShown === EXPLORE_PAGE) {
+        grid.classList.remove("swap");
+        void grid.offsetWidth;
+        grid.classList.add("swap");
+      }
       const count = document.getElementById("exCount");
       if (count) {
         const gLabel = exGroup === "all"
@@ -12214,6 +12229,13 @@
     function renderMapCard() {
       const card = document.getElementById("mapCard");
       const p = worldById.get(mapPick);
+      const swap = card.dataset.pick !== mapPick;
+      card.dataset.pick = mapPick;
+      if (swap) {
+        card.classList.remove("swap");
+        void card.offsetWidth;
+        card.classList.add("swap");
+      }
       if (!p) {
         card.innerHTML = "<div>Tap a country to mark it. Pinch or use the buttons to zoom in.</div>";
         return;
@@ -12260,6 +12282,7 @@
       const fingers = new Map();
       let moved = 0;
       let pinched = false;
+      let pressed = null; // country under the finger when the press started
       const unit = () => world.w / svg.clientWidth; // map units per pixel at zoom 1
       const zoomAt = (cx, cy, z) => {
         const b = svg.getBoundingClientRect();
@@ -12291,9 +12314,9 @@
       svg.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button) return;
         cancelAnimationFrame(mapAnim);
-        if (!fingers.size) { moved = 0; pinched = false; }
+        if (!fingers.size) { moved = 0; pinched = false; pressed = placeAt(e.clientX, e.clientY); }
         fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (fingers.size > 1) pinched = true;
+        if (fingers.size > 1) { pinched = true; pressed = null; }
         try { svg.setPointerCapture(e.pointerId); } catch (err) {}
       });
       svg.addEventListener("pointermove", (e) => {
@@ -12321,8 +12344,10 @@
       });
       const lift = (e) => {
         if (!fingers.delete(e.pointerId) || fingers.size) return;
-        if (e.type !== "pointerup" || pinched || moved > 8) return;
-        const p = placeAt(e.clientX, e.clientY);
+        // A finger wobbles, so a short press still counts. Lifting on the sea keeps the country already chosen.
+        if (e.type !== "pointerup" || pinched || moved > 16) return;
+        const p = placeAt(e.clientX, e.clientY) || pressed;
+        pressed = null;
         if (!p) return;
         const again = mapPick === p.id;
         mapPick = p.id;
@@ -12888,11 +12913,12 @@
       typing.innerHTML = "<i></i><i></i><i></i>";
       typing.scrollIntoView({ block: "nearest" });
       const r = askReply(text);
+      const wait = activePlanId() === "free" ? 780 : 460;
       setTimeout(() => {
         typing.remove();
         // Two quick taps: only the newest answer is shown
         if (turn === askBusy) askShowReply(r);
-      }, 380);
+      }, wait);
     }
 
     // A new sense starts a new conversation.
@@ -13072,11 +13098,13 @@
         return;
       }
       const wb = t.closest("[data-ex-where]");
+      if (wb && Date.now() < countryMenuUntil) return;
       if (wb) {
+        // Pressing away, including World again, keeps the country you already picked
+        const again = wb.dataset.exWhere === exWhere;
         exWhere = wb.dataset.exWhere;
-        exArea = "";
-        exCountry = "";
-        document.getElementById("tripOut").innerHTML = "";
+        if (exWhere !== "world") exArea = "";
+        if (!again) document.getElementById("tripOut").innerHTML = "";
         exGroup = "all";
         exMood = "all";
         exShown = EXPLORE_PAGE;
@@ -13087,6 +13115,7 @@
         return;
       }
       const ab = t.closest("[data-ex-area]");
+      if (ab && Date.now() < countryMenuUntil) return;
       if (ab) {
         // Works from any tab. Tapping the same one again goes back to the whole world.
         const same = exWhere === "world" && exArea === ab.dataset.exArea;
@@ -13141,13 +13170,28 @@
     });
 
     document.getElementById("btnTrip").addEventListener("click", renderTrip);
-    document.getElementById("exCountry").addEventListener("change", (e) => {
-      exCountry = e.target.value;
+    const applyCountry = (value) => {
+      exCountry = value;
       exShown = EXPLORE_PAGE;
       document.getElementById("tripOut").innerHTML = "";
       renderExploreGroups();
       renderExplorePick();
       renderExploreGrid();
+    };
+    const countryPick = document.getElementById("exCountry");
+    let countryMenu = false;
+    let countryMenuUntil = 0;
+    countryPick.addEventListener("pointerdown", () => { countryMenu = true; });
+    countryPick.addEventListener("change", (e) => {
+      countryMenu = false;
+      countryMenuUntil = 0;
+      applyCountry(e.target.value);
+    });
+    // Closing the list by tapping elsewhere must not drop the country, or hit the button underneath
+    countryPick.addEventListener("blur", (e) => {
+      if (exCountry && e.target.value !== exCountry) e.target.value = exCountry;
+      if (countryMenu) countryMenuUntil = Date.now() + 450;
+      countryMenu = false;
     });
 
     document.getElementById("btnSurprise").addEventListener("click", () => {
@@ -13333,7 +13377,7 @@
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=57").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=58").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
