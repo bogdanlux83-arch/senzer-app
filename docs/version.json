@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-06",
-  "note": "Chess pieces make a soft sound when they move, capture, castle, or give check."
+  "version": "2026-12-31-07",
+  "note": "Checkmate shows a # sign, stalemate ends the game, and chess bots show their Elo."
 }

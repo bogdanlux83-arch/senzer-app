@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=65">
+  <link rel="manifest" href="./manifest.webmanifest?v=66">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3985,9 +3985,11 @@
     @keyframes mvCapIn { from { opacity: 0; transform: scale(0.55); } to { opacity: 1; transform: none; } }
     .chess-board button.dark.cap .mv { background: rgba(255, 248, 236, 0.7); }
     .chess-board .th { position: absolute; left: 8%; top: 8%; width: 16%; height: 16%; border-radius: 2px; background: rgba(176, 48, 64, 0.82); pointer-events: none; }
-    .chess-board button.mate { box-shadow: inset 0 0 0 3px rgba(196, 64, 72, 0.9); }
-    .chess-board button.mate svg { animation: mateBow 0.9s var(--ease-out) both; transform-origin: 50% 82%; }
-    @keyframes mateBow { 0% { transform: translateY(0) rotate(0deg); } 38% { transform: translateY(1px) rotate(-8deg); } 72% { transform: translateY(4px) rotate(-18deg); } 100% { transform: translateY(5px) rotate(-22deg); } }
+    .chess-end { position: absolute; left: 50%; top: 42%; z-index: 3; transform: translate(-50%, -50%); min-width: 7.5rem; padding: 0.55rem 0.9rem 0.6rem; border-radius: 16px; background: rgba(20, 10, 28, 0.88); border: 1px solid rgba(196, 181, 253, 0.4); color: #fff; text-align: center; pointer-events: none; animation: chessEndIn 0.35s var(--ease-out) both; }
+    .chess-end[hidden] { display: none; }
+    .chess-end b { display: block; font-size: 1.7rem; line-height: 1; letter-spacing: 0.02em; }
+    .chess-end span { display: block; margin-top: 0.15rem; font-size: 0.82rem; }
+    @keyframes chessEndIn { from { opacity: 0; transform: translate(-50%, -42%) scale(0.92); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
     .chess-board svg.pc { width: 92%; height: 92%; overflow: visible; filter: drop-shadow(0 1px 0 rgba(40, 24, 12, 0.28)); pointer-events: none; transition: opacity 0.22s var(--ease-soft); }
     .chess-board .wp, .chess-ghost .wp, .chess-fly .wp { fill: url(#senzerWp); stroke: #3d2a1c; stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
     .chess-board .bp, .chess-ghost .bp, .chess-fly .bp { fill: url(#senzerBp); stroke: #f3e6d2; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
@@ -4013,8 +4015,8 @@
     .chess-tools button.on { background: var(--btn-grad); border-color: transparent; color: #fff; }
     .chess-tools button:disabled { opacity: 0.55; cursor: default; }
     .chess-options-note { margin: 0.5rem 0 0; text-align: center; color: var(--muted); font-size: 0.76rem; }
-    .chess-stage { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
-    .chess-stage-row { display: flex; align-items: stretch; justify-content: center; gap: 0.4rem; width: min(100%, 440px); }
+    .chess-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+    .chess-stage-row { position: relative; display: flex; align-items: stretch; justify-content: center; gap: 0.4rem; width: min(100%, 440px); }
     .eval-bar { width: 12px; border-radius: 999px; overflow: hidden; background: #2a2118; border: 1px solid var(--surface-border); display: flex; flex-direction: column; justify-content: flex-end; }
     .eval-bar[hidden] { display: none; }
     .eval-bar i { display: block; width: 100%; background: #f6efe4; transition: height 0.45s var(--ease-out); }
@@ -4035,6 +4037,8 @@
     }
     .diff-row { display: flex; gap: 0.4rem; justify-content: center; margin: 0 0 0.75rem; }
     .diff-row button { appearance: none; border: 1px solid var(--surface-border); background: var(--surface); color: var(--heading); border-radius: 999px; padding: 0.38rem 0.85rem; font: inherit; cursor: pointer; transition: background var(--motion) var(--ease-soft), border-color var(--motion) var(--ease-soft), transform var(--motion) var(--ease-out); }
+    .diff-row button small { display: block; margin-top: 0.05rem; font-size: 0.68rem; font-weight: 700; opacity: 0.82; }
+    .diff-row button small[hidden] { display: none; }
     .diff-row button.on { background: var(--btn-grad); border-color: transparent; color: #fff; }
     .promo { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0 0 0.7rem; }
     .promo[hidden] { display: none; }
@@ -4432,9 +4436,9 @@
           </div>
           <p class="game-status" id="gameStatus">Your turn</p>
           <div class="diff-row" id="gameDiff" role="group" aria-label="Difficulty">
-            <button type="button" data-diff="easy">Easy</button>
-            <button type="button" data-diff="medium" class="on">Medium</button>
-            <button type="button" data-diff="hard">Hard</button>
+            <button type="button" data-diff="easy"><span>Easy</span><small class="diff-elo" hidden>600</small></button>
+            <button type="button" data-diff="medium" class="on"><span>Medium</span><small class="diff-elo" hidden>1200</small></button>
+            <button type="button" data-diff="hard"><span>Hard</span><small class="diff-elo" hidden>1800</small></button>
           </div>
           <p class="eval-read" id="evalRead" hidden></p>
           <div class="promo" id="gamePromo" hidden></div>
@@ -4442,6 +4446,10 @@
             <div class="chess-stage-row">
               <div class="eval-bar" id="evalBar" hidden aria-hidden="true"><i id="evalFill"></i></div>
               <div id="gameBoard" data-no-tab-swipe></div>
+              <div class="chess-end" id="chessEnd" hidden>
+                <b id="chessEndMark">#</b>
+                <span id="chessEndLabel">Checkmate</span>
+              </div>
             </div>
             <aside class="chess-chat" id="chessChat" hidden>
               <div class="chess-chat-log" id="chessChatLog"></div>
@@ -13571,8 +13579,16 @@
 
     function gameStatus(text) { document.getElementById("gameStatus").textContent = text; }
 
+    const CHESS_ELO = { easy: 600, medium: 1200, hard: 1800 };
+
     function paintDiff() {
-      document.querySelectorAll("#gameDiff [data-diff]").forEach((btn) => btn.classList.toggle("on", btn.dataset.diff === gameDiff));
+      document.querySelectorAll("#gameDiff [data-diff]").forEach((btn) => {
+        btn.classList.toggle("on", btn.dataset.diff === gameDiff);
+        const elo = btn.querySelector(".diff-elo");
+        if (!elo) return;
+        elo.hidden = gameKind !== "chess";
+        elo.textContent = String(CHESS_ELO[btn.dataset.diff] || "");
+      });
     }
 
     function chessMotionOk() {
@@ -13763,6 +13779,7 @@
       clearChessGhost();
       clearChessFly();
       document.getElementById("gamePromo").hidden = true;
+      document.getElementById("chessEnd").hidden = true;
       if (gameKind === "chess") {
         chess = chessStart();
         chessPick = -1;
@@ -13928,13 +13945,18 @@
     }
 
     function botChessReply() {
-      const moves = chessMoves(chess);
+      const moves = rankedChessMoves(chess);
       if (!moves.length) return null;
       if (gameDiff === "easy") {
-        if (Math.random() < 0.5) return moves[Math.floor(Math.random() * moves.length)];
+        if (Math.random() < 0.72) return moves[Math.floor(Math.random() * moves.length)];
         return chessBotMove(chess, 1);
       }
-      return chessBotMove(chess, gameDiff === "hard" ? 3 : 2);
+      if (gameDiff === "medium") {
+        if (Math.random() < 0.16 && moves.length > 1) return moves[1 + Math.floor(Math.random() * Math.min(3, moves.length - 1))];
+        return chessBotMove(chess, 2);
+      }
+      if (Math.random() < 0.04 && moves.length > 1) return moves[1];
+      return chessBotMove(chess, 3);
     }
 
     function finishChess() {
@@ -13944,14 +13966,16 @@
         return false;
       }
       chessOver = true;
+      gameBusy = false;
       premoves = [];
-      if (chessInCheck(chess)) gameStatus(chess.turn > 0 ? "Checkmate. Senzer wins." : "Checkmate. You win.");
+      const mate = chessInCheck(chess);
+      if (mate) gameStatus(chess.turn > 0 ? "Checkmate. Senzer wins." : "Checkmate. You win.");
       else gameStatus("Stalemate. It’s a draw.");
       drawChess();
-      if (chessInCheck(chess)) {
-        const king = document.querySelector(`.chess-board [data-sq="${kingSq(chess.b, chess.turn)}"]`);
-        if (king) king.classList.add("mate");
-      }
+      const sign = document.getElementById("chessEnd");
+      document.getElementById("chessEndMark").hidden = !mate;
+      document.getElementById("chessEndLabel").textContent = mate ? "Checkmate" : "Stalemate";
+      sign.hidden = false;
       noteChessChat(chess.turn);
       return true;
     }
@@ -13983,7 +14007,7 @@
           setTimeout(() => {
             if (token !== gameToken || gameKind !== "chess") return;
             const reply = botChessReply();
-            if (!reply) { gameBusy = false; return; }
+            if (!reply) { gameBusy = false; finishChess(); return; }
             const queued = premoves;
             premoves = [];
             drawChess();
@@ -14661,7 +14685,7 @@ function perft(s, depth) {
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=65").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=66").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
