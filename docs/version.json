@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-04",
-  "note": "Chess knights look like horses, checkmate has a short animation, and evaluation, threats, and chat are optional."
+  "version": "2026-12-31-05",
+  "note": "Chess options sit in a tab at the bottom and lock after the first move, and moving pieces keep their colour."
 }
