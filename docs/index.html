@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=64">
+  <link rel="manifest" href="./manifest.webmanifest?v=65">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13579,6 +13579,86 @@
       return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
+    let chessAudio = null;
+    function chessAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!chessAudio) chessAudio = new Ctx();
+      if (chessAudio.state === "suspended") chessAudio.resume().catch(() => {});
+      return chessAudio;
+    }
+
+    function chessWood(ctx, start, dur, gain, freq) {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const fade = 1 - i / len;
+        data[i] = (Math.random() * 2 - 1) * fade * fade;
+      }
+      const src = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const amp = ctx.createGain();
+      src.buffer = buf;
+      filter.type = "bandpass";
+      filter.frequency.value = freq;
+      filter.Q.value = 0.9;
+      amp.gain.setValueAtTime(gain, start);
+      amp.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      src.connect(filter);
+      filter.connect(amp);
+      amp.connect(ctx.destination);
+      src.start(start);
+    }
+
+    function chessBody(ctx, start, freq, dur, gain) {
+      const osc = ctx.createOscillator();
+      const amp = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, start);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.62), start + dur);
+      amp.gain.setValueAtTime(0.0001, start);
+      amp.gain.exponentialRampToValueAtTime(gain, start + 0.01);
+      amp.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(amp);
+      amp.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.02);
+    }
+
+    function playChessSound(kind) {
+      const ctx = chessAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      if (kind === "capture") {
+        chessWood(ctx, t, 0.1, 0.16, 380);
+        chessBody(ctx, t, 168, 0.13, 0.07);
+      } else if (kind === "castle") {
+        chessWood(ctx, t, 0.06, 0.11, 560);
+        chessBody(ctx, t, 250, 0.07, 0.03);
+        chessWood(ctx, t + 0.1, 0.08, 0.14, 400);
+        chessBody(ctx, t + 0.1, 190, 0.1, 0.045);
+      } else if (kind === "check") {
+        chessWood(ctx, t, 0.06, 0.1, 820);
+        chessBody(ctx, t, 540, 0.16, 0.04);
+      } else if (kind === "end") {
+        chessBody(ctx, t, 392, 0.2, 0.04);
+        chessBody(ctx, t + 0.12, 494, 0.26, 0.035);
+      } else {
+        chessWood(ctx, t, 0.055, 0.1, 680);
+        chessBody(ctx, t, 230, 0.07, 0.028);
+      }
+    }
+
+    function chessMoveSound(state, move) {
+      const next = chessApply(state, move);
+      if (!chessMoves(next).length) return "end";
+      if (move.castle) return "castle";
+      if (capturedSquare(state, move) >= 0) return "capture";
+      if (chessInCheck(next)) return "check";
+      return "move";
+    }
+
     function clearChessFly() {
       document.querySelectorAll(".chess-fly").forEach((node) => node.remove());
       chessAnimating = false;
@@ -13890,6 +13970,7 @@
         if (token !== gameToken || gameKind !== "chess") return;
         chessAnimating = false;
         chessLastTake = capturedSquare(chess, move) >= 0;
+        playChessSound(chessMoveSound(chess, move));
         chess = chessApply(chess, move);
         chessLast = move;
         drawChess();
@@ -13913,6 +13994,7 @@
               chessAnimating = false;
               gameBusy = false;
               chessLastTake = capturedSquare(chess, reply) >= 0;
+              playChessSound(chessMoveSound(chess, reply));
               chess = chessApply(chess, reply);
               chessLast = reply;
               drawChess();
@@ -14209,6 +14291,7 @@
     });
     gameBoard.addEventListener("pointerdown", (e) => {
       if (gameKind !== "chess" || !chess || chessOver || promoWait || chessAnimating) return;
+      chessAudioCtx();
       const btn = e.target.closest("[data-sq]");
       if (!btn || (e.button !== 0 && e.button !== 2)) return;
       e.preventDefault();
@@ -14578,7 +14661,7 @@ function perft(s, depth) {
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=64").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=65").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
