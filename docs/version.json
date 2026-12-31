@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-02",
-  "note": "Mini games have easy, medium, and hard Senzer opponents, and the pieces move smoothly."
+  "version": "2026-12-31-03",
+  "note": "Chess lights up the squares from the last move, and drawn arrows have a clear arrowhead."
 }

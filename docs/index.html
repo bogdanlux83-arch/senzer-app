@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=61">
+  <link rel="manifest" href="./manifest.webmanifest?v=62">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3963,13 +3963,17 @@
     .chess-wrap { position: relative; width: min(100%, 420px); margin: 0 auto 0.8rem; }
     .chess-wrap .chess-board { width: 100%; margin: 0; }
     .chess-board { grid-template-columns: repeat(8, 1fr); border-radius: 14px; overflow: hidden; border: 1px solid var(--surface-border); touch-action: none; user-select: none; }
-    .chess-board button { appearance: none; position: relative; aspect-ratio: 1; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; transition: box-shadow 0.28s var(--ease-soft); }
+    .chess-board button { appearance: none; position: relative; aspect-ratio: 1; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; transition: box-shadow 0.28s var(--ease-soft), background 0.32s var(--ease-soft); }
     .chess-board button.light { background: #f0d9b5; }
     .chess-board button.dark { background: #b58863; }
     body:not(.light) .chess-board button.light { background: #c4a484; }
     body:not(.light) .chess-board button.dark { background: #8d5a3c; }
     .chess-board button.sel { box-shadow: inset 0 0 0 3px rgba(255, 236, 170, 0.95); }
     .chess-board button.pre { box-shadow: inset 0 0 0 3px rgba(246, 196, 83, 0.9); }
+    .chess-board button.light.last { background: #e6c56d; }
+    .chess-board button.dark.last { background: #c9a24e; }
+    body:not(.light) .chess-board button.light.last { background: #d2b06a; }
+    body:not(.light) .chess-board button.dark.last { background: #a67b42; }
     .chess-board button.drag-from svg { opacity: 0.28; }
     .chess-board .mv { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; border-radius: 2px; background: rgba(40, 28, 18, 0.32); pointer-events: none; transform: translate(-50%, -50%); animation: mvIn 0.32s var(--ease-out) both; }
     @keyframes mvIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.55); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
@@ -13486,6 +13490,7 @@
     let gameToken = 0;
     let premoves = [];
     let chessArrows = [];
+    let chessLast = null;
     let chessArrowPreview = null;
     let chessPtr = null;
     let chessGhost = null;
@@ -13532,6 +13537,7 @@
       promoThen = "";
       premoves = [];
       chessArrows = [];
+      chessLast = null;
       chessArrowPreview = null;
       chessPtr = null;
       clearChessGhost();
@@ -13608,7 +13614,8 @@
           const hint = hintTo.get(sq);
           const drag = chessPtr && chessPtr.piece && chessPtr.from === sq ? " drag-from" : "";
           const capture = hint && (piece < 0 || (Math.abs(view.b[chessPick] || 0) === 1 && sq === view.ep));
-          const mark = `${sq === chessPick ? " sel" : ""}${preFrom.has(sq) || preTo.has(sq) ? " pre" : ""}${hint ? " go" : ""}${capture ? " cap" : ""}${drag}`;
+          const last = chessLast && (sq === chessLast.from || sq === chessLast.to) ? " last" : "";
+          const mark = `${sq === chessPick ? " sel" : ""}${preFrom.has(sq) || preTo.has(sq) ? " pre" : ""}${last}${hint ? " go" : ""}${capture ? " cap" : ""}${drag}`;
           const art = pieceArt(piece);
           const dot = hint ? '<span class="mv"></span>' : "";
           html += `<button type="button" class="${shade}${mark}" data-sq="${sq}" aria-label="Square">${art}${dot}</button>`;
@@ -13627,9 +13634,17 @@
       const paths = list.map((arrow) => {
         const [x1, y1] = arrowPoint(arrow.from);
         const [x2, y2] = arrowPoint(arrow.to);
-        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e39b12" stroke-width="0.18" stroke-linecap="round" marker-end="url(#senzerArrow)"/>`;
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const tipX = x2 - ux * 0.06, tipY = y2 - uy * 0.06;
+        const head = Math.min(0.42, len * 0.38);
+        const wing = head * 0.46;
+        const baseX = tipX - ux * head, baseY = tipY - uy * head;
+        const px = -uy, py = ux;
+        return `<line x1="${x1 + ux * 0.12}" y1="${y1 + uy * 0.12}" x2="${baseX + ux * 0.04}" y2="${baseY + uy * 0.04}" stroke="#e39b12" stroke-width="0.15" stroke-linecap="round"/><polygon points="${tipX},${tipY} ${baseX + px * wing},${baseY + py * wing} ${baseX - px * wing},${baseY - py * wing}" fill="#e39b12"/>`;
       }).join("");
-      return `<svg class="chess-arrows" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="senzerArrow" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="3.1" markerHeight="3.1" orient="auto"><path d="M 0 1.1 L 9 5 L 0 8.9 z" fill="#e39b12"/></marker></defs>${paths}</svg>`;
+      return `<svg class="chess-arrows" viewBox="0 0 8 8" aria-hidden="true">${paths}</svg>`;
     }
 
     function capturedSquare(state, move) {
@@ -13723,6 +13738,7 @@
         if (token !== gameToken || gameKind !== "chess") return;
         chessAnimating = false;
         chess = chessApply(chess, move);
+        chessLast = move;
         drawChess();
         settleChessPiece(move.to);
         if (finishChess()) return;
@@ -13743,6 +13759,7 @@
               chessAnimating = false;
               gameBusy = false;
               chess = chessApply(chess, reply);
+              chessLast = reply;
               drawChess();
               settleChessPiece(reply.to);
               if (finishChess()) return;
@@ -14380,7 +14397,7 @@ function perft(s, depth) {
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=61").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=62").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }

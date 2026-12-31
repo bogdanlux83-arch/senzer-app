@@ -1,5 +1,5 @@
 /* Senzer service worker — network-first for app shell so updates show on phone */
-const CACHE = "senzer-v61";
+const CACHE = "senzer-v62";
 const PIC_CACHE = "senzer-pictures-v1";
 const SHELL = [
   "./",
