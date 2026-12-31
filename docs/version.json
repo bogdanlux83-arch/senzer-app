@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-03",
-  "note": "Chess lights up the squares from the last move, and drawn arrows have a clear arrowhead."
+  "version": "2026-12-31-04",
+  "note": "Chess knights look like horses, checkmate has a short animation, and evaluation, threats, and chat are optional."
 }

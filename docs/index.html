@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=62">
+  <link rel="manifest" href="./manifest.webmanifest?v=63">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3961,6 +3961,9 @@
     .game-status { margin: 0 0 0.7rem; color: var(--muted); min-height: 1.3em; }
     .chess-board, .ttt-board, .c4-board { width: min(100%, 420px); margin: 0 auto 0.8rem; display: grid; touch-action: manipulation; }
     .chess-wrap { position: relative; width: min(100%, 420px); margin: 0 auto 0.8rem; }
+    #gameBoard { width: min(100%, 420px); }
+    .chess-stage-row #gameBoard { flex: 1; min-width: 0; width: auto; max-width: 420px; }
+    .chess-stage-row .chess-wrap { width: 100%; }
     .chess-wrap .chess-board { width: 100%; margin: 0; }
     .chess-board { grid-template-columns: repeat(8, 1fr); border-radius: 14px; overflow: hidden; border: 1px solid var(--surface-border); touch-action: none; user-select: none; }
     .chess-board button { appearance: none; position: relative; aspect-ratio: 1; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; transition: box-shadow 0.28s var(--ease-soft), background 0.32s var(--ease-soft); }
@@ -3981,6 +3984,10 @@
     .chess-board button.cap .mv { left: auto; top: 8%; right: 8%; width: 18%; height: 18%; transform: none; background: rgba(40, 28, 18, 0.42); animation-name: mvCapIn; }
     @keyframes mvCapIn { from { opacity: 0; transform: scale(0.55); } to { opacity: 1; transform: none; } }
     .chess-board button.dark.cap .mv { background: rgba(255, 248, 236, 0.7); }
+    .chess-board .th { position: absolute; left: 8%; top: 8%; width: 16%; height: 16%; border-radius: 2px; background: rgba(176, 48, 64, 0.82); pointer-events: none; }
+    .chess-board button.mate { box-shadow: inset 0 0 0 3px rgba(196, 64, 72, 0.9); }
+    .chess-board button.mate svg { animation: mateBow 0.9s var(--ease-out) both; transform-origin: 50% 82%; }
+    @keyframes mateBow { 0% { transform: translateY(0) rotate(0deg); } 38% { transform: translateY(1px) rotate(-8deg); } 72% { transform: translateY(4px) rotate(-18deg); } 100% { transform: translateY(5px) rotate(-22deg); } }
     .chess-board svg.pc { width: 92%; height: 92%; overflow: visible; filter: drop-shadow(0 1px 0 rgba(40, 24, 12, 0.28)); pointer-events: none; transition: opacity 0.22s var(--ease-soft); }
     .chess-board .wp, .chess-ghost .wp { fill: url(#senzerWp); stroke: #3d2a1c; stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
     .chess-board .bp, .chess-ghost .bp { fill: url(#senzerBp); stroke: #f3e6d2; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
@@ -3995,6 +4002,30 @@
     .chess-ghost, .chess-fly { position: fixed; z-index: 40; width: 56px; height: 56px; margin: -28px 0 0 -28px; pointer-events: none; }
     .chess-fly { z-index: 39; transition: left 0.38s var(--ease-out), top 0.38s var(--ease-out); }
     .chess-ghost svg, .chess-fly svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(20, 10, 8, 0.35)); }
+    .chess-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0 0 0.7rem; }
+    .chess-tools[hidden] { display: none; }
+    .chess-tools button { appearance: none; border: 1px solid var(--surface-border); background: var(--surface); color: var(--heading); border-radius: 999px; padding: 0.34rem 0.75rem; font: inherit; cursor: pointer; transition: background var(--motion) var(--ease-soft), border-color var(--motion) var(--ease-soft); }
+    .chess-tools button.on { background: var(--btn-grad); border-color: transparent; color: #fff; }
+    .chess-stage { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+    .chess-stage-row { display: flex; align-items: stretch; justify-content: center; gap: 0.4rem; width: min(100%, 440px); }
+    .eval-bar { width: 12px; border-radius: 999px; overflow: hidden; background: #2a2118; border: 1px solid var(--surface-border); display: flex; flex-direction: column; justify-content: flex-end; }
+    .eval-bar[hidden] { display: none; }
+    .eval-bar i { display: block; width: 100%; background: #f6efe4; transition: height 0.45s var(--ease-out); }
+    .eval-read { margin: 0; text-align: center; color: var(--muted); font-size: 0.78rem; min-height: 1em; }
+    .eval-read[hidden] { display: none; }
+    .chess-chat { width: min(100%, 420px); border: 1px solid var(--surface-border); background: var(--surface); border-radius: 16px; padding: 0.55rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .chess-chat[hidden] { display: none; }
+    .chess-chat-log { max-height: 7.5rem; overflow: auto; display: flex; flex-direction: column; gap: 0.3rem; }
+    .chess-chat-log p { margin: 0; font-size: 0.8rem; line-height: 1.35; color: var(--ink); animation: fadeRise 0.28s var(--ease-out) both; }
+    .chess-chat-log p strong { color: var(--heading); }
+    .chess-chat form { display: flex; gap: 0.35rem; }
+    .chess-chat input { flex: 1; min-width: 0; }
+    @media (min-width: 760px) {
+      .chess-stage { flex-direction: row; align-items: stretch; justify-content: center; }
+      .chess-chat { width: 13rem; }
+      .chess-chat-log { max-height: none; flex: 1; }
+      .chess-chat form { flex-direction: column; }
+    }
     .diff-row { display: flex; gap: 0.4rem; justify-content: center; margin: 0 0 0.75rem; }
     .diff-row button { appearance: none; border: 1px solid var(--surface-border); background: var(--surface); color: var(--heading); border-radius: 999px; padding: 0.38rem 0.85rem; font: inherit; cursor: pointer; transition: background var(--motion) var(--ease-soft), border-color var(--motion) var(--ease-soft), transform var(--motion) var(--ease-out); }
     .diff-row button.on { background: var(--btn-grad); border-color: transparent; color: #fff; }
@@ -4398,8 +4429,26 @@
             <button type="button" data-diff="medium" class="on">Medium</button>
             <button type="button" data-diff="hard">Hard</button>
           </div>
+          <div class="chess-tools" id="chessTools" hidden>
+            <button type="button" data-chess-opt="eval">Evaluation</button>
+            <button type="button" data-chess-opt="threats">Threats</button>
+            <button type="button" data-chess-opt="chat">Chat</button>
+          </div>
+          <p class="eval-read" id="evalRead" hidden></p>
           <div class="promo" id="gamePromo" hidden></div>
-          <div id="gameBoard" data-no-tab-swipe></div>
+          <div class="chess-stage" id="chessStage">
+            <div class="chess-stage-row">
+              <div class="eval-bar" id="evalBar" hidden aria-hidden="true"><i id="evalFill"></i></div>
+              <div id="gameBoard" data-no-tab-swipe></div>
+            </div>
+            <aside class="chess-chat" id="chessChat" hidden>
+              <div class="chess-chat-log" id="chessChatLog"></div>
+              <form id="chessChatForm">
+                <input class="pay-input" id="chessChatInput" maxlength="120" autocomplete="off" placeholder="Message Senzer…">
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </aside>
+          </div>
           <div class="game-actions">
             <button type="button" class="btn btn-primary" id="gameNew">New game</button>
           </div>
@@ -12124,7 +12173,7 @@
     // Swaps known English wording for the chosen language, including anything drawn later.
     const LANG_KEY = "senzer_lang";
     const LANGS = [["en", "English"], ["ro", "Română"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"], ["pl", "Polski"]];
-    const LANG_SKIP = "script, style, textarea, [data-no-tr], #askLog, #moodOptions, #moodHistoryList, #movieSheetBlurb, #profileDisplayName, #profileBioText, #profilePeopleList, .post-body, .post-author, .shorts-text, .shorts-author";
+    const LANG_SKIP = "script, style, textarea, [data-no-tr], #askLog, #chessChatLog, #moodOptions, #moodHistoryList, #movieSheetBlurb, #profileDisplayName, #profileBioText, #profilePeopleList, .post-body, .post-author, .shorts-text, .shorts-author";
     let lang = "en";
     let langWords = null;
     let langAll = null;
@@ -13469,7 +13518,7 @@
     // ---------- Mini games ----------
     const PIECE_SVG = {
       1: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="11.4" ry="1.9"/><path d="M14.6 38.7c0 .85.75 1.45 1.7 1.45h12.4c.95 0 1.7-.6 1.7-1.45v-1.55c0-.85-.75-1.45-1.7-1.45H16.3c-.95 0-1.7.6-1.7 1.45z"/><path d="M17 35.5h11l-1.15-3.35H18.15z"/><path d="M19 32.15c-.35-2.45.35-4.35 2.15-5.75h2.7c1.8 1.4 2.5 3.3 2.15 5.75z"/><ellipse cx="22.5" cy="24.55" rx="5.85" ry="2.05"/><circle cx="22.5" cy="16.55" r="5.85"/><path class="shine" d="M19.35 14.35c.85-1.55 2.25-2.4 3.75-2.15"/></svg>',
-      2: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="12.3" ry="1.9"/><path d="M13.3 38.7h18.4c.75 0 1.35-.55 1.35-1.25v-1.45c0-.75-.6-1.25-1.35-1.25H13.3c-.75 0-1.35.5-1.35 1.25v1.45c0 .7.6 1.25 1.35 1.25z"/><path d="M16.1 34.55h14.3c.15-2.85-.7-5.15-2.35-6.85 2.55-.85 4.25-3.15 4.25-5.85 0-2.55-1.35-4.75-3.4-5.95l-.55-2.15c-.1-.45-.65-.6-.95-.25l-1.45 1.7c-.85-.4-1.8-.6-2.8-.6-2.35 0-4.4 1.25-5.5 3.15l-2.55-1.2c-.5-.25-1.05.25-.85.75l1.7 3.85c-1.7 1.15-2.7 2.95-2.7 5 0 2.85 2.05 5.2 4.85 5.85-1.85 1.7-2.9 4.05-3 6.55z"/><path d="M11.35 22.35c.15 1.15 1.15 1.95 2.45 1.85 1.15-.1 2-.85 2.15-1.85"/><circle class="eye" cx="17.55" cy="17.35" r="1"/><path class="shine" d="M21.6 15.15c1.35.45 2.25 1.55 2.45 2.9"/></svg>',
+      2: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="12.3" ry="1.9"/><path d="M13.3 38.7h18.4c.75 0 1.35-.55 1.35-1.25v-1.45c0-.75-.6-1.25-1.35-1.25H13.3c-.75 0-1.35.5-1.35 1.25v1.45c0 .7.6 1.25 1.35 1.25z"/><path d="M15.7 34.6h13.6l-1.15-3.15H16.85z"/><path d="M16.55 31.45h11.85c.1-2.55-.4-4.4-1.7-5.75 2.7-.4 4.5-2.7 4.35-5.45-.15-2.5-1.5-4.55-3.7-5.6L26.55 9.35c-.35-.85-1.35-1-1.8-.25L22.3 12.7c-.7-.15-1.4-.25-2.15-.25-2.05 0-3.65.8-4.65 2.15L12.35 12.05c-.8-.5-1.6.4-1.1 1.15l2.55 4.05c-3.05.5-5.2 2.4-5.65 4.7-.45 2.2.9 4.05 3.05 4.65l2.35.6c-.55 1.15-.7 2.55-.35 3.95-.15.1-.3.2-.45.3z"/><path d="M27.15 16.15c1.25.85 1.95 2.15 2 3.55" class="shine"/><circle class="eye" cx="16.05" cy="18.55" r="1.08"/><ellipse class="eye" cx="10.85" cy="23.15" rx=".78" ry=".52"/><path class="shine" d="M11.05 23.85c1 .8 2.25 1 3.4.4"/></svg>',
       3: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="11.6" ry="1.9"/><path d="M14.3 38.7h16.4c.75 0 1.35-.55 1.35-1.25v-1.45c0-.75-.6-1.25-1.35-1.25H14.3c-.75 0-1.35.5-1.35 1.25v1.45c0 .7.6 1.25 1.35 1.25z"/><path d="M16.7 34.6h11.6l-1.4-3.9H18.1z"/><path d="M18.35 30.7c.15-2.05 1.25-3.55 4.15-5.05 2.9 1.5 4 3 4.15 5.05z"/><path d="M22.5 9.1c3.85 2.55 6.15 5.85 6.15 9.15 0 3.15-2.55 5.45-6.15 5.45s-6.15-2.3-6.15-5.45c0-3.3 2.3-6.6 6.15-9.15z"/><path class="shine" d="M22.5 12.6v7.4"/><path d="M20.15 16.15h4.7" class="shine"/><circle cx="22.5" cy="7.35" r="1.7"/></svg>',
       4: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="12.5" ry="1.9"/><path d="M13.1 38.7h18.8c.75 0 1.35-.55 1.35-1.25v-1.45c0-.75-.6-1.25-1.35-1.25H13.1c-.75 0-1.35.5-1.35 1.25v1.45c0 .7.6 1.25 1.35 1.25z"/><path d="M15.7 34.6h13.6l-1.05-3.15H16.75z"/><path d="M17.35 31.45V19.05h10.3v12.4z"/><path d="M13.7 19.05h17.6v-4.15h-3.15v2.2h-2.55v-2.2h-3.05v2.2h-2.55v-2.2H13.7z"/><path class="shine" d="M19.35 21.4v8.4"/></svg>',
       5: '<svg class="pc" viewBox="0 0 45 45"><ellipse class="shade" cx="22.5" cy="40.2" rx="12.7" ry="1.9"/><path d="M13.2 38.7h18.6c.75 0 1.35-.55 1.35-1.25v-1.45c0-.75-.6-1.25-1.35-1.25H13.2c-.75 0-1.35.5-1.35 1.25v1.45c0 .7.6 1.25 1.35 1.25z"/><path d="M15.7 34.6h13.6l-1.15-3.35H16.85z"/><path d="M16.55 31.25 14.1 19.1l5.05 3.35 3.35-8.55 3.35 8.55 5.05-3.35-2.45 12.15z"/><circle cx="13.55" cy="16.85" r="1.9"/><circle cx="22.5" cy="10.55" r="2.05"/><circle cx="31.45" cy="16.85" r="1.9"/><circle cx="17.7" cy="14.15" r="1.6"/><circle cx="27.3" cy="14.15" r="1.6"/></svg>',
@@ -13491,6 +13540,12 @@
     let premoves = [];
     let chessArrows = [];
     let chessLast = null;
+    let chessLastTake = false;
+    let chessOpts = { eval: false, threats: false, chat: false };
+    try {
+      const savedOpts = JSON.parse(localStorage.getItem("senzer_chess_opts") || "null");
+      if (savedOpts && typeof savedOpts === "object") chessOpts = { eval: !!savedOpts.eval, threats: !!savedOpts.threats, chat: !!savedOpts.chat };
+    } catch (e) {}
     let chessArrowPreview = null;
     let chessPtr = null;
     let chessGhost = null;
@@ -13519,6 +13574,67 @@
       document.getElementById("panelGames").classList.toggle("playing", playing);
       document.getElementById("gameList").hidden = playing;
       document.getElementById("gamePlay").hidden = !playing;
+      paintChessTools();
+    }
+
+    function paintChessTools() {
+      const chessOn = gameKind === "chess";
+      document.getElementById("chessTools").hidden = !chessOn;
+      document.querySelectorAll("#chessTools [data-chess-opt]").forEach((btn) => btn.classList.toggle("on", !!chessOpts[btn.dataset.chessOpt]));
+      document.getElementById("evalBar").hidden = !(chessOn && chessOpts.eval);
+      document.getElementById("evalRead").hidden = !(chessOn && chessOpts.eval);
+      document.getElementById("chessChat").hidden = !(chessOn && chessOpts.chat);
+    }
+
+    function chessChatLine(who, text) {
+      if (!chessOpts.chat) return;
+      const log = document.getElementById("chessChatLog");
+      const line = document.createElement("p");
+      const name = document.createElement("strong");
+      name.textContent = who;
+      line.appendChild(name);
+      line.appendChild(document.createTextNode(" " + text));
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function resetChessChat() {
+      document.getElementById("chessChatLog").innerHTML = "";
+      chessChatLine("Senzer", "Good luck. You have the light pieces.");
+    }
+
+    function chessScoreText() {
+      if (!chess) return "";
+      if (chessOver && chessInCheck(chess)) return chess.turn > 0 ? "0-1" : "1-0";
+      const pawns = chessEval(chess) / 100;
+      const shown = Math.abs(pawns) < 0.05 ? "0.0" : (pawns > 0 ? "+" : "") + pawns.toFixed(1);
+      return shown;
+    }
+
+    function paintEval() {
+      if (!chessOpts.eval || !chess) return;
+      let share = 0.5;
+      if (chessOver && chessInCheck(chess)) share = chess.turn > 0 ? 0.04 : 0.96;
+      else share = 1 / (1 + Math.exp(-chessEval(chess) / 320));
+      document.getElementById("evalFill").style.height = Math.round(share * 100) + "%";
+      document.getElementById("evalRead").textContent = chessScoreText();
+    }
+
+    function noteChessChat(mover) {
+      if (!chessOpts.chat || !chess) return;
+      if (chessOver) {
+        if (chessInCheck(chess)) chessChatLine("Senzer", chess.turn > 0 ? "Checkmate. Senzer wins this one." : "Checkmate. Well played.");
+        else chessChatLine("Senzer", "Stalemate. The game is a draw.");
+        return;
+      }
+      const checked = chessInCheck(chess);
+      const captured = chessLastTake;
+      if (mover < 0) {
+        if (checked) chessChatLine("Senzer", "Senzer gives check.");
+        else if (captured) chessChatLine("Senzer", "Senzer takes a piece.");
+        else chessChatLine("Senzer", "Your move.");
+      } else if (checked) chessChatLine("Senzer", "That puts the king in check.");
+      else if (captured) chessChatLine("Senzer", "Nice capture.");
     }
 
     function openGame(kind) {
@@ -13538,6 +13654,7 @@
       premoves = [];
       chessArrows = [];
       chessLast = null;
+      chessLastTake = false;
       chessArrowPreview = null;
       chessPtr = null;
       clearChessGhost();
@@ -13547,6 +13664,7 @@
         chess = chessStart();
         chessPick = -1;
         chessOver = false;
+        resetChessChat();
         drawChess();
         gameStatus("Your turn. You play the light pieces.");
       }
@@ -13615,13 +13733,16 @@
           const drag = chessPtr && chessPtr.piece && chessPtr.from === sq ? " drag-from" : "";
           const capture = hint && (piece < 0 || (Math.abs(view.b[chessPick] || 0) === 1 && sq === view.ep));
           const last = chessLast && (sq === chessLast.from || sq === chessLast.to) ? " last" : "";
+          const threat = chessOpts.threats && piece && attacked(view.b, sq, piece > 0 ? -1 : 1);
           const mark = `${sq === chessPick ? " sel" : ""}${preFrom.has(sq) || preTo.has(sq) ? " pre" : ""}${last}${hint ? " go" : ""}${capture ? " cap" : ""}${drag}`;
           const art = pieceArt(piece);
           const dot = hint ? '<span class="mv"></span>' : "";
-          html += `<button type="button" class="${shade}${mark}" data-sq="${sq}" aria-label="Square">${art}${dot}</button>`;
+          const warn = threat ? '<span class="th"></span>' : "";
+          html += `<button type="button" class="${shade}${mark}" data-sq="${sq}" aria-label="Square">${art}${dot}${warn}</button>`;
         }
       }
       document.getElementById("gameBoard").innerHTML = `<div class="chess-wrap" data-no-tr>${CHESS_DEFS}<div class="chess-board">${html}</div>${arrowSvg()}</div>`;
+      paintEval();
     }
 
     function arrowPoint(sq) {
@@ -13723,6 +13844,11 @@
       if (chessInCheck(chess)) gameStatus(chess.turn > 0 ? "Checkmate. Senzer wins." : "Checkmate. You win.");
       else gameStatus("Stalemate. It’s a draw.");
       drawChess();
+      if (chessInCheck(chess)) {
+        const king = document.querySelector(`.chess-board [data-sq="${kingSq(chess.b, chess.turn)}"]`);
+        if (king) king.classList.add("mate");
+      }
+      noteChessChat(chess.turn);
       return true;
     }
 
@@ -13737,11 +13863,13 @@
       animateChessMove(move).then(() => {
         if (token !== gameToken || gameKind !== "chess") return;
         chessAnimating = false;
+        chessLastTake = capturedSquare(chess, move) >= 0;
         chess = chessApply(chess, move);
         chessLast = move;
         drawChess();
         settleChessPiece(move.to);
         if (finishChess()) return;
+        noteChessChat(1);
         if (chess.turn < 0) {
           gameBusy = true;
           gameStatus(premoves.length ? "Premove ready." : "Senzer is thinking…");
@@ -13758,11 +13886,13 @@
               if (token !== gameToken || gameKind !== "chess") return;
               chessAnimating = false;
               gameBusy = false;
+              chessLastTake = capturedSquare(chess, reply) >= 0;
               chess = chessApply(chess, reply);
               chessLast = reply;
               drawChess();
               settleChessPiece(reply.to);
               if (finishChess()) return;
+              noteChessChat(-1);
               playNextPremove();
             });
           }, 420);
@@ -14141,6 +14271,27 @@
       try { localStorage.setItem("senzer_game_diff", gameDiff); } catch (err) {}
       paintDiff();
     });
+    document.getElementById("chessTools").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chess-opt]");
+      if (!btn) return;
+      const key = btn.dataset.chessOpt;
+      chessOpts[key] = !chessOpts[key];
+      try { localStorage.setItem("senzer_chess_opts", JSON.stringify(chessOpts)); } catch (err) {}
+      paintChessTools();
+      if (key === "chat" && chessOpts.chat && !document.getElementById("chessChatLog").children.length) resetChessChat();
+      if (gameKind === "chess") drawChess();
+    });
+    document.getElementById("chessChatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chessChatInput");
+      const text = input.value.trim();
+      if (!text || gameKind !== "chess") return;
+      chessChatLine("You", text);
+      input.value = "";
+      const score = chess ? chessEval(chess) : 0;
+      const reply = chessOver ? "The game is over. Start a new one when you want." : score > 180 ? "You are ahead on the board." : score < -180 ? "Senzer is ahead on the board." : "The position is close.";
+      setTimeout(() => chessChatLine("Senzer", reply), 280);
+    });
 
 // Compact chess: board index 0 is a1, 7 is h1, 56 is a8.
 const START_BOARD = (() => {
@@ -14397,7 +14548,7 @@ function perft(s, depth) {
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=62").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=63").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
