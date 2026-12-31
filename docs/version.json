@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-01",
-  "note": "Chess pieces you can hold and place, with premoves, arrows, and little squares for available moves."
+  "version": "2026-12-31-02",
+  "note": "Mini games have easy, medium, and hard Senzer opponents, and the pieces move smoothly."
 }
