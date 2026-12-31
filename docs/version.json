@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-30-02",
-  "note": "Mini games: chess, noughts and crosses, and four in a row against Senzer. A chosen country stays selected, and free replies take a little longer."
+  "version": "2026-12-31-01",
+  "note": "Chess pieces you can hold and place, with premoves, arrows, and little squares for available moves."
 }
