@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-31-07",
-  "note": "Checkmate shows a # sign, stalemate ends the game, and chess bots show their Elo."
+  "version": "2026-12-31-08",
+  "note": "Chess has an Extreme bot that searches longer and plays at full strength."
 }

@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#7e22ce">
   <meta name="description" content="Senzer — cure boredom around Bath and Bristol. Add to your home screen.">
-  <link rel="manifest" href="./manifest.webmanifest?v=66">
+  <link rel="manifest" href="./manifest.webmanifest?v=67">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4035,7 +4035,7 @@
       .chess-chat-log { max-height: none; flex: 1; }
       .chess-chat form { flex-direction: column; }
     }
-    .diff-row { display: flex; gap: 0.4rem; justify-content: center; margin: 0 0 0.75rem; }
+    .diff-row { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0 0 0.75rem; }
     .diff-row button { appearance: none; border: 1px solid var(--surface-border); background: var(--surface); color: var(--heading); border-radius: 999px; padding: 0.38rem 0.85rem; font: inherit; cursor: pointer; transition: background var(--motion) var(--ease-soft), border-color var(--motion) var(--ease-soft), transform var(--motion) var(--ease-out); }
     .diff-row button small { display: block; margin-top: 0.05rem; font-size: 0.68rem; font-weight: 700; opacity: 0.82; }
     .diff-row button small[hidden] { display: none; }
@@ -4413,12 +4413,12 @@
         <div class="game-intro" id="gameIntro">
           <div class="kicker">Mini games</div>
           <h2 class="heading">Play a quick game</h2>
-          <p class="copy">Chess, noughts and crosses, and four in a row. You play against Senzer, on this device. Choose easy, medium, or hard.</p>
+          <p class="copy">Chess, noughts and crosses, and four in a row. You play against Senzer, on this device. Choose easy, medium, hard, or extreme.</p>
         </div>
         <div class="game-list" id="gameList">
           <button type="button" class="game-card" data-game="chess">
             <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 20h8M9 20v-2.2c0-1.4.6-2 1.4-2.8L9 12.5h6l-1.4 2.5c.8.8 1.4 1.4 1.4 2.8V20"/><path d="M10 12.5 9 8.5h6l-1 4"/><path d="M12 8.5V5.5"/><path d="M10.2 6.2h3.6"/></svg></span>
-            <span><strong>Chess</strong><span>Play a full game against Senzer. Easy, medium, or hard.</span></span>
+            <span><strong>Chess</strong><span>Play a full game against Senzer. Easy, medium, hard, or extreme.</span></span>
           </button>
           <button type="button" class="game-card" data-game="ttt">
             <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span>
@@ -4439,6 +4439,7 @@
             <button type="button" data-diff="easy"><span>Easy</span><small class="diff-elo" hidden>600</small></button>
             <button type="button" data-diff="medium" class="on"><span>Medium</span><small class="diff-elo" hidden>1200</small></button>
             <button type="button" data-diff="hard"><span>Hard</span><small class="diff-elo" hidden>1800</small></button>
+            <button type="button" data-diff="extreme"><span>Extreme</span><small class="diff-elo" hidden>3600</small></button>
           </div>
           <p class="eval-read" id="evalRead" hidden></p>
           <div class="promo" id="gamePromo" hidden></div>
@@ -13575,11 +13576,100 @@
     let chessAnimating = false;
     let gameDiff = "medium";
     try { gameDiff = localStorage.getItem("senzer_game_diff") || "medium"; } catch (e) {}
-    if (gameDiff !== "easy" && gameDiff !== "hard") gameDiff = "medium";
+    if (gameDiff !== "easy" && gameDiff !== "hard" && gameDiff !== "extreme") gameDiff = "medium";
 
     function gameStatus(text) { document.getElementById("gameStatus").textContent = text; }
 
-    const CHESS_ELO = { easy: 600, medium: 1200, hard: 1800 };
+    const CHESS_ELO = { easy: 600, medium: 1200, hard: 1800, extreme: 3600 };
+    let extremeWorker = null;
+    let extremeReady = null;
+
+    function chessFen(state) {
+      const names = ["", "P", "N", "B", "R", "Q", "K"];
+      let fen = "";
+      for (let rank = 7; rank >= 0; rank--) {
+        let empty = 0;
+        for (let file = 0; file < 8; file++) {
+          const piece = state.b[rank * 8 + file];
+          if (!piece) empty += 1;
+          else {
+            if (empty) { fen += empty; empty = 0; }
+            const letter = names[Math.abs(piece)];
+            fen += piece > 0 ? letter : letter.toLowerCase();
+          }
+        }
+        if (empty) fen += empty;
+        if (rank) fen += "/";
+      }
+      let rights = "";
+      if (state.castle & 1) rights += "K";
+      if (state.castle & 2) rights += "Q";
+      if (state.castle & 4) rights += "k";
+      if (state.castle & 8) rights += "q";
+      const ep = state.ep >= 0 ? String.fromCharCode(97 + (state.ep & 7)) + ((state.ep >> 3) + 1) : "-";
+      return fen + (state.turn > 0 ? " w " : " b ") + (rights || "-") + " " + ep + " 0 1";
+    }
+
+    function moveFromUci(text) {
+      if (!text || text.length < 4 || !chess) return null;
+      const from = (text.charCodeAt(0) - 97) + (Number(text[1]) - 1) * 8;
+      const to = (text.charCodeAt(2) - 97) + (Number(text[3]) - 1) * 8;
+      const promo = { q: 5, r: 4, b: 3, n: 2 }[text[4]] || 0;
+      return chessMoves(chess).find((move) => move.from === from && move.to === to && (move.promo || 0) === promo) || null;
+    }
+
+    function ensureExtremeEngine() {
+      if (extremeReady) return extremeReady;
+      extremeReady = new Promise((resolve, reject) => {
+        let worker;
+        try { worker = new Worker("./engine/senzer-extreme.js"); }
+        catch (err) { reject(err); return; }
+        extremeWorker = worker;
+        const timer = setTimeout(() => reject(new Error("The Extreme engine took too long to start.")), 120000);
+        worker.onerror = () => { clearTimeout(timer); reject(new Error("The Extreme engine failed to start.")); };
+        worker.onmessage = (event) => {
+          const line = String(event.data || "");
+          if (line === "uciok") {
+            worker.postMessage("setoption name UCI_LimitStrength value false");
+            worker.postMessage("setoption name Skill Level value 20");
+            worker.postMessage("setoption name Hash value 128");
+            worker.postMessage("isready");
+          } else if (line === "readyok") {
+            clearTimeout(timer);
+            resolve(worker);
+          }
+        };
+        worker.postMessage("uci");
+      }).catch((err) => {
+        extremeReady = null;
+        extremeWorker = null;
+        throw err;
+      });
+      return extremeReady;
+    }
+
+    function extremeEngineMove(state) {
+      return ensureExtremeEngine().then((worker) => new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("The Extreme engine took too long to move.")), 40000);
+        worker.onmessage = (event) => {
+          const hit = String(event.data || "").match(/^bestmove\s+(\S+)/);
+          if (!hit) return;
+          clearTimeout(timer);
+          if (hit[1] === "(none)") { resolve(null); return; }
+          const move = moveFromUci(hit[1]);
+          if (!move) reject(new Error("The Extreme engine returned a move Senzer could not play."));
+          else resolve(move);
+        };
+        worker.postMessage("position fen " + chessFen(state));
+        worker.postMessage("go movetime 8000");
+      }));
+    }
+
+    function askChessReply() {
+      if (gameDiff !== "extreme") return Promise.resolve(botChessReply());
+      gameStatus(premoves.length ? "Premove ready." : "Senzer is thinking…");
+      return extremeEngineMove(chess).catch(() => chessBotMove(chess, 3));
+    }
 
     function paintDiff() {
       document.querySelectorAll("#gameDiff [data-diff]").forEach((btn) => {
@@ -13761,6 +13851,7 @@
       document.getElementById("gamePromo").hidden = true;
       paintDiff();
       startGame();
+      if (kind === "chess" && gameDiff === "extreme") ensureExtremeEngine().catch(() => {});
     }
 
     function startGame() {
@@ -13788,6 +13879,12 @@
         paintChessTools();
         drawChess();
         gameStatus("Your turn. You play the light pieces.");
+        if (gameDiff === "extreme") {
+          ensureExtremeEngine().then((worker) => {
+            worker.postMessage("stop");
+            worker.postMessage("ucinewgame");
+          }).catch(() => {});
+        }
       }
       if (gameKind === "ttt") {
         ttt = Array(9).fill(0);
@@ -14006,26 +14103,32 @@
           gameStatus(premoves.length ? "Premove ready." : "Senzer is thinking…");
           setTimeout(() => {
             if (token !== gameToken || gameKind !== "chess") return;
-            const reply = botChessReply();
-            if (!reply) { gameBusy = false; finishChess(); return; }
-            const queued = premoves;
-            premoves = [];
-            drawChess();
-            premoves = queued;
-            chessAnimating = true;
-            animateChessMove(reply).then(() => {
+            askChessReply().then((reply) => {
               if (token !== gameToken || gameKind !== "chess") return;
-              chessAnimating = false;
-              gameBusy = false;
-              chessLastTake = capturedSquare(chess, reply) >= 0;
-              playChessSound(chessMoveSound(chess, reply));
-              chess = chessApply(chess, reply);
-              chessLast = reply;
+              if (!reply) { gameBusy = false; finishChess(); return; }
+              const queued = premoves;
+              premoves = [];
               drawChess();
-              settleChessPiece(reply.to);
-              if (finishChess()) return;
-              noteChessChat(-1);
-              playNextPremove();
+              premoves = queued;
+              chessAnimating = true;
+              animateChessMove(reply).then(() => {
+                if (token !== gameToken || gameKind !== "chess") return;
+                chessAnimating = false;
+                gameBusy = false;
+                chessLastTake = capturedSquare(chess, reply) >= 0;
+                playChessSound(chessMoveSound(chess, reply));
+                chess = chessApply(chess, reply);
+                chessLast = reply;
+                drawChess();
+                settleChessPiece(reply.to);
+                if (finishChess()) return;
+                noteChessChat(-1);
+                playNextPremove();
+              });
+            }).catch(() => {
+              if (token !== gameToken || gameKind !== "chess") return;
+              gameBusy = false;
+              gameStatus("Your turn. You play the light pieces.");
             });
           }, 420);
         }
@@ -14152,7 +14255,7 @@
       const empty = [];
       for (let i = 0; i < 9; i++) if (!ttt[i]) empty.push(i);
       if (!empty.length) return -1;
-      if (gameDiff === "hard") return tttBest(ttt.slice(), 2).i;
+      if (gameDiff === "hard" || gameDiff === "extreme") return tttBest(ttt.slice(), 2).i;
       if (gameDiff === "medium") {
         for (const side of [2, 1]) {
           for (const i of empty) {
@@ -14252,7 +14355,7 @@
         }
         if (gameDiff === "easy") return cols[Math.floor(Math.random() * cols.length)];
       }
-      const depth = gameDiff === "hard" ? 5 : 3;
+      const depth = gameDiff === "hard" || gameDiff === "extreme" ? 5 : 3;
       let bestCol = cols[0], best = -Infinity;
       for (const col of cols) {
         const copy = c4.slice();
@@ -14403,6 +14506,7 @@
       gameDiff = btn.dataset.diff;
       try { localStorage.setItem("senzer_game_diff", gameDiff); } catch (err) {}
       paintDiff();
+      if (gameKind === "chess" && gameDiff === "extreme") ensureExtremeEngine().catch(() => {});
     });
     document.getElementById("chessOptionsTab").addEventListener("click", () => {
       chessOptionsOpen = !chessOptionsOpen;
@@ -14685,7 +14789,7 @@ function perft(s, depth) {
 
     // Download / install Senzer onto the device so it stays there
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=66").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=67").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }

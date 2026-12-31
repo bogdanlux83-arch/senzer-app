@@ -1,0 +1,7 @@
+Stockfish 19, compiled for the browser by Stockfish.js 19.0.2.
+
+Stockfish is free software under the GNU General Public License v3.
+See COPYING.txt.
+
+Engine source: https://github.com/official-stockfish/Stockfish
+Browser build: https://github.com/nmrugg/stockfish.js
